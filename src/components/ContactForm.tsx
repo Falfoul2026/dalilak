@@ -13,7 +13,7 @@ const FORMS: Record<FormKind, Field[]> = {
   ],
   report: [
     { key: 'shopName', required: true }, { key: 'message', type: 'textarea', required: true, label: 'whatWrong' },
-    { key: 'email', type: 'email' }, { key: 'phone', type: 'tel' },
+    { key: 'name', required: true }, { key: 'email', type: 'email' }, { key: 'phone', type: 'tel' },
   ],
   advertise: [
     { key: 'business', required: true }, { key: 'name', required: true },
