@@ -8,7 +8,7 @@ import { featuredListings } from '../lib/listings'
 import { isSupabaseConfigured } from '../lib/supabase'
 import type { Listing } from '../lib/types'
 
-/** "خياراتنا المفضلة": all premium businesses, freshly shuffled on every visit (equal exposure). */
+/** "خياراتنا المفضلة": all premium businesses: the pinned one (id 1) first, the rest shuffled on every visit. */
 export function Component() {
   const t = useT()
   const [category, setCategory] = useState<string | null>(null)
