@@ -295,16 +295,17 @@ export type EmailLang = 'ar' | 'fr' | 'nl' | 'en'
 export interface Billing {
   listing_id: number
   owner_email: string | null
+  owner_phone: string | null
   email_lang: EmailLang
   starts_on: string
   period_start: string
   ends_on: string
 }
-export interface SubscriptionInput { owner_email: string; email_lang: EmailLang; starts_on: string; ends_on: string }
+export interface SubscriptionInput { owner_email: string; owner_phone: string; email_lang: EmailLang; starts_on: string; ends_on: string }
 export interface PlaceStats { views: number; calls: number; directions: number }
 export interface SubLogRow { id: number; action: 'start' | 'update' | 'renew' | 'expire'; old_ends_on: string | null; new_ends_on: string | null; created_at: string }
 export interface ReminderLogRow {
-  id: number; kind: 'reminder' | 'test'; period_end: string | null; to_email: string | null
+  id: number; kind: 'reminder' | 'test'; channel?: 'email' | 'whatsapp'; period_end: string | null; to_email: string | null
   status: 'sending' | 'sent' | 'error'; error: string | null; created_at: string; sent_at: string | null
   listing_id: number | null; listing: { name: string } | null
 }
@@ -347,7 +348,7 @@ export async function adminSubscriptionLog(listingId: number): Promise<SubLogRow
 }
 
 export async function adminReminderLog(limit = 50, listingId?: number): Promise<ReminderLogRow[]> {
-  let q = db().from('reminder_log').select('id,kind,period_end,to_email,status,error,created_at,sent_at,listing_id,listing:listings(name)')
+  let q = db().from('reminder_log').select('id,kind,channel,period_end,to_email,status,error,created_at,sent_at,listing_id,listing:listings(name)')
     .order('created_at', { ascending: false }).limit(limit)
   if (listingId) q = q.eq('listing_id', listingId)
   const { data, error } = await q
@@ -377,4 +378,11 @@ export async function adminSendTestReminder(listingId: number): Promise<{ to: st
   const body = (await res.json().catch(() => ({}))) as { to?: string; error?: string; missing?: string[]; detail?: string }
   if (!res.ok) throw new Error([body.error ?? `HTTP ${res.status}`, body.missing?.join(', '), body.detail].filter(Boolean).join(': '))
   return { to: body.to ?? '' }
+}
+
+/** The admin sent this period's reminder by WhatsApp/SMS. Returns false if one was already recorded. */
+export async function adminMarkWhatsappReminder(listingId: number): Promise<boolean> {
+  const { data, error } = await db().rpc('admin_mark_whatsapp_reminder', { p_listing_id: listingId })
+  if (error) throw error
+  return Boolean(data)
 }

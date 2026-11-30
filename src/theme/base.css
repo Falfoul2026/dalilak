@@ -304,3 +304,6 @@ button, input, select { font: inherit; color: inherit; }
 .log-list li { padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .log-list li:last-child { border-bottom: 0; }
 .sub-box details summary { cursor: pointer; color: var(--primary); font-weight: 700; }
+/* coloured buttons inside button groups keep their colour */
+.segmented .btn { background: var(--primary); color: var(--primary-contrast); border-color: transparent; font-weight: 700; }
+.segmented .btn--whatsapp { background: #1f8f4e; color: #fff; }

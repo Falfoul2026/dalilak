@@ -274,7 +274,7 @@
     "subEndsToday": "Se termine aujourd’hui ({{date}})",
     "subEnded": "Terminé le {{date}} – affiché avec le nom seulement",
     "ownerEmail": "E-mail du commerçant",
-    "emailLang": "Langue des e-mails",
+    "emailLang": "Langue des messages",
     "subStart": "Début de l’abonnement",
     "subEnd": "Fin de l’abonnement",
     "saveSub": "Enregistrer l’abonnement",
@@ -305,7 +305,18 @@
     "daysLeft": "encore {{n}} j",
     "endedOn": "terminé le {{date}}",
     "noEmail": "Pas d’e-mail – aucun rappel ne sera envoyé",
-    "autoNote": "Chaque matin : rappel automatique 7 jours avant la fin (une seule fois), et retrait automatique de « Sponsorisé » après la fin."
+    "autoNote": "Chaque matin : rappel automatique 7 jours avant la fin (une seule fois), et retrait automatique de « Sponsorisé » après la fin.",
+    "ownerPhone": "Téléphone du commerçant (WhatsApp/SMS)",
+    "contactNeeded": "Ajoutez un e-mail ou un numéro de téléphone.",
+    "noContact": "Ni e-mail ni téléphone – aucun rappel ne pourra être envoyé.",
+    "phoneOnlyNote": "Sans e-mail : chaque matin, vous recevez un rappel pour lui envoyer le message prêt sur WhatsApp ou par SMS.",
+    "sendWhatsapp": "Envoyer le rappel sur WhatsApp",
+    "sendSms": "SMS",
+    "markSent": "Je l’ai envoyé",
+    "markedSent": "Rappel noté comme envoyé ✓",
+    "alreadySent": "Le rappel de cette période est déjà noté.",
+    "markSentHint": "Après l’envoi, touchez « Je l’ai envoyé » pour ne plus être relancé.",
+    "waPending": "À envoyer sur WhatsApp"
   },
   "contact": {
     "title": "Ajoutez votre commerce",

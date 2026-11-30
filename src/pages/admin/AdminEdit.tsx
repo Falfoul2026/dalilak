@@ -82,7 +82,7 @@ function AdminEdit() {
       )}
 
       {listing && <FeaturedBox listing={listing} onChange={setListing} />}
-      {listing && <SubscriptionBox listingId={listing.id} onChange={() => void adminGetListing(listing.id).then(setListing)} />}
+      {listing && <SubscriptionBox listingId={listing.id} name={listing.name} slug={listing.slug} onChange={() => void adminGetListing(listing.id).then(setListing)} />}
 
       <form className="card form" onSubmit={(e) => void save(e)}>
         <label>{t('admin.name')}<input required minLength={2} maxLength={200} dir="auto" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>

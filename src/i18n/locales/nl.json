@@ -274,7 +274,7 @@
     "subEndsToday": "Loopt vandaag af ({{date}})",
     "subEnded": "Afgelopen op {{date}} – alleen de naam wordt getoond",
     "ownerEmail": "E-mail van de eigenaar",
-    "emailLang": "Taal van de e-mails",
+    "emailLang": "Taal van de berichten",
     "subStart": "Begin van het abonnement",
     "subEnd": "Einde van het abonnement",
     "saveSub": "Abonnement opslaan",
@@ -305,7 +305,18 @@
     "daysLeft": "nog {{n}} d",
     "endedOn": "afgelopen op {{date}}",
     "noEmail": "Geen e-mail – er wordt geen herinnering verstuurd",
-    "autoNote": "Elke ochtend: automatische herinnering 7 dagen voor het einde (één keer), en ‘Gesponsord’ gaat automatisch uit na het einde."
+    "autoNote": "Elke ochtend: automatische herinnering 7 dagen voor het einde (één keer), en ‘Gesponsord’ gaat automatisch uit na het einde.",
+    "ownerPhone": "Telefoon van de eigenaar (WhatsApp/sms)",
+    "contactNeeded": "Voeg een e-mail of telefoonnummer toe.",
+    "noContact": "Geen e-mail en geen telefoon – er kan geen herinnering verstuurd worden.",
+    "phoneOnlyNote": "Zonder e-mail: je krijgt elke ochtend een seintje om het kant-en-klare bericht via WhatsApp of sms te sturen.",
+    "sendWhatsapp": "Herinnering via WhatsApp sturen",
+    "sendSms": "Sms",
+    "markSent": "Verstuurd",
+    "markedSent": "Herinnering genoteerd als verstuurd ✓",
+    "alreadySent": "De herinnering voor deze periode is al genoteerd.",
+    "markSentHint": "Tik na het versturen op ‘Verstuurd’, dan word je niet opnieuw herinnerd.",
+    "waPending": "Nog te sturen via WhatsApp"
   },
   "contact": {
     "title": "Voeg je zaak toe",

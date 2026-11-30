@@ -27,3 +27,5 @@
 - Subscriptions (migration 0010): billing/logs are admin-only; reminders go through `claim_reminder` (never twice).
   Secrets for the Netlify functions (`SUPABASE_SERVICE_ROLE_KEY`, `GMAIL_APP_PASSWORD`, `REMINDER_REPLY_TO`) live only
   in the Netlify UI. Statistics must never block or break a page (`track()` swallows errors).
+- Owners may have only a phone (migration 0011): no paid SMS. Phone-only reminders are listed for Yousef (daily digest
+  email + admin) with wa.me/sms: links; he marks them sent (`admin_mark_whatsapp_reminder`, once per period).

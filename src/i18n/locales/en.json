@@ -274,7 +274,7 @@
     "subEndsToday": "Ends today ({{date}})",
     "subEnded": "Ended on {{date}} – shown with name only",
     "ownerEmail": "Owner email",
-    "emailLang": "Email language",
+    "emailLang": "Message language",
     "subStart": "Subscription start",
     "subEnd": "Subscription end",
     "saveSub": "Save subscription",
@@ -305,7 +305,18 @@
     "daysLeft": "{{n}} days left",
     "endedOn": "ended {{date}}",
     "noEmail": "No email – no reminder will be sent",
-    "autoNote": "Every morning: automatic reminder 7 days before the end (once), and Featured is removed automatically after the end."
+    "autoNote": "Every morning: automatic reminder 7 days before the end (once), and Featured is removed automatically after the end.",
+    "ownerPhone": "Owner phone (WhatsApp/SMS)",
+    "contactNeeded": "Add an email or a phone number for the owner.",
+    "noContact": "No email and no phone – no reminder can be sent.",
+    "phoneOnlyNote": "No email: every morning you get a nudge to send the ready-made message by WhatsApp or SMS.",
+    "sendWhatsapp": "Send reminder on WhatsApp",
+    "sendSms": "SMS",
+    "markSent": "I sent it",
+    "markedSent": "Reminder recorded as sent ✓",
+    "alreadySent": "This period’s reminder was already recorded.",
+    "markSentHint": "After sending, tap “I sent it” so you are not reminded again.",
+    "waPending": "To send on WhatsApp"
   },
   "contact": {
     "title": "Add your shop",

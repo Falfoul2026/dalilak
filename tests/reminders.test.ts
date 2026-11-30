@@ -91,3 +91,45 @@ describe('daily run', () => {
     expect(finished).toEqual([{ id: 1, ok: false, error: 'SMTP 535' }, { id: 2, ok: true, error: undefined }])
   })
 })
+
+import { smsLink, toIntlDigits, waLink } from '../netlify/lib/phone'
+
+describe('phone numbers', () => {
+  it('turns Belgian numbers into international digits', () => {
+    expect(toIntlDigits('0476 12 34 56')).toBe('32476123456')
+    expect(toIntlDigits('+32 476 12 34 56')).toBe('32476123456')
+    expect(toIntlDigits('0032 476 12 34 56')).toBe('32476123456')
+    expect(toIntlDigits('02 513 08 34')).toBe('3225130834')
+    expect(toIntlDigits('+212 6 12 34 56 78')).toBe('212612345678')
+  })
+  it('builds WhatsApp and SMS links with the message', () => {
+    expect(waLink('0476 12 34 56', 'مرحبا')).toBe('https://wa.me/32476123456?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7')
+    expect(smsLink('0476 12 34 56', 'hi there')).toBe('sms:+32476123456?body=hi%20there')
+  })
+})
+
+describe('phone-only owners', () => {
+  it('WhatsApp text asks to reply to the message, not the email', () => {
+    const m = renderReminder({ ...base, lang: 'ar', channel: 'whatsapp' })
+    expect(m.text).toContain('ردّوا على هذه الرسالة')
+    expect(m.text).not.toContain('الإيميل وسنتواصل')
+  })
+  it('are not emailed; Yousef gets one list with WhatsApp links; email owners still get their email', async () => {
+    const rows = [
+      { ...row(1, 'a@x.be', 'fr'), owner_phone: '0476 11 11 11' },          // email + phone -> email
+      { ...row(2, '', 'nl'), owner_email: null, owner_phone: '0476 22 22 22' }, // phone only -> list
+      { ...row(3, '', 'ar'), owner_email: null, owner_phone: '+32 470 33 33 33' },
+    ]
+    const { db, finished } = fakeDb(rows)
+    const sent: Mail[] = []
+    const r = await runReminders(db, async (m) => { sent.push(m) }, cfg, new Date('2026-11-27T07:00:00Z'))
+    expect(r).toMatchObject({ sent: 1, phoneOnly: 2, failed: [] })
+    expect(sent.map((m) => m.to)).toEqual(['a@x.be', 'me@x.be'])
+    const digest = sent[1]
+    expect(digest.subject).toContain('2 تذكير')
+    expect(digest.text).toContain('https://wa.me/32476222222?text=')
+    expect(digest.text).toContain('sms:+32470333333?body=')
+    expect(decodeURIComponent(digest.text)).toContain('Antwoord gewoon op dit bericht')   // Dutch owner, WhatsApp wording
+    expect(finished).toHaveLength(1)   // only the emailed one is reserved; phone ones stay due until marked
+  })
+})
