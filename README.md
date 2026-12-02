@@ -71,7 +71,7 @@ today (Brussels) is within its start/end dates; it disappears by itself after th
 
 ## Android app (Capacitor, `android/`)
 
-- App id `com.dalilak.app`, name «دليلك». The web code is built with `CAP_BUILD=1` into `dist-app/` (no service worker,
+- App id `be.dalilak.app` (Play package name; `com.dalilak.app` was taken; the Java namespace stays `com.dalilak.app`), name «دليلك». The web code is built with `CAP_BUILD=1` into `dist-app/` (no service worker,
   no sitemap) and copied into the app by `npx cap sync android`.
 - Needs JDK 21 and the Android SDK (platform 36, build-tools). Set `ANDROID_HOME`.
 - Release signing uses the **upload key**, kept outside the repo. Point `DALILAK_SIGNING` to its `keystore.properties`

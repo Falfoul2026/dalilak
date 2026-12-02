@@ -8,10 +8,11 @@ def signingProps = new Properties()
 if (signingPropsFile.exists()) { signingPropsFile.withInputStream { signingProps.load(it) } }
 
 android {
+    // Java package/namespace stays com.dalilak.app; the Play package name is be.dalilak.app (com.dalilak.app was taken).
     namespace = "com.dalilak.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.dalilak.app"
+        applicationId "be.dalilak.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 2

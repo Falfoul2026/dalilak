@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 
 // Android app (Google Play). Same code as the website, built with `npm run build:app` into dist-app/.
 const config: CapacitorConfig = {
-  appId: 'com.dalilak.app',
+  appId: 'be.dalilak.app',
   appName: 'دليلك',
   webDir: 'dist-app',
   android: {
