@@ -19,6 +19,22 @@ export function localePath(lang: Lang, path = '/'): string {
   return full.length > 1 && full.endsWith('/') ? full.slice(0, -1) : full || '/'
 }
 
+/** Site folder ("/dalilak/" on GitHub Pages, "/" elsewhere). */
+const BASE = ((import.meta.env?.BASE_URL as string | undefined) ?? '/').replace(/\/$/, '')
+
+/** "/dalilak/fr/top" -> "/fr/top" (for code that reads window.location instead of the router). */
+export function stripBase(pathname: string, base = BASE): string {
+  if (!base || base === '/') return pathname || '/'
+  if (pathname === base) return '/'
+  return pathname.startsWith(`${base}/`) ? pathname.slice(base.length) || '/' : pathname
+}
+
+/** Public address of a page: VITE_SITE_URL (with the folder) + path. In a folder every page is "page/index.html",
+ *  so the real address ends with "/" (canonical links and the sitemap must not point to a redirect). */
+export function siteHref(site: string, path: string, folder = BASE !== ''): string {
+  return `${site}${path}${folder && path !== '/' && !path.endsWith('/') ? '/' : ''}`
+}
+
 /** Split "/fr/top" into { lang: 'fr', rest: '/top' }. */
 export function splitLocale(pathname: string): { lang: Lang; rest: string } {
   const m = pathname.match(/^\/(fr|nl|en)(?=\/|$)(.*)$/)

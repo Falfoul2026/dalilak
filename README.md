@@ -39,10 +39,18 @@ Rules that matter:
 - Free listing: name, category, address, phone, Google rating. Premium adds logo, up to 8 photos, description, offer line, website, verified badge, stats. When premium ends the listing stays; only the extras disappear.
 - "الأعلى تقييماً" (`top_rated`) is rating only; "خياراتنا المفضلة" (`featured_listings`) is premium only, shuffled for equal exposure; search boosts premium inside its category/province and the UI always labels it.
 
-## Deploy (Cloudflare Pages, free)
+## Deploy (GitHub Pages, free): https://falfoul2026.github.io/dalilak/
 
-- Build command `npm run build`, output directory `dist`, Node 22 (`.node-version`).
-- Environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (publishable key), `VITE_SITE_URL`.
+- `.github/workflows/pages.yml` builds and deploys on every push to `main`, every night (fresh pre-rendered pages for
+  new shops) and on demand (Actions → *Deploy website* → Run workflow).
+- One-time settings: Settings → Pages → Source **GitHub Actions**; Settings → Secrets and variables → Actions →
+  **Variables**: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (publishable key, safe in the browser).
+- The site is in the `/dalilak/` folder: the build gets `SITE_BASE=/dalilak/` and writes every page as
+  `page/index.html` (the host turns `/dalilak/offers` into `/dalilak/offers/`; the app drops the slash again).
+  Canonical links and the sitemap use the final addresses (with `/`). A custom domain later needs no code change
+  (the workflow reads the address from the Pages settings).
+- `docs/privacy.html` is copied to `/dalilak/privacy.html` (the privacy link of the Google Play listing).
+- The Netlify site (`netlify.toml`, `netlify/functions`) is kept as it was but is no longer needed.
 - The build reads all active listings from Supabase and pre-renders `/l/<slug>` in 4 languages, plus `sitemap.xml`.
   New or changed listings appear on the site immediately (loaded in the browser); their static page for Google
   comes with the next build (deploy hook – step 5).
@@ -55,7 +63,7 @@ In this cloud container Node's `fetch` needs `NODE_USE_ENV_PROXY=1 npm run build
 Log in with the admin account (email + password created in Supabase → Authentication → Users, then
 `select public.bootstrap_admin('email')`). From there: add/edit shops, upload logo (1) and photos (max 8, resized in
 the browser), Featured on/off with optional end date, hide/show. Needs migration `20261126000006_admin_tools.sql`.
-A new shop is live at once; its pre-rendered page for Google comes with the next Netlify deploy.
+A new shop is live at once; its pre-rendered page for Google comes with the next deploy (every push and every night).
 
 ## Buy & Sell (`/market`)
 
@@ -91,7 +99,8 @@ Sample offer for M et Mme Falfoul: `supabase/snippets/offer-falfoul-sample.sql`.
 - Before every new Play upload raise `versionCode` (and `versionName`) in `android/app/build.gradle`.
 - Icons/splash: `node scripts/make-app-assets.cjs && npx capacitor-assets generate --android ...` (sources in `assets/`);
   Play Store graphics in `store/`.
-- Privacy policy URL for Play: https://dalilak-mmn4.netlify.app/privacy
+- Privacy policy URL for Play: https://falfoul2026.github.io/dalilak/privacy.html
+- Put `VITE_SITE_URL=https://falfoul2026.github.io/dalilak` in `.env` before `npm run android:aab` (share links).
 
 ## Subscriptions, stats and renewal reminders
 
@@ -99,9 +108,19 @@ Sample offer for M et Mme Falfoul: `supabase/snippets/offer-falfoul-sample.sql`.
 - Admin: each place has a **Subscription** box (owner email, email language, start/end dates, Renew +1 month,
   stats for the current period, "Send me a test reminder", logs). Dashboard tab **الاشتراكات**: ending within
   7 days, expired, reminder log. Migration `20261127000010_subscriptions.sql`.
-- `netlify/functions/subscription-reminders.mts` runs daily at 07:00 UTC: turns off Featured after the end date
-  and emails each owner once per period when the end is 7 days away (or closer, if a day was missed). Each reminder is
-  reserved in `reminder_log` before sending, so it is never sent twice.
-- `netlify/functions/send-test-reminder.mts`: admin-only, sends the real reminder (marked [TEST]) to REMINDER_REPLY_TO.
-- Netlify environment variables (UI only, never in the repo): `SUPABASE_SERVICE_ROLE_KEY`, `GMAIL_APP_PASSWORD`
-  (Gmail app password of daliladapp@gmail.com), `REMINDER_REPLY_TO` (Yousef's address). Optional: `RENEW_PRICE_EUR` (20).
+- `.github/workflows/jobs.yml` → `scripts/jobs.ts` (GitHub Actions, replaces the Netlify functions):
+  - daily 07:05 UTC: turns off Featured after the end date and emails each owner once per period when the end is
+    7 days away (or closer, if a day was missed). Each reminder is reserved in `reminder_log` before sending, so it is
+    never sent twice.
+  - every 30 minutes: emails each new contact form message to Yousef (Reply-To = the visitor) and sends the test
+    reminders queued by the admin button (marked [TEST], to REMINDER_REPLY_TO).
+- Repository **secrets** (Settings → Secrets and variables → Actions, never in the repo): `SUPABASE_SERVICE_ROLE_KEY`,
+  `GMAIL_APP_PASSWORD` (Gmail app password of daliladapp@gmail.com), `REMINDER_REPLY_TO` (Yousef's address).
+  Without them the runs end with a warning and send nothing. GitHub pauses scheduled workflows after 60 days without
+  commits (it emails first): re-enable in the Actions tab.
+
+## Contact forms
+
+Stored in Supabase (`contact_messages`, migration `20261204000014_github_pages.sql`): visitors can only send
+(`submit_contact`, needs an email or a phone, flood guard); the admin reads them in `/admin/messages` and gets each one
+by email from the scheduled job. Same in the Android app.

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLoaderData, useParams } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { useLang, useT } from '../i18n'
-import { localePath } from '../i18n/langs'
+import { localePath, siteHref } from '../i18n/langs'
 import { typeLabel } from '../data/typeLabels'
 import { FeaturedBadge, VerifiedBadge, VerifyArabicTag } from '../components/Badges'
 import { IconFlag, IconGlobe, IconMap, IconPhone, IconShare } from '../components/Icons'
@@ -86,7 +86,7 @@ export function Component() {
   const offer = premium ? pickLang(l.offer_text, lang) : ''
   const gallery = photos.filter((p) => p.kind === 'gallery')
   const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
-  const pageUrl = siteUrl ? `${siteUrl}${localePath(lang, `/l/${l.slug}`)}` : undefined
+  const pageUrl = siteUrl ? siteHref(siteUrl, localePath(lang, `/l/${l.slug}`)) : undefined
 
   const share = async () => {
     track(l.id, 'share')

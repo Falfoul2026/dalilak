@@ -63,7 +63,7 @@ export function SubscriptionBox({ listingId, name, slug, onChange }: { listingId
   }
   const markSent = () => void run(async () => t(await adminMarkWhatsappReminder(listingId) ? 'admin.markedSent' : 'admin.alreadySent'))
   const renew = () => void run(async () => t('admin.renewed', { date: formatDate(await adminRenewMonth(listingId), lang) }))
-  const test = () => void run(async () => t('admin.testSent', { to: (await adminSendTestReminder(listingId)).to }))
+  const test = () => void run(async () => { await adminSendTestReminder(listingId); return t('admin.testSent') })
 
   if (billing === undefined) return null
   const left = billing ? daysBetween(today, billing.ends_on) : 0

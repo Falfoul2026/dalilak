@@ -4,6 +4,7 @@ import { LISTING_COLUMNS } from './listings'
 import { AD_COLUMNS, type Ad, type AdCategory, type AdPhoto, type AdStatus } from './market'
 import { BANNER_COLUMNS, type Banner } from './banners'
 import { OFFER_COLUMNS, type Offer } from './offers'
+import type { FormKind } from './forms'
 import { supabase } from './supabase'
 import type { Listing } from './types'
 
@@ -363,22 +364,11 @@ export async function adminBillingOverview(): Promise<BillingOverviewRow[]> {
   return data as unknown as BillingOverviewRow[]
 }
 
-/** Admin button: the real reminder for this place, marked [TEST], sent to Yousef's own address (Netlify function). */
-export async function adminSendTestReminder(listingId: number): Promise<{ to: string }> {
-  const { data: s } = await db().auth.getSession()
-  const token = s.session?.access_token
-  if (!token) throw new Error('login_required')
-  // In the Android app the page is not on the website: call the public address.
-  const native = typeof window !== 'undefined' && Boolean((window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.())
-  const base = native ? ((import.meta.env.VITE_SITE_URL as string | undefined) ?? '').replace(/\/$/, '') : ''
-  const res = await fetch(`${base}/.netlify/functions/send-test-reminder`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ listingId }),
-  })
-  const body = (await res.json().catch(() => ({}))) as { to?: string; error?: string; missing?: string[]; detail?: string }
-  if (!res.ok) throw new Error([body.error ?? `HTTP ${res.status}`, body.missing?.join(', '), body.detail].filter(Boolean).join(': '))
-  return { to: body.to ?? '' }
+/** Admin button "send me a test reminder": queues a request; the scheduled GitHub job (scripts/jobs.ts) sends the
+ *  real reminder for this place, marked [TEST], to Yousef's own address within about half an hour. */
+export async function adminSendTestReminder(listingId: number): Promise<void> {
+  const { error } = await db().rpc('admin_request_test_reminder', { p_listing_id: listingId })
+  if (error) throw error
 }
 
 /** The admin sent this period's reminder by WhatsApp/SMS. Returns false if one was already recorded. */
@@ -427,5 +417,29 @@ export async function adminSaveOffer(id: number | null, v: OfferInput): Promise<
 
 export async function adminDeleteOffer(id: number): Promise<void> {
   const { error } = await db().rpc('admin_delete_offer', { p_id: id })
+  if (error) throw error
+}
+
+// ---------------------------------------------------------------------------
+// Contact form messages (stored in Supabase since the move off Netlify Forms)
+// ---------------------------------------------------------------------------
+export interface ContactMessage {
+  id: number
+  kind: FormKind
+  data: Record<string, string>
+  created_at: string
+  emailed_at: string | null
+  handled: boolean
+}
+
+export async function adminMessages(limit = 200): Promise<ContactMessage[]> {
+  const { data, error } = await db().from('contact_messages').select('id,kind,data,created_at,emailed_at,handled')
+    .order('created_at', { ascending: false }).limit(limit)
+  if (error) throw error
+  return data as ContactMessage[]
+}
+
+export async function adminSetMessageHandled(id: number, handled: boolean): Promise<void> {
+  const { error } = await db().rpc('admin_set_message_handled', { p_id: id, p_handled: handled })
   if (error) throw error
 }

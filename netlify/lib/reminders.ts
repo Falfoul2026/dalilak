@@ -3,7 +3,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { renderReminder, type EmailLang } from './reminderEmail'
 import { smsLink, waLink } from './phone'
 
-export interface Mail { to: string; subject: string; text: string; html: string }
+/** `replyTo`: overrides the default Reply-To (Yousef), e.g. the visitor who sent a form. */
+export interface Mail { to: string; subject: string; text: string; html: string; replyTo?: string }
 export type SendMail = (m: Mail) => Promise<void>
 
 export interface Config {

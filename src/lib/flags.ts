@@ -9,7 +9,7 @@ export const flags = {
   googleLogin: on(import.meta.env.VITE_GOOGLE_LOGIN_ENABLED),
 }
 
-/** Public contact details (set in netlify.toml). Leave both empty: visitors use the contact forms (Netlify Forms -> email). */
+/** Public contact details (build variables). Leave both empty: visitors use the contact forms (Supabase -> email). */
 export const contact = {
   whatsapp: str(import.meta.env.VITE_CONTACT_WHATSAPP).replace(/[^\d]/g, ''), // international format, e.g. 32472000000
   email: str(import.meta.env.VITE_CONTACT_EMAIL),

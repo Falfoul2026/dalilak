@@ -1,19 +1,12 @@
-import { isNativeApp } from './platform'
+import { supabase } from './supabase'
 
-/** Contact forms. Each one is sent to Yousef's email by Netlify Forms (declared in public/__forms.html). */
+/** Contact forms. Each one is stored in Supabase (contact_messages, admin-only) and emailed to Yousef
+ *  by the scheduled GitHub job. Works the same on the website and in the Android app. */
 export type FormKind = 'add-shop' | 'report' | 'advertise' | 'sell' | 'ad-interest'
+export const FORM_KINDS: FormKind[] = ['add-shop', 'report', 'advertise', 'sell', 'ad-interest']
 
 export async function submitForm(kind: FormKind, data: Record<string, string>): Promise<void> {
-  const native = isNativeApp()
-  // Inside the Android app the page is not on the website, so post to the public address.
-  const base = native ? ((import.meta.env.VITE_SITE_URL as string | undefined) ?? '').replace(/\/$/, '') : ''
-  const body = new URLSearchParams({ 'form-name': kind, ...data }).toString()
-  const res = await fetch(`${base}/__forms.html`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body,
-    ...(native ? { mode: 'no-cors' as RequestMode } : {}),
-  })
-  // A no-cors response is opaque (always "ok" to the browser), so only check real responses.
-  if (!native && !res.ok) throw new Error(`form ${kind}: ${res.status}`)
+  if (!supabase) throw new Error('supabase_not_configured')
+  const { error } = await supabase.rpc('submit_contact', { p_kind: kind, p: data })
+  if (error) throw new Error(`form ${kind}: ${error.message}`)
 }

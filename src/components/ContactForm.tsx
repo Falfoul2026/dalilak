@@ -4,7 +4,7 @@ import { submitForm, type FormKind } from '../lib/forms'
 
 type Field = { key: string; required?: boolean; type?: 'text' | 'email' | 'tel' | 'textarea' | 'checkbox'; label?: string }
 
-/** Which fields each form has. Field names must match public/__forms.html. */
+/** Which fields each form has (stored as-is in contact_messages.data). */
 const FORMS: Record<FormKind, Field[]> = {
   'add-shop': [
     { key: 'shopName', required: true }, { key: 'city', required: true }, { key: 'name', required: true },

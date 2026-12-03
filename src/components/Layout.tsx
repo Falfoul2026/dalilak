@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { LangContext, useT } from '../i18n'
-import { LANGS, LANG_NAMES, dirOf, localePath, splitLocale, type Lang } from '../i18n/langs'
+import { LANGS, LANG_NAMES, dirOf, localePath, siteHref, splitLocale, type Lang } from '../i18n/langs'
 import { BottomNav } from './BottomNav'
 import { InstallHint } from './InstallHint'
 import { Logo } from './Logo'
@@ -35,10 +35,10 @@ function Shell({ lang }: { lang: Lang }) {
         <title>{`${t('app.name')} – ${t('app.tagline')}`}</title>
         <meta name="description" content={t('app.tagline')} />
         {siteUrl && LANGS.map((l) => (
-          <link key={l} rel="alternate" hrefLang={l} href={`${siteUrl}${localePath(l, rest)}`} />
+          <link key={l} rel="alternate" hrefLang={l} href={siteHref(siteUrl, localePath(l, rest))} />
         ))}
-        {siteUrl && <link rel="canonical" href={`${siteUrl}${localePath(lang, rest)}`} />}
-        {siteUrl && <link rel="alternate" hrefLang="x-default" href={`${siteUrl}${localePath('ar', rest)}`} />}
+        {siteUrl && <link rel="canonical" href={siteHref(siteUrl, localePath(lang, rest))} />}
+        {siteUrl && <link rel="alternate" hrefLang="x-default" href={siteHref(siteUrl, localePath('ar', rest))} />}
       </Head>
       <header className="header">
         <div className="container header__row">

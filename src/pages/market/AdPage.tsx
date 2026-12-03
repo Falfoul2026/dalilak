@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLoaderData, useParams } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { useLang, useT } from '../../i18n'
-import { localePath } from '../../i18n/langs'
+import { localePath, siteHref } from '../../i18n/langs'
 import { Loading } from '../../components/ListState'
 import { ContactForm } from '../../components/ContactForm'
 import { backArrow, formatDate } from '../../lib/format'
@@ -43,7 +43,7 @@ export function Component() {
   if (!ad) return missing ? <section className="stack">{back}<p className="muted">{t('market.notFound')}</p></section> : <Loading />
 
   const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
-  const pageUrl = siteUrl ? `${siteUrl}${localePath(lang, `/market/${ad.slug}`)}` : null
+  const pageUrl = siteUrl ? siteHref(siteUrl, localePath(lang, `/market/${ad.slug}`)) : null
   const price = formatPrice(ad.price_eur, lang)
   const sold = ad.status === 'sold'
   const icon = AD_CATEGORIES.find((c) => c.slug === ad.category)?.icon ?? '📦'

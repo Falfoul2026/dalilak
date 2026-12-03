@@ -24,9 +24,13 @@
   Every banner is labelled "إعلان" and links use rel="sponsored".
 - Android: never commit the upload key or its passwords (kept outside the repo, `DALILAK_SIGNING`). Raise
   `versionCode` for every Play upload. The app build (`CAP_BUILD=1`) must not register a service worker.
-- Subscriptions (migration 0010): billing/logs are admin-only; reminders go through `claim_reminder` (never twice).
-  Secrets for the Netlify functions (`SUPABASE_SERVICE_ROLE_KEY`, `GMAIL_APP_PASSWORD`, `REMINDER_REPLY_TO`) live only
-  in the Netlify UI. Statistics must never block or break a page (`track()` swallows errors).
+- Hosting (decision by Yousef, Dec 2026, Netlify out of credits): GitHub Pages at https://falfoul2026.github.io/dalilak/
+  (`.github/workflows/pages.yml`, folder `/dalilak/` via `SITE_BASE`, nested `page/index.html`). Never hard-code "/" paths:
+  use router links, `import.meta.env.BASE_URL`, `stripBase`/`siteHref` (src/i18n/langs.ts). Netlify files are kept untouched.
+- Scheduled jobs run on GitHub Actions (`.github/workflows/jobs.yml` → `scripts/jobs.ts`): reminders, form emails, test
+  reminders. Secrets (`SUPABASE_SERVICE_ROLE_KEY`, `GMAIL_APP_PASSWORD`, `REMINDER_REPLY_TO`) only as repository secrets.
+- Contact forms (migration 0014) are stored in Supabase (`submit_contact`, admin reads `/admin/messages`), no Netlify Forms.
+- Subscriptions (migration 0010): billing/logs are admin-only; reminders go through `claim_reminder` (never twice). Statistics must never block or break a page (`track()` swallows errors).
 - Owners may have only a phone (migration 0011): no paid SMS. Phone-only reminders are listed for Yousef (daily digest
   email + admin) with wa.me/sms: links; he marks them sent (`admin_mark_whatsapp_reminder`, once per period).
 - Offers (migration 0013, `/offers`, `/admin/offers`): admin-only writes (`admin_save_offer`, `admin_delete_offer`);

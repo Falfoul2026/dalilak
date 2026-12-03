@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useRouteError } from 'react-router-dom'
 import i18n from '../i18n'
-import { splitLocale } from '../i18n/langs'
+import { splitLocale, stripBase } from '../i18n/langs'
 
 const KEY = 'dalilak.recovered'
 
@@ -21,7 +21,7 @@ async function clearCachesAndReload() {
 /** Shown instead of React Router's "Unexpected Application Error!". After a deploy it heals itself once. */
 export function RouteError() {
   const error = useRouteError()
-  const lang = typeof window === 'undefined' ? 'ar' : splitLocale(window.location.pathname).lang
+  const lang = typeof window === 'undefined' ? 'ar' : splitLocale(stripBase(window.location.pathname)).lang
   const t = (k: string) => i18n.t(k, { lng: lang })
   const auto = typeof window !== 'undefined' && isStaleDeploy(error) && (() => {
     try { return Date.now() - Number(sessionStorage.getItem(KEY) ?? 0) > 60_000 } catch { return false }

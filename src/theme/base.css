@@ -339,3 +339,10 @@ button, input, select { font: inherit; color: inherit; }
 .listing-offers__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .listing-offers .offer-card { border-color: #c8102e; }
 .offer-thumb { width: 52px; font-weight: 700; color: #fff; background: #c8102e; font-size: 14px; }
+
+/* Admin: contact messages */
+.message--done { opacity: 0.6; }
+.message__fields { margin: 0; display: grid; gap: 4px; }
+.message__fields > div { display: grid; grid-template-columns: minmax(90px, 35%) 1fr; gap: 8px; }
+.message__fields dt { color: var(--text-muted); font-size: 13px; }
+.message__fields dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }

@@ -288,7 +288,7 @@
     "statCalls": "Klikken telefoon",
     "statDirections": "Klikken adres",
     "testReminder": "Stuur mij een testherinnering",
-    "testSent": "Testherinnering verstuurd naar {{to}} ✓",
+    "testSent": "Aangevraagd ✓ De testherinnering komt binnen ongeveer een half uur in je mailbox.",
     "subLog": "Geschiedenis abonnement",
     "reminderLog": "Geschiedenis herinneringen",
     "act_start": "Start",
@@ -341,7 +341,18 @@
     "badDates": "De einddatum moet na de startdatum liggen.",
     "deleteOffer": "Aanbieding verwijderen",
     "confirmDeleteOffer": "Deze aanbieding definitief verwijderen?",
-    "deleted": "Verwijderd."
+    "deleted": "Verwijderd.",
+    "tabMessages": "Berichten",
+    "messagesNote": "Berichten van de formulieren (zaak toevoegen, melden, adverteren, verkopen). Elk nieuw bericht krijg je ook per e-mail.",
+    "showHandled": "Afgehandelde berichten tonen",
+    "noMessages": "Geen nieuwe berichten.",
+    "markHandled": "Afgehandeld",
+    "markUnhandled": "Markeren als niet afgehandeld",
+    "form_add_shop": "🏪 Zaak toevoegen",
+    "form_report": "⚠️ Melding",
+    "form_advertise": "📣 Adverteren",
+    "form_sell": "🛒 Verkopen",
+    "form_ad_interest": "🙋 Interesse in advertentie"
   },
   "contact": {
     "title": "Voeg je zaak toe",
@@ -351,7 +362,7 @@
     "reportLink": "Foute info of gesloten zaak melden"
   },
   "legal": {
-    "privacyBody": "Dalilak vraagt geen account en gebruikt geen trackingcookies. We tellen alleen anoniem paginabezoeken, klikken op bellen en route, en zoekopdrachten, zonder gegevens over jou. De gegevens staan bij Supabase (EU) en de site bij Netlify. De info over zaken komt van Google Maps of van de zaken zelf. Om info van een zaak te verbeteren of te verwijderen, neem contact op. Als je een formulier stuurt (zaak toevoegen, melden, adverteren, verkopen), ontvangen we de naam, het e-mailadres of telefoonnummer en het bericht dat je schrijft, alleen om je te antwoorden; we verkopen of delen ze niet. Om ze te laten verwijderen, mail naar daliladapp@gmail.com: we verwijderen ze binnen 30 dagen.",
+    "privacyBody": "Dalilak vraagt geen account en gebruikt geen trackingcookies. We tellen alleen anoniem paginabezoeken, klikken op bellen en route, en zoekopdrachten, zonder gegevens over jou. De gegevens staan bij Supabase (EU) en de site bij GitHub Pages. De info over zaken komt van Google Maps of van de zaken zelf. Om info van een zaak te verbeteren of te verwijderen, neem contact op. Als je een formulier stuurt (zaak toevoegen, melden, adverteren, verkopen), ontvangen we de naam, het e-mailadres of telefoonnummer en het bericht dat je schrijft, alleen om je te antwoorden; we verkopen of delen ze niet. Om ze te laten verwijderen, mail naar daliladapp@gmail.com: we verwijderen ze binnen 30 dagen.",
     "termsBody": "Dalilak is een gratis gids. We doen ons best om de info juist te houden, maar ze kan wijzigen: check bij de zaak voor je gaat. Zaken met ‘Gesponsord’ hebben een Dalilak-abonnement (betaalde vermelding). De rangorde ‘Best beoordeeld’ hangt niet af van betaling. Advertenties ‘Kopen & verkopen’: Dalilak brengt alleen partijen in contact en geeft geen garantie op wat te koop staat; controleer zelf voor je koopt.",
     "contactLine": "Contact over privacy, of om info te verbeteren of te verwijderen:",
     "appNote": "De Android-app van Dalilak toont dezelfde inhoud als de website, vraagt geen bijzondere toestemmingen (geen locatie, contacten of camera) en verzamelt geen persoonsgegevens, behalve wat je zelf in een formulier schrijft (zie hierboven)."
@@ -428,7 +439,10 @@
     "sentSub": "We antwoorden zo snel mogelijk per e-mail of telefoon.",
     "error": "Versturen is mislukt. Probeer het zo meteen opnieuw.",
     "needContact": "Vul uw e-mail of telefoonnummer in.",
-    "replyHint": "Vul uw e-mail of telefoonnummer in (minstens één) zodat we kunnen antwoorden."
+    "replyHint": "Vul uw e-mail of telefoonnummer in (minstens één) zodat we kunnen antwoorden.",
+    "ad": "Advertentie",
+    "shopUrl": "Link van de zaak",
+    "adUrl": "Link van de advertentie"
   },
   "error": {
     "title": "Er ging iets mis",

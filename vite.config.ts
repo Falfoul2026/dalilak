@@ -6,8 +6,12 @@ import { writeSpaShell } from './scripts/spaShell'
 
 // CAP_BUILD=1: build for the Android app (no service worker, no sitemap, output in dist-app/).
 const appBuild = Boolean(process.env.CAP_BUILD)
+// SITE_BASE=/dalilak/: the site lives in a sub-folder (GitHub Pages project site). Pages are then written as
+// folder/index.html, which every static host serves for "/folder" (it redirects to "/folder/").
+const siteBase = !appBuild && process.env.SITE_BASE ? `/${process.env.SITE_BASE.replace(/^\/+|\/+$/g, '')}/`.replace('//', '/') : '/'
 
 export default defineConfig(({ mode }) => ({
+  base: siteBase,
   build: { outDir: appBuild ? 'dist-app' : 'dist' },
   plugins: [
     react(),
@@ -21,8 +25,8 @@ export default defineConfig(({ mode }) => ({
         description: 'كل شي عربي في بلجيكا: مطاعم، ملاحم حلال، أطباء، محامون، مساجد وأكثر.',
         lang: 'ar',
         dir: 'rtl',
-        start_url: '/',
-        scope: '/',
+        start_url: siteBase,
+        scope: siteBase,
         display: 'standalone',
         background_color: '#ffffff',
         theme_color: '#0b5d5b',
@@ -57,11 +61,11 @@ export default defineConfig(({ mode }) => ({
   ssgOptions: {
     script: 'async',
     formatting: 'none',
-    dirStyle: 'flat',
+    dirStyle: siteBase === '/' ? 'flat' : 'nested',
     concurrency: 8,
     onFinished: async (dir: string) => {
       await writeSpaShell(dir)
-      if (!appBuild) await writeSitemap(dir, loadEnv(mode, process.cwd(), 'VITE_'))
+      if (!appBuild) await writeSitemap(dir, loadEnv(mode, process.cwd(), 'VITE_'), siteBase !== '/')
     },
   },
   test: {
