@@ -9,6 +9,10 @@ export const formatRating = (n: number, lang: Lang) =>
 export const formatDate = (iso: string, lang: Lang) =>
   new Intl.DateTimeFormat(locale(lang), { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'Europe/Brussels' }).format(new Date(iso))
 
+/** A calendar date (YYYY-MM-DD) as "12 déc.", without the year. */
+export const formatDay = (ymd: string, lang: Lang) =>
+  new Intl.DateTimeFormat(locale(lang), { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${ymd}T12:00:00Z`))
+
 /** "0472 38 05 58" -> "tel:0472380558" */
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`
 

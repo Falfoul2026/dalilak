@@ -9,7 +9,8 @@
     "picks": "خياراتنا المفضلة",
     "saved": "محفوظاتي",
     "settings": "الإعدادات",
-    "add": "أضف محلك"
+    "add": "أضف محلك",
+    "offers": "العروض"
   },
   "home": {
     "searchPlaceholder": "ابحث: مطعم، ملحمة حلال، طبيب، محامي…",
@@ -18,7 +19,9 @@
     "choicePlaces": "ابحث عن أماكن",
     "choicePlacesSub": "مطاعم، ملاحم، أطباء، مساجد…",
     "choiceMarket": "بيع وشراء",
-    "choiceMarketSub": "محلات، عقارات، سيارات، أغراض…"
+    "choiceMarketSub": "محلات، عقارات، سيارات، أغراض…",
+    "choiceOffers": "عروض وخصومات",
+    "choiceOffersSub": "خصومات المطاعم والمحلات"
   },
   "categories": {
     "food": "مطاعم",
@@ -316,7 +319,29 @@
     "markedSent": "تم تسجيل أن التذكير أُرسل ✓",
     "alreadySent": "التذكير لهذه الفترة مسجّل من قبل.",
     "markSentHint": "بعد ما تبعت الرسالة اضغط «أرسلتها» حتى ما يذكّرك النظام مرة ثانية.",
-    "waPending": "بانتظار إرسالك على واتساب"
+    "waPending": "بانتظار إرسالك على واتساب",
+    "tabOffers": "العروض",
+    "addOffer": "إضافة عرض",
+    "newOffer": "عرض جديد",
+    "editOffer": "تعديل العرض",
+    "offerShop": "المحل",
+    "chooseShop": "— اختر المحل —",
+    "filterShops": "ابحث عن المحل بالاسم",
+    "offerTitle": "عنوان العرض",
+    "offerTitleHint": "مثلاً: خصم لزباين دليلك",
+    "discountPercent": "نسبة الخصم (%)",
+    "offerConditions": "الوصف أو الشروط (اختياري)",
+    "offerActive": "العرض شغّال (ظاهر)",
+    "offerStart": "تاريخ البداية",
+    "offerEnd": "تاريخ النهاية",
+    "createOffer": "إنشاء العرض",
+    "offersCount": "{{count}} عرض",
+    "stOff": "موقوف",
+    "badPercent": "نسبة الخصم لازم تكون رقم من 1 لـ 100.",
+    "badDates": "تاريخ النهاية لازم يكون بعد تاريخ البداية.",
+    "deleteOffer": "حذف العرض",
+    "confirmDeleteOffer": "حذف هذا العرض نهائياً؟",
+    "deleted": "انحذف."
   },
   "contact": {
     "title": "أضف محلك",
@@ -357,6 +382,21 @@
     "cars": "سيارات",
     "furniture": "أثاث وأغراض",
     "other": "أخرى"
+  },
+  "offers": {
+    "title": "عروض وخصومات",
+    "desc": "خصومات من مطاعم ومحلات الجالية في بلجيكا. اضغط على العرض لتشوف المحل.",
+    "empty": "ما في عروض حالياً. ارجع قريباً!",
+    "emptyFiltered": "ما في عروض بهالفلتر.",
+    "off": "خصم",
+    "dates": "من {{from}} لـ {{to}}",
+    "endsToday": "آخر يوم اليوم",
+    "endsTomorrow": "ينتهي بكرة",
+    "endsInTwo": "ينتهي بعد يومين",
+    "endsIn": "ينتهي بعد {{n}} أيام",
+    "endsInMany": "ينتهي بعد {{n}} يوم",
+    "onListing": "عروض هالمحل",
+    "seeAll": "كل العروض"
   },
   "banners": {
     "label": "إعلانات",

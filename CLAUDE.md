@@ -29,5 +29,8 @@
   in the Netlify UI. Statistics must never block or break a page (`track()` swallows errors).
 - Owners may have only a phone (migration 0011): no paid SMS. Phone-only reminders are listed for Yousef (daily digest
   email + admin) with wa.me/sms: links; he marks them sent (`admin_mark_whatsapp_reminder`, once per period).
+- Offers (migration 0013, `/offers`, `/admin/offers`): admin-only writes (`admin_save_offer`, `admin_delete_offer`);
+  RLS shows an offer only while active, its shop active and today (Brussels) within its dates. Loaded in the browser
+  only (never pre-rendered). Offers of Featured shops carry «إعلان». No booking/QR/payments yet (decision by Yousef).
 - M et Mme Falfoul (id 1) is always the first featured place (migration 0012, `listings.pinned` generated from id):
   first in «خياراتنا المفضلة» and among featured search results. Never in "الأعلى تقييماً" (ratings only).

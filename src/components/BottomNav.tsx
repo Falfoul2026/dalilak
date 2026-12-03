@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
-import { IconBookmark, IconHeart, IconHome, IconPlus, IconSettings, IconStar } from './Icons'
+import { IconBookmark, IconHeart, IconHome, IconPlus, IconSettings, IconStar, IconTag } from './Icons'
 import { flags } from '../lib/flags'
 
 export function BottomNav() {
@@ -9,6 +9,7 @@ export function BottomNav() {
   const lang = useLang()
   const items = [
     { to: '/', label: t('nav.home'), icon: <IconHome />, end: true },
+    { to: '/offers', label: t('nav.offers'), icon: <IconTag /> },
     { to: '/top', label: t('nav.top'), icon: <IconStar /> },
     { to: '/picks', label: t('nav.picks'), icon: <IconHeart /> },
     flags.userAccounts

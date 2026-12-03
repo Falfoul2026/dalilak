@@ -7,6 +7,7 @@ import { typeLabel } from '../data/typeLabels'
 import { FeaturedBadge, VerifiedBadge, VerifyArabicTag } from '../components/Badges'
 import { IconFlag, IconGlobe, IconMap, IconPhone, IconShare } from '../components/Icons'
 import { Loading } from '../components/ListState'
+import { OfferCard } from '../components/OfferCard'
 import { SaveButton } from '../components/SaveButton'
 import { RatingLine, StarRow } from '../components/Stars'
 import { directionsUrl, formatDate, formatRating, pickLang, safeWebsite, telHref } from '../lib/format'
@@ -14,6 +15,7 @@ import { getListingBySlug, listingPhotos, listingReviews, photoUrl, track } from
 import { isSupabaseConfigured } from '../lib/supabase'
 import { flags } from '../lib/flags'
 import { publicUrl, shareLink } from '../lib/native'
+import { fetchRunningOffers, type Offer } from '../lib/offers'
 import type { Listing, Photo, Review } from '../lib/types'
 
 /** Build time: listing data goes into the static HTML for Google. */
@@ -38,6 +40,7 @@ export function Component() {
   const [missing, setMissing] = useState(false)
   const [photos, setPhotos] = useState<Photo[]>([])
   const [reviews, setReviews] = useState<Review[] | null>(null)
+  const [offers, setOffers] = useState<Offer[]>([])
   const [toast, setToast] = useState('')
 
   // Always refresh in the browser: premium status, phone etc. may have changed since the build.
@@ -61,6 +64,8 @@ export function Component() {
     if (!id) return
     track(id, 'view')
     listingReviews(id).then(setReviews).catch(() => setReviews([]))
+    // running offers (loaded in the browser only, so dates are always current)
+    fetchRunningOffers(id).then(setOffers).catch(() => setOffers([]))
   }, [id])
   useEffect(() => {
     if (!id || !premium) { setPhotos([]); return }
@@ -130,6 +135,16 @@ export function Component() {
       </div>
 
       {offer && <div className="offer"><b>{t('listing.offer')}:</b> {offer}</div>}
+
+      {offers.length > 0 && (
+        <section className="listing-offers" aria-label={t('offers.onListing')}>
+          <div className="listing-offers__head">
+            <h2 className="section-title" style={{ margin: 0 }}>🏷️ {t('offers.onListing')}</h2>
+            <Link to={localePath(lang, '/offers')}>{t('offers.seeAll')}</Link>
+          </div>
+          {offers.map((o) => <OfferCard key={o.id} o={o} showShop={false} />)}
+        </section>
+      )}
 
       <dl className="card details">
         {l.address && <><dt>{t('listing.address')}</dt><dd dir="auto"><a href={directionsUrl(l.name, l.address, l.city)} target="_blank" rel="noopener" onClick={() => track(l.id, 'directions')}>{l.address}</a></dd></>}

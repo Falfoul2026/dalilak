@@ -9,7 +9,8 @@
     "picks": "Our favourites",
     "saved": "Saved",
     "settings": "Settings",
-    "add": "Add shop"
+    "add": "Add shop",
+    "offers": "Offers"
   },
   "home": {
     "searchPlaceholder": "Search: restaurant, halal butcher, doctor…",
@@ -18,7 +19,9 @@
     "choicePlaces": "Find places",
     "choicePlacesSub": "Restaurants, butchers, doctors, mosques…",
     "choiceMarket": "Buy & sell",
-    "choiceMarketSub": "Businesses, property, cars, items…"
+    "choiceMarketSub": "Businesses, property, cars, items…",
+    "choiceOffers": "Offers & discounts",
+    "choiceOffersSub": "Deals from restaurants and shops"
   },
   "categories": {
     "food": "Restaurants",
@@ -316,7 +319,29 @@
     "markedSent": "Reminder recorded as sent ✓",
     "alreadySent": "This period’s reminder was already recorded.",
     "markSentHint": "After sending, tap “I sent it” so you are not reminded again.",
-    "waPending": "To send on WhatsApp"
+    "waPending": "To send on WhatsApp",
+    "tabOffers": "Offers",
+    "addOffer": "Add offer",
+    "newOffer": "New offer",
+    "editOffer": "Edit offer",
+    "offerShop": "Shop",
+    "chooseShop": "— Choose the shop —",
+    "filterShops": "Search the shop by name",
+    "offerTitle": "Offer title",
+    "offerTitleHint": "e.g. Discount for Dalilak customers",
+    "discountPercent": "Discount (%)",
+    "offerConditions": "Description or conditions (optional)",
+    "offerActive": "Offer on (visible)",
+    "offerStart": "Start date",
+    "offerEnd": "End date",
+    "createOffer": "Create offer",
+    "offersCount": "{{count}} offers",
+    "stOff": "Switched off",
+    "badPercent": "The discount must be a number from 1 to 100.",
+    "badDates": "The end date must be after the start date.",
+    "deleteOffer": "Delete offer",
+    "confirmDeleteOffer": "Delete this offer for good?",
+    "deleted": "Deleted."
   },
   "contact": {
     "title": "Add your shop",
@@ -357,6 +382,21 @@
     "cars": "Cars",
     "furniture": "Furniture & items",
     "other": "Other"
+  },
+  "offers": {
+    "title": "Offers & discounts",
+    "desc": "Discounts from community restaurants and shops in Belgium. Tap an offer to see the shop.",
+    "empty": "No offers right now. Check back soon!",
+    "emptyFiltered": "No offers with these filters.",
+    "off": "off",
+    "dates": "{{from}} to {{to}}",
+    "endsToday": "Last day today",
+    "endsTomorrow": "Ends tomorrow",
+    "endsInTwo": "Ends in 2 days",
+    "endsIn": "Ends in {{n}} days",
+    "endsInMany": "Ends in {{n}} days",
+    "onListing": "Offers from this place",
+    "seeAll": "All offers"
   },
   "banners": {
     "label": "Ads",

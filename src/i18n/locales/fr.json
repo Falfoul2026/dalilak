@@ -9,7 +9,8 @@
     "picks": "Nos coups de cœur",
     "saved": "Enregistrés",
     "settings": "Réglages",
-    "add": "Ajouter"
+    "add": "Ajouter",
+    "offers": "Offres"
   },
   "home": {
     "searchPlaceholder": "Rechercher : restaurant, boucherie halal, médecin…",
@@ -18,7 +19,9 @@
     "choicePlaces": "Trouver des adresses",
     "choicePlacesSub": "Restaurants, boucheries, médecins, mosquées…",
     "choiceMarket": "Acheter & vendre",
-    "choiceMarketSub": "Commerces, immobilier, voitures, objets…"
+    "choiceMarketSub": "Commerces, immobilier, voitures, objets…",
+    "choiceOffers": "Offres et réductions",
+    "choiceOffersSub": "Réductions des restaurants et commerces"
   },
   "categories": {
     "food": "Restaurants",
@@ -316,7 +319,29 @@
     "markedSent": "Rappel noté comme envoyé ✓",
     "alreadySent": "Le rappel de cette période est déjà noté.",
     "markSentHint": "Après l’envoi, touchez « Je l’ai envoyé » pour ne plus être relancé.",
-    "waPending": "À envoyer sur WhatsApp"
+    "waPending": "À envoyer sur WhatsApp",
+    "tabOffers": "Offres",
+    "addOffer": "Ajouter une offre",
+    "newOffer": "Nouvelle offre",
+    "editOffer": "Modifier l’offre",
+    "offerShop": "Commerce",
+    "chooseShop": "— Choisir le commerce —",
+    "filterShops": "Chercher le commerce par nom",
+    "offerTitle": "Titre de l’offre",
+    "offerTitleHint": "ex. Réduction pour les clients de Dalilak",
+    "discountPercent": "Réduction (%)",
+    "offerConditions": "Description ou conditions (facultatif)",
+    "offerActive": "Offre active (visible)",
+    "offerStart": "Date de début",
+    "offerEnd": "Date de fin",
+    "createOffer": "Créer l’offre",
+    "offersCount": "{{count}} offres",
+    "stOff": "Désactivée",
+    "badPercent": "La réduction doit être un nombre de 1 à 100.",
+    "badDates": "La date de fin doit être après la date de début.",
+    "deleteOffer": "Supprimer l’offre",
+    "confirmDeleteOffer": "Supprimer définitivement cette offre ?",
+    "deleted": "Supprimé."
   },
   "contact": {
     "title": "Ajoutez votre commerce",
@@ -357,6 +382,21 @@
     "cars": "Voitures",
     "furniture": "Meubles et objets",
     "other": "Autres"
+  },
+  "offers": {
+    "title": "Offres et réductions",
+    "desc": "Réductions des restaurants et commerces de la communauté en Belgique. Touchez une offre pour voir le commerce.",
+    "empty": "Aucune offre pour le moment. Revenez bientôt !",
+    "emptyFiltered": "Aucune offre avec ces filtres.",
+    "off": "de réduction",
+    "dates": "Du {{from}} au {{to}}",
+    "endsToday": "Dernier jour aujourd’hui",
+    "endsTomorrow": "Se termine demain",
+    "endsInTwo": "Se termine dans 2 jours",
+    "endsIn": "Se termine dans {{n}} jours",
+    "endsInMany": "Se termine dans {{n}} jours",
+    "onListing": "Offres de ce commerce",
+    "seeAll": "Toutes les offres"
   },
   "banners": {
     "label": "Publicités",

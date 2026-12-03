@@ -9,7 +9,8 @@
     "picks": "Onze favorieten",
     "saved": "Bewaard",
     "settings": "Instellingen",
-    "add": "Toevoegen"
+    "add": "Toevoegen",
+    "offers": "Aanbiedingen"
   },
   "home": {
     "searchPlaceholder": "Zoek: restaurant, halal slager, dokter…",
@@ -18,7 +19,9 @@
     "choicePlaces": "Adressen zoeken",
     "choicePlacesSub": "Restaurants, slagers, artsen, moskeeën…",
     "choiceMarket": "Kopen & verkopen",
-    "choiceMarketSub": "Zaken, vastgoed, auto’s, spullen…"
+    "choiceMarketSub": "Zaken, vastgoed, auto’s, spullen…",
+    "choiceOffers": "Aanbiedingen en kortingen",
+    "choiceOffersSub": "Kortingen van restaurants en winkels"
   },
   "categories": {
     "food": "Restaurants",
@@ -316,7 +319,29 @@
     "markedSent": "Herinnering genoteerd als verstuurd ✓",
     "alreadySent": "De herinnering voor deze periode is al genoteerd.",
     "markSentHint": "Tik na het versturen op ‘Verstuurd’, dan word je niet opnieuw herinnerd.",
-    "waPending": "Nog te sturen via WhatsApp"
+    "waPending": "Nog te sturen via WhatsApp",
+    "tabOffers": "Aanbiedingen",
+    "addOffer": "Aanbieding toevoegen",
+    "newOffer": "Nieuwe aanbieding",
+    "editOffer": "Aanbieding bewerken",
+    "offerShop": "Zaak",
+    "chooseShop": "— Kies de zaak —",
+    "filterShops": "Zoek de zaak op naam",
+    "offerTitle": "Titel van de aanbieding",
+    "offerTitleHint": "bv. Korting voor klanten van Dalilak",
+    "discountPercent": "Korting (%)",
+    "offerConditions": "Beschrijving of voorwaarden (optioneel)",
+    "offerActive": "Aanbieding actief (zichtbaar)",
+    "offerStart": "Startdatum",
+    "offerEnd": "Einddatum",
+    "createOffer": "Aanbieding aanmaken",
+    "offersCount": "{{count}} aanbiedingen",
+    "stOff": "Uitgeschakeld",
+    "badPercent": "De korting moet een getal van 1 tot 100 zijn.",
+    "badDates": "De einddatum moet na de startdatum liggen.",
+    "deleteOffer": "Aanbieding verwijderen",
+    "confirmDeleteOffer": "Deze aanbieding definitief verwijderen?",
+    "deleted": "Verwijderd."
   },
   "contact": {
     "title": "Voeg je zaak toe",
@@ -357,6 +382,21 @@
     "cars": "Auto’s",
     "furniture": "Meubels en spullen",
     "other": "Andere"
+  },
+  "offers": {
+    "title": "Aanbiedingen en kortingen",
+    "desc": "Kortingen van restaurants en winkels van de gemeenschap in België. Tik op een aanbieding om de zaak te zien.",
+    "empty": "Nu geen aanbiedingen. Kom snel terug!",
+    "emptyFiltered": "Geen aanbiedingen met deze filters.",
+    "off": "korting",
+    "dates": "Van {{from}} tot {{to}}",
+    "endsToday": "Vandaag laatste dag",
+    "endsTomorrow": "Eindigt morgen",
+    "endsInTwo": "Eindigt over 2 dagen",
+    "endsIn": "Eindigt over {{n}} dagen",
+    "endsInMany": "Eindigt over {{n}} dagen",
+    "onListing": "Aanbiedingen van deze zaak",
+    "seeAll": "Alle aanbiedingen"
   },
   "banners": {
     "label": "Advertenties",

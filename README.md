@@ -69,6 +69,16 @@ Needs migration `20261126000008_banners.sql`. A banner shows on the home page wh
 today (Brussels) is within its start/end dates; it disappears by itself after the end date. Private fields
 (advertiser, price paid, notes) are in `banners_private`, admin-only.
 
+## Offers & discounts (`/offers`, `/admin/offers`)
+
+Needs migration `20261203000013_offers.sql`. The admin adds an offer for a shop (dropdown), with title, discount %,
+optional conditions, start and end dates and an on/off switch. An offer is public only while it is on, its shop is
+active and today (Brussels) is between its dates: it appears on its start day and disappears by itself after its end
+day. The page sorts by ending soonest, filters by category and region like the main list, and each card opens the
+shop's page (which also shows its running offers). Offers of Featured shops carry the small «إعلان» label.
+No booking, QR or payments yet: later tables can reference `offers(id)`.
+Sample offer for M et Mme Falfoul: `supabase/snippets/offer-falfoul-sample.sql`.
+
 ## Android app (Capacitor, `android/`)
 
 - App id `be.dalilak.app` (Play package name; `com.dalilak.app` was taken; the Java namespace stays `com.dalilak.app`), name «دليلك». The web code is built with `CAP_BUILD=1` into `dist-app/` (no service worker,

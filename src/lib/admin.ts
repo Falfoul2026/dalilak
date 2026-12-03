@@ -3,6 +3,7 @@
 import { LISTING_COLUMNS } from './listings'
 import { AD_COLUMNS, type Ad, type AdCategory, type AdPhoto, type AdStatus } from './market'
 import { BANNER_COLUMNS, type Banner } from './banners'
+import { OFFER_COLUMNS, type Offer } from './offers'
 import { supabase } from './supabase'
 import type { Listing } from './types'
 
@@ -385,4 +386,46 @@ export async function adminMarkWhatsappReminder(listingId: number): Promise<bool
   const { data, error } = await db().rpc('admin_mark_whatsapp_reminder', { p_listing_id: listingId })
   if (error) throw error
   return Boolean(data)
+}
+
+// ---------------------------------------------------------------------------
+// Offers & discounts
+// ---------------------------------------------------------------------------
+export interface OfferInput {
+  listing_id: string
+  title: string
+  discount_percent: string
+  description: string
+  starts_on: string
+  ends_on: string
+  is_active: boolean
+}
+
+export async function adminAllOffers(): Promise<Offer[]> {
+  const { data, error } = await db().from('offers').select(OFFER_COLUMNS).order('ends_on', { ascending: false }).limit(1000)
+  if (error) throw error
+  return data as unknown as Offer[]
+}
+
+export async function adminGetOffer(id: number): Promise<Offer | null> {
+  const { data, error } = await db().from('offers').select(OFFER_COLUMNS).eq('id', id).maybeSingle()
+  if (error) throw error
+  return data as unknown as Offer | null
+}
+
+/** Create (id null) or update. Returns the id. */
+export async function adminSaveOffer(id: number | null, v: OfferInput): Promise<number> {
+  const pct = Number(v.discount_percent)
+  if (!Number.isInteger(pct) || pct < 1 || pct > 100) throw new Error('percent')
+  const { data, error } = await db().rpc('admin_save_offer', {
+    p_id: id,
+    p: { ...v, listing_id: Number(v.listing_id), discount_percent: pct },
+  })
+  if (error) throw error
+  return data as number
+}
+
+export async function adminDeleteOffer(id: number): Promise<void> {
+  const { error } = await db().rpc('admin_delete_offer', { p_id: id })
+  if (error) throw error
 }
