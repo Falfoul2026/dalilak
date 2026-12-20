@@ -1,11 +1,14 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { LangContext, useT } from '../i18n'
-import { LANGS, LANG_NAMES, dirOf, localePath, siteHref, splitLocale, type Lang } from '../i18n/langs'
+import { LANGS, dirOf, localePath, siteHref, splitLocale, type Lang } from '../i18n/langs'
 import { BottomNav } from './BottomNav'
 import { InstallHint } from './InstallHint'
 import { Logo } from './Logo'
+import { LangMenu } from './LangMenu'
+import { IconSearch } from './Icons'
+import { HeaderSearchContext, headerSearchKind } from '../lib/headerSearch'
 import { AuthProvider } from '../lib/auth'
 import { FavoritesProvider } from '../lib/favorites'
 import { initNative } from '../lib/native'
@@ -27,6 +30,14 @@ function Shell({ lang }: { lang: Lang }) {
   useEffect(() => { void initNative() }, [])
   const { pathname } = useLocation()
   const rest = splitLocale(pathname).rest
+  const kind = headerSearchKind(rest)
+  const [q, setQ] = useState('')
+  // A new page starts with an empty search box (the page itself may fill it from its URL afterwards).
+  const lastRest = useRef(rest)
+  useEffect(() => {
+    if (lastRest.current !== rest) { lastRest.current = rest; setQ('') }
+  }, [rest])
+  const placeholder = kind === 'market' ? t('market.search') : t('home.searchPlaceholder')
   const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
   return (
     <div className="app" dir={dirOf(lang)} lang={lang}>
@@ -44,21 +55,26 @@ function Shell({ lang }: { lang: Lang }) {
         <div className="container header__row">
           <Link to={localePath(lang, '/')} className="brand">
             <Logo className="brand__logo" />
-            <span>
-              <span className="brand__name">{t('app.name')}</span>
-              <p className="brand__tagline">{t('app.tagline')}</p>
-            </span>
+            <span className="brand__name">{t('app.name')}</span>
           </Link>
-
+          {!kind && <LangMenu lang={lang} rest={rest} />}
         </div>
-        <nav className="container lang-switch" aria-label="Language">
-          {LANGS.map((l) => (
-            <Link key={l} to={localePath(l, rest)} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAMES[l]}</Link>
-          ))}
-        </nav>
+        {kind && (
+          <div className="container header__tools">
+            <form className="search search--header" role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur() }}>
+              <label className="visually-hidden" htmlFor="q">{placeholder}</label>
+              <IconSearch />
+              <input id="q" type="search" placeholder={placeholder} autoComplete="off" enterKeyHint="search"
+                value={q} onChange={(e) => setQ(e.target.value)} />
+            </form>
+            <LangMenu lang={lang} rest={rest} />
+          </div>
+        )}
       </header>
       <main className="container">
-        <Outlet />
+        <HeaderSearchContext.Provider value={{ q, setQ }}>
+          <Outlet />
+        </HeaderSearchContext.Provider>
       </main>
       <InstallHint />
       <BottomNav />

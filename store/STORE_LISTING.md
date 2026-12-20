@@ -24,7 +24,6 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 • تقييمات Google الحقيقية لكل محل
 • قائمة «الأعلى تقييماً» مرتبة حسب التقييمات الحقيقية فقط، والاشتراك المدفوع لا يغيّر هذا الترتيب
 • قسم «بيع وشراء»: محلات وعقارات وسيارات وأغراض
-• «الأقرب لي»: المحلات مرتبة حسب المسافة منك
 • «عروض وخصومات» من مطاعم ومحلات الجالية
 • قسم رمضان: عروض رمضان، عزومات وإفطارات، وإمساكية لمدن بلجيكا
 • وظائف وفعاليات للجالية
@@ -58,7 +57,6 @@ Ce que vous offre Dalilak :
 • Les vraies notes Google de chaque commerce
 • « Les mieux notés » : classement selon les vraies notes uniquement ; un abonnement payant ne change pas ce classement
 • Rubrique « Acheter & vendre » : commerces, immobilier, voitures, objets
-• « Près de moi » : les lieux triés selon la distance
 • « Offres et réductions » des restaurants et commerces
 • Ramadan : offres, iftars et calendrier des villes belges
 • Offres d’emploi et événements de la communauté
@@ -92,7 +90,6 @@ Wat Dalilak biedt:
 • Echte Google-beoordelingen van elke zaak
 • "Best beoordeeld": alleen gerangschikt op echte beoordelingen; een betaald abonnement verandert die volgorde niet
 • Rubriek "Kopen & verkopen": zaken, vastgoed, auto's, spullen
-• ‘In de buurt’: plaatsen gesorteerd op afstand
 • ‘Aanbiedingen en kortingen’ van restaurants en winkels
 • Ramadan: aanbiedingen, iftars en kalender voor Belgische steden
 • Vacatures en evenementen van de gemeenschap
@@ -123,7 +120,6 @@ What Dalilak offers:
 • Real Google ratings for every business
 • "Top rated": ranked by real ratings only; a paid subscription never changes this order
 • "Buy & sell" section: businesses, property, cars, items
-• “Near me”: places sorted by distance
 • “Offers & discounts” from restaurants and shops
 • Ramadan: offers, iftars and timetable for Belgian cities
 • Community jobs and events

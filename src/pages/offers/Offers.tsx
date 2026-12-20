@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Head } from 'vite-react-ssg'
 import { useT } from '../../i18n'
-import { CategoryChips, ProvinceSelect } from '../../components/Filters'
+import { CategoryGrid, ProvinceSelect } from '../../components/Filters'
 import { Empty, ErrorBox, Loading } from '../../components/ListState'
 import { OfferCard } from '../../components/OfferCard'
 import { SectionSwitch } from '../../components/SectionSwitch'
@@ -39,7 +39,7 @@ export function Component() {
       <p className="muted" style={{ margin: '4px 0 0' }}>{t('offers.desc')}</p>
 
       <div style={{ marginTop: 12 }}>
-        <CategoryChips value={filters.category} onChange={(category) => update({ category })} />
+        <CategoryGrid value={filters.category} onChange={(category) => update({ category })} />
         <ProvinceSelect id="oprovince" value={filters.province} onChange={(province) => update({ province })} />
       </div>
 

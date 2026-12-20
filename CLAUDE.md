@@ -40,9 +40,7 @@
   only (never pre-rendered). Offers of Featured shops carry «إعلان». No booking/QR/payments yet (decision by Yousef).
 - M et Mme Falfoul (id 1) is always the first featured place (migration 0012, `listings.pinned` generated from id):
   first in «خياراتنا المفضلة» and among featured search results. Never in "الأعلى تقييماً" (ratings only).
-- Near me (migration 0016): the visitor's position stays in the browser (distances computed client-side, never sent).
-  Coordinates come from Nominatim via the daily job (`scripts/lib/geocode.ts`, 1 req/s, `geocode_todo`/`set_listing_geo`,
-  service_role only); a new address clears them. Android asks for location only when «الأقرب لي» is tapped.
+- No «near me» / location feature (removed by Yousef, 20 Dec 2026): the Android app asks for no location permission.
 - No prayer-times page or prayer notifications (decision by Yousef, 20 Dec 2026). `src/lib/prayer.ts` (adhan, on device)
   only feeds the Ramadan page (`/ramadan`: imsakiya, iftar countdown, Ramadan offers of any shop = `offers.is_ramadan`
   (0017), Ramadan iftars/invitations «عزومات» = events with `posts.is_ramadan` (0018)).

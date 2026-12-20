@@ -391,7 +391,7 @@
     "privacyBody": "Dalilak asks for no account and uses no tracking cookies. We only count, anonymously, page visits, taps on call and directions, and searches, without any data about you. Data is stored with Supabase (EU) and the site is hosted by GitHub Pages. Shop details come from Google Maps or from the shops themselves. To correct or remove a shop’s details, contact us. When you send a form (add a shop, report, advertise, sell), we receive the name, email or phone and the message you write, only to reply to you; we never sell or share them. One exception: if you apply for a job, we pass your application to that employer only. To have them deleted, write to daliladapp@gmail.com and we delete them within 30 days.",
     "termsBody": "Dalilak is a free guide. We do our best to keep details correct, but they can change: check with the shop before you go. Shops marked “Featured” have a Dalilak subscription (paid placement). The “Top rated” ranking does not depend on payment. “Buy & sell” ads: Dalilak only puts people in touch and does not guarantee the items offered; check for yourself before buying.",
     "contactLine": "Contact about privacy, or to correct or remove details:",
-    "appNote": "The Dalilak Android app shows the same content as the website. The only special permission is location, asked only when you tap “Near me”: it is used on your device to sort places by distance and is never sent to us or stored. Ramadan times (imsak, iftar) are also calculated on your device. The app collects no personal data except what you write yourself in a form (see above)."
+    "appNote": "The Dalilak Android app shows the same content as the website, asks for no special permissions (no location, contacts or camera) and collects no personal data except what you write yourself in a form (see above). Ramadan times (imsak, iftar) are calculated on your device."
   },
   "market": {
     "title": "Buy & sell",
@@ -478,17 +478,6 @@
     "title": "Something went wrong",
     "text": "The site was just updated. Tap “Reload” to continue.",
     "reload": "Reload"
-  },
-  "near": {
-    "button": "Near me",
-    "title": "Closest to you",
-    "locating": "Finding your location…",
-    "denied": "We couldn't get your location. Turn on location, allow Dalilak and try again.",
-    "empty": "No places found with this filter yet.",
-    "privacy": "Your location stays on your device: it is never sent or stored.",
-    "km": "{{d}} km",
-    "m": "{{d}} m",
-    "off": "Back to normal order"
   },
   "prayer": {
     "city": "City",

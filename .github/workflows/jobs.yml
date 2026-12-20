@@ -1,6 +1,6 @@
 # Scheduled jobs (replace the Netlify functions):
 #  - every 30 minutes: email new contact form messages to Yousef, send queued test reminders
-#  - every day 07:05 UTC: turn off ended subscriptions, email renewal reminders, coordinates of new addresses
+#  - every day 07:05 UTC: turn off ended subscriptions, email renewal reminders
 # Needs repository secrets SUPABASE_SERVICE_ROLE_KEY, GMAIL_APP_PASSWORD, REMINDER_REPLY_TO
 # and the variable VITE_SUPABASE_URL. Until they are set, runs end with a warning and do nothing.
 name: Dalilak jobs (emails & reminders)
@@ -14,7 +14,7 @@ on:
       task:
         description: What to run
         type: choice
-        options: [messages, reminders, geocode, all]
+        options: [messages, reminders, all]
         default: messages
 
 permissions:
@@ -27,7 +27,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

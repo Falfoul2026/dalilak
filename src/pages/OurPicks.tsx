@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Head } from 'vite-react-ssg'
 import { useT } from '../i18n'
-import { CategoryChips, ProvinceSelect } from '../components/Filters'
+import { CategoryGrid, ProvinceSelect } from '../components/Filters'
 import { ListingCard } from '../components/ListingCard'
 import { Empty, ErrorBox, Loading } from '../components/ListState'
 import { featuredListings } from '../lib/listings'
@@ -38,7 +38,7 @@ export function Component() {
         <h1 className="page-title">{t('pages.picks.title')}</h1>
         <p className="muted" style={{ margin: 0 }}>{t('pages.picks.desc')}</p>
       </div>
-      <CategoryChips value={category} onChange={setCategory} />
+      <CategoryGrid value={category} onChange={setCategory} />
       <ProvinceSelect id="picks-province" value={province} onChange={setProvince} />
       {error ? <ErrorBox onRetry={() => setTick((n) => n + 1)} /> : items === null ? <Loading /> : items.length === 0 ? <Empty text={t('list.empty')} /> : (
         <ul className="listing-list">

@@ -4,12 +4,13 @@ import { Head } from 'vite-react-ssg'
 import { useLang, useT } from '../../i18n'
 import { localePath } from '../../i18n/langs'
 import { AdCard } from '../../components/AdCard'
-import { IconSearch } from '../../components/Icons'
+import { TileGrid } from '../../components/Filters'
 import { Empty, ErrorBox, Loading } from '../../components/ListState'
 import { SectionSwitch } from '../../components/SectionSwitch'
 import { normalizeForSearch } from '../../lib/format'
 import { AD_CATEGORIES, fetchAds, type Ad, type AdCategory } from '../../lib/market'
 import { isSupabaseConfigured } from '../../lib/supabase'
+import { useHeaderSearch } from '../../lib/headerSearch'
 
 export async function loader() {
   if (!import.meta.env.SSR) return null
@@ -25,7 +26,7 @@ export function Component() {
   const [ads, setAds] = useState<Ad[] | null>(pre?.ads ?? null)
   const [error, setError] = useState(false)
   const [tick, setTick] = useState(0)
-  const [q, setQ] = useState('')
+  const { q } = useHeaderSearch()
   const [category, setCategory] = useState<AdCategory | null>(null)
   const [city, setCity] = useState('')
 
@@ -54,19 +55,8 @@ export function Component() {
       <p className="muted" style={{ margin: '4px 0 0' }}>{t('market.desc')}</p>
       <Link className="btn btn--whatsapp btn--block" style={{ marginTop: 12 }} to={localePath(lang, '/market/sell')}>+ {t('market.sell')}</Link>
 
-      <form className="search" role="search" onSubmit={(e) => e.preventDefault()}>
-        <label className="visually-hidden" htmlFor="mq">{t('market.search')}</label>
-        <IconSearch />
-        <input id="mq" type="search" placeholder={t('market.search')} autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} />
-      </form>
-      <div className="chips" role="group" aria-label={t('admin.adCategory')}>
-        <button type="button" className="chip" aria-pressed={category === null} onClick={() => setCategory(null)}>{t('home.allCategories')}</button>
-        {AD_CATEGORIES.map((c) => (
-          <button key={c.slug} type="button" className="chip" aria-pressed={category === c.slug} onClick={() => setCategory(c.slug)}>
-            <span aria-hidden>{c.icon}</span>{t(`adCategories.${c.slug}`)}
-          </button>
-        ))}
-      </div>
+      <TileGrid label={t('admin.adCategory')} value={category} onChange={setCategory}
+        items={AD_CATEGORIES.map((c) => ({ slug: c.slug, icon: c.icon, label: t(`adCategories.${c.slug}`) }))} />
       <label className="visually-hidden" htmlFor="mcity">{t('market.allCities')}</label>
       <select id="mcity" className="select" value={city} onChange={(e) => setCity(e.target.value)}>
         <option value="">{t('market.allCities')}</option>

@@ -1,32 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { distanceKm, distanceParts, matchesQuery, sortByDistance } from '../src/lib/nearby'
 import { cityBySlug, formatPrayerTime, prayerTimes } from '../src/lib/prayer'
 import { ramadanRange, ramadanState } from '../src/lib/ramadan'
 import { isNewOffer } from '../src/lib/offers'
 import { whatsappShareUrl } from '../src/lib/share'
-import type { Listing } from '../src/lib/types'
-
-const L = (id: number, lat: number | null, lng: number | null, name = `p${id}`) => ({ id, lat, lng, name, type_label: null, city: null, address: null } as unknown as Listing)
-
-describe('near me', () => {
-  it('distance Brussels–Antwerp is about 41 km', () => {
-    expect(distanceKm({ lat: 50.8467, lng: 4.3525 }, { lat: 51.2194, lng: 4.4025 })).toBeGreaterThan(40)
-    expect(distanceKm({ lat: 50.8467, lng: 4.3525 }, { lat: 51.2194, lng: 4.4025 })).toBeLessThan(43)
-  })
-  it('sorts by distance only and skips places without coordinates', () => {
-    const rows = [L(1, 51.2, 4.4), L(2, null, null), L(3, 50.85, 4.35)]
-    expect(sortByDistance(rows, { lat: 50.846, lng: 4.352 }).map((l) => l.id)).toEqual([3, 1])
-  })
-  it('formats distances', () => {
-    expect(distanceParts(0.42)).toEqual({ unit: 'm', d: '400' })
-    expect(distanceParts(3.456)).toEqual({ unit: 'km', d: '3.5' })
-    expect(distanceParts(41.2)).toEqual({ unit: 'km', d: '41' })
-  })
-  it('search box matches name loosely', () => {
-    expect(matchesQuery(L(1, 0, 0, 'Baladi Bruxelles'), 'balad')).toBe(true)
-    expect(matchesQuery(L(1, 0, 0, 'Baladi'), 'xyz')).toBe(false)
-  })
-})
 
 describe('prayer times', () => {
   const bxl = cityBySlug('brussels')

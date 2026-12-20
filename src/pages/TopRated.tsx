@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLoaderData } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { useT } from '../i18n'
-import { CategoryChips, ProvinceSelect } from '../components/Filters'
+import { CategoryGrid, ProvinceSelect } from '../components/Filters'
 import { ListingCard } from '../components/ListingCard'
 import { Empty, ErrorBox, Loading } from '../components/ListState'
 import { topRated } from '../lib/listings'
@@ -45,7 +45,7 @@ export function Component() {
         <h1 className="page-title">{t('pages.top.title')}</h1>
         <p className="muted" style={{ margin: 0 }}>{t('pages.top.desc')}</p>
       </div>
-      <CategoryChips value={category} onChange={setCategory} />
+      <CategoryGrid value={category} onChange={setCategory} />
       <ProvinceSelect id="top-province" value={province} onChange={setProvince} />
       {error ? <ErrorBox onRetry={() => setTick((n) => n + 1)} /> : items === null ? <Loading /> : items.length === 0 ? <Empty text={t('list.empty')} /> : (
         <ol className="listing-list">
