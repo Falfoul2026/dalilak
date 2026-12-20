@@ -5,19 +5,23 @@ import { localePath } from '../i18n/langs'
 import { bannerImageUrl, fetchRunningBanners, type Banner } from '../lib/banners'
 import { isSupabaseConfigured } from '../lib/supabase'
 
-/** Paid banners on the home page. Each one is labelled "إعلان" (EU rules on advertising).
- *  Several banners slide every 6 seconds; swiping works too. Loaded in the browser so dates are always current. */
-export function BannerStrip() {
-  const t = useT()
-  const lang = useLang()
+/** Running banners, loaded once in the browser (dates always current), in a random order per visit. */
+export function useRunningBanners(): Banner[] {
   const [items, setItems] = useState<Banner[]>([])
-  const [index, setIndex] = useState(0)
-  const row = useRef<HTMLDivElement>(null)
-  const paused = useRef(false)
-
   useEffect(() => {
     if (isSupabaseConfigured) fetchRunningBanners().then(setItems).catch(() => setItems([]))
   }, [])
+  return items
+}
+
+/** One small ad rectangle (4:1); `placeholder`: an empty place shows «أعلن هنا». Each banner is labelled "إعلان" (EU rules on advertising).
+ *  Several banners in the same place slide every 6 seconds; swiping works too. Nothing is shown without banners. */
+export function BannerStrip({ items, cta = false, placeholder = false }: { items: Banner[]; cta?: boolean; placeholder?: boolean }) {
+  const t = useT()
+  const lang = useLang()
+  const [index, setIndex] = useState(0)
+  const row = useRef<HTMLDivElement>(null)
+  const paused = useRef(false)
 
   // auto-advance (not for users who prefer reduced motion)
   useEffect(() => {
@@ -32,7 +36,12 @@ export function BannerStrip() {
     return () => clearInterval(id)
   }, [items.length, index])
 
-  if (items.length === 0) return null
+  if (items.length === 0) {
+    // A free place says so and leads to «أعلن معنا» (sells the space; never a payment link).
+    return placeholder
+      ? <Link to={localePath(lang, '/advertise')} className="banner banner--free">📣 {t('banners.placeholder')}</Link>
+      : null
+  }
   const onScroll = () => {
     const el = row.current
     if (!el) return
@@ -48,7 +57,6 @@ export function BannerStrip() {
             <>
               <img src={bannerImageUrl(b.image_path!)} alt={b.title} loading="lazy" />
               <span className="banner__ad">{t('banners.ad')}</span>
-              <span className="banner__title" dir="auto">{b.title}</span>
             </>
           )
           return b.link_url
@@ -56,12 +64,14 @@ export function BannerStrip() {
             : <div key={b.id} className="banner">{body}</div>
         })}
       </div>
-      <div className="banners__foot">
-        {items.length > 1 && (
-          <span className="banners__dots" aria-hidden>{items.map((b, i) => <span key={b.id} className={i === index ? 'on' : ''} />)}</span>
-        )}
-        <Link to={localePath(lang, '/advertise')} className="banners__cta">{t('banners.advertise')}</Link>
-      </div>
+      {(items.length > 1 || cta) && (
+        <div className="banners__foot">
+          {items.length > 1 && (
+            <span className="banners__dots" aria-hidden>{items.map((b, i) => <span key={b.id} className={i === index ? 'on' : ''} />)}</span>
+          )}
+          {cta && <Link to={localePath(lang, '/advertise')} className="banners__cta">{t('banners.advertise')}</Link>}
+        </div>
+      )}
     </section>
   )
 }

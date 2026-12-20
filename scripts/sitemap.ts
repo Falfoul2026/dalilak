@@ -2,9 +2,11 @@
 // and adds the Sitemap line to robots.txt. Called at the end of `npm run build`.
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { GUIDES } from '../src/data/guides'
 
 const LANGS = ['ar', 'fr', 'nl', 'en'] as const
-const STATIC_PATHS = ['/', '/top', '/picks', '/offers', '/market', '/market/sell', '/add', '/advertise']
+const STATIC_PATHS = ['/', '/top', '/picks', '/offers', '/ramadan', '/jobs', '/events', '/guide', '/newcomer', '/numbers', '/market', '/housing', '/pros', '/market/sell', '/add', '/advertise',
+  ...GUIDES.map((g) => `/guide/${g.slug}`)]
 
 /** `folder`: the site is in a sub-folder (GitHub Pages), where every page address ends with "/". */
 const loc = (site: string, lang: string, path: string, folder = false) => {

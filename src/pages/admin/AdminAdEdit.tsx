@@ -10,10 +10,13 @@ import {
   adminUploadAdPhoto, type AdInput,
 } from '../../lib/admin'
 import { AD_CATEGORIES, adPhotoUrl, type Ad, type AdPhoto, type AdStatus } from '../../lib/market'
+import { euro, feeFor, parsePrice } from '../../lib/fees'
+import { useMarketSettings } from '../../components/FeeTable'
 
 const EMPTY: AdInput = {
   title: '', category: 'other', city: '', price_eur: '', description: '', status: 'active',
   commission: '', seller_name: '', seller_phone: '', notes: '',
+  featured_until: '', fee_eur: '', fee_paid: false, terms_accepted_at: '',
 }
 
 export function Component() {
@@ -30,6 +33,7 @@ function AdminAdEdit() {
   const [form, setForm] = useState<AdInput | null>(id ? null : EMPTY)
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
+  const fees = useMarketSettings()
 
   const load = async (adId: number) => {
     const r = await adminGetAd(adId)
@@ -39,6 +43,8 @@ function AdminAdEdit() {
       title: r.ad.title, category: r.ad.category, city: r.ad.city,
       price_eur: r.ad.price_eur === null ? '' : String(Number(r.ad.price_eur)), description: r.ad.description, status: r.ad.status,
       commission: r.priv?.commission ?? '', seller_name: r.priv?.seller_name ?? '', seller_phone: r.priv?.seller_phone ?? '', notes: r.priv?.notes ?? '',
+      featured_until: r.ad.featured_until ?? '', fee_eur: r.priv?.fee_eur == null ? '' : String(Number(r.priv.fee_eur)),
+      fee_paid: !!r.priv?.fee_paid, terms_accepted_at: r.priv?.terms_accepted_at ?? '',
     })
   }
   useEffect(() => {
@@ -59,7 +65,8 @@ function AdminAdEdit() {
       else await load(savedId)
       setMsg(t('admin.saved'))
     } catch (err) {
-      setMsg(t('admin.error', { msg: (err as Error).message === 'price' ? t('admin.price') : (err as Error).message }))
+      const m = (err as Error).message
+      setMsg(m.includes('fee_unpaid') ? t('admin.feeUnpaid') : t('admin.error', { msg: m === 'price' ? t('admin.price') : m }))
     } finally {
       setBusy(false)
     }
@@ -73,7 +80,8 @@ function AdminAdEdit() {
       await load(id)
       setMsg(t('admin.saved'))
     } catch (err) {
-      setMsg(t('admin.error', { msg: (err as Error).message }))
+      const m = (err as Error).message
+      setMsg(m.includes('fee_unpaid') ? t('admin.feeUnpaid') : t('admin.error', { msg: m }))
     } finally {
       setBusy(false)
     }
@@ -107,6 +115,7 @@ function AdminAdEdit() {
           <label>{t('admin.city')}<input required maxLength={80} dir="auto" value={form.city} onChange={(e) => set('city', e.target.value)} /></label>
         </div>
         <label>{t('admin.price')}<input inputMode="decimal" dir="ltr" placeholder="8500" value={form.price_eur} onChange={(e) => set('price_eur', e.target.value)} /></label>
+        <label>⭐ {t('admin.featuredUntil')}<input type="date" value={form.featured_until} onChange={(e) => set('featured_until', e.target.value)} /></label>
         <label>{t('admin.adDescription')}<textarea rows={6} dir="auto" maxLength={5000} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
         {!id && (
           <label>{t('admin.status')}
@@ -118,6 +127,16 @@ function AdminAdEdit() {
         )}
         <fieldset className="private-box">
           <legend>🔒 {t('admin.private')}</legend>
+          <div className="form__row">
+            <label>{t('admin.feeEur')}<input inputMode="decimal" dir="ltr" value={form.fee_eur} placeholder={String(feeFor(parsePrice(form.price_eur), fees))}
+              onChange={(e) => set('fee_eur', e.target.value)} /></label>
+            <label className="check" style={{ alignSelf: 'end' }}><input type="checkbox" checked={form.fee_paid} onChange={(e) => set('fee_paid', e.target.checked)} /> {t('admin.feePaid')}</label>
+          </div>
+          <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+            {t('admin.suggestFee', { fee: euro(feeFor(parsePrice(form.price_eur), fees), lang) })}
+            {form.terms_accepted_at && <> · {t('admin.termsAcceptedAt', { date: form.terms_accepted_at.slice(0, 16).replace('T', ' ') })}</>}
+          </p>
+          <label>{t('admin.termsAcceptedAtLabel')}<input dir="ltr" placeholder="2026-12-20 14:30" value={form.terms_accepted_at} onChange={(e) => set('terms_accepted_at', e.target.value)} /></label>
           <label>{t('admin.commission')}<input maxLength={200} dir="auto" placeholder="5% / 300 €" value={form.commission} onChange={(e) => set('commission', e.target.value)} /></label>
           <div className="form__row">
             <label>{t('admin.sellerName')}<input maxLength={120} dir="auto" value={form.seller_name} onChange={(e) => set('seller_name', e.target.value)} /></label>

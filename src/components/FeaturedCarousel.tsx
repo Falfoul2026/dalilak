@@ -6,20 +6,22 @@ import { featuredListings } from '../lib/listings'
 import { isSupabaseConfigured } from '../lib/supabase'
 import type { Listing } from '../lib/types'
 import { ListingCard } from './ListingCard'
+import { useCountry } from '../lib/country'
 
 /** "خياراتنا المفضلة" strip on the home page. Order is reshuffled on every visit. */
 export function FeaturedCarousel({ category, province }: { category: string | null; province: string | null }) {
   const t = useT()
   const lang = useLang()
   const [items, setItems] = useState<Listing[]>([])
+  const country = useCountry()
   useEffect(() => {
     if (!isSupabaseConfigured) return
     let alive = true
-    featuredListings(Math.random().toString(36).slice(2), category, province, 10)
+    featuredListings(Math.random().toString(36).slice(2), category, province, 10, country)
       .then((r) => alive && setItems(r))
       .catch(() => alive && setItems([]))
     return () => { alive = false }
-  }, [category, province])
+  }, [category, province, country])
   if (items.length === 0) return null
   return (
     <section className="featured" aria-labelledby="featured-title">

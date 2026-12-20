@@ -24,8 +24,9 @@ grant usage on schema storage to anon, authenticated;
 grant select, insert, delete on storage.objects to anon, authenticated;
 create schema extensions;
 grant usage on schema extensions to anon, authenticated, service_role;
--- Supabase gives the API roles ALL on new public tables by default; mimic it
+-- Supabase gives anon/authenticated ALL on new public tables by default (the live project gives
+-- service_role nothing, only RLS bypass); mimic it
 -- so the migrations' own revokes/grants are what is actually tested.
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+alter default privileges in schema public grant all on tables to anon, authenticated;
+alter default privileges in schema public grant all on sequences to anon, authenticated;
 grant all on schema public to anon, authenticated, service_role;

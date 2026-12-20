@@ -24,7 +24,11 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 • تقييمات Google الحقيقية لكل محل
 • قائمة «الأعلى تقييماً» مرتبة حسب التقييمات الحقيقية فقط، والاشتراك المدفوع لا يغيّر هذا الترتيب
 • قسم «بيع وشراء»: محلات وعقارات وسيارات وأغراض
-• مشاركة أي محل مع أصدقائك
+• «عروض وخصومات» من مطاعم ومحلات الجالية
+• قسم رمضان: عروض رمضان، عزومات وإفطارات، وإمساكية لمدن بلجيكا
+• وظائف وفعاليات للجالية
+• دليل المعاملات (البلدية، التأمين الصحي، المدارس…) وأرقام مهمة
+• مشاركة أي محل أو عرض مع أصدقائك على واتساب
 • أربع لغات: العربية والفرنسية والهولندية والإنجليزية
 
 الفئات:
@@ -53,7 +57,11 @@ Ce que vous offre Dalilak :
 • Les vraies notes Google de chaque commerce
 • « Les mieux notés » : classement selon les vraies notes uniquement ; un abonnement payant ne change pas ce classement
 • Rubrique « Acheter & vendre » : commerces, immobilier, voitures, objets
-• Partagez un commerce avec vos amis
+• « Offres et réductions » des restaurants et commerces
+• Ramadan : offres, iftars et calendrier des villes belges
+• Offres d’emploi et événements de la communauté
+• Guide des démarches (commune, mutualité, école…) et numéros utiles
+• Partagez un commerce ou une offre avec vos amis sur WhatsApp
 • Quatre langues : arabe, français, néerlandais et anglais
 
 Catégories :
@@ -82,7 +90,11 @@ Wat Dalilak biedt:
 • Echte Google-beoordelingen van elke zaak
 • "Best beoordeeld": alleen gerangschikt op echte beoordelingen; een betaald abonnement verandert die volgorde niet
 • Rubriek "Kopen & verkopen": zaken, vastgoed, auto's, spullen
-• Deel een zaak met je vrienden
+• ‘Aanbiedingen en kortingen’ van restaurants en winkels
+• Ramadan: aanbiedingen, iftars en kalender voor Belgische steden
+• Vacatures en evenementen van de gemeenschap
+• Gids voor administratie (gemeente, ziekenfonds, school…) en belangrijke nummers
+• Deel een zaak of aanbieding met je vrienden via WhatsApp
 • Vier talen: Arabisch, Frans, Nederlands en Engels
 
 Heb je een zaak?
@@ -108,7 +120,11 @@ What Dalilak offers:
 • Real Google ratings for every business
 • "Top rated": ranked by real ratings only; a paid subscription never changes this order
 • "Buy & sell" section: businesses, property, cars, items
-• Share any business with your friends
+• “Offers & discounts” from restaurants and shops
+• Ramadan: offers, iftars and timetable for Belgian cities
+• Community jobs and events
+• Paperwork guide (commune, health insurance, school…) and important numbers
+• Share any business or offer with your friends on WhatsApp
 • Four languages: Arabic, French, Dutch and English
 
 Own a business?

@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react'
 import { useLoaderData } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { useT } from '../i18n'
-import { CategoryChips, ProvinceSelect } from '../components/Filters'
+import { CategoryGrid, ProvinceSelect } from '../components/Filters'
 import { ListingCard } from '../components/ListingCard'
 import { Empty, ErrorBox, Loading } from '../components/ListState'
 import { topRated } from '../lib/listings'
 import { isSupabaseConfigured } from '../lib/supabase'
 import type { Listing } from '../lib/types'
+import { useCountry } from '../lib/country'
 
 /** "الأعلى تقييماً": ranked by real ratings only – payment never changes this order. */
 export async function loader() {
@@ -24,16 +25,17 @@ export function Component() {
   const [items, setItems] = useState<Listing[] | null>(pre?.items ?? null)
   const [error, setError] = useState(false)
   const [tick, setTick] = useState(0)
+  const country = useCountry()
 
   useEffect(() => {
     if (!isSupabaseConfigured) return
     let alive = true
     setError(false)
-    topRated(category, province)
+    topRated(category, province, 50, country)
       .then((r) => alive && setItems(r))
       .catch(() => alive && setError(true))
     return () => { alive = false }
-  }, [category, province, tick])
+  }, [category, province, tick, country])
 
   return (
     <section className="stack">
@@ -45,7 +47,7 @@ export function Component() {
         <h1 className="page-title">{t('pages.top.title')}</h1>
         <p className="muted" style={{ margin: 0 }}>{t('pages.top.desc')}</p>
       </div>
-      <CategoryChips value={category} onChange={setCategory} />
+      <CategoryGrid value={category} onChange={setCategory} />
       <ProvinceSelect id="top-province" value={province} onChange={setProvince} />
       {error ? <ErrorBox onRetry={() => setTick((n) => n + 1)} /> : items === null ? <Loading /> : items.length === 0 ? <Empty text={t('list.empty')} /> : (
         <ol className="listing-list">

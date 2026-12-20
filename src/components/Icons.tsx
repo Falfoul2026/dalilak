@@ -15,3 +15,4 @@ export const IconShare = ({ size }: P) => <svg {...s(size)}><circle cx="18" cy="
 export const IconFlag = ({ size }: P) => <svg {...s(size)}><path d="M4 22V4M4 4h12l-2 4 2 4H4" /></svg>
 export const IconTag = ({ size }: P) => <svg {...s(size)}><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>
 export const IconPlus = ({ size }: P) => <svg {...s(size)}><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></svg>
+export const IconWhatsapp = ({ size }: P) => <svg {...s(size)}><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z" /><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1.2-.5-2.3-1.6-2.8-2.8l.8-1-1-2z" /></svg>

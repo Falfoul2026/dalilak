@@ -13,7 +13,7 @@
 - Paid placement is always labelled "مميّز / Featured" (EU law).
 - Free listing shows only: name, category, address, phone, Google rating, directions.
   Premium only: website link, logo, gallery (max 8), description, offer line, verified badge, stats (decision by Yousef).
-- Current business model (decision by Yousef): no shop-owner login, no Stripe, no domain/emails for now.
+- Current business model (decision by Yousef): no shop-owner accounts/passwords, no Stripe, no domain/emails for now.
   Shops pay Yousef directly; he adds/edits shops, uploads logo/photos and toggles Featured in /admin.
   Visitor accounts are behind `flags.userAccounts` (VITE_USER_ACCOUNTS, off).
 - Buy & Sell (`/market`, migration 0007): ads are created only by the admin (`/admin/ads`). Buyers contact Yousef on
@@ -30,11 +30,53 @@
 - Scheduled jobs run on GitHub Actions (`.github/workflows/jobs.yml` → `scripts/jobs.ts`): reminders, form emails, test
   reminders. Secrets (`SUPABASE_SERVICE_ROLE_KEY`, `GMAIL_APP_PASSWORD`, `REMINDER_REPLY_TO`) only as repository secrets.
 - Contact forms (migration 0014) are stored in Supabase (`submit_contact`, admin reads `/admin/messages`), no Netlify Forms.
+- The live Supabase gives service_role no table grants (only RLS bypass); the test stub mirrors this. Security-invoker
+  functions used by the jobs need explicit grants to service_role (migration 0015).
 - Subscriptions (migration 0010): billing/logs are admin-only; reminders go through `claim_reminder` (never twice). Statistics must never block or break a page (`track()` swallows errors).
 - Owners may have only a phone (migration 0011): no paid SMS. Phone-only reminders are listed for Yousef (daily digest
   email + admin) with wa.me/sms: links; he marks them sent (`admin_mark_whatsapp_reminder`, once per period).
 - Offers (migration 0013, `/offers`, `/admin/offers`): admin-only writes (`admin_save_offer`, `admin_delete_offer`);
   RLS shows an offer only while active, its shop active and today (Brussels) within its dates. Loaded in the browser
-  only (never pre-rendered). Offers of Featured shops carry «إعلان». No booking/QR/payments yet (decision by Yousef).
+  only (never pre-rendered). Offers of Featured shops carry «إعلان». No payments in the app.
 - M et Mme Falfoul (id 1) is always the first featured place (migration 0012, `listings.pinned` generated from id):
   first in «خياراتنا المفضلة» and among featured search results. Never in "الأعلى تقييماً" (ratings only).
+- No «near me» / location feature (removed by Yousef, 20 Dec 2026): the Android app asks for no location permission.
+- No prayer-times page or prayer notifications (decision by Yousef, 20 Dec 2026). `src/lib/prayer.ts` (adhan, on device)
+  only feeds the Ramadan page (`/ramadan`: imsakiya, iftar countdown, Ramadan offers of any shop = `offers.is_ramadan`
+  (0017), Ramadan iftars/invitations «عزومات» = events with `posts.is_ramadan` (0018)).
+- Jobs and events (migration 0018, `posts`, `/jobs`, `/events`, `/admin/posts`): admin-only writes; job seekers apply
+  through the 'job-apply' contact form to Yousef (never the employer). Loaded in the browser only.
+- Europe-ready (migration 0019): `countries` (BE active; NL/FR/DE/LU inactive = «قريباً»), `provinces.country`.
+  The visitor picks a country (`CountryMenu`, localStorage `dalilak.country`); search/top_rated/featured take `p_country`.
+- Housing (0020): `ad_category` room/flat on the same admin-only market board, `/housing`. Professionals: `/pros`.
+- Owner tools (0021, decision by Yousef 20 Dec 2026): ONLY subscribed shops (premium_active) get a dashboard (`/owner`)
+  through a private link Yousef makes in /admin (`admin_owner_link`; key in URL fragment `#k=`, only its sha256 stored in
+  `owner_access`). Owners edit phone/website/hours/description/offer line, open/close (`temp_closed`), booking mode,
+  manage bookings and offers, and redeem QR coupons (`owner_redeem_coupon`, once per code). Bookings (`submit_booking`)
+  only for premium shops with booking on; the customer sends them to the shop on WhatsApp. Bookings are never public.
+- Listing fees (0022, decision by Yousef 20 Dec 2026): NO commission on sales. One-time fee per Buy & Sell/housing ad by
+  asking price (under 500 € free; 500–999 € = 10 €; 1,000–99,999 € = 35 €; 100,000 €+ = 100 €) + optional "Featured" boost (15 €/14 days,
+  `ads.featured_until`, labelled «مميّز»). Amounts live in `market_settings` (admin-editable, /admin/fees). The sell form
+  needs a price and a ticked terms box; `submit_contact` stores the terms version, time and fee server-side as proof.
+  Payment is manual (bank transfer/Payconiq); an ad with an unpaid fee cannot be active (`fee_unpaid`).
+- Booking fee (0023, decision by Yousef): each booking gets a check-in code/QR (`DALILAK-B-<code>`); the shop scans or
+  types it in /owner (`owner_checkin`). Shops pay a per-person fee (default 1 €) for bookings checked in or marked done;
+  they must accept the booking terms before turning bookings on. Yousef invoices monthly (`admin_booking_invoice`,
+  /admin/fees). No payment in the app.
+- Advertising and subscription prices on /advertise (decision by Yousef 20 Dec 2026): Bruno video + story on the Bruno in
+  Brussels pages 150 €; in-app ad 1/2/4 weeks = 20/35/60 €; full package (video + story + 4 weeks) 190 €; shop subscription
+  30 €/month or 75 € for 3 months. All in `market_settings` (/admin/fees). Contact form only; no payment in the app.
+- Bruno (migration 0024, decision by Yousef 20 Dec 2026): Yousef's bear is the face of the app. Pictures in `public/bruno/`
+  (`brunoImg()`), welcome screen on first open (localStorage `dalilak.welcomed`, browser only), Bruno in `Loading`/`Empty`.
+  Home: «برونو بيرشّح» (`bruno_picks`, a shop or one of its offers, public only within its dates; a paid pick shows
+  «مميّز» + «إعلان») and the «برونو» card (`bruno_settings`: channel links, live cam, latest video; https only, empty = hidden).
+  Both are edited in /admin/bruno and loaded in the browser only. A paid pick costs `market_settings.bruno_pick_fee` (40 €/week).
+- «اسأل برونو» (decision by Yousef 20 Dec 2026): floating Bruno (`BrunoFab`) and Bruno's picture open a chat (`AskBruno`).
+  No paid AI: `src/lib/askBruno.ts` matches words (ar/fr/nl/en, Arabic prefixes) to categories, pages and regions, then uses
+  the normal search and offers. Add new words there (tests in `tests/askBruno.test.ts`). A real AI version would cost money.
+- Verified reviews (0025, decision by Yousef 20 Dec 2026): `verified_reviews`, no accounts. A customer reviews at `/review`
+  with the code of a real visit (checked-in/done booking `DALILAK-B-…`, or redeemed coupon `DALILAK-<offer>-<code>`), once per
+  visit, within 60 days (`submit_verified_review`). Every review waits for Yousef's approval in /admin/reviews; only
+  approved ones are public (`proof_ref` stays private). Shown on the shop page (`VerifiedReviews`). Not used in rankings.
+- «وصلت جديد؟» (`/newcomer`, data in `src/data/newcomer.ts`): 10 first steps in Belgium in 4 languages, each linked to the
+  app's guides/categories/pages; ticks are kept on the phone only (localStorage `dalilak.newcomer`). General info only.

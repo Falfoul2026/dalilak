@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { InviteFriends } from '../components/InviteFriends'
 import { useLang, useT } from '../i18n'
 import { LANGS, LANG_NAMES, localePath } from '../i18n/langs'
 import { getTheme, saveLang, setTheme, type ThemePref } from '../lib/prefs'
@@ -71,6 +72,8 @@ export default function Settings() {
           {install === 'installed' && <p style={{ margin: 0 }}>{t('install.installed')}</p>}
         </div>
       )}
+
+      <InviteFriends />
 
       <div className="card stack">
         <Link to={localePath(lang, '/privacy')}>{t('settings.privacy')}</Link>

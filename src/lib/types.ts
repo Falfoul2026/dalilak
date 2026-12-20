@@ -28,7 +28,15 @@ export interface Listing {
   app_reviews_count: number
   /** computed column: premium and not expired */
   premium_active: boolean
+  /** migration 0021 (set by the shop in its dashboard): weekly opening hours, e.g. { mon: [["09:00","18:00"]] } */
+  hours?: Hours
+  temp_closed?: boolean
+  booking_mode?: 'off' | 'table' | 'appointment'
 }
+
+export type DayKey = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'
+/** Missing day = closed that day; an empty object = hours not given. */
+export type Hours = Partial<Record<DayKey, [string, string][]>>
 
 export interface Review {
   id: number

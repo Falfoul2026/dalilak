@@ -2075,6 +2075,1182 @@ grant execute on function public.admin_set_message_handled(bigint, boolean), pub
 grant execute on function public.claim_contact_messages(int), public.unclaim_contact_message(bigint),
   public.claim_test_reminder_requests() to service_role;
 
+-- ===== 20261220000015_service_role_grants.sql =====
+-- Dalilak – 0015: the daily reminders job failed with
+--   "reminders_due: permission denied for table listing_billing".
+-- reminders_due() and place_stats() are security invoker, and the live Supabase project gives
+-- service_role no privileges on our tables (only RLS bypass). Grant the scheduled job (service_role)
+-- read access to exactly the tables it reads; nothing for anon/authenticated changes.
+-- Run once in the Supabase SQL editor (safe to run again).
+
+grant usage on schema public to service_role;
+grant select on public.listings, public.listing_billing, public.reminder_log, public.listing_events
+  to service_role;
+
+-- ===== 20261220000017_ramadan.sql =====
+-- Dalilak – 0017: Ramadan. Offers of any shop (restaurants, sweets, clothes, groceries…) can be marked as
+-- Ramadan offers («عروض رمضان»): they are listed on the Ramadan page too. Same rules as 0013 (admin-only writes; public only while running).
+-- Run once in the Supabase SQL editor (safe to run again).
+
+alter table public.offers add column if not exists is_ramadan boolean not null default false;
+
+create or replace function public.admin_save_offer(p_id bigint, p jsonb)
+returns bigint language plpgsql security definer set search_path = '' as $$
+declare
+  v_id bigint := p_id;
+begin
+  perform public.assert_admin();
+  if v_id is null then
+    insert into public.offers (listing_id, title, discount_percent, description, starts_on, ends_on, is_active, is_ramadan)
+    values ((p ->> 'listing_id')::bigint, trim(p ->> 'title'), (p ->> 'discount_percent')::int,
+            nullif(trim(p ->> 'description'), ''), (p ->> 'starts_on')::date, (p ->> 'ends_on')::date,
+            coalesce((p ->> 'is_active')::boolean, true), coalesce((p ->> 'is_ramadan')::boolean, false))
+    returning id into v_id;
+  else
+    update public.offers set
+      listing_id = (p ->> 'listing_id')::bigint,
+      title = trim(p ->> 'title'),
+      discount_percent = (p ->> 'discount_percent')::int,
+      description = nullif(trim(p ->> 'description'), ''),
+      starts_on = (p ->> 'starts_on')::date,
+      ends_on = (p ->> 'ends_on')::date,
+      is_active = coalesce((p ->> 'is_active')::boolean, is_active),
+      is_ramadan = coalesce((p ->> 'is_ramadan')::boolean, is_ramadan)
+    where id = v_id;
+    if not found then raise exception 'offer_not_found'; end if;
+  end if;
+  return v_id;
+end $$;
+
+revoke execute on function public.admin_save_offer(bigint, jsonb) from public, anon, authenticated;
+grant execute on function public.admin_save_offer(bigint, jsonb) to authenticated;
+
+-- ===== 20261220000018_jobs_events.sql =====
+-- Dalilak – 0018: jobs («وظائف») and events («فعاليات»), both added only by the admin. Events can be marked as
+-- Ramadan iftars/invitations («عزومات رمضان»), listed on the Ramadan page.
+-- Job seekers apply through a form that reaches Yousef (contact_messages kind 'job-apply'), never the employer
+-- directly. A job is public while active and today (Brussels) is between starts_on and ends_on;
+-- an event is public while active and not over (today <= ends_on).
+-- Run once in the Supabase SQL editor (safe to run again).
+
+create table if not exists public.posts (
+  id          bigint generated always as identity primary key,
+  kind        text not null check (kind in ('job', 'event')),
+  title       text not null check (char_length(title) between 2 and 140),
+  city        text not null check (char_length(city) between 1 and 80),
+  description text not null default '' check (char_length(description) <= 3000),
+  employer    text check (char_length(employer) <= 120),      -- job: shown business name
+  place       text check (char_length(place) <= 200),         -- event: address / hall
+  time_text   text check (char_length(time_text) <= 60),      -- event: "19:00", "من 14 لـ 18"
+  link_url    text check (link_url ~ '^https://' and char_length(link_url) <= 500),
+  listing_id  bigint references public.listings on delete set null,
+  starts_on   date not null,                                  -- job: published from / event: first day
+  ends_on     date not null,                                  -- job: shown until / event: last day
+  is_active   boolean not null default true,
+  is_ramadan  boolean not null default false,                 -- event: Ramadan iftar / invitation («عزومات رمضان»)
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  check (ends_on >= starts_on)
+);
+create index if not exists posts_kind_idx on public.posts (kind, starts_on);
+drop trigger if exists posts_touch on public.posts;
+create trigger posts_touch before update on public.posts for each row execute function public.touch_updated_at();
+
+revoke all on public.posts from anon, authenticated;
+grant select on public.posts to anon, authenticated;
+alter table public.posts enable row level security;
+drop policy if exists posts_select on public.posts;
+create policy posts_select on public.posts for select
+  using (public.is_admin() or (is_active and ends_on >= public.today_brussels()
+         and (kind = 'event' or starts_on <= public.today_brussels())));
+
+create or replace function public.admin_save_post(p_id bigint, p jsonb)
+returns bigint language plpgsql security definer set search_path = '' as $$
+declare
+  v_id bigint := p_id;
+begin
+  perform public.assert_admin();
+  if v_id is null then
+    insert into public.posts (kind, title, city, description, employer, place, time_text, link_url, listing_id, starts_on, ends_on, is_active, is_ramadan)
+    values (p ->> 'kind', trim(p ->> 'title'), trim(p ->> 'city'), coalesce(trim(p ->> 'description'), ''),
+            nullif(trim(p ->> 'employer'), ''), nullif(trim(p ->> 'place'), ''), nullif(trim(p ->> 'time_text'), ''),
+            nullif(trim(p ->> 'link_url'), ''), nullif(p ->> 'listing_id', '')::bigint,
+            (p ->> 'starts_on')::date, (p ->> 'ends_on')::date, coalesce((p ->> 'is_active')::boolean, true),
+            coalesce((p ->> 'is_ramadan')::boolean, false))
+    returning id into v_id;
+  else
+    update public.posts set
+      title = trim(p ->> 'title'), city = trim(p ->> 'city'), description = coalesce(trim(p ->> 'description'), ''),
+      employer = nullif(trim(p ->> 'employer'), ''), place = nullif(trim(p ->> 'place'), ''),
+      time_text = nullif(trim(p ->> 'time_text'), ''), link_url = nullif(trim(p ->> 'link_url'), ''),
+      listing_id = nullif(p ->> 'listing_id', '')::bigint,
+      starts_on = (p ->> 'starts_on')::date, ends_on = (p ->> 'ends_on')::date,
+      is_active = coalesce((p ->> 'is_active')::boolean, is_active),
+      is_ramadan = coalesce((p ->> 'is_ramadan')::boolean, is_ramadan)
+    where id = v_id;
+    if not found then raise exception 'post_not_found'; end if;
+  end if;
+  return v_id;
+end $$;
+
+create or replace function public.admin_delete_post(p_id bigint)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.assert_admin();
+  delete from public.posts where id = p_id;
+  if not found then raise exception 'post_not_found'; end if;
+end $$;
+
+revoke execute on function public.admin_save_post(bigint, jsonb), public.admin_delete_post(bigint) from public, anon, authenticated;
+grant execute on function public.admin_save_post(bigint, jsonb), public.admin_delete_post(bigint) to authenticated;
+
+-- Job applications go through the contact form (to Yousef).
+alter table public.contact_messages drop constraint if exists contact_messages_kind_check;
+alter table public.contact_messages add constraint contact_messages_kind_check
+  check (kind in ('add-shop', 'report', 'advertise', 'sell', 'ad-interest', 'job-apply'));
+
+-- ===== 20261220000019_countries.sql =====
+-- Dalilak – 0019: ready for Europe. Every region (province) belongs to a country; visitors pick the country
+-- they live in and the lists only show places there. Only Belgium is active for now; another country is
+-- opened by adding its regions and setting is_active (no code change in the database functions).
+-- Run once in the Supabase SQL editor (safe to run again).
+
+create table if not exists public.countries (
+  code       text primary key check (code ~ '^[A-Z]{2}$'),
+  name_ar    text not null,
+  name_fr    text not null,
+  name_nl    text not null,
+  name_en    text not null,
+  flag       text not null,
+  is_active  boolean not null default false,
+  sort_order int not null default 0
+);
+revoke all on public.countries from anon, authenticated;
+grant select on public.countries to anon, authenticated;
+alter table public.countries enable row level security;
+drop policy if exists countries_select on public.countries;
+create policy countries_select on public.countries for select using (true);
+
+insert into public.countries (code, name_ar, name_fr, name_nl, name_en, flag, is_active, sort_order) values
+  ('BE', 'بلجيكا',   'Belgique',   'België',     'Belgium',     '🇧🇪', true,  1),
+  ('NL', 'هولندا',   'Pays-Bas',   'Nederland',  'Netherlands', '🇳🇱', false, 2),
+  ('FR', 'فرنسا',    'France',     'Frankrijk',  'France',      '🇫🇷', false, 3),
+  ('DE', 'ألمانيا',  'Allemagne',  'Duitsland',  'Germany',     '🇩🇪', false, 4),
+  ('LU', 'لوكسمبورغ', 'Luxembourg', 'Luxemburg',  'Luxembourg',  '🇱🇺', false, 5)
+on conflict (code) do nothing;
+
+alter table public.provinces add column if not exists country text not null default 'BE'
+  references public.countries on update cascade;
+
+-- Same functions as before, with an optional country filter (p_country, null = all countries).
+drop function if exists public.search_listings(text, text, text, boolean, int, int);
+create or replace function public.search_listings(
+  q          text    default null,
+  p_category text    default null,
+  p_province text    default null,
+  p_boost    boolean default true,
+  p_limit    int     default 50,
+  p_offset   int     default 0,
+  p_country  text    default null
+)
+returns setof public.listings
+language sql stable set search_path = '' as $$
+  with params as (select nullif(public.normalize_text(trim(q)), '') as nq)
+  select l.*
+    from public.listings l
+    join public.categories c on c.slug = l.category
+    join public.provinces pr on pr.slug = l.province
+    cross join params p
+   where l.status = 'active'
+     and (p_category is null or l.category = p_category)
+     and (p_province is null or l.province = p_province)
+     and (p_country is null or pr.country = p_country)
+     and (p.nq is null
+          or l.search_doc like '%' || p.nq || '%'
+          or extensions.word_similarity(p.nq, l.search_doc) > 0.45
+          or public.normalize_text(c.name_ar || ' ' || c.name_fr || ' ' || c.name_nl || ' ' || c.name_en)
+               like '%' || p.nq || '%')
+   order by
+     case when p_boost and public.premium_active(l) then (case when l.pinned then 0 else 1 end) else 2 end,
+     case when p.nq is not null and l.search_doc like '%' || p.nq || '%' then 0 else 1 end,
+     l.rating_google desc nulls last,
+     l.reviews_google desc,
+     l.id
+   limit least(greatest(p_limit, 1), 100)
+  offset greatest(p_offset, 0)
+$$;
+
+drop function if exists public.top_rated(text, text, int);
+create or replace function public.top_rated(
+  p_category text default null,
+  p_province text default null,
+  p_limit    int  default 50,
+  p_country  text default null
+)
+returns setof public.listings
+language sql stable set search_path = '' as $$
+  select l.*
+    from public.listings l
+    join public.provinces pr on pr.slug = l.province
+   where l.status = 'active'
+     and (l.reviews_google + l.app_reviews_count) > 0
+     and (p_category is null or l.category = p_category)
+     and (p_province is null or l.province = p_province)
+     and (p_country is null or pr.country = p_country)
+   order by public.rating_score(l) desc, (l.reviews_google + l.app_reviews_count) desc, l.id
+   limit least(greatest(p_limit, 1), 100)
+$$;
+
+drop function if exists public.featured_listings(text, text, text, int);
+create or replace function public.featured_listings(
+  p_category text default null,
+  p_province text default null,
+  p_seed     text default null,
+  p_limit    int  default 20,
+  p_country  text default null
+)
+returns setof public.listings
+language sql stable set search_path = '' as $$
+  select l.*
+    from public.listings l
+    join public.provinces pr on pr.slug = l.province
+   where l.status = 'active'
+     and public.premium_active(l)
+     and (p_category is null or l.category = p_category)
+     and (p_province is null or l.province = p_province)
+     and (p_country is null or pr.country = p_country)
+   order by l.pinned desc, md5(l.id::text || coalesce(p_seed, to_char(now(), 'YYYYMMDDHH24')))
+   limit least(greatest(p_limit, 1), 100)
+$$;
+
+revoke execute on function
+  public.search_listings(text, text, text, boolean, int, int, text),
+  public.top_rated(text, text, int, text),
+  public.featured_listings(text, text, text, int, text)
+from public, anon, authenticated;
+grant execute on function
+  public.search_listings(text, text, text, boolean, int, int, text),
+  public.top_rated(text, text, int, text),
+  public.featured_listings(text, text, text, int, text)
+to anon, authenticated;
+
+-- ===== 20261220000020_housing.sql =====
+-- Dalilak – 0020: housing («سكن»): rooms and flats for rent, in the Buy & Sell ads (same rules as 0007:
+-- added only by the admin, interested people contact Yousef, seller details stay in ads_private).
+-- price_eur of a rental is the rent per month.
+-- Run once in the Supabase SQL editor (safe to run again).
+
+alter type public.ad_category add value if not exists 'room';
+alter type public.ad_category add value if not exists 'flat';
+
+-- ===== 20261220000021_owner_tools.sql =====
+-- Dalilak – 0021: tools for subscribed shops (decision by Yousef, 20 Dec 2026).
+--  * Opening hours and "temporarily closed" (shown as open now / closed on the shop page).
+--  * Bookings: a table or an appointment request from the shop page. Stored here and also sent by the
+--    customer to the shop on WhatsApp. Only for subscribed shops with booking turned on.
+--  * QR coupons: an offer can have a coupon; the customer shows a code/QR in the shop, the shop checks it
+--    once in its dashboard.
+--  * Shop dashboard («لوحة المحل»): no account. Yousef creates a private link per shop (admin_owner_link);
+--    the link works only while the shop's subscription is active. Only a hash of the key is stored.
+-- Run once in the Supabase SQL editor (safe to run again).
+
+alter table public.listings add column if not exists hours jsonb not null default '{}'::jsonb;
+alter table public.listings add column if not exists temp_closed boolean not null default false;
+alter table public.listings add column if not exists booking_mode text not null default 'off';
+alter table public.listings drop constraint if exists listings_booking_mode_check;
+alter table public.listings add constraint listings_booking_mode_check check (booking_mode in ('off', 'table', 'appointment'));
+alter table public.offers add column if not exists has_coupon boolean not null default false;
+
+-- ---------------------------------------------------------------------------
+-- Bookings
+-- ---------------------------------------------------------------------------
+create table if not exists public.bookings (
+  id         bigint generated always as identity primary key,
+  listing_id bigint not null references public.listings on delete cascade,
+  kind       text not null check (kind in ('table', 'appointment')),
+  name       text not null check (char_length(name) between 2 and 80),
+  phone      text not null check (char_length(phone) between 6 and 30),
+  day        date not null,
+  time_text  text not null check (char_length(time_text) between 1 and 20),
+  people     int check (people between 1 and 50),
+  note       text check (char_length(note) <= 500),
+  status     text not null default 'new' check (status in ('new', 'confirmed', 'cancelled', 'done')),
+  created_at timestamptz not null default now()
+);
+create index if not exists bookings_listing_idx on public.bookings (listing_id, day);
+revoke all on public.bookings from anon, authenticated;
+grant select on public.bookings to authenticated;          -- admin only (RLS)
+alter table public.bookings enable row level security;
+drop policy if exists bookings_admin on public.bookings;
+create policy bookings_admin on public.bookings for select using (public.is_admin());
+
+create or replace function public.submit_booking(p_listing_id bigint, p jsonb)
+returns bigint language plpgsql security definer set search_path = '' as $$
+declare
+  l public.listings;
+  v_id bigint;
+  v_day date := (p ->> 'day')::date;
+begin
+  select * into l from public.listings where id = p_listing_id and status = 'active';
+  if not found or not public.premium_active(l) or l.booking_mode = 'off' then raise exception 'booking_off'; end if;
+  if v_day < public.today_brussels() or v_day > public.today_brussels() + 120 then raise exception 'bad_day'; end if;
+  if (select count(*) from public.bookings where listing_id = p_listing_id and created_at > now() - interval '10 minutes') >= 15
+     or (select count(*) from public.bookings where created_at > now() - interval '10 minutes') >= 60 then
+    raise exception 'busy';
+  end if;
+  insert into public.bookings (listing_id, kind, name, phone, day, time_text, people, note)
+  values (p_listing_id, l.booking_mode, trim(p ->> 'name'), trim(p ->> 'phone'), v_day, trim(p ->> 'time'),
+          case when l.booking_mode = 'table' then nullif(p ->> 'people', '')::int end,
+          nullif(left(trim(p ->> 'note'), 500), ''))
+  returning id into v_id;
+  return v_id;
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Coupons
+-- ---------------------------------------------------------------------------
+create table if not exists public.coupon_redemptions (
+  offer_id    bigint not null references public.offers on delete cascade,
+  code        text not null check (code ~ '^[A-Z0-9]{6}$'),
+  redeemed_at timestamptz not null default now(),
+  primary key (offer_id, code)
+);
+revoke all on public.coupon_redemptions from anon, authenticated;
+grant select on public.coupon_redemptions to authenticated;   -- admin only (RLS)
+alter table public.coupon_redemptions enable row level security;
+drop policy if exists coupon_redemptions_admin on public.coupon_redemptions;
+create policy coupon_redemptions_admin on public.coupon_redemptions for select using (public.is_admin());
+
+-- Offers: same as 0017 plus has_coupon.
+create or replace function public.admin_save_offer(p_id bigint, p jsonb)
+returns bigint language plpgsql security definer set search_path = '' as $$
+declare
+  v_id bigint := p_id;
+begin
+  perform public.assert_admin();
+  if v_id is null then
+    insert into public.offers (listing_id, title, discount_percent, description, starts_on, ends_on, is_active, is_ramadan, has_coupon)
+    values ((p ->> 'listing_id')::bigint, trim(p ->> 'title'), (p ->> 'discount_percent')::int,
+            nullif(trim(p ->> 'description'), ''), (p ->> 'starts_on')::date, (p ->> 'ends_on')::date,
+            coalesce((p ->> 'is_active')::boolean, true), coalesce((p ->> 'is_ramadan')::boolean, false),
+            coalesce((p ->> 'has_coupon')::boolean, false))
+    returning id into v_id;
+  else
+    update public.offers set
+      listing_id = (p ->> 'listing_id')::bigint,
+      title = trim(p ->> 'title'),
+      discount_percent = (p ->> 'discount_percent')::int,
+      description = nullif(trim(p ->> 'description'), ''),
+      starts_on = (p ->> 'starts_on')::date,
+      ends_on = (p ->> 'ends_on')::date,
+      is_active = coalesce((p ->> 'is_active')::boolean, is_active),
+      is_ramadan = coalesce((p ->> 'is_ramadan')::boolean, is_ramadan),
+      has_coupon = coalesce((p ->> 'has_coupon')::boolean, has_coupon)
+    where id = v_id;
+    if not found then raise exception 'offer_not_found'; end if;
+  end if;
+  return v_id;
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Shop dashboard (private link, subscribed shops only)
+-- ---------------------------------------------------------------------------
+create table if not exists public.owner_access (
+  listing_id   bigint primary key references public.listings on delete cascade,
+  token_hash   text not null unique,
+  created_at   timestamptz not null default now(),
+  last_used_at timestamptz
+);
+revoke all on public.owner_access from anon, authenticated;
+alter table public.owner_access enable row level security;   -- no policy: only the functions below read it
+
+create or replace function public.owner_hash(p_token text)
+returns text language sql immutable set search_path = '' as $$
+  select encode(sha256(convert_to(coalesce(p_token, ''), 'UTF8')), 'hex')
+$$;
+
+-- New private link for a shop (the old one stops working). Returns the key once; only its hash is kept.
+create or replace function public.admin_owner_link(p_listing_id bigint)
+returns text language plpgsql security definer set search_path = '' as $$
+declare
+  v_token text := replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', '');
+begin
+  perform public.assert_admin();
+  if not exists (select 1 from public.listings where id = p_listing_id) then raise exception 'listing_not_found'; end if;
+  insert into public.owner_access (listing_id, token_hash) values (p_listing_id, public.owner_hash(v_token))
+  on conflict (listing_id) do update set token_hash = excluded.token_hash, created_at = now(), last_used_at = null;
+  return v_token;
+end $$;
+
+create or replace function public.admin_revoke_owner_link(p_listing_id bigint)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.assert_admin();
+  delete from public.owner_access where listing_id = p_listing_id;
+end $$;
+
+create or replace function public.admin_has_owner_link(p_listing_id bigint)
+returns boolean language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.assert_admin();
+  return exists (select 1 from public.owner_access where listing_id = p_listing_id);
+end $$;
+
+-- The shop of a key, only while its subscription is active.
+create or replace function public.owner_listing(p_token text)
+returns public.listings language plpgsql security definer set search_path = '' as $$
+declare
+  l public.listings;
+begin
+  select li.* into l from public.owner_access a join public.listings li on li.id = a.listing_id
+   where a.token_hash = public.owner_hash(p_token) and char_length(p_token) = 64;
+  if not found then raise exception 'no_access'; end if;
+  if not public.premium_active(l) then raise exception 'not_subscribed'; end if;
+  update public.owner_access set last_used_at = now() where listing_id = l.id;
+  return l;
+end $$;
+
+create or replace function public.owner_get(p_token text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  l public.listings := public.owner_listing(p_token);
+begin
+  return jsonb_build_object(
+    'listing', jsonb_build_object('id', l.id, 'slug', l.slug, 'name', l.name, 'phone', l.phone, 'website', l.website,
+      'description', l.description, 'offer_text', l.offer_text, 'hours', l.hours, 'temp_closed', l.temp_closed,
+      'booking_mode', l.booking_mode, 'premium_until', l.premium_until),
+    'bookings', coalesce((select jsonb_agg(to_jsonb(b) order by b.day, b.id) from public.bookings b
+                           where b.listing_id = l.id and b.day >= public.today_brussels() - 30), '[]'::jsonb),
+    'offers', coalesce((select jsonb_agg(jsonb_build_object('id', o.id, 'title', o.title, 'discount_percent', o.discount_percent,
+                           'description', o.description, 'starts_on', o.starts_on, 'ends_on', o.ends_on, 'is_active', o.is_active,
+                           'has_coupon', o.has_coupon,
+                           'redeemed', (select count(*) from public.coupon_redemptions r where r.offer_id = o.id)) order by o.ends_on desc)
+                         from public.offers o where o.listing_id = l.id), '[]'::jsonb));
+end $$;
+
+create or replace function public.owner_save(p_token text, p jsonb)
+returns void language plpgsql security definer set search_path = '' as $$
+declare
+  l public.listings := public.owner_listing(p_token);
+  v_site text := nullif(trim(p ->> 'website'), '');
+begin
+  if v_site is not null and v_site !~* '^https?://' then raise exception 'bad_website'; end if;
+  if jsonb_typeof(coalesce(p -> 'hours', '{}')) <> 'object' or char_length((p -> 'hours')::text) > 2000
+     or jsonb_typeof(coalesce(p -> 'description', '{}')) <> 'object' or char_length((p -> 'description')::text) > 6000
+     or jsonb_typeof(coalesce(p -> 'offer_text', '{}')) <> 'object' or char_length((p -> 'offer_text')::text) > 1200 then
+    raise exception 'bad_form';
+  end if;
+  update public.listings set
+    phone = coalesce(nullif(trim(p ->> 'phone'), ''), phone),
+    website = v_site,
+    description = coalesce(p -> 'description', description),
+    offer_text = coalesce(p -> 'offer_text', offer_text),
+    hours = coalesce(p -> 'hours', hours),
+    temp_closed = coalesce((p ->> 'temp_closed')::boolean, temp_closed),
+    booking_mode = coalesce(p ->> 'booking_mode', booking_mode)
+  where id = l.id;
+end $$;
+
+create or replace function public.owner_set_booking(p_token text, p_id bigint, p_status text)
+returns void language plpgsql security definer set search_path = '' as $$
+declare
+  l public.listings := public.owner_listing(p_token);
+begin
+  update public.bookings set status = p_status where id = p_id and listing_id = l.id;
+  if not found then raise exception 'booking_not_found'; end if;
+end $$;
+
+-- Offers of the shop itself (same checks as the table: 1–100 %, end after start).
+create or replace function public.owner_save_offer(p_token text, p_id bigint, p jsonb)
+returns bigint language plpgsql security definer set search_path = '' as $$
+declare
+  l public.listings := public.owner_listing(p_token);
+  v_id bigint := p_id;
+begin
+  if v_id is null then
+    insert into public.offers (listing_id, title, discount_percent, description, starts_on, ends_on, is_active, has_coupon)
+    values (l.id, trim(p ->> 'title'), (p ->> 'discount_percent')::int, nullif(trim(p ->> 'description'), ''),
+            (p ->> 'starts_on')::date, (p ->> 'ends_on')::date, coalesce((p ->> 'is_active')::boolean, true),
+            coalesce((p ->> 'has_coupon')::boolean, false))
+    returning id into v_id;
+  else
+    update public.offers set
+      title = trim(p ->> 'title'), discount_percent = (p ->> 'discount_percent')::int,
+      description = nullif(trim(p ->> 'description'), ''),
+      starts_on = (p ->> 'starts_on')::date, ends_on = (p ->> 'ends_on')::date,
+      is_active = coalesce((p ->> 'is_active')::boolean, is_active),
+      has_coupon = coalesce((p ->> 'has_coupon')::boolean, has_coupon)
+    where id = v_id and listing_id = l.id;
+    if not found then raise exception 'offer_not_found'; end if;
+  end if;
+  return v_id;
+end $$;
+
+-- Check a customer's coupon («D-<offer>-<code>» or just the 6 characters) once.
+create or replace function public.owner_redeem_coupon(p_token text, p_offer_id bigint, p_code text)
+returns text language plpgsql security definer set search_path = '' as $$
+declare
+  l public.listings := public.owner_listing(p_token);
+  o public.offers;
+  v_code text := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g'));
+begin
+  select * into o from public.offers where id = p_offer_id and listing_id = l.id;
+  if not found or not o.has_coupon then return 'no_coupon'; end if;
+  if not o.is_active or public.today_brussels() not between o.starts_on and o.ends_on then return 'not_running'; end if;
+  if v_code !~ '^[A-Z0-9]{6}$' then return 'bad_code'; end if;
+  insert into public.coupon_redemptions (offer_id, code) values (o.id, v_code) on conflict do nothing;
+  if not found then return 'already_used'; end if;
+  return 'ok';
+end $$;
+
+revoke execute on function
+  public.submit_booking(bigint, jsonb), public.admin_save_offer(bigint, jsonb), public.owner_hash(text),
+  public.admin_owner_link(bigint), public.admin_revoke_owner_link(bigint), public.admin_has_owner_link(bigint),
+  public.owner_listing(text), public.owner_get(text), public.owner_save(text, jsonb),
+  public.owner_set_booking(text, bigint, text), public.owner_save_offer(text, bigint, jsonb),
+  public.owner_redeem_coupon(text, bigint, text)
+from public, anon, authenticated;
+grant execute on function
+  public.submit_booking(bigint, jsonb), public.owner_get(text), public.owner_save(text, jsonb),
+  public.owner_set_booking(text, bigint, text), public.owner_save_offer(text, bigint, jsonb),
+  public.owner_redeem_coupon(text, bigint, text)
+to anon, authenticated;
+grant execute on function
+  public.admin_save_offer(bigint, jsonb), public.admin_owner_link(bigint), public.admin_revoke_owner_link(bigint),
+  public.admin_has_owner_link(bigint)
+to authenticated;
+
+-- ===== 20261220000022_listing_fees.sql =====
+-- Dalilak – 0022: listing fees and terms for Buy & Sell and housing ads (decision by Yousef, 20 Dec 2026).
+--  * No commission on the sale. A one-time fee per ad by its asking price, paid before the ad goes live:
+--    under 500 € free, 500–999 € = 10 €, 1,000–99,999 € = 35 €, 100,000 € and more = 100 €. Optional "Featured" boost.
+--    The amounts live in market_settings (one row) so Yousef can change them from /admin/ads.
+--  * The seller must tick "I have read and agree to the terms". The server stores the terms version, the
+--    time of agreement and the fee with the request (contact_messages), so it can be shown later as proof.
+--  * Payment is manual (bank transfer / Payconiq) and Yousef marks it paid; an ad with an unpaid fee cannot
+--    be made active.
+-- Run once in the Supabase SQL editor (safe to run again).
+
+create table if not exists public.market_settings (
+  id            smallint primary key default 1 check (id = 1),
+  free_below    numeric(12, 2) not null default 500    check (free_below >= 0),
+  low_fee       numeric(8, 2)  not null default 10     check (low_fee >= 0),
+  mid_from      numeric(12, 2) not null default 1000   check (mid_from >= 0),
+  mid_fee       numeric(8, 2)  not null default 35     check (mid_fee >= 0),
+  high_from     numeric(12, 2) not null default 100000 check (high_from >= 0),
+  high_fee      numeric(8, 2)  not null default 100    check (high_fee >= 0),
+  featured_fee  numeric(8, 2)  not null default 15     check (featured_fee >= 0),
+  featured_days int            not null default 14     check (featured_days between 1 and 365),
+  ad_video_fee   numeric(8, 2) not null default 150    check (ad_video_fee >= 0),   -- Bruno video + story on the Bruno in Brussels pages
+  ad_week1_fee   numeric(8, 2) not null default 20     check (ad_week1_fee >= 0),   -- in-app ad, 1 week
+  ad_week2_fee   numeric(8, 2) not null default 35     check (ad_week2_fee >= 0),   -- in-app ad, 2 weeks
+  ad_week4_fee   numeric(8, 2) not null default 60     check (ad_week4_fee >= 0),   -- in-app ad, 4 weeks
+  ad_bundle_fee  numeric(8, 2) not null default 190    check (ad_bundle_fee >= 0),   -- Bruno video + story + 4 weeks in the app
+  sub_month_fee  numeric(8, 2) not null default 30     check (sub_month_fee >= 0),   -- shop subscription, 1 month
+  sub_3month_fee numeric(8, 2) not null default 75     check (sub_3month_fee >= 0),   -- shop subscription, 3 months (offer)
+  terms_version text           not null default '2026-12-20' check (char_length(terms_version) between 1 and 40),
+  updated_at    timestamptz    not null default now(),
+  check (mid_from >= free_below and high_from >= mid_from)
+);
+insert into public.market_settings (id) values (1) on conflict (id) do nothing;
+
+revoke all on public.market_settings from anon, authenticated;
+grant select on public.market_settings to anon, authenticated;
+alter table public.market_settings enable row level security;
+drop policy if exists market_settings_read on public.market_settings;
+create policy market_settings_read on public.market_settings for select using (true);
+
+alter table public.ads add column if not exists featured_until date;
+alter table public.ads_private add column if not exists fee_eur numeric(8, 2) check (fee_eur >= 0);
+alter table public.ads_private add column if not exists fee_paid boolean not null default false;
+alter table public.ads_private add column if not exists terms_accepted_at timestamptz;
+
+-- The fee for an asking price (null price = "on request" = treated as free until Yousef sets it).
+create or replace function public.market_fee(p_price numeric)
+returns numeric language sql stable security definer set search_path = '' as $$
+  select case
+    when p_price is null or p_price < s.free_below then 0
+    when p_price >= s.high_from then s.high_fee
+    when p_price >= s.mid_from then s.mid_fee
+    else s.low_fee end
+  from public.market_settings s where s.id = 1
+$$;
+
+create or replace function public.admin_save_market_settings(p jsonb)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.assert_admin();
+  update public.market_settings set
+    free_below    = coalesce((p ->> 'free_below')::numeric, free_below),
+    low_fee       = coalesce((p ->> 'low_fee')::numeric, low_fee),
+    mid_from      = coalesce((p ->> 'mid_from')::numeric, mid_from),
+    mid_fee       = coalesce((p ->> 'mid_fee')::numeric, mid_fee),
+    high_from     = coalesce((p ->> 'high_from')::numeric, high_from),
+    high_fee      = coalesce((p ->> 'high_fee')::numeric, high_fee),
+    featured_fee  = coalesce((p ->> 'featured_fee')::numeric, featured_fee),
+    featured_days = coalesce((p ->> 'featured_days')::int, featured_days),
+    ad_video_fee = coalesce((p ->> 'ad_video_fee')::numeric, ad_video_fee),
+    ad_week1_fee = coalesce((p ->> 'ad_week1_fee')::numeric, ad_week1_fee),
+    ad_week2_fee = coalesce((p ->> 'ad_week2_fee')::numeric, ad_week2_fee),
+    ad_week4_fee = coalesce((p ->> 'ad_week4_fee')::numeric, ad_week4_fee),
+    ad_bundle_fee = coalesce((p ->> 'ad_bundle_fee')::numeric, ad_bundle_fee),
+    sub_month_fee = coalesce((p ->> 'sub_month_fee')::numeric, sub_month_fee),
+    sub_3month_fee = coalesce((p ->> 'sub_3month_fee')::numeric, sub_3month_fee),
+    terms_version = coalesce(nullif(trim(p ->> 'terms_version'), ''), terms_version),
+    updated_at    = now()
+  where id = 1;
+end $$;
+
+-- Contact forms (same as 0014) + for 'sell': a price and the agreement to the terms are required; the server
+-- adds the terms version, the time of agreement and the fee (values sent by the browser are replaced).
+create or replace function public.submit_contact(p_kind text, p jsonb)
+returns void language plpgsql security definer set search_path = '' as $$
+declare
+  clean jsonb;
+  price numeric;
+  s public.market_settings;
+begin
+  if jsonb_typeof(p) is distinct from 'object' then raise exception 'bad_form'; end if;
+  select coalesce(jsonb_object_agg(left(key, 40), left(trim(value #>> '{}'), 2000)), '{}'::jsonb)
+    into clean
+    from jsonb_each(p)
+   where jsonb_typeof(value) in ('string', 'number', 'boolean') and trim(value #>> '{}') <> '' and key <> 'bot-field'
+     and key not in ('terms_version', 'terms_accepted_at', 'fee_eur');
+  if coalesce(clean ->> 'email', '') = '' and coalesce(clean ->> 'phone', '') = '' then raise exception 'contact_needed'; end if;
+  if p_kind = 'sell' then
+    if coalesce(clean ->> 'terms', '') <> 'yes' then raise exception 'terms_needed'; end if;
+    begin
+      price := replace(replace(clean ->> 'price', ' ', ''), ',', '.')::numeric;
+    exception when others then price := null;
+    end;
+    if price is null or price < 0 or price > 100000000 then raise exception 'price_needed'; end if;
+    select * into s from public.market_settings where id = 1;
+    clean := clean || jsonb_build_object('price', trim_scale(price)::text, 'terms_version', s.terms_version,
+      'terms_accepted_at', to_char(now() at time zone 'Europe/Brussels', 'YYYY-MM-DD HH24:MI:SS') || ' Brussels',
+      'fee_eur', trim_scale(public.market_fee(price))::text,
+      'featured_fee_eur', case when clean ->> 'boost' = 'yes' then trim_scale(s.featured_fee)::text end);
+  end if;
+  if (select count(*) from public.contact_messages where created_at > now() - interval '10 minutes') >= 40 then
+    raise exception 'busy';
+  end if;
+  insert into public.contact_messages (kind, data) values (p_kind, jsonb_strip_nulls(clean));
+end $$;
+
+-- Ads: + Featured boost date and the private fee fields. An ad whose fee is not paid cannot be active.
+create or replace function public.admin_save_ad(p_id bigint, p jsonb)
+returns bigint language plpgsql security definer set search_path = '' as $$
+declare
+  v_id bigint := p_id;
+  st public.ad_status := coalesce((p ->> 'status')::public.ad_status, 'active');
+  price numeric := nullif(trim(coalesce(p ->> 'price_eur', '')), '')::numeric;
+  fee numeric := nullif(trim(coalesce(p ->> 'fee_eur', '')), '')::numeric;
+  paid boolean := coalesce((p ->> 'fee_paid')::boolean, false);
+  feat date := nullif(trim(coalesce(p ->> 'featured_until', '')), '')::date;
+  accepted timestamptz := nullif(trim(coalesce(p ->> 'terms_accepted_at', '')), '')::timestamptz;
+begin
+  perform public.assert_admin();
+  if st = 'active' and coalesce(fee, 0) > 0 and not paid then raise exception 'fee_unpaid'; end if;
+  if v_id is null then
+    insert into public.ads (title, category, city, price_eur, description, status, sold_at, featured_until)
+    values (trim(p ->> 'title'), (p ->> 'category')::public.ad_category, trim(p ->> 'city'), price,
+            coalesce(p ->> 'description', ''), st, case when st = 'sold' then now() end, feat)
+    returning id into v_id;
+    update public.ads
+       set slug = v_id::text || coalesce('-' || nullif(left(public.slugify(p ->> 'title'), 60), ''), '')
+     where id = v_id;
+  else
+    update public.ads set
+      title = trim(p ->> 'title'),
+      category = (p ->> 'category')::public.ad_category,
+      city = trim(p ->> 'city'),
+      price_eur = price,
+      description = coalesce(p ->> 'description', ''),
+      sold_at = case when st = 'sold' then coalesce(sold_at, now()) else null end,
+      status = st,
+      featured_until = feat
+    where id = v_id;
+    if not found then raise exception 'ad_not_found'; end if;
+  end if;
+
+  insert into public.ads_private (ad_id, commission, seller_name, seller_phone, notes, fee_eur, fee_paid, terms_accepted_at)
+  values (v_id, nullif(trim(p ->> 'commission'), ''), nullif(trim(p ->> 'seller_name'), ''),
+          nullif(trim(p ->> 'seller_phone'), ''), nullif(trim(p ->> 'notes'), ''), fee, paid, accepted)
+  on conflict (ad_id) do update set
+    commission = excluded.commission, seller_name = excluded.seller_name,
+    seller_phone = excluded.seller_phone, notes = excluded.notes,
+    fee_eur = excluded.fee_eur, fee_paid = excluded.fee_paid, terms_accepted_at = excluded.terms_accepted_at;
+  return v_id;
+end $$;
+
+create or replace function public.admin_set_ad_status(p_id bigint, p_status public.ad_status)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.assert_admin();
+  if p_status = 'active' and exists (select 1 from public.ads_private
+       where ad_id = p_id and coalesce(fee_eur, 0) > 0 and not fee_paid) then
+    raise exception 'fee_unpaid';
+  end if;
+  update public.ads
+     set status = p_status,
+         sold_at = case when p_status = 'sold' then coalesce(sold_at, now()) else null end
+   where id = p_id;
+end $$;
+
+revoke execute on function public.market_fee(numeric), public.admin_save_market_settings(jsonb),
+  public.submit_contact(text, jsonb), public.admin_save_ad(bigint, jsonb), public.admin_set_ad_status(bigint, public.ad_status)
+  from public, anon, authenticated;
+grant execute on function public.market_fee(numeric), public.submit_contact(text, jsonb) to anon, authenticated;
+grant execute on function public.admin_save_market_settings(jsonb), public.admin_save_ad(bigint, jsonb),
+  public.admin_set_ad_status(bigint, public.ad_status) to authenticated;
+
+-- ===== 20261220000023_booking_checkin.sql =====
+-- Dalilak – 0023: booking check-in and the per-person booking fee (decision by Yousef, 20 Dec 2026).
+--  * Every booking gets a check-in code. The customer shows it as a QR code; the shop scans or types it in
+--    its dashboard, which marks the booking as arrived (once) with the number of people.
+--  * The shop pays Dalilak a fee per person (default 1 €, market_settings.booking_fee_per_person) for each
+--    booking that arrived (checked in) or that the shop marked done. Yousef invoices monthly
+--    (admin_booking_invoice); no payment in the app.
+--  * A shop must accept these booking terms in its dashboard before it can turn bookings on; the time is stored.
+-- Needs 0021 and 0022. Run once in the Supabase SQL editor (safe to run again).
+
+alter table public.market_settings add column if not exists booking_fee_per_person numeric(6, 2) not null default 1
+  check (booking_fee_per_person >= 0);
+alter table public.market_settings add column if not exists booking_terms_version text not null default '2026-12-20';
+
+alter table public.listings add column if not exists booking_terms_accepted_at timestamptz;
+
+alter table public.bookings add column if not exists checkin_code text;
+alter table public.bookings add column if not exists checked_in_at timestamptz;
+alter table public.bookings add column if not exists checked_in_people int check (checked_in_people between 1 and 50);
+update public.bookings set checkin_code = upper(substr(md5(random()::text || id::text), 1, 6)) where checkin_code is null;
+alter table public.bookings alter column checkin_code set not null;
+create unique index if not exists bookings_code_idx on public.bookings (listing_id, checkin_code);
+
+-- 6 characters without 0/O/1/I so they are easy to read out.
+create or replace function public.new_checkin_code()
+returns text language sql volatile set search_path = '' as $$
+  select string_agg(substr('ABCDEFGHJKLMNPQRSTUVWXYZ23456789', 1 + floor(random() * 32)::int, 1), '')
+  from generate_series(1, 6)
+$$;
+
+-- Same as 0021, but returns the booking id and its check-in code ({"id":…, "code":"…"}).
+drop function if exists public.submit_booking(bigint, jsonb);
+create function public.submit_booking(p_listing_id bigint, p jsonb)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  l public.listings;
+  v_id bigint;
+  v_code text;
+  v_day date := (p ->> 'day')::date;
+begin
+  select * into l from public.listings where id = p_listing_id and status = 'active';
+  if not found or not public.premium_active(l) or l.booking_mode = 'off' or l.temp_closed then raise exception 'booking_off'; end if;
+  if v_day < public.today_brussels() or v_day > public.today_brussels() + 120 then raise exception 'bad_day'; end if;
+  if (select count(*) from public.bookings where listing_id = p_listing_id and created_at > now() - interval '10 minutes') >= 15
+     or (select count(*) from public.bookings where created_at > now() - interval '10 minutes') >= 60 then
+    raise exception 'busy';
+  end if;
+  loop
+    v_code := public.new_checkin_code();
+    exit when not exists (select 1 from public.bookings where listing_id = p_listing_id and checkin_code = v_code);
+  end loop;
+  insert into public.bookings (listing_id, kind, name, phone, day, time_text, people, note, checkin_code)
+  values (p_listing_id, l.booking_mode, trim(p ->> 'name'), trim(p ->> 'phone'), v_day, trim(p ->> 'time'),
+          case when l.booking_mode = 'table' then nullif(p ->> 'people', '')::int end,
+          nullif(left(trim(p ->> 'note'), 500), ''), v_code)
+  returning id into v_id;
+  return jsonb_build_object('id', v_id, 'code', v_code);
+end $$;
+
+-- The shop scans/types the customer's code: marks the booking as arrived once.
+-- Returns {"result": ok|already|not_found|cancelled, "booking": {...}}.
+create or replace function public.owner_checkin(p_token text, p_code text, p_people int default null)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  l public.listings := public.owner_listing(p_token);
+  b public.bookings;
+  v_code text := upper(regexp_replace(coalesce(p_code, ''), '^.*-', ''));
+begin
+  v_code := regexp_replace(v_code, '[^A-Z0-9]', '', 'g');
+  select * into b from public.bookings where listing_id = l.id and checkin_code = v_code;
+  if not found then return jsonb_build_object('result', 'not_found'); end if;
+  if b.status = 'cancelled' then return jsonb_build_object('result', 'cancelled', 'booking', to_jsonb(b)); end if;
+  if b.checked_in_at is not null then return jsonb_build_object('result', 'already', 'booking', to_jsonb(b)); end if;
+  update public.bookings
+     set checked_in_at = now(), status = 'done',
+         checked_in_people = greatest(1, least(50, coalesce(p_people, b.people, 1)))
+   where id = b.id
+  returning * into b;
+  return jsonb_build_object('result', 'ok', 'booking', to_jsonb(b));
+end $$;
+
+-- People billed for a booking: those who checked in, else the booked number when the shop marked it done.
+create or replace function public.booking_billed_people(b public.bookings)
+returns int language sql immutable set search_path = '' as $$
+  select case when b.checked_in_at is not null then coalesce(b.checked_in_people, b.people, 1)
+              when b.status = 'done' then coalesce(b.people, 1)
+              else 0 end
+$$;
+
+-- Dashboard: same as 0021 + booking terms and this month's fee so far.
+create or replace function public.owner_get(p_token text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  l public.listings := public.owner_listing(p_token);
+  s public.market_settings;
+  m_start date := date_trunc('month', public.today_brussels())::date;
+  ppl int;
+begin
+  select * into s from public.market_settings where id = 1;
+  select coalesce(sum(public.booking_billed_people(b)), 0) into ppl
+    from public.bookings b where b.listing_id = l.id and b.day >= m_start and b.day < (m_start + interval '1 month')::date;
+  return jsonb_build_object(
+    'listing', jsonb_build_object('id', l.id, 'slug', l.slug, 'name', l.name, 'phone', l.phone, 'website', l.website,
+      'description', l.description, 'offer_text', l.offer_text, 'hours', l.hours, 'temp_closed', l.temp_closed,
+      'booking_mode', l.booking_mode, 'premium_until', l.premium_until,
+      'booking_terms_accepted_at', l.booking_terms_accepted_at),
+    'booking_fee', jsonb_build_object('per_person', s.booking_fee_per_person, 'month_people', ppl,
+      'month_total', ppl * s.booking_fee_per_person),
+    'bookings', coalesce((select jsonb_agg(to_jsonb(b) order by b.day, b.id) from public.bookings b
+                           where b.listing_id = l.id and b.day >= public.today_brussels() - 30), '[]'::jsonb),
+    'offers', coalesce((select jsonb_agg(jsonb_build_object('id', o.id, 'title', o.title, 'discount_percent', o.discount_percent,
+                           'description', o.description, 'starts_on', o.starts_on, 'ends_on', o.ends_on, 'is_active', o.is_active,
+                           'has_coupon', o.has_coupon,
+                           'redeemed', (select count(*) from public.coupon_redemptions r where r.offer_id = o.id)) order by o.ends_on desc)
+                         from public.offers o where o.listing_id = l.id), '[]'::jsonb));
+end $$;
+
+-- Same as 0021; turning bookings on needs the booking terms (accept_booking_terms = true once).
+create or replace function public.owner_save(p_token text, p jsonb)
+returns void language plpgsql security definer set search_path = '' as $$
+declare
+  l public.listings := public.owner_listing(p_token);
+  v_site text := nullif(trim(p ->> 'website'), '');
+  v_mode text := coalesce(p ->> 'booking_mode', l.booking_mode);
+  v_accepted timestamptz := l.booking_terms_accepted_at;
+begin
+  if v_site is not null and v_site !~* '^https?://' then raise exception 'bad_website'; end if;
+  if jsonb_typeof(coalesce(p -> 'hours', '{}')) <> 'object' or char_length((p -> 'hours')::text) > 2000
+     or jsonb_typeof(coalesce(p -> 'description', '{}')) <> 'object' or char_length((p -> 'description')::text) > 6000
+     or jsonb_typeof(coalesce(p -> 'offer_text', '{}')) <> 'object' or char_length((p -> 'offer_text')::text) > 1200 then
+    raise exception 'bad_form';
+  end if;
+  if v_accepted is null and coalesce((p ->> 'accept_booking_terms')::boolean, false) then v_accepted := now(); end if;
+  if v_mode <> 'off' and v_accepted is null then raise exception 'booking_terms_needed'; end if;
+  update public.listings set
+    phone = coalesce(nullif(trim(p ->> 'phone'), ''), phone),
+    website = v_site,
+    description = coalesce(p -> 'description', description),
+    offer_text = coalesce(p -> 'offer_text', offer_text),
+    hours = coalesce(p -> 'hours', hours),
+    temp_closed = coalesce((p ->> 'temp_closed')::boolean, temp_closed),
+    booking_mode = v_mode,
+    booking_terms_accepted_at = v_accepted
+  where id = l.id;
+end $$;
+
+-- Monthly invoice list for Yousef: per shop, bookings and people billed in the month (by booking day),
+-- plus confirmed bookings of past days that were never checked in (to follow up).
+create or replace function public.admin_booking_invoice(p_month date)
+returns table (listing_id bigint, name text, phone text, bookings bigint, people bigint, amount numeric, unchecked bigint)
+language plpgsql security definer set search_path = '' as $$
+declare
+  m_start date := date_trunc('month', p_month)::date;
+  fee numeric;
+begin
+  perform public.assert_admin();
+  select booking_fee_per_person into fee from public.market_settings where id = 1;
+  return query
+    select l.id, l.name, l.phone,
+           count(*) filter (where public.booking_billed_people(b) > 0),
+           coalesce(sum(public.booking_billed_people(b)), 0)::bigint,
+           coalesce(sum(public.booking_billed_people(b)), 0) * fee,
+           count(*) filter (where b.status in ('new', 'confirmed') and b.checked_in_at is null and b.day < public.today_brussels())
+      from public.bookings b join public.listings l on l.id = b.listing_id
+     where b.day >= m_start and b.day < (m_start + interval '1 month')::date
+     group by l.id, l.name, l.phone
+     order by 6 desc, 2;
+end $$;
+
+-- admin_save_market_settings: same as 0022 + booking fee.
+create or replace function public.admin_save_market_settings(p jsonb)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.assert_admin();
+  update public.market_settings set
+    free_below    = coalesce((p ->> 'free_below')::numeric, free_below),
+    low_fee       = coalesce((p ->> 'low_fee')::numeric, low_fee),
+    mid_from      = coalesce((p ->> 'mid_from')::numeric, mid_from),
+    mid_fee       = coalesce((p ->> 'mid_fee')::numeric, mid_fee),
+    high_from     = coalesce((p ->> 'high_from')::numeric, high_from),
+    high_fee      = coalesce((p ->> 'high_fee')::numeric, high_fee),
+    featured_fee  = coalesce((p ->> 'featured_fee')::numeric, featured_fee),
+    featured_days = coalesce((p ->> 'featured_days')::int, featured_days),
+    ad_video_fee = coalesce((p ->> 'ad_video_fee')::numeric, ad_video_fee),
+    ad_week1_fee = coalesce((p ->> 'ad_week1_fee')::numeric, ad_week1_fee),
+    ad_week2_fee = coalesce((p ->> 'ad_week2_fee')::numeric, ad_week2_fee),
+    ad_week4_fee = coalesce((p ->> 'ad_week4_fee')::numeric, ad_week4_fee),
+    ad_bundle_fee = coalesce((p ->> 'ad_bundle_fee')::numeric, ad_bundle_fee),
+    sub_month_fee = coalesce((p ->> 'sub_month_fee')::numeric, sub_month_fee),
+    sub_3month_fee = coalesce((p ->> 'sub_3month_fee')::numeric, sub_3month_fee),
+    terms_version = coalesce(nullif(trim(p ->> 'terms_version'), ''), terms_version),
+    booking_fee_per_person = coalesce((p ->> 'booking_fee_per_person')::numeric, booking_fee_per_person),
+    updated_at    = now()
+  where id = 1;
+end $$;
+
+revoke execute on function public.new_checkin_code(), public.submit_booking(bigint, jsonb), public.owner_checkin(text, text, int),
+  public.booking_billed_people(public.bookings), public.owner_get(text), public.owner_save(text, jsonb),
+  public.admin_booking_invoice(date), public.admin_save_market_settings(jsonb)
+  from public, anon, authenticated;
+grant execute on function public.submit_booking(bigint, jsonb), public.owner_checkin(text, text, int),
+  public.owner_get(text), public.owner_save(text, jsonb) to anon, authenticated;
+grant execute on function public.admin_booking_invoice(date), public.admin_save_market_settings(jsonb) to authenticated;
+
+-- ===== 20261220000024_bruno.sql =====
+-- Dalilak – 0024: Bruno, Yousef's bear, is the face of the app (decision by Yousef, 20 Dec 2026).
+--  * bruno_settings (one row): links to Bruno's channels (defaults = the Bruno in Brussels accounts Yousef gave) (YouTube, TikTok, Instagram, Facebook), the live cam
+--    and his latest video. Public to read, only the admin changes them (/admin/bruno).
+--  * bruno_picks: «برونو بيرشّح», Bruno's pick of the week: a shop, or one of its offers, with a short line from
+--    Bruno and dates. A pick is public only while today (Brussels) is between its dates and its shop is active.
+--    A pick can be paid by the shop (is_paid): the app then labels it «إعلان» (EU law). No payment in the app.
+-- Run once in the Supabase SQL editor (safe to run again).
+
+create table if not exists public.bruno_settings (
+  id            smallint primary key default 1 check (id = 1),
+  youtube_url   text default 'https://www.youtube.com/@brunoinbrussels' check (youtube_url ~ '^https://'),
+  tiktok_url    text default 'https://www.tiktok.com/@brunoinbrussels' check (tiktok_url ~ '^https://'),
+  instagram_url text default 'https://www.instagram.com/brunoinbrussels' check (instagram_url ~ '^https://'),
+  facebook_url  text default 'https://www.facebook.com/brunoinbrusselsbe' check (facebook_url ~ '^https://'),
+  live_url      text check (live_url ~ '^https://'),
+  video_url     text check (video_url ~ '^https://'),
+  updated_at    timestamptz not null default now()
+);
+insert into public.bruno_settings (id) values (1) on conflict (id) do nothing;
+
+revoke all on public.bruno_settings from anon, authenticated;
+grant select on public.bruno_settings to anon, authenticated;
+alter table public.bruno_settings enable row level security;
+drop policy if exists bruno_settings_read on public.bruno_settings;
+create policy bruno_settings_read on public.bruno_settings for select using (true);
+
+create table if not exists public.bruno_picks (
+  id         bigint generated always as identity primary key,
+  listing_id bigint not null references public.listings on delete cascade,
+  offer_id   bigint references public.offers on delete set null,
+  note       text check (char_length(note) <= 200),   -- Bruno's words about the place
+  starts_on  date not null,
+  ends_on    date not null,
+  is_paid    boolean not null default false,          -- paid by the shop: labelled «إعلان»
+  created_at timestamptz not null default now(),
+  check (ends_on >= starts_on)
+);
+create index if not exists bruno_picks_ends_idx on public.bruno_picks (ends_on);
+
+revoke all on public.bruno_picks from anon, authenticated;
+grant select on public.bruno_picks to anon, authenticated;
+alter table public.bruno_picks enable row level security;
+drop policy if exists bruno_picks_select on public.bruno_picks;
+create policy bruno_picks_select on public.bruno_picks for select
+  using (
+    (starts_on <= public.today_brussels()
+     and ends_on >= public.today_brussels()
+     and exists (select 1 from public.listings l where l.id = listing_id and l.status = 'active'))
+    or public.is_admin()
+  );
+
+create or replace function public.admin_save_bruno_settings(p jsonb)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.assert_admin();
+  update public.bruno_settings set
+    youtube_url   = nullif(trim(p ->> 'youtube_url'), ''),
+    tiktok_url    = nullif(trim(p ->> 'tiktok_url'), ''),
+    instagram_url = nullif(trim(p ->> 'instagram_url'), ''),
+    facebook_url  = nullif(trim(p ->> 'facebook_url'), ''),
+    live_url      = nullif(trim(p ->> 'live_url'), ''),
+    video_url     = nullif(trim(p ->> 'video_url'), ''),
+    updated_at    = now()
+  where id = 1;
+end $$;
+
+-- Create (p_id null) or update a pick. The offer, when given, must belong to the same shop. Returns the id.
+create or replace function public.admin_save_bruno_pick(p_id bigint, p jsonb)
+returns bigint language plpgsql security definer set search_path = '' as $$
+declare
+  v_id bigint := p_id;
+  v_listing bigint := (p ->> 'listing_id')::bigint;
+  v_offer bigint := nullif(p ->> 'offer_id', '')::bigint;
+begin
+  perform public.assert_admin();
+  if v_offer is not null and not exists (select 1 from public.offers o where o.id = v_offer and o.listing_id = v_listing) then
+    raise exception 'offer_not_of_shop';
+  end if;
+  if v_id is null then
+    insert into public.bruno_picks (listing_id, offer_id, note, starts_on, ends_on, is_paid)
+    values (v_listing, v_offer, nullif(trim(p ->> 'note'), ''), (p ->> 'starts_on')::date, (p ->> 'ends_on')::date,
+            coalesce((p ->> 'is_paid')::boolean, false))
+    returning id into v_id;
+  else
+    update public.bruno_picks set
+      listing_id = v_listing, offer_id = v_offer, note = nullif(trim(p ->> 'note'), ''),
+      starts_on = (p ->> 'starts_on')::date, ends_on = (p ->> 'ends_on')::date,
+      is_paid = coalesce((p ->> 'is_paid')::boolean, is_paid)
+    where id = v_id;
+    if not found then raise exception 'pick_not_found'; end if;
+  end if;
+  return v_id;
+end $$;
+
+create or replace function public.admin_delete_bruno_pick(p_id bigint)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.assert_admin();
+  delete from public.bruno_picks where id = p_id;
+  if not found then raise exception 'pick_not_found'; end if;
+end $$;
+
+revoke execute on function public.admin_save_bruno_settings(jsonb), public.admin_save_bruno_pick(bigint, jsonb),
+  public.admin_delete_bruno_pick(bigint) from public, anon, authenticated;
+grant execute on function public.admin_save_bruno_settings(jsonb), public.admin_save_bruno_pick(bigint, jsonb),
+  public.admin_delete_bruno_pick(bigint) to authenticated;
+
+-- Price of a paid «برونو بيرشّح» week (decision by Yousef 20 Dec 2026: 40 €/week), shown on /advertise.
+alter table public.market_settings add column if not exists bruno_pick_fee numeric(8, 2) not null default 40 check (bruno_pick_fee >= 0);
+
+-- admin_save_market_settings: same as 0023 + bruno_pick_fee.
+create or replace function public.admin_save_market_settings(p jsonb)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.assert_admin();
+  update public.market_settings set
+    free_below    = coalesce((p ->> 'free_below')::numeric, free_below),
+    low_fee       = coalesce((p ->> 'low_fee')::numeric, low_fee),
+    mid_from      = coalesce((p ->> 'mid_from')::numeric, mid_from),
+    mid_fee       = coalesce((p ->> 'mid_fee')::numeric, mid_fee),
+    high_from     = coalesce((p ->> 'high_from')::numeric, high_from),
+    high_fee      = coalesce((p ->> 'high_fee')::numeric, high_fee),
+    featured_fee  = coalesce((p ->> 'featured_fee')::numeric, featured_fee),
+    featured_days = coalesce((p ->> 'featured_days')::int, featured_days),
+    ad_video_fee = coalesce((p ->> 'ad_video_fee')::numeric, ad_video_fee),
+    ad_week1_fee = coalesce((p ->> 'ad_week1_fee')::numeric, ad_week1_fee),
+    ad_week2_fee = coalesce((p ->> 'ad_week2_fee')::numeric, ad_week2_fee),
+    ad_week4_fee = coalesce((p ->> 'ad_week4_fee')::numeric, ad_week4_fee),
+    ad_bundle_fee = coalesce((p ->> 'ad_bundle_fee')::numeric, ad_bundle_fee),
+    sub_month_fee = coalesce((p ->> 'sub_month_fee')::numeric, sub_month_fee),
+    sub_3month_fee = coalesce((p ->> 'sub_3month_fee')::numeric, sub_3month_fee),
+    terms_version = coalesce(nullif(trim(p ->> 'terms_version'), ''), terms_version),
+    booking_fee_per_person = coalesce((p ->> 'booking_fee_per_person')::numeric, booking_fee_per_person),
+    bruno_pick_fee = coalesce((p ->> 'bruno_pick_fee')::numeric, bruno_pick_fee),
+    updated_at    = now()
+  where id = 1;
+end $$;
+revoke execute on function public.admin_save_market_settings(jsonb) from public, anon, authenticated;
+grant execute on function public.admin_save_market_settings(jsonb) to authenticated;
+
+-- ===== 20261220000025_verified_reviews.sql =====
+-- Dalilak – 0025: verified reviews only (decision by Yousef, 20 Dec 2026).
+-- A customer can rate a shop only after a real visit proven by a QR code: a booking the shop checked in (or marked
+-- done), or a coupon the shop redeemed. The customer types (or opens a link with) that code; the server finds the
+-- visit, so nobody can review a shop they did not visit. One review per visit, within 60 days. Every review waits
+-- for Yousef's approval (/admin/reviews) before it is public. No visitor accounts needed.
+-- Run once in the Supabase SQL editor (safe to run again).
+
+create table if not exists public.verified_reviews (
+  id          bigint generated always as identity primary key,
+  listing_id  bigint not null references public.listings on delete cascade,
+  proof_kind  text not null check (proof_kind in ('booking', 'coupon')),
+  proof_ref   text not null unique,                         -- 'B:<booking id>' or 'C:<offer id>:<code>': one review per visit
+  visited_on  date not null,
+  stars       smallint not null check (stars between 1 and 5),
+  body        text check (char_length(body) <= 1000),
+  author_name text check (char_length(author_name) <= 40),
+  status      text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
+  created_at  timestamptz not null default now()
+);
+create index if not exists verified_reviews_listing_idx on public.verified_reviews (listing_id, status);
+
+revoke all on public.verified_reviews from anon, authenticated;
+grant select (id, listing_id, proof_kind, visited_on, stars, body, author_name, status, created_at) on public.verified_reviews to anon, authenticated;
+grant select (proof_ref) on public.verified_reviews to authenticated;   -- admin only in practice (RLS below)
+alter table public.verified_reviews enable row level security;
+drop policy if exists verified_reviews_select on public.verified_reviews;
+create policy verified_reviews_select on public.verified_reviews for select
+  using ((status = 'approved' and exists (select 1 from public.listings l where l.id = listing_id and l.status = 'active')) or public.is_admin());
+
+-- The customer sends the code of the visit: «DALILAK-B-XXXXXX» (booking), «DALILAK-<offer>-XXXXXX» (coupon), or the
+-- 6 characters of a booking. Returns {"listing": name, "slug": …}. Errors: bad_code, bad_stars, not_found,
+-- not_visited, too_old, already_reviewed.
+create or replace function public.submit_verified_review(p_code text, p_stars int, p_body text, p_name text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  v_raw   text := upper(trim(coalesce(p_code, '')));
+  v_m     text[];
+  v_kind  text;
+  v_ref   text;
+  v_lid   bigint;
+  v_day   timestamptz;
+  b       public.bookings;
+  l       public.listings;
+begin
+  if p_stars is null or p_stars not between 1 and 5 then raise exception 'bad_stars'; end if;
+  if char_length(coalesce(p_body, '')) > 1000 or char_length(coalesce(p_name, '')) > 40 then raise exception 'too_long'; end if;
+  v_raw := regexp_replace(v_raw, '\s', '', 'g');
+  if v_raw ~ '^(DALILAK-B-)?[A-Z0-9]{6}$' then
+    v_kind := 'booking';
+    -- the newest visit with this code that was checked in or marked done
+    select * into b from public.bookings
+     where checkin_code = right(v_raw, 6)
+     order by (checked_in_at is not null or status = 'done') desc, created_at desc limit 1;
+    if not found then raise exception 'not_found'; end if;
+    if b.checked_in_at is null and b.status <> 'done' then raise exception 'not_visited'; end if;
+    v_lid := b.listing_id;
+    v_day := coalesce(b.checked_in_at, b.day::timestamptz);
+    v_ref := 'B:' || b.id;
+  elsif v_raw ~ '^DALILAK-[0-9]+-[A-Z0-9]{6}$' then
+    v_kind := 'coupon';
+    v_m := regexp_match(v_raw, '^DALILAK-([0-9]+)-([A-Z0-9]{6})$');
+    select o.listing_id, r.redeemed_at into v_lid, v_day
+      from public.coupon_redemptions r join public.offers o on o.id = r.offer_id
+     where r.offer_id = v_m[1]::bigint and r.code = v_m[2];
+    if not found then raise exception 'not_found'; end if;
+    v_ref := 'C:' || v_m[1] || ':' || v_m[2];
+  else
+    raise exception 'bad_code';
+  end if;
+  if v_day < now() - interval '60 days' then raise exception 'too_old'; end if;
+  select * into l from public.listings where id = v_lid and status = 'active';
+  if not found then raise exception 'not_found'; end if;
+  insert into public.verified_reviews (listing_id, proof_kind, proof_ref, visited_on, stars, body, author_name)
+  values (v_lid, v_kind, v_ref, (v_day at time zone 'Europe/Brussels')::date, p_stars,
+          nullif(trim(p_body), ''), nullif(trim(p_name), ''))
+  on conflict (proof_ref) do nothing;
+  if not found then raise exception 'already_reviewed'; end if;
+  return jsonb_build_object('listing', l.name, 'slug', l.slug);
+end $$;
+
+create or replace function public.admin_set_verified_review(p_id bigint, p_status text)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.assert_admin();
+  if p_status not in ('pending', 'approved', 'rejected') then raise exception 'bad_status'; end if;
+  update public.verified_reviews set status = p_status where id = p_id;
+  if not found then raise exception 'review_not_found'; end if;
+end $$;
+
+create or replace function public.admin_delete_verified_review(p_id bigint)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.assert_admin();
+  delete from public.verified_reviews where id = p_id;
+  if not found then raise exception 'review_not_found'; end if;
+end $$;
+
+revoke execute on function public.submit_verified_review(text, int, text, text), public.admin_set_verified_review(bigint, text),
+  public.admin_delete_verified_review(bigint) from public, anon, authenticated;
+grant execute on function public.submit_verified_review(text, int, text, text) to anon, authenticated;
+grant execute on function public.admin_set_verified_review(bigint, text), public.admin_delete_verified_review(bigint) to authenticated;
+
 -- ===== data import =====
 -- Dalilak data import (generated by scripts/import-data.ts). Safe to run more than once.
 do $import$

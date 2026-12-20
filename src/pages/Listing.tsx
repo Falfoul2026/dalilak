@@ -5,16 +5,19 @@ import { useLang, useT } from '../i18n'
 import { localePath, siteHref } from '../i18n/langs'
 import { typeLabel } from '../data/typeLabels'
 import { FeaturedBadge, VerifiedBadge, VerifyArabicTag } from '../components/Badges'
-import { IconFlag, IconGlobe, IconMap, IconPhone, IconShare } from '../components/Icons'
+import { IconFlag, IconGlobe, IconMap, IconPhone, IconShare, IconWhatsapp } from '../components/Icons'
 import { Loading } from '../components/ListState'
 import { OfferCard } from '../components/OfferCard'
 import { SaveButton } from '../components/SaveButton'
+import { BookingBox, HoursBox } from '../components/ShopExtras'
+import { VerifiedReviews } from '../components/VerifiedReviews'
 import { RatingLine, StarRow } from '../components/Stars'
 import { directionsUrl, formatDate, formatRating, pickLang, safeWebsite, telHref } from '../lib/format'
 import { getListingBySlug, listingPhotos, listingReviews, photoUrl, track } from '../lib/listings'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { flags } from '../lib/flags'
 import { publicUrl, shareLink } from '../lib/native'
+import { whatsappShareUrl } from '../lib/share'
 import { fetchRunningOffers, type Offer } from '../lib/offers'
 import type { Listing, Photo, Review } from '../lib/types'
 
@@ -130,9 +133,14 @@ export function Component() {
         {l.phone && <a className="action" href={telHref(l.phone)} onClick={() => track(l.id, 'call')}><IconPhone /><span>{t('listing.call')}</span></a>}
         <a className="action" href={directionsUrl(l.name, l.address, l.city)} target="_blank" rel="noopener" onClick={() => track(l.id, 'directions')}><IconMap /><span>{t('listing.directions')}</span></a>
         {website && <a className="action" href={website} target="_blank" rel="noopener" onClick={() => track(l.id, 'website')}><IconGlobe /><span>{t('listing.website')}</span></a>}
+        <a className="action" href={whatsappShareUrl(`${l.name} – ${kind}${comma}${place}`, publicUrl(localePath(lang, `/l/${l.slug}`)))}
+          target="_blank" rel="noopener" aria-label={t('listing.shareWhatsapp')} onClick={() => track(l.id, 'share')}><IconWhatsapp /><span>{t('listing.whatsapp')}</span></a>
         <button type="button" className="action" onClick={() => void share()}><IconShare /><span>{t('listing.share')}</span></button>
         {flags.userAccounts && <SaveButton listingId={l.id} />}
       </div>
+
+      <HoursBox l={l} />
+      <BookingBox l={l} />
 
       {offer && <div className="offer"><b>{t('listing.offer')}:</b> {offer}</div>}
 
@@ -166,6 +174,8 @@ export function Component() {
           </div>
         </section>
       )}
+
+      <VerifiedReviews listingId={l.id} canReview={premium} />
 
       {(flags.userAccounts || (reviews?.length ?? 0) > 0) && <section className="stack">
         <h2 className="section-title">{t('listing.reviews')}</h2>

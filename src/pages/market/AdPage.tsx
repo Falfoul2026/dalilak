@@ -6,7 +6,7 @@ import { localePath, siteHref } from '../../i18n/langs'
 import { Loading } from '../../components/ListState'
 import { ContactForm } from '../../components/ContactForm'
 import { backArrow, formatDate } from '../../lib/format'
-import { AD_CATEGORIES, adPhotoUrl, adPhotos, formatPrice, getAdBySlug, type Ad, type AdPhoto } from '../../lib/market'
+import { AD_CATEGORIES, adPhotoUrl, adPhotos, formatPrice, isRental, getAdBySlug, type Ad, type AdPhoto } from '../../lib/market'
 import { isSupabaseConfigured } from '../../lib/supabase'
 
 export async function loader({ params }: { params: { slug?: string } }) {
@@ -44,7 +44,7 @@ export function Component() {
 
   const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
   const pageUrl = siteUrl ? siteHref(siteUrl, localePath(lang, `/market/${ad.slug}`)) : null
-  const price = formatPrice(ad.price_eur, lang)
+  const price = formatPrice(ad.price_eur, lang)?.concat(isRental(ad.category) ? ` ${t('housing.perMonth')}` : '') ?? null
   const sold = ad.status === 'sold'
   const icon = AD_CATEGORIES.find((c) => c.slug === ad.category)?.icon ?? '📦'
   const shownPhotos = photos.length ? photos : ad.cover_path ? [{ id: 0, storage_path: ad.cover_path, sort_order: 0 }] : []

@@ -5,6 +5,7 @@ import { backArrow } from '../../lib/format'
 import { LANGS, LANG_NAMES, localePath } from '../../i18n/langs'
 import { AdminGate } from '../../components/AdminGate'
 import { SubscriptionBox } from '../../components/SubscriptionBox'
+import { OwnerLinkBox } from '../../components/OwnerLinkBox'
 import { Loading } from '../../components/ListState'
 import { CATEGORIES } from '../../data/categories'
 import { LAUNCH_PROVINCE_SLUGS, OTHER_PROVINCE_SLUGS } from '../../data/provinces'
@@ -78,11 +79,15 @@ function AdminEdit() {
       <Link to={localePath(lang, '/admin')}>{backArrow(lang)} {t('admin.back')}</Link>
       <h1 className="page-title" style={{ marginTop: 0 }} dir="auto">{id ? listing?.name ?? t('admin.editShop') : t('admin.newShop')}</h1>
       {listing && listing.status === 'active' && (
-        <a href={localePath(lang, `/l/${listing.slug}`)} target="_blank" rel="noopener">{t('admin.view')} ↗</a>
+        <p style={{ margin: 0, display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+          <a href={localePath(lang, `/l/${listing.slug}`)} target="_blank" rel="noopener">{t('admin.view')} ↗</a>
+          <Link to={localePath(lang, `/admin/poster/${listing.id}`)}>🖨️ {t('poster.title')}</Link>
+        </p>
       )}
 
       {listing && <FeaturedBox listing={listing} onChange={setListing} />}
       {listing && <SubscriptionBox listingId={listing.id} name={listing.name} slug={listing.slug} onChange={() => void adminGetListing(listing.id).then(setListing)} />}
+      {listing && <OwnerLinkBox listing={listing} />}
 
       <form className="card form" onSubmit={(e) => void save(e)}>
         <label>{t('admin.name')}<input required minLength={2} maxLength={200} dir="auto" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>

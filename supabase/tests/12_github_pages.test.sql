@@ -28,9 +28,9 @@ select t_ok((select length(data ->> 'message') from contact_messages where kind 
 
 -- long values are cut, flood guard
 set role anon;
-select submit_contact('sell', json_build_object('email', 'a@b.c', 'message', repeat('x', 3000))::jsonb);
+select submit_contact('advertise', json_build_object('email', 'a@b.c', 'message', repeat('x', 3000))::jsonb);
 reset role;
-select t_ok((select length(data ->> 'message') from contact_messages where kind = 'sell') = 2000, 'long value cut to 2000');
+select t_ok((select length(data ->> 'message') from contact_messages where kind = 'advertise') = 2000, 'long value cut to 2000');
 insert into contact_messages (kind, data) select 'report', '{"email":"f@f.f"}' from generate_series(1, 40);
 set role anon;
 select t_err($$ select submit_contact('report', '{"email":"a@b.c"}') $$, 'flood guard');
@@ -61,7 +61,9 @@ select t_ok((select count(*) from test_reminder_requests where done_at is null) 
 set role service_role;
 select t_ok((select count(*) from claim_contact_messages()) = 3, 'claims new messages');
 select t_ok((select count(*) from claim_contact_messages()) = 0, 'never twice');
-select unclaim_contact_message(id) from contact_messages where kind = 'sell';
+reset role;  -- (only to find the id: service_role has no table grants, like on Supabase)
+select unclaim_contact_message(id) from contact_messages where kind = 'advertise';
+set role service_role;
 select t_ok((select count(*) from claim_contact_messages()) = 1, 'unclaimed comes back');
 select t_ok((select count(*) from claim_test_reminder_requests()) = 1, 'claims test request');
 select t_ok((select count(*) from claim_test_reminder_requests()) = 0, 'test request once');

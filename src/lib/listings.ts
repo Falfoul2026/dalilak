@@ -1,12 +1,42 @@
 // All reads of listing data go through here.
 import { supabase } from './supabase'
 import type { Filters, Listing, Photo, Review } from './types'
+import { currentCountry } from './country'
 
-/** Columns sent to the browser (no search_doc, no timestamps). */
+/** Columns sent to the browser (no search_doc, no timestamps). Safe on every database version. */
 export const LISTING_COLUMNS =
   'id,slug,name,category,type_label,province,city,address,phone,website,rating_google,reviews_google,lat,lng,languages,' +
   'language_verified,status,is_premium,premium_until,is_verified,logo_path,description,offer_text,owner_id,source,' +
   'app_rating_avg,app_reviews_count,premium_active'
+/** Opening hours, temporarily closed, bookings (migration 0021). */
+const COLUMNS_0021 = ',hours,temp_closed,booking_mode'
+
+const missingColumn = (e: { code?: string } | null) => Boolean(e && (e.code === '42703' || e.code === 'PGRST204'))
+const missingFunction = (e: { code?: string } | null) => Boolean(e && e.code === 'PGRST202')
+
+// Until Yousef runs the new SQL, the site keeps working with what the database has.
+let has0021 = true
+let hasCountry = true
+
+/** Runs a listings query with the newest columns, or the older ones on a database without migration 0021. */
+async function withColumns<R extends { error: { code?: string } | null }>(run: (cols: string) => PromiseLike<R>): Promise<R> {
+  if (has0021) {
+    const r = await run(LISTING_COLUMNS + COLUMNS_0021)
+    if (!missingColumn(r.error)) return r
+    has0021 = false
+  }
+  return run(LISTING_COLUMNS)
+}
+
+/** Calls a list function with the visitor's country (migration 0019), or without it on an older database. */
+async function rpcList(name: string, args: Record<string, unknown>, country: string | null): Promise<Listing[]> {
+  const call = (withCountry: boolean) => withColumns((cols) =>
+    db().rpc(name, withCountry && country ? { ...args, p_country: country } : args).select(cols))
+  let r = await call(hasCountry)
+  if (hasCountry && country && missingFunction(r.error)) { hasCountry = false; r = await call(false) }
+  if (r.error) throw r.error
+  return r.data as unknown as Listing[]
+}
 
 export const PAGE_SIZE = 30
 
@@ -17,47 +47,36 @@ function db() {
 
 /** Home list / search: subscribed (premium) listings first – the UI labels them "مميّز" – then Google rating.
  *  Not used by "الأعلى تقييماً", which ranks by real ratings only (top_rated). */
-export async function searchListings(f: Filters, offset = 0, limit = PAGE_SIZE): Promise<Listing[]> {
-  const { data, error } = await db()
-    .rpc('search_listings', {
-      q: f.q.trim() || null,
-      p_category: f.category,
-      p_province: f.province,
-      p_boost: true,
-      p_limit: limit,
-      p_offset: offset,
-    })
-    .select(LISTING_COLUMNS)
-  if (error) throw error
-  return data as unknown as Listing[]
+export async function searchListings(f: Filters, offset = 0, limit = PAGE_SIZE, country: string | null = currentCountry()): Promise<Listing[]> {
+  return rpcList('search_listings', {
+    q: f.q.trim() || null,
+    p_category: f.category,
+    p_province: f.province,
+    p_boost: true,
+    p_limit: limit,
+    p_offset: offset,
+  }, country)
 }
 
-export async function topRated(category: string | null, province: string | null, limit = 50): Promise<Listing[]> {
-  const { data, error } = await db()
-    .rpc('top_rated', { p_category: category, p_province: province, p_limit: limit })
-    .select(LISTING_COLUMNS)
-  if (error) throw error
-  return data as unknown as Listing[]
+export async function topRated(category: string | null, province: string | null, limit = 50, country: string | null = currentCountry()): Promise<Listing[]> {
+  return rpcList('top_rated', { p_category: category, p_province: province, p_limit: limit }, country)
 }
 
 /** Premium only, shuffled by `seed` so every premium business gets equal exposure. */
-export async function featuredListings(seed: string, category: string | null = null, province: string | null = null, limit = 20): Promise<Listing[]> {
-  const { data, error } = await db()
-    .rpc('featured_listings', { p_category: category, p_province: province, p_seed: seed, p_limit: limit })
-    .select(LISTING_COLUMNS)
-  if (error) throw error
-  return data as unknown as Listing[]
+export async function featuredListings(seed: string, category: string | null = null, province: string | null = null, limit = 20,
+  country: string | null = currentCountry()): Promise<Listing[]> {
+  return rpcList('featured_listings', { p_category: category, p_province: province, p_seed: seed, p_limit: limit }, country)
 }
 
 export async function getListingBySlug(slug: string): Promise<Listing | null> {
-  const { data, error } = await db().from('listings').select(LISTING_COLUMNS).eq('slug', slug).maybeSingle()
+  const { data, error } = await withColumns((cols) => db().from('listings').select(cols).eq('slug', slug).maybeSingle())
   if (error) throw error
   return data as unknown as Listing | null
 }
 
 export async function getListingsByIds(ids: number[]): Promise<Listing[]> {
   if (ids.length === 0) return []
-  const { data, error } = await db().from('listings').select(LISTING_COLUMNS).in('id', ids)
+  const { data, error } = await withColumns((cols) => db().from('listings').select(cols).in('id', ids))
   if (error) throw error
   return data as unknown as Listing[]
 }

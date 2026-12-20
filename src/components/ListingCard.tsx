@@ -6,6 +6,7 @@ import { photoUrl } from '../lib/listings'
 import type { Listing } from '../lib/types'
 import { FeaturedBadge, VerifyArabicTag } from './Badges'
 import { RatingLine } from './Stars'
+import { hasHours, openNow } from '../lib/hours'
 
 /** One row in a list. `featured` shows the paid label; pass it whenever the card's position comes from payment. */
 export function ListingCard({ l, featured, rank }: { l: Listing; featured?: boolean; rank?: number }) {
@@ -27,6 +28,10 @@ export function ListingCard({ l, featured, rank }: { l: Listing; featured?: bool
           {[typeLabel(l.type_label, lang) || t(`categories.${l.category}`), l.city].filter(Boolean).join(' · ')}
         </span>
         <RatingLine rating={l.rating_google} count={l.reviews_google} />
+        {l.premium_active && (l.temp_closed || hasHours(l.hours)) && (() => {
+          const open = !l.temp_closed && openNow(l.hours)
+          return <span className={`open-badge open-badge--${open ? 'open' : 'closed'}`}>{l.temp_closed ? t('hours.tempClosed') : open ? t('hours.openNow') : t('hours.closedNow')}</span>
+        })()}
         {(featured || !l.language_verified) && (
           <span className="listing-card__badges">
             {featured && <FeaturedBadge />}

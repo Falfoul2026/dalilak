@@ -9,14 +9,15 @@ const KIND: Record<string, string> = {
   advertise: 'أعلن معنا / Advertise',
   sell: 'بيع وشراء / Sell',
   'ad-interest': 'مهتم بإعلان / Ad interest',
+  'job-apply': 'طلب وظيفة / Job application',
 }
 const LABEL: Record<string, string> = {
-  shopName: 'المحل / Shop', business: 'الشركة / Business', whatSell: 'شو بدو يبيع / Selling', ad: 'الإعلان / Ad',
+  shopName: 'المحل / Shop', business: 'الشركة / Business', whatSell: 'شو بدو يبيع / Selling', ad: 'الإعلان / Ad', job: 'الوظيفة / Job',
   city: 'المدينة / City', price: 'السعر / Price', name: 'الاسم / Name', email: 'Email', phone: 'Phone',
-  featured: 'مهتم بالمميّز / Featured', message: 'الرسالة / Message', shopUrl: 'Shop link', adUrl: 'Ad link',
+  featured: 'مهتم بالمميّز / Featured', message: 'الرسالة / Message', shopUrl: 'Shop link', adUrl: 'Ad link', jobUrl: 'Job link',
   lang: 'Language', page: 'Page',
 }
-const ORDER = ['shopName', 'business', 'whatSell', 'ad', 'city', 'price', 'name', 'email', 'phone', 'featured', 'message', 'shopUrl', 'adUrl', 'lang', 'page']
+const ORDER = ['shopName', 'business', 'whatSell', 'ad', 'job', 'city', 'price', 'name', 'email', 'phone', 'featured', 'message', 'shopUrl', 'adUrl', 'jobUrl', 'lang', 'page']
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const isEmail = (s: string | undefined) => Boolean(s && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(s))
 

@@ -1,17 +1,24 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { useLoaderData } from 'react-router-dom'
 import { useT } from '../i18n'
-import { IconSearch } from '../components/Icons'
-import { CategoryChips, ProvinceSelect } from '../components/Filters'
+import { CategoryGrid, ProvinceSelect } from '../components/Filters'
 import { FeaturedCarousel } from '../components/FeaturedCarousel'
 import { SectionSwitch } from '../components/SectionSwitch'
-import { BannerStrip } from '../components/BannerStrip'
+import { BannerStrip, useRunningBanners } from '../components/BannerStrip'
+import { bannerSlots } from '../lib/banners'
+import { RamadanStrip } from '../components/RamadanStrip'
+import { QuickLinks } from '../components/QuickLinks'
+import { InviteFriends } from '../components/InviteFriends'
+import { BrunoPickBox, BrunoSection } from '../components/Bruno'
+import { NewcomerCard } from '../components/NewcomerCard'
 import { ListingCard } from '../components/ListingCard'
 import { Empty, ErrorBox, Loading } from '../components/ListState'
 import { PAGE_SIZE, logSearch, searchListings } from '../lib/listings'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { useDebounced, useFilters } from '../lib/useFilters'
 import type { Filters, Listing } from '../lib/types'
+import { useHeaderSearch } from '../lib/headerSearch'
+import { useCountry } from '../lib/country'
 
 /** Build time: the first page of "All shops" goes into the static HTML (crawlable links).
  *  Premium listings are not in it: they are in the "خياراتنا المفضلة" strip above. */
@@ -23,13 +30,17 @@ export async function loader() {
 
 type Status = 'idle' | 'loading' | 'error'
 
+const TOP_AD_SLOTS = 4
+const LIST_AD_SLOTS = 3
+const LIST_AD_EVERY = 6
+
 const isDefaultFilters = (f: Filters) => !f.q.trim() && !f.category && !f.province
 
 export function Component() {
   const t = useT()
   const pre = useLoaderData() as { items: Listing[] } | null
   const { filters, update, ready, isDefault } = useFilters()
-  const [qInput, setQInput] = useState('')
+  const { q: qInput, setQ: setQInput } = useHeaderSearch()
   const q = useDebounced(qInput)
   const [items, setItems] = useState<Listing[]>(pre?.items ?? [])
   const [status, setStatus] = useState<Status>(pre ? 'idle' : 'loading')
@@ -37,6 +48,7 @@ export function Component() {
   const req = useRef(0)
   /** rows received from the server so far (the next page starts here, even if some were hidden) */
   const fetched = useRef(0)
+  const country = useCountry()
 
   useEffect(() => { if (ready) setQInput(filters.q) }, [ready]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (ready && q !== filters.q) update({ q }) }, [q]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -46,7 +58,7 @@ export function Component() {
     const id = ++req.current
     setStatus('loading')
     try {
-      const rows = await searchListings(filters, offset)
+      const rows = await searchListings(filters, offset, PAGE_SIZE, country)
       if (id !== req.current) return
       fetched.current = offset + rows.length
       // Without search/filters the premium listings are shown in the strip above, so they are
@@ -60,27 +72,35 @@ export function Component() {
     } catch {
       if (id === req.current) setStatus('error')
     }
-  }, [filters])
+  }, [filters, country])
 
   // Fresh data from the database once the page is in the browser (and on every filter change).
   useEffect(() => { if (ready) void load(0) }, [ready, load])
 
   const filtered = !isDefault
+  // Small ad places: under the 3 big choices, between the two category rows, under the shortcuts,
+  // under «خياراتنا المفضلة», then after every LIST_AD_EVERY shops in the list (only with real ads there).
+  // The first four show «أعلن هنا» while free; those after the categories hide while searching.
+  const banners = useRunningBanners()
+  const slots = bannerSlots(banners, TOP_AD_SLOTS + LIST_AD_SLOTS)
+  const ctaSlot = Math.min(banners.length, TOP_AD_SLOTS) - 1 // «أعلن معنا» under the last top ad shown
   return (
     <>
       <SectionSwitch active="places" />
-      <form className="search" role="search" onSubmit={(e) => e.preventDefault()}>
-        <label className="visually-hidden" htmlFor="q">{t('home.searchPlaceholder')}</label>
-        <IconSearch />
-        <input id="q" type="search" placeholder={t('home.searchPlaceholder')} autoComplete="off" enterKeyHint="search"
-          value={qInput} onChange={(e) => setQInput(e.target.value)} />
-      </form>
-
-      <CategoryChips value={filters.category} onChange={(category) => update({ category })} />
+      <BannerStrip items={slots[0]} cta={ctaSlot === 0} placeholder />
+      <CategoryGrid value={filters.category} onChange={(category) => update({ category })} to={5} />
+      <BannerStrip items={slots[1]} cta={ctaSlot === 1} placeholder />
+      <CategoryGrid value={filters.category} onChange={(category) => update({ category })} from={5} />
       <ProvinceSelect value={filters.province} onChange={(province) => update({ province })} />
 
-      {!filtered && <BannerStrip />}
+      {!filtered && <QuickLinks />}
+      {!filtered && <NewcomerCard />}
+      {!filtered && <RamadanStrip />}
+      {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} placeholder />}
+      {!filtered && <BrunoPickBox />}
       {!filtered && <FeaturedCarousel category={null} province={null} />}
+      {!filtered && <BannerStrip items={slots[3]} cta={ctaSlot === 3} placeholder />}
+      {!filtered && <BrunoSection />}
 
       <section aria-labelledby="list-title" className="stack" style={{ marginTop: 16 }}>
         <h2 id="list-title" className="section-title">{filtered ? t('list.results') : t('list.allListings')}</h2>
@@ -88,10 +108,16 @@ export function Component() {
         {status === 'loading' && items.length === 0 && <Loading />}
         {status === 'idle' && items.length === 0 && <Empty text={t('list.empty')} />}
         <ul className="listing-list" aria-busy={status === 'loading'}>
-          {items.map((l) => (
-            // Premium listings are placed first because they pay (filtered results), so they carry the paid label.
-            <li key={l.id}><ListingCard l={l} featured={l.premium_active} /></li>
-          ))}
+          {items.map((l, i) => {
+            const ad = (i + 1) % LIST_AD_EVERY === 0 ? slots[TOP_AD_SLOTS + (i + 1) / LIST_AD_EVERY - 1] : undefined
+            return (
+              <Fragment key={l.id}>
+                {/* Premium listings are placed first because they pay (filtered results), so they carry the paid label. */}
+                <li><ListingCard l={l} featured={l.premium_active} /></li>
+                {ad && ad.length > 0 && <li className="listing-list__ad"><BannerStrip items={ad} /></li>}
+              </Fragment>
+            )
+          })}
         </ul>
         {more && items.length > 0 && (
           <button type="button" className="btn btn--block" disabled={status === 'loading'} onClick={() => void load(fetched.current)}>
@@ -99,6 +125,7 @@ export function Component() {
           </button>
         )}
       </section>
+      {!filtered && <div style={{ marginTop: 20 }}><InviteFriends /></div>}
     </>
   )
 }

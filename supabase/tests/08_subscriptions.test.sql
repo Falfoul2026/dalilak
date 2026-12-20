@@ -104,6 +104,11 @@ select set_config('request.jwt.claim.sub', '', false);
 select t_ok((select count(*) from listing_photos where listing_id = 11) = 0, 'no photos when not featured');
 reset role;
 
+-- 0015: the scheduled job (service_role) has only the read grants it needs
+select t_ok(has_table_privilege('service_role', 'public.listing_billing', 'select'), 'service_role reads listing_billing');
+select t_ok(not has_table_privilege('service_role', 'public.listing_billing', 'insert'), 'service_role cannot write billing');
+select t_ok(not has_table_privilege('service_role', 'public.ads_private', 'select'), 'service_role has no other grants');
+
 drop function public.t_ok(boolean, text);
 drop function public.t_err(text, text);
 \o
