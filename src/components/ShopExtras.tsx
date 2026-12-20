@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import QRCode from 'qrcode'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
 import { formatDay } from '../lib/format'
 import { DAY_KEYS, brusselsNow, dayText, hasHours, openNow } from '../lib/hours'
 import { publicUrl } from '../lib/native'
 import { todayBrussels } from '../lib/offers'
-import { canBook, submitBooking, waLink } from '../lib/owner'
+import { bookingQrText, canBook, submitBooking, waLink } from '../lib/owner'
 import type { Listing } from '../lib/types'
 
 /** «مفتوح الآن / مسكّر الآن», today's hours and the week (hours are set by the shop in its dashboard). */
@@ -51,6 +52,13 @@ export function BookingBox({ l }: { l: Listing }) {
   const [open, setOpen] = useState(false)
   const [form, setForm] = useState({ name: '', phone: '', day: todayBrussels(), time: '', people: '2', note: '' })
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
+  const [code, setCode] = useState<string | null>(null)
+  const [qr, setQr] = useState('')
+  useEffect(() => {
+    if (!code) return
+    QRCode.toString(bookingQrText(code), { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0b5d5b', light: '#ffffff' } })
+      .then(setQr).catch(() => setQr(''))
+  }, [code])
   if (!canBook(l)) return null
   const table = l.booking_mode === 'table'
   const set = (k: keyof typeof form, v: string) => setForm((f) => ({ ...f, [k]: v }))
@@ -58,14 +66,16 @@ export function BookingBox({ l }: { l: Listing }) {
     e.preventDefault()
     setState('sending')
     try {
-      await submitBooking(l.id, { name: form.name, phone: form.phone, day: form.day, time: form.time,
+      const r = await submitBooking(l.id, { name: form.name, phone: form.phone, day: form.day, time: form.time,
         people: table ? Number(form.people) || null : null, note: form.note })
+      setCode(r.code)
       setState('done')
     } catch { setState('error') }
   }
   const waText = t(table ? 'booking.waTable' : 'booking.waAppointment', {
     shop: l.name, name: form.name, day: formatDay(form.day, lang), time: form.time, people: form.people,
-  }) + (form.note.trim() ? `\n${form.note.trim()}` : '') + `\n${publicUrl(localePath(lang, `/l/${l.slug}`))}`
+  }) + (form.note.trim() ? `\n${form.note.trim()}` : '') + (code ? `\n${t('booking.waCode', { code })}` : '')
+    + `\n${publicUrl(localePath(lang, `/l/${l.slug}`))}`
   const wa = waLink(l.phone, waText)
   return (
     <section className="card booking">
@@ -76,6 +86,14 @@ export function BookingBox({ l }: { l: Listing }) {
       ) : state === 'done' ? (
         <div className="stack">
           <p className="booking__ok">✅ {t('booking.saved')}</p>
+          {code && (
+            <div className="booking-code">
+              <b>{t('booking.codeTitle')}</b>
+              {qr && <div className="booking-code__qr" dangerouslySetInnerHTML={{ __html: qr }} />}
+              <p className="booking-code__code" dir="ltr">{code}</p>
+              <p className="muted" style={{ margin: 0 }}>{t('booking.codeHint')}</p>
+            </div>
+          )}
           <p className="muted" style={{ margin: 0 }}>{t('booking.sendWaHint')}</p>
           {wa && <a className="btn btn--whatsapp btn--block" href={wa} target="_blank" rel="noopener">{t('booking.sendWa')}</a>}
         </div>

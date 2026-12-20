@@ -1,0 +1,49 @@
+import { useEffect, useState } from 'react'
+import { useLang, useT } from '../i18n'
+import { DEFAULT_SETTINGS, euro, fetchMarketSettings, type MarketSettings } from '../lib/fees'
+
+/** The current fee settings (defaults first, so the page renders the same on the server). */
+export function useMarketSettings(): MarketSettings {
+  const [s, setS] = useState(DEFAULT_SETTINGS)
+  useEffect(() => { let on = true; void fetchMarketSettings().then((v) => { if (on) setS(v) }); return () => { on = false } }, [])
+  return s
+}
+
+/** Price list for Buy & Sell / housing ads: one-time fee by asking price, no commission. */
+export function FeeTable({ s }: { s: MarketSettings }) {
+  const t = useT()
+  const lang = useLang()
+  const e = (n: number) => euro(n, lang)
+  return (
+    <section className="card">
+      <h2 className="section-title" style={{ marginTop: 0 }}>💶 {t('fees.title')}</h2>
+      <p style={{ marginTop: 0 }}>{t('fees.intro')}</p>
+      <table className="fee-table">
+        <tbody>
+          <tr><td>{t('fees.under', { a: e(s.free_below) })}</td><td className="is-free">{t('fees.free')}</td></tr>
+          <tr><td>{t('fees.between', { a: e(s.free_below), b: e(s.high_from) })}</td><td>{e(s.mid_fee)}</td></tr>
+          <tr><td>{t('fees.over', { a: e(s.high_from) })}</td><td>{e(s.high_fee)}</td></tr>
+          <tr><td>⭐ {t('fees.featured')}</td><td>{t('fees.featuredValue', { fee: e(s.featured_fee), days: s.featured_days })}</td></tr>
+        </tbody>
+      </table>
+      <p className="fee-note">{t('fees.noCommission')}</p>
+    </section>
+  )
+}
+
+/** The publishing terms the seller must accept (also shown on /advertise). */
+export function SellTerms({ s }: { s: MarketSettings }) {
+  const t = useT()
+  const lang = useLang()
+  const v = { free: euro(s.free_below, lang), mid: euro(s.mid_fee, lang), high: euro(s.high_fee, lang), from: euro(s.high_from, lang),
+    feat: euro(s.featured_fee, lang), days: s.featured_days }
+  return (
+    <section className="card" id="terms">
+      <h2 className="section-title" style={{ marginTop: 0 }}>📜 {t('sellTerms.title')}</h2>
+      <ol className="terms-list">
+        {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => <li key={i}>{t(`sellTerms.t${i}`, v)}</li>)}
+      </ol>
+      <p className="fee-note">{t('sellTerms.version', { v: s.terms_version })}</p>
+    </section>
+  )
+}

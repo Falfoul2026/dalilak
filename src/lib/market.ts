@@ -17,6 +17,8 @@ export interface Ad {
   cover_path: string | null
   sold_at: string | null
   created_at: string
+  /** Paid "Featured" boost (0022): shown first and labelled «مميّز» until this day. */
+  featured_until?: string | null
 }
 
 export interface AdPhoto {
@@ -41,7 +43,19 @@ export const HOUSING_CATEGORIES: { slug: AdCategory; icon: string }[] = [
 export const AD_CATEGORIES = [...MARKET_CATEGORIES, ...HOUSING_CATEGORIES]
 export const isRental = (c: AdCategory) => c === 'room' || c === 'flat'
 
-export const AD_COLUMNS = 'id,slug,title,category,city,price_eur,description,status,cover_path,sold_at,created_at'
+export const AD_COLUMNS_0007 = 'id,slug,title,category,city,price_eur,description,status,cover_path,sold_at,created_at'
+export const AD_COLUMNS = AD_COLUMNS_0007 + ',featured_until'
+const missingColumn = (e: { code?: string } | null) => Boolean(e && (e.code === '42703' || e.code === 'PGRST204'))
+
+/** Runs a query with the 0022 columns, and again without them if the SQL has not been run yet. */
+export async function withAdColumns<T>(run: (cols: string) => PromiseLike<{ data: T; error: { code?: string; message?: string } | null }>) {
+  const r = await run(AD_COLUMNS)
+  return missingColumn(r.error) ? run(AD_COLUMNS_0007) : r
+}
+
+const todayBe = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(new Date())
+export const isFeaturedAd = (a: Pick<Ad, 'featured_until' | 'status'>) =>
+  a.status === 'active' && !!a.featured_until && a.featured_until >= todayBe()
 
 /** The table may not exist yet (migration 0007 not run): treat that as "no ads" instead of breaking pages. */
 const missingTable = (e: { code?: string; message?: string } | null) =>
@@ -50,19 +64,21 @@ const missingTable = (e: { code?: string; message?: string } | null) =>
 /** Visible ads: active first (newest first), then sold. */
 export async function fetchAds(): Promise<Ad[]> {
   if (!supabase) return []
-  const { data, error } = await supabase.from('ads').select(AD_COLUMNS).order('created_at', { ascending: false }).limit(500)
+  const sb = supabase
+  const { data, error } = await withAdColumns((cols) => sb.from('ads').select(cols).order('created_at', { ascending: false }).limit(500))
   if (missingTable(error)) return []
   if (error) throw error
-  const ads = data as Ad[]
-  return [...ads.filter((a) => a.status === 'active'), ...ads.filter((a) => a.status !== 'active')]
+  const ads = data as unknown as Ad[]
+  return [...ads.filter(isFeaturedAd), ...ads.filter((a) => a.status === 'active' && !isFeaturedAd(a)), ...ads.filter((a) => a.status !== 'active')]
 }
 
 export async function getAdBySlug(slug: string): Promise<Ad | null> {
   if (!supabase) return null
-  const { data, error } = await supabase.from('ads').select(AD_COLUMNS).eq('slug', slug).maybeSingle()
+  const sb = supabase
+  const { data, error } = await withAdColumns((cols) => sb.from('ads').select(cols).eq('slug', slug).maybeSingle())
   if (missingTable(error)) return null
   if (error) throw error
-  return data as Ad | null
+  return data as unknown as Ad | null
 }
 
 export async function adPhotos(adId: number): Promise<AdPhoto[]> {

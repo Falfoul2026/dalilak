@@ -54,3 +54,12 @@
   `owner_access`). Owners edit phone/website/hours/description/offer line, open/close (`temp_closed`), booking mode,
   manage bookings and offers, and redeem QR coupons (`owner_redeem_coupon`, once per code). Bookings (`submit_booking`)
   only for premium shops with booking on; the customer sends them to the shop on WhatsApp. Bookings are never public.
+- Listing fees (0022, decision by Yousef 20 Dec 2026): NO commission on sales. One-time fee per Buy & Sell/housing ad by
+  asking price (under 1,000 € free; 1,000–99,999 € = 25 €; 100,000 €+ = 75 €) + optional "Featured" boost (15 €/14 days,
+  `ads.featured_until`, labelled «مميّز»). Amounts live in `market_settings` (admin-editable, /admin/fees). The sell form
+  needs a price and a ticked terms box; `submit_contact` stores the terms version, time and fee server-side as proof.
+  Payment is manual (bank transfer/Payconiq); an ad with an unpaid fee cannot be active (`fee_unpaid`).
+- Booking fee (0023, decision by Yousef): each booking gets a check-in code/QR (`DALILAK-B-<code>`); the shop scans or
+  types it in /owner (`owner_checkin`). Shops pay a per-person fee (default 1 €) for bookings checked in or marked done;
+  they must accept the booking terms before turning bookings on. Yousef invoices monthly (`admin_booking_invoice`,
+  /admin/fees). No payment in the app.

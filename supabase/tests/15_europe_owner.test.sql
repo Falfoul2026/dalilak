@@ -50,7 +50,7 @@ select set_config('request.jwt.claim.sub', '', false);
 select t_ok((select owner_get((select k1 from keys)) -> 'listing' ->> 'id') = '1', 'owner sees own shop');
 select t_err($$ select owner_get((select k2 from keys)) $$, 'not subscribed: no dashboard');
 select owner_save((select k1 from keys), json_build_object('phone', '0471111111', 'website', 'https://example.com',
-  'hours', json_build_object('mon', json_build_array(json_build_array('10:00','22:00'))), 'temp_closed', false, 'booking_mode', 'table')::jsonb);
+  'hours', json_build_object('mon', json_build_array(json_build_array('10:00','22:00'))), 'temp_closed', false, 'booking_mode', 'table', 'accept_booking_terms', true)::jsonb);
 select t_err($$ select owner_save((select k1 from keys), '{"website":"javascript:alert(1)"}') $$, 'website checked');
 select t_err($$ select owner_save((select k1 from keys), '{"booking_mode":"party"}') $$, 'booking mode checked');
 select t_ok((select phone = '0471111111' and booking_mode = 'table' and hours ? 'mon' from listings where id = 1), 'owner saved info');

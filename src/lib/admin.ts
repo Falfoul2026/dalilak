@@ -1,7 +1,8 @@
 // Admin panel data access. Every write goes through admin_* SQL functions that
 // check is_admin() on the server, so these calls are useless to anyone else.
 import { LISTING_COLUMNS } from './listings'
-import { AD_COLUMNS, type Ad, type AdCategory, type AdPhoto, type AdStatus } from './market'
+import type { MarketSettings } from './fees'
+import { withAdColumns, type Ad, type AdCategory, type AdPhoto, type AdStatus } from './market'
 import { BANNER_COLUMNS, type Banner } from './banners'
 import { OFFER_COLUMNS, OFFER_COLUMN_SETS, missingColumn, type Offer } from './offers'
 import { POST_COLUMNS, type Post, type PostKind } from './posts'
@@ -165,33 +166,61 @@ export interface AdInput {
   seller_name: string
   seller_phone: string
   notes: string
+  featured_until: string
+  fee_eur: string
+  fee_paid: boolean
+  terms_accepted_at: string
 }
 
-export interface AdPrivate { commission: string | null; seller_name: string | null; seller_phone: string | null; notes: string | null }
+export interface AdPrivate {
+  commission: string | null; seller_name: string | null; seller_phone: string | null; notes: string | null
+  fee_eur?: number | null; fee_paid?: boolean; terms_accepted_at?: string | null
+}
 
 const AD_BUCKET = 'ad-photos'
 export const MAX_AD_PHOTOS = 8
 
 export async function adminAllAds(): Promise<Ad[]> {
-  const { data, error } = await db().from('ads').select(AD_COLUMNS).order('created_at', { ascending: false }).limit(1000)
+  const { data, error } = await withAdColumns((cols) => db().from('ads').select(cols).order('created_at', { ascending: false }).limit(1000))
   if (error) throw error
-  return data as Ad[]
+  return data as unknown as Ad[]
 }
 
 export async function adminGetAd(id: number): Promise<{ ad: Ad; priv: AdPrivate | null } | null> {
   const [{ data: ad, error }, { data: priv }] = await Promise.all([
-    db().from('ads').select(AD_COLUMNS).eq('id', id).maybeSingle(),
-    db().from('ads_private').select('commission,seller_name,seller_phone,notes').eq('ad_id', id).maybeSingle(),
+    withAdColumns((cols) => db().from('ads').select(cols).eq('id', id).maybeSingle()),
+    withPrivColumns((cols) => db().from('ads_private').select(cols).eq('ad_id', id).maybeSingle()),
   ])
   if (error) throw error
-  return ad ? { ad: ad as Ad, priv: (priv as AdPrivate | null) ?? null } : null
+  return ad ? { ad: ad as unknown as Ad, priv: (priv as unknown as AdPrivate | null) ?? null } : null
+}
+
+const PRIV_0007 = 'commission,seller_name,seller_phone,notes'
+async function withPrivColumns<T>(run: (cols: string) => PromiseLike<{ data: T; error: { code?: string } | null }>) {
+  const r = await run(PRIV_0007 + ',fee_eur,fee_paid,terms_accepted_at')
+  return r.error && (r.error.code === '42703' || r.error.code === 'PGRST204') ? run(PRIV_0007) : r
+}
+
+// Fees (0022/0023)
+export async function adminSaveMarketSettings(v: Partial<Record<keyof MarketSettings, number | string>>) {
+  const { error } = await db().rpc('admin_save_market_settings', { p: v })
+  if (error) throw error
+}
+
+export interface BookingInvoiceRow { listing_id: number; name: string; phone: string | null; bookings: number; people: number; amount: number; unchecked: number }
+export async function adminBookingInvoice(month: string): Promise<BookingInvoiceRow[]> {
+  const { data, error } = await db().rpc('admin_booking_invoice', { p_month: month })
+  if (error) throw error
+  return (data as BookingInvoiceRow[]).map((r) => ({ ...r, bookings: Number(r.bookings), people: Number(r.people), amount: Number(r.amount), unchecked: Number(r.unchecked) }))
 }
 
 /** Create (id null) or update. Returns the id. Price: digits, comma or dot accepted. */
 export async function adminSaveAd(id: number | null, v: AdInput): Promise<number> {
   const price = v.price_eur.trim().replace(/\s/g, '').replace(',', '.')
   if (price && !/^\d+(\.\d{1,2})?$/.test(price)) throw new Error('price')
-  const { data, error } = await db().rpc('admin_save_ad', { p_id: id, p: { ...v, price_eur: price } })
+  const fee = v.fee_eur.trim().replace(',', '.')
+  if (fee && !/^\d+(\.\d{1,2})?$/.test(fee)) throw new Error('price')
+  const { data, error } = await db().rpc('admin_save_ad', { p_id: id, p: { ...v, price_eur: price, fee_eur: fee } })
   if (error) throw error
   return data as number
 }

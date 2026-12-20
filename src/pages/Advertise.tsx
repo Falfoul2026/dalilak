@@ -1,10 +1,12 @@
 import { Head } from 'vite-react-ssg'
 import { useT } from '../i18n'
 import { ContactForm } from '../components/ContactForm'
+import { FeeTable, useMarketSettings } from '../components/FeeTable'
 
 /** "أعلن معنا": how banner advertising works, and a form that goes to Yousef's email. */
 export function Component() {
   const t = useT()
+  const fees = useMarketSettings()
   return (
     <section className="stack">
       <Head>
@@ -19,6 +21,7 @@ export function Component() {
         <li>{t('banners.point3')}</li>
         <li>{t('banners.point4')}</li>
       </ul>
+      <FeeTable s={fees} />
       <h2 className="section-title">{t('banners.contact')}</h2>
       <ContactForm kind="advertise" />
     </section>

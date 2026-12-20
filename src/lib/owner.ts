@@ -12,11 +12,15 @@ function db() {
 // ---------------------------------------------------------------------------
 export interface BookingInput { name: string; phone: string; day: string; time: string; people?: number | null; note?: string }
 
-export async function submitBooking(listingId: number, v: BookingInput): Promise<number> {
+/** Saves the request. Returns its id and check-in code (the code is null before migration 0023). */
+export async function submitBooking(listingId: number, v: BookingInput): Promise<{ id: number; code: string | null }> {
   const { data, error } = await db().rpc('submit_booking', { p_listing_id: listingId, p: v })
   if (error) throw error
-  return data as number
+  return typeof data === 'number' ? { id: data, code: null } : (data as { id: number; code: string })
 }
+
+/** Text inside the booking QR code. The shop's dashboard accepts it or just the 6 characters. */
+export const bookingQrText = (code: string) => `DALILAK-B-${code}`
 
 /** Belgian or international number -> digits for wa.me (0470… -> 32470…). */
 export function waNumber(phone: string | null | undefined): string | null {
@@ -70,6 +74,7 @@ export type BookingStatus = 'new' | 'confirmed' | 'cancelled' | 'done'
 export interface OwnerBooking {
   id: number; kind: 'table' | 'appointment'; name: string; phone: string; day: string; time_text: string
   people: number | null; note: string | null; status: BookingStatus; created_at: string
+  checkin_code?: string; checked_in_at?: string | null; checked_in_people?: number | null
 }
 export interface OwnerOffer {
   id: number; title: string; discount_percent: number; description: string | null; starts_on: string; ends_on: string
@@ -80,7 +85,10 @@ export interface OwnerData {
     id: number; slug: string; name: string; phone: string | null; website: string | null
     description: Record<string, string>; offer_text: Record<string, string>; hours: Hours; temp_closed: boolean
     booking_mode: 'off' | 'table' | 'appointment'; premium_until: string | null
+    booking_terms_accepted_at?: string | null
   }
+  /** Per-person booking fee and this month's total so far (0023). */
+  booking_fee?: { per_person: number; month_people: number; month_total: number }
   bookings: OwnerBooking[]
   offers: OwnerOffer[]
 }
@@ -93,7 +101,7 @@ export async function ownerGet(key: string): Promise<OwnerData> {
 
 export interface OwnerInfo {
   phone: string; website: string; description: Record<string, string>; offer_text: Record<string, string>
-  hours: Hours; temp_closed: boolean; booking_mode: 'off' | 'table' | 'appointment'
+  hours: Hours; temp_closed: boolean; booking_mode: 'off' | 'table' | 'appointment'; accept_booking_terms?: boolean
 }
 export async function ownerSave(key: string, v: OwnerInfo) {
   const { error } = await db().rpc('owner_save', { p_token: key, p: v })
@@ -121,4 +129,11 @@ export async function ownerRedeem(key: string, offerId: number, code: string): P
 export const ownerError = (e: unknown): 'no_access' | 'not_subscribed' | 'error' => {
   const m = (e as { message?: string })?.message ?? ''
   return m.includes('not_subscribed') ? 'not_subscribed' : m.includes('no_access') ? 'no_access' : 'error'
+}
+
+export type CheckinResult = 'ok' | 'already' | 'not_found' | 'cancelled'
+export async function ownerCheckin(key: string, code: string, people: number | null): Promise<{ result: CheckinResult; booking?: OwnerBooking }> {
+  const { data, error } = await db().rpc('owner_checkin', { p_token: key, p_code: code, p_people: people })
+  if (error) throw error
+  return data as { result: CheckinResult; booking?: OwnerBooking }
 }
