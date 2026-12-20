@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
-import { useT } from '../i18n'
+import { Link } from 'react-router-dom'
+import { useLang, useT } from '../i18n'
+import { localePath } from '../i18n/langs'
+import { reviewPath } from '../lib/reviews'
 import { couponCode } from '../lib/owner'
 import type { Offer } from '../lib/offers'
 
 /** «اعرض الكوبون»: a code (and its QR) for this offer, made once on this phone. The shop checks it once in its dashboard. */
 export function CouponButton({ o }: { o: Offer }) {
   const t = useT()
+  const lang = useLang()
   const [open, setOpen] = useState(false)
   const [code, setCode] = useState('')
   const [svg, setSvg] = useState('')
@@ -34,6 +38,7 @@ export function CouponButton({ o }: { o: Offer }) {
             {svg && <div className="coupon__qr" dangerouslySetInnerHTML={{ __html: svg }} />}
             <p className="coupon__code" dir="ltr">{code}</p>
             <p className="muted coupon__hint">{t('coupon.hint')}</p>
+            {code && <Link className="btn-link" to={localePath(lang, reviewPath(`DALILAK-${o.id}-${code}`))}>⭐ {t('review.afterVisit')}</Link>}
             <button type="button" className="btn btn--block" onClick={() => setOpen(false)}>{t('coupon.close')}</button>
           </div>
         </div>

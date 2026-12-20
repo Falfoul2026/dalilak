@@ -2,7 +2,12 @@
 // matching shops, offers and pages of the app. No AI service (no cost): words are matched against lists of
 // words for each category, page and region. A real AI version is possible later but costs money per question.
 
-export type BrunoPage = 'housing' | 'jobs' | 'market' | 'offers' | 'events' | 'guide' | 'numbers' | 'ramadan' | 'pros'
+export type BrunoPage = 'housing' | 'jobs' | 'market' | 'offers' | 'events' | 'guide' | 'numbers' | 'ramadan' | 'pros' | 'newcomer'
+
+export const PAGE_PATH: Record<BrunoPage, string> = {
+  housing: '/housing', jobs: '/jobs', market: '/market', offers: '/offers', events: '/events', guide: '/guide', numbers: '/numbers',
+  ramadan: '/ramadan', pros: '/pros', newcomer: '/newcomer',
+}
 
 export interface BrunoQuery {
   category: string | null
@@ -49,6 +54,7 @@ const PAGE_WORDS: Record<BrunoPage, string[]> = {
     'papers', 'documents', 'licence', 'license', 'residence', 'verblijf', 'ziekenfonds'],
   numbers: ['طوارئ', 'اسعاف', 'شرطه', 'بوليس', 'ارقام', 'urgence', 'police', 'ambulance', 'pompiers', 'noodnummer', 'politie', 'emergency', 'numbers', 'nummers', 'numeros'],
   ramadan: ['رمضان', 'افطار', 'امساكيه', 'سحور', 'iftar', 'ramadan', 'ramadhan', 'suhoor'],
+  newcomer: ['جديد', 'وصلت', 'واصل', 'لاجي', 'لجوء', 'قادم', 'nouveau', 'nouvelle', 'arrive', 'arrivee', 'nieuwkomer', 'nieuw', 'aangekomen', 'newcomer', 'arrived', 'new', 'refugee', 'refugie', 'vluchteling'],
   pros: ['اختصاصي', 'مهني', 'معلم', 'صنايعي', 'سباك', 'كهربجي', 'كهربائي', 'دهان', 'ميكانيكي', 'plombier', 'electricien', 'peintre', 'mecanicien', 'loodgieter', 'elektricien', 'schilder',
     'plumber', 'electrician', 'painter', 'mechanic'],
 }

@@ -74,3 +74,9 @@
 - «اسأل برونو» (decision by Yousef 20 Dec 2026): floating Bruno (`BrunoFab`) and Bruno's picture open a chat (`AskBruno`).
   No paid AI: `src/lib/askBruno.ts` matches words (ar/fr/nl/en, Arabic prefixes) to categories, pages and regions, then uses
   the normal search and offers. Add new words there (tests in `tests/askBruno.test.ts`). A real AI version would cost money.
+- Verified reviews (0025, decision by Yousef 20 Dec 2026): `verified_reviews`, no accounts. A customer reviews at `/review`
+  with the code of a real visit (checked-in/done booking `DALILAK-B-…`, or redeemed coupon `DALILAK-<offer>-<code>`), once per
+  visit, within 60 days (`submit_verified_review`). Every review waits for Yousef's approval in /admin/reviews; only
+  approved ones are public (`proof_ref` stays private). Shown on the shop page (`VerifiedReviews`). Not used in rankings.
+- «وصلت جديد؟» (`/newcomer`, data in `src/data/newcomer.ts`): 10 first steps in Belgium in 4 languages, each linked to the
+  app's guides/categories/pages; ticks are kept on the phone only (localStorage `dalilak.newcomer`). General info only.

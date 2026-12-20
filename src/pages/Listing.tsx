@@ -10,6 +10,7 @@ import { Loading } from '../components/ListState'
 import { OfferCard } from '../components/OfferCard'
 import { SaveButton } from '../components/SaveButton'
 import { BookingBox, HoursBox } from '../components/ShopExtras'
+import { VerifiedReviews } from '../components/VerifiedReviews'
 import { RatingLine, StarRow } from '../components/Stars'
 import { directionsUrl, formatDate, formatRating, pickLang, safeWebsite, telHref } from '../lib/format'
 import { getListingBySlug, listingPhotos, listingReviews, photoUrl, track } from '../lib/listings'
@@ -173,6 +174,8 @@ export function Component() {
           </div>
         </section>
       )}
+
+      <VerifiedReviews listingId={l.id} canReview={premium} />
 
       {(flags.userAccounts || (reviews?.length ?? 0) > 0) && <section className="stack">
         <h2 className="section-title">{t('listing.reviews')}</h2>

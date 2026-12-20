@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import QRCode from 'qrcode'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
@@ -7,6 +8,7 @@ import { DAY_KEYS, brusselsNow, dayText, hasHours, openNow } from '../lib/hours'
 import { publicUrl } from '../lib/native'
 import { todayBrussels } from '../lib/offers'
 import { bookingQrText, canBook, submitBooking, waLink } from '../lib/owner'
+import { reviewPath } from '../lib/reviews'
 import type { Listing } from '../lib/types'
 
 /** «مفتوح الآن / مسكّر الآن», today's hours and the week (hours are set by the shop in its dashboard). */
@@ -92,6 +94,7 @@ export function BookingBox({ l }: { l: Listing }) {
               {qr && <div className="booking-code__qr" dangerouslySetInnerHTML={{ __html: qr }} />}
               <p className="booking-code__code" dir="ltr">{code}</p>
               <p className="muted" style={{ margin: 0 }}>{t('booking.codeHint')}</p>
+              <Link className="btn-link" to={localePath(lang, reviewPath(bookingQrText(code)))}>⭐ {t('review.afterVisit')}</Link>
             </div>
           )}
           <p className="muted" style={{ margin: 0 }}>{t('booking.sendWaHint')}</p>

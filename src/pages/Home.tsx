@@ -10,6 +10,7 @@ import { RamadanStrip } from '../components/RamadanStrip'
 import { QuickLinks } from '../components/QuickLinks'
 import { InviteFriends } from '../components/InviteFriends'
 import { BrunoPickBox, BrunoSection } from '../components/Bruno'
+import { NewcomerCard } from '../components/NewcomerCard'
 import { ListingCard } from '../components/ListingCard'
 import { Empty, ErrorBox, Loading } from '../components/ListState'
 import { PAGE_SIZE, logSearch, searchListings } from '../lib/listings'
@@ -93,6 +94,7 @@ export function Component() {
       <ProvinceSelect value={filters.province} onChange={(province) => update({ province })} />
 
       {!filtered && <QuickLinks />}
+      {!filtered && <NewcomerCard />}
       {!filtered && <RamadanStrip />}
       {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} placeholder />}
       {!filtered && <BrunoPickBox />}

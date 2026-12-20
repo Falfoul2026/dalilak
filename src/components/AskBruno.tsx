@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { Link, useLocation } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath, splitLocale, type Lang } from '../i18n/langs'
-import { understand, type BrunoPage, type BrunoQuery } from '../lib/askBruno'
+import { PAGE_PATH, understand, type BrunoQuery } from '../lib/askBruno'
 import { searchListings } from '../lib/listings'
 import { fetchRunningOffers, type Offer } from '../lib/offers'
 import { isSupabaseConfigured } from '../lib/supabase'
@@ -15,9 +15,6 @@ import { OfferCard } from './OfferCard'
 export const ASK_BRUNO_EVENT = 'dalilak:ask-bruno'
 export const openAskBruno = () => window.dispatchEvent(new Event(ASK_BRUNO_EVENT))
 
-const PAGE_PATH: Record<BrunoPage, string> = {
-  housing: '/housing', jobs: '/jobs', market: '/market', offers: '/offers', events: '/events', guide: '/guide', numbers: '/numbers', ramadan: '/ramadan', pros: '/pros',
-}
 
 interface Answer { q: BrunoQuery; listings: Listing[]; offers: Offer[]; error?: boolean }
 type Msg = { from: 'me'; text: string } | { from: 'bruno'; answer: Answer | null }
