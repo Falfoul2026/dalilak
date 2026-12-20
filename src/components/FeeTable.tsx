@@ -84,6 +84,12 @@ export function AdPackages({ s }: { s: MarketSettings }) {
         <ul className="ad-package__list"><li>{t('adPkg.bundle1')}</li><li>{t('adPkg.bundle2')}</li></ul>
       </div>
       <div className="card ad-package">
+        <span className="ad-package__icon" aria-hidden>🐾</span>
+        <h2 className="ad-package__title">{t('adPkg.pickTitle')}</h2>
+        <p className="ad-package__price">{e(s.bruno_pick_fee)} <small>{t('adPkg.perWeek')}</small></p>
+        <ul className="ad-package__list"><li>{t('adPkg.pick1')}</li><li>{t('adPkg.pick2')}</li></ul>
+      </div>
+      <div className="card ad-package">
         <span className="ad-package__icon" aria-hidden>⭐</span>
         <h2 className="ad-package__title">{t('adPkg.subTitle')}</h2>
         <table className="fee-table">

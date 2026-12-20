@@ -6,6 +6,7 @@ import { LANGS, dirOf, localePath, siteHref, splitLocale, type Lang } from '../i
 import { BottomNav } from './BottomNav'
 import { InstallHint } from './InstallHint'
 import { BrunoWelcome } from './Bruno'
+import { AskBruno, BrunoFab } from './AskBruno'
 import { Logo } from './Logo'
 import { LangMenu } from './LangMenu'
 import { CountryMenu } from './CountryMenu'
@@ -83,6 +84,8 @@ function Shell({ lang }: { lang: Lang }) {
       </main>
       <InstallHint />
       <BrunoWelcome />
+      <BrunoFab />
+      <AskBruno />
       <BottomNav />
     </div>
   )

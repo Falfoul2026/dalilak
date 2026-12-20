@@ -425,7 +425,7 @@
     "bruno_live_url": "Lien de la live cam",
     "bruno_video_url": "Lien de la dernière vidéo (YouTube)",
     "brunoLinksHint": "Chaque lien doit commencer par https://. Un lien vide n’est pas affiché.",
-    "brunoPickHint": "Bruno choisit un commerce ou une offre chaque semaine. Si le commerce a payé cette place, coche « Payé » : elle portera « Mis en avant » et « Publicité ».",
+    "brunoPickHint": "Bruno choisit un commerce ou une offre chaque semaine. Si le commerce a payé cette place, coche « Payé » : elle portera « Sponsorisé » et « Publicité ».",
     "brunoShop": "Commerce",
     "brunoOffer": "Offre de ce commerce (facultatif)",
     "brunoNoOffer": "Sans offre : le commerce lui-même",
@@ -436,7 +436,8 @@
     "brunoPaid": "Payé (publicité)",
     "brunoAdd": "Ajouter le choix",
     "brunoCancel": "Annuler",
-    "brunoDeleteConfirm": "Supprimer ce choix ?"
+    "brunoDeleteConfirm": "Supprimer ce choix ?",
+    "fee_bruno_pick_fee": "« Bruno recommande » par semaine (€)"
   },
   "contact": {
     "title": "Ajoutez votre commerce",
@@ -542,7 +543,8 @@
     "pkgVideo": "Vidéo avec Bruno",
     "pkgApp": "Pub dans l'app",
     "pkgBundle": "Pack complet",
-    "pkgSub": "Abonnement « En vedette »"
+    "pkgSub": "Abonnement « En vedette »",
+    "pkgPick": "« Bruno recommande » pour une semaine"
   },
   "error": {
     "title": "Un petit problème est survenu",
@@ -881,7 +883,11 @@
     "sub3": "3 mois",
     "save": "économisez {{x}}",
     "sub1": "Votre commerce est « En vedette » avec logo, photos et description, plus un tableau de bord (réservations et offres).",
-    "note": "Pas de paiement dans l'app : envoyez votre demande ci-dessous, nous vous contactons."
+    "note": "Pas de paiement dans l'app : envoyez votre demande ci-dessous, nous vous contactons.",
+    "pickTitle": "« Bruno recommande »",
+    "perWeek": "par semaine",
+    "pick1": "Bruno présente ton commerce ou ton offre à une place de choix sur l’accueil pendant une semaine.",
+    "pick2": "Avec un mot de Bruno, marqué « Sponsorisé » et « Publicité »."
   },
   "bruno": {
     "alt": "Bruno, l’ours de Dalilak",
@@ -899,6 +905,30 @@
     "follow": "Suis Bruno sur :",
     "pickTitle": "Bruno recommande",
     "pickWeek": "Le choix de Bruno cette semaine",
-    "pickSee": "Voir la page du commerce →"
+    "pickSee": "Voir la page du commerce →",
+    "askTitle": "Demande à Bruno",
+    "askShort": "Demande-moi !",
+    "askClose": "Fermer",
+    "askHello": "Salut ! Moi, c’est Bruno 🐻 Dis-moi ce que tu cherches : restaurant, coiffeur, médecin, avocat, logement, travail… et je cherche pour toi dans Dalilak.",
+    "askPlaceholder": "Ex. : un restaurant syrien à Bruxelles",
+    "askSend": "Demander",
+    "askFound": "Voilà ce que j’ai trouvé 👇",
+    "askFoundOffers": "Et il y a aussi des offres 🏷️",
+    "askPagesOnly": "Regarde ici, tu y trouveras ce qu’il te faut 👇",
+    "askNone": "Je n’ai rien trouvé 😕 Essaie un autre mot, par ex. « restaurant », « avocat » ou « logement ».",
+    "askSeeAll": "Voir tous les résultats →",
+    "askEx1": "Restaurant à Bruxelles",
+    "askEx2": "Coiffeur à Anvers",
+    "askEx3": "Je cherche un avocat",
+    "askEx4": "Une chambre à louer",
+    "page_housing": "🏠 Logement",
+    "page_jobs": "💼 Emplois",
+    "page_market": "🛒 Achat & vente",
+    "page_offers": "🏷️ Offres",
+    "page_events": "🎉 Événements",
+    "page_guide": "📄 Guide des démarches",
+    "page_numbers": "☎️ Numéros utiles",
+    "page_ramadan": "🌙 Ramadan",
+    "page_pros": "🧰 Pros arabophones"
   }
 }

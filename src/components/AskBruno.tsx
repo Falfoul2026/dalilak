@@ -1,0 +1,189 @@
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { useLang, useT } from '../i18n'
+import { localePath, splitLocale, type Lang } from '../i18n/langs'
+import { understand, type BrunoPage, type BrunoQuery } from '../lib/askBruno'
+import { searchListings } from '../lib/listings'
+import { fetchRunningOffers, type Offer } from '../lib/offers'
+import { isSupabaseConfigured } from '../lib/supabase'
+import type { Listing } from '../lib/types'
+import { BrunoFace } from './BrunoFace'
+import { ListingCard } from './ListingCard'
+import { OfferCard } from './OfferCard'
+
+/** Any button can open «اسأل برونو» with this event (Bruno's picture on Home, the floating Bruno). */
+export const ASK_BRUNO_EVENT = 'dalilak:ask-bruno'
+export const openAskBruno = () => window.dispatchEvent(new Event(ASK_BRUNO_EVENT))
+
+const PAGE_PATH: Record<BrunoPage, string> = {
+  housing: '/housing', jobs: '/jobs', market: '/market', offers: '/offers', events: '/events', guide: '/guide', numbers: '/numbers', ramadan: '/ramadan', pros: '/pros',
+}
+
+interface Answer { q: BrunoQuery; listings: Listing[]; offers: Offer[]; error?: boolean }
+type Msg = { from: 'me'; text: string } | { from: 'bruno'; answer: Answer | null }
+
+const isHiddenPath = (rest: string) => /^\/(admin|owner)/.test(rest)
+
+/** The floating Bruno (bottom corner, above the menu): tap him to ask. Not on the admin/owner pages. */
+export function BrunoFab() {
+  const t = useT()
+  const rest = splitLocale(useLocation().pathname).rest
+  if (isHiddenPath(rest)) return null
+  return (
+    <button type="button" className="bruno-fab" onClick={openAskBruno} aria-label={t('bruno.askTitle')}>
+      <BrunoFace size={58} />
+      <span className="bruno-fab__bubble" aria-hidden>{t('bruno.askShort')}</span>
+    </button>
+  )
+}
+
+/** With a category and extra words («مطعم سوري»): first the words within the category, else the whole category. */
+async function findShops(q: BrunoQuery): Promise<Listing[]> {
+  const base = { category: q.category, province: q.province }
+  if (q.category && q.rest) {
+    const exact = await searchListings({ ...base, q: q.rest }, 0, 5)
+    if (exact.length > 0) return exact
+  }
+  return searchListings({ ...base, q: q.category ? '' : q.rest }, 0, 5)
+}
+
+async function answerFor(text: string): Promise<Answer> {
+  const q = understand(text)
+  if (!isSupabaseConfigured) return { q, listings: [], offers: [] }
+  const wantsShops = q.category !== null || (q.rest !== '' && q.pages.length === 0)
+  try {
+    const [listings, offers] = await Promise.all([
+      wantsShops ? findShops(q) : Promise.resolve([]),
+      q.category || q.pages.includes('offers') ? fetchRunningOffers() : Promise.resolve([] as Offer[]),
+    ])
+    const shownOffers = offers.filter((o) => !q.category || o.listing?.category === q.category).slice(0, 3)
+    return { q, listings, offers: shownOffers }
+  } catch {
+    return { q, listings: [], offers: [], error: true }
+  }
+}
+
+/** «اسأل برونو»: a small chat. The visitor writes what they need; Bruno answers with shops, offers and pages
+ *  of the app (keyword matching in four languages, no AI service, no cost). Browser only. */
+export function AskBruno() {
+  const t = useT()
+  const lang = useLang()
+  const [open, setOpen] = useState(false)
+  const [msgs, setMsgs] = useState<Msg[]>([])
+  const [text, setText] = useState('')
+  const [busy, setBusy] = useState(false)
+  const end = useRef<HTMLDivElement>(null)
+  const input = useRef<HTMLInputElement>(null)
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const on = () => setOpen(true)
+    window.addEventListener(ASK_BRUNO_EVENT, on)
+    return () => window.removeEventListener(ASK_BRUNO_EVENT, on)
+  }, [])
+  useEffect(() => { setOpen(false) }, [pathname]) // a result link was followed
+  useEffect(() => {
+    if (!open) return
+    input.current?.focus()
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+  useEffect(() => { end.current?.scrollIntoView({ block: 'end' }) }, [msgs])
+
+  if (!open) return null
+  const ask = async (q: string) => {
+    const v = q.trim()
+    if (!v || busy) return
+    setText('')
+    setBusy(true)
+    setMsgs((m) => [...m, { from: 'me', text: v }, { from: 'bruno', answer: null }])
+    const a = await answerFor(v)
+    setMsgs((m) => [...m.slice(0, -1), { from: 'bruno', answer: a }])
+    setBusy(false)
+  }
+  const submit = (e: FormEvent) => { e.preventDefault(); void ask(text) }
+  const suggestions = [t('bruno.askEx1'), t('bruno.askEx2'), t('bruno.askEx3'), t('bruno.askEx4')]
+
+  return (
+    <div className="ask-bruno" role="dialog" aria-modal="true" aria-labelledby="ask-bruno-title" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false) }}>
+      <div className="ask-bruno__sheet">
+        <div className="ask-bruno__head">
+          <BrunoFace size={44} />
+          <h2 id="ask-bruno-title" className="ask-bruno__title">{t('bruno.askTitle')}</h2>
+          <button type="button" className="ask-bruno__close" onClick={() => setOpen(false)} aria-label={t('bruno.askClose')}>✕</button>
+        </div>
+        <div className="ask-bruno__msgs" aria-live="polite">
+          <BrunoSays>{t('bruno.askHello')}</BrunoSays>
+          {msgs.length === 0 && (
+            <div className="ask-bruno__chips">
+              {suggestions.map((s) => <button key={s} type="button" className="chip" onClick={() => void ask(s)}>{s}</button>)}
+            </div>
+          )}
+          {msgs.map((m, i) => m.from === 'me'
+            ? <p key={i} className="ask-bruno__me" dir="auto">{m.text}</p>
+            : <BrunoAnswer key={i} a={m.answer} lang={lang} />)}
+          <div ref={end} />
+        </div>
+        <form className="ask-bruno__form" onSubmit={submit}>
+          <label className="visually-hidden" htmlFor="ask-bruno-q">{t('bruno.askPlaceholder')}</label>
+          <input id="ask-bruno-q" ref={input} dir="auto" autoComplete="off" enterKeyHint="send" maxLength={200}
+            placeholder={t('bruno.askPlaceholder')} value={text} onChange={(e) => setText(e.target.value)} />
+          <button className="btn" disabled={busy || !text.trim()}>{t('bruno.askSend')}</button>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+function BrunoSays({ children }: { children: ReactNode }) {
+  return (
+    <div className="ask-bruno__bruno">
+      <BrunoFace size={32} />
+      <div className="ask-bruno__bubble">{children}</div>
+    </div>
+  )
+}
+
+function BrunoAnswer({ a, lang }: { a: Answer | null; lang: Lang }) {
+  const t = useT()
+  if (!a) return <BrunoSays><span className="muted">{t('bruno.loading')}</span></BrunoSays>
+  const { q, listings, offers } = a
+  const nothing = listings.length === 0 && offers.length === 0 && q.pages.length === 0
+  const params = new URLSearchParams()
+  if (q.category) params.set('c', q.category)
+  if (q.province) params.set('p', q.province)
+  if (!q.category && q.rest) params.set('q', q.rest)
+  const l = lang
+  return (
+    <>
+      <BrunoSays>
+        {a.error ? t('list.error')
+          : nothing ? t('bruno.askNone')
+          : listings.length > 0 ? t('bruno.askFound')
+          : offers.length > 0 ? t('bruno.askFoundOffers')
+          : t('bruno.askPagesOnly')}
+      </BrunoSays>
+      {listings.length > 0 && (
+        <ul className="listing-list ask-bruno__list">
+          {/* search puts subscribed shops first because they pay, so they carry the paid label (as on Home) */}
+          {listings.map((x) => <li key={x.id}><ListingCard l={x} featured={x.premium_active} /></li>)}
+        </ul>
+      )}
+      {listings.length > 0 && params.toString() && (
+        <Link className="btn-link ask-bruno__all" to={`${localePath(l, '/')}?${params}`}>{t('bruno.askSeeAll')}</Link>
+      )}
+      {offers.length > 0 && (
+        <>
+          {listings.length > 0 && <BrunoSays>{t('bruno.askFoundOffers')}</BrunoSays>}
+          <div className="stack ask-bruno__list">{offers.map((o) => <OfferCard key={o.id} o={o} />)}</div>
+        </>
+      )}
+      {q.pages.length > 0 && (
+        <div className="ask-bruno__chips">
+          {q.pages.map((p) => <Link key={p} className="chip chip--link" to={localePath(l, PAGE_PATH[p])}>{t(`bruno.page_${p}`)}</Link>)}
+        </div>
+      )}
+    </>
+  )
+}

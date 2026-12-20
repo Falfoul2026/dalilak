@@ -5,13 +5,13 @@ import { supabase } from './supabase'
 export interface MarketSettings {
   free_below: number; low_fee: number; mid_from: number; mid_fee: number; high_from: number; high_fee: number
   featured_fee: number; featured_days: number; ad_video_fee: number; ad_week1_fee: number; ad_week2_fee: number; ad_week4_fee: number; ad_bundle_fee: number
-  sub_month_fee: number; sub_3month_fee: number; terms_version: string; booking_fee_per_person: number
+  sub_month_fee: number; sub_3month_fee: number; terms_version: string; booking_fee_per_person: number; bruno_pick_fee: number
 }
 
 export const DEFAULT_SETTINGS: MarketSettings = {
   free_below: 500, low_fee: 10, mid_from: 1000, mid_fee: 35, high_from: 100000, high_fee: 100, featured_fee: 15, featured_days: 14, ad_video_fee: 150, ad_week1_fee: 20, ad_week2_fee: 35, ad_week4_fee: 60, ad_bundle_fee: 190,
   sub_month_fee: 30, sub_3month_fee: 75,
-  terms_version: '2026-12-20', booking_fee_per_person: 1,
+  terms_version: '2026-12-20', booking_fee_per_person: 1, bruno_pick_fee: 40,
 }
 
 export async function fetchMarketSettings(): Promise<MarketSettings> {

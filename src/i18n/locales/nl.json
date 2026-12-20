@@ -425,7 +425,7 @@
     "bruno_live_url": "Link van de livecam",
     "bruno_video_url": "Link van de nieuwste video (YouTube)",
     "brunoLinksHint": "Elke link moet met https:// beginnen. Een lege link wordt niet getoond.",
-    "brunoPickHint": "Bruno kiest elke week een zaak of aanbieding. Heeft de zaak voor deze plek betaald, vink dan « Betaald » aan: ze krijgt « Uitgelicht » en « Advertentie ».",
+    "brunoPickHint": "Bruno kiest elke week een zaak of aanbieding. Heeft de zaak voor deze plek betaald, vink dan « Betaald » aan: ze krijgt « Gesponsord » en « Advertentie ».",
     "brunoShop": "Zaak",
     "brunoOffer": "Aanbieding van deze zaak (optioneel)",
     "brunoNoOffer": "Geen aanbieding: de zaak zelf",
@@ -436,7 +436,8 @@
     "brunoPaid": "Betaald (advertentie)",
     "brunoAdd": "Keuze toevoegen",
     "brunoCancel": "Annuleren",
-    "brunoDeleteConfirm": "Deze keuze verwijderen?"
+    "brunoDeleteConfirm": "Deze keuze verwijderen?",
+    "fee_bruno_pick_fee": "« Bruno raadt aan » per week (€)"
   },
   "contact": {
     "title": "Voeg je zaak toe",
@@ -542,7 +543,8 @@
     "pkgVideo": "Video met Bruno",
     "pkgApp": "Advertentie in de app",
     "pkgBundle": "Volledig pakket",
-    "pkgSub": "\"Uitgelicht\"-abonnement"
+    "pkgSub": "\"Uitgelicht\"-abonnement",
+    "pkgPick": "« Bruno raadt aan » voor een week"
   },
   "error": {
     "title": "Er ging iets mis",
@@ -881,7 +883,11 @@
     "sub3": "3 maanden",
     "save": "bespaar {{x}}",
     "sub1": "Je zaak staat \"Uitgelicht\" met logo, foto's en beschrijving, plus een dashboard (reservaties en aanbiedingen).",
-    "note": "Geen betaling in de app: stuur hieronder je aanvraag, wij nemen contact op."
+    "note": "Geen betaling in de app: stuur hieronder je aanvraag, wij nemen contact op.",
+    "pickTitle": "« Bruno raadt aan »",
+    "perWeek": "per week",
+    "pick1": "Bruno stelt je zaak of aanbieding een week lang voor op een topplek op de startpagina.",
+    "pick2": "Met een woordje van Bruno, gemarkeerd als « Gesponsord » en « Advertentie »."
   },
   "bruno": {
     "alt": "Bruno, de beer van Dalilak",
@@ -899,6 +905,30 @@
     "follow": "Volg Bruno op:",
     "pickTitle": "Bruno raadt aan",
     "pickWeek": "Bruno’s keuze van deze week",
-    "pickSee": "Bekijk de pagina van de zaak →"
+    "pickSee": "Bekijk de pagina van de zaak →",
+    "askTitle": "Vraag het Bruno",
+    "askShort": "Vraag het mij!",
+    "askClose": "Sluiten",
+    "askHello": "Hoi! Ik ben Bruno 🐻 Zeg me wat je zoekt: restaurant, kapper, dokter, advocaat, woning, werk… en ik zoek het voor je in Dalilak.",
+    "askPlaceholder": "Bv.: een Syrisch restaurant in Brussel",
+    "askSend": "Vragen",
+    "askFound": "Dit heb ik gevonden 👇",
+    "askFoundOffers": "En er zijn ook aanbiedingen 🏷️",
+    "askPagesOnly": "Kijk hier, daar vind je wat je zoekt 👇",
+    "askNone": "Ik vond niets 😕 Probeer een ander woord, bv. « restaurant », « advocaat » of « woning ».",
+    "askSeeAll": "Alle resultaten bekijken →",
+    "askEx1": "Restaurant in Brussel",
+    "askEx2": "Kapper in Antwerpen",
+    "askEx3": "Ik zoek een advocaat",
+    "askEx4": "Een kamer te huur",
+    "page_housing": "🏠 Wonen",
+    "page_jobs": "💼 Vacatures",
+    "page_market": "🛒 Kopen & verkopen",
+    "page_offers": "🏷️ Aanbiedingen",
+    "page_events": "🎉 Evenementen",
+    "page_guide": "📄 Papierwerkgids",
+    "page_numbers": "☎️ Belangrijke nummers",
+    "page_ramadan": "🌙 Ramadan",
+    "page_pros": "🧰 Arabischsprekende vaklui"
   }
 }

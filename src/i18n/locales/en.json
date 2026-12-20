@@ -436,7 +436,8 @@
     "brunoPaid": "Paid (ad)",
     "brunoAdd": "Add the pick",
     "brunoCancel": "Cancel",
-    "brunoDeleteConfirm": "Delete this pick?"
+    "brunoDeleteConfirm": "Delete this pick?",
+    "fee_bruno_pick_fee": "“Bruno recommends” per week (€)"
   },
   "contact": {
     "title": "Add your shop",
@@ -542,7 +543,8 @@
     "pkgVideo": "Video with Bruno",
     "pkgApp": "Ad in the app",
     "pkgBundle": "Full package",
-    "pkgSub": "\"Featured\" subscription"
+    "pkgSub": "\"Featured\" subscription",
+    "pkgPick": "“Bruno recommends” for one week"
   },
   "error": {
     "title": "Something went wrong",
@@ -881,7 +883,11 @@
     "sub3": "3 months",
     "save": "save {{x}}",
     "sub1": "Your business is \"Featured\" with logo, photos and description, plus a dashboard (bookings and offers).",
-    "note": "No payment in the app: send your request below and we contact you."
+    "note": "No payment in the app: send your request below and we contact you.",
+    "pickTitle": "“Bruno recommends”",
+    "perWeek": "per week",
+    "pick1": "Bruno presents your shop or offer in a top spot on Home for one week.",
+    "pick2": "With a word from Bruno, labelled “Featured” and “Ad”."
   },
   "bruno": {
     "alt": "Bruno, the Dalilak bear",
@@ -899,6 +905,30 @@
     "follow": "Follow Bruno on:",
     "pickTitle": "Bruno recommends",
     "pickWeek": "Bruno’s pick of the week",
-    "pickSee": "See the shop’s page →"
+    "pickSee": "See the shop’s page →",
+    "askTitle": "Ask Bruno",
+    "askShort": "Ask me!",
+    "askClose": "Close",
+    "askHello": "Hi! I’m Bruno 🐻 Tell me what you need: a restaurant, barber, doctor, lawyer, a home, a job… and I’ll look for it in Dalilak.",
+    "askPlaceholder": "E.g. a Syrian restaurant in Brussels",
+    "askSend": "Ask",
+    "askFound": "Here’s what I found 👇",
+    "askFoundOffers": "And there are offers too 🏷️",
+    "askPagesOnly": "Have a look here 👇",
+    "askNone": "I found nothing 😕 Try another word, e.g. “restaurant”, “lawyer” or “housing”.",
+    "askSeeAll": "See all results →",
+    "askEx1": "Restaurant in Brussels",
+    "askEx2": "Barber in Antwerp",
+    "askEx3": "I need a lawyer",
+    "askEx4": "A room to rent",
+    "page_housing": "🏠 Housing",
+    "page_jobs": "💼 Jobs",
+    "page_market": "🛒 Buy & sell",
+    "page_offers": "🏷️ Offers",
+    "page_events": "🎉 Events",
+    "page_guide": "📄 Paperwork guide",
+    "page_numbers": "☎️ Useful numbers",
+    "page_ramadan": "🌙 Ramadan",
+    "page_pros": "🧰 Arabic-speaking pros"
   }
 }

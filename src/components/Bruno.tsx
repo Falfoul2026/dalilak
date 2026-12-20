@@ -7,6 +7,7 @@ import { ListingCard } from './ListingCard'
 import { OfferCard } from './OfferCard'
 import { FeaturedBadge } from './Badges'
 import { BrunoFace } from './BrunoFace'
+import { openAskBruno } from './AskBruno'
 
 
 const WELCOME_KEY = 'dalilak.welcomed'
@@ -75,12 +76,15 @@ export function BrunoSection() {
   return (
     <section className="bruno-card card" aria-labelledby="bruno-title">
       <div className="bruno-card__head">
-        <img className="bruno-card__img" src={brunoImg('full')} alt={t('bruno.alt')} width={112} height={141} loading="lazy" />
+        <button type="button" className="bruno-card__imgbtn" onClick={openAskBruno} aria-label={t('bruno.askTitle')}>
+          <img className="bruno-card__img" src={brunoImg('full')} alt="" width={112} height={141} loading="lazy" />
+        </button>
         <div className="bruno-card__intro">
           <h2 id="bruno-title" className="bruno-card__title">🐻 {t('bruno.title')}</h2>
           <p className="bruno-card__text">{t('bruno.text')}</p>
         </div>
       </div>
+      <button type="button" className="btn btn--block bruno-ask" onClick={openAskBruno}>💬 {t('bruno.askTitle')}</button>
       {s?.video_url && (
         <a className="bruno-video" href={s.video_url} target="_blank" rel="noopener noreferrer">
           {vid
