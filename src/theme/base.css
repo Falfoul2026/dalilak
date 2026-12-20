@@ -573,3 +573,13 @@ a.chip { text-decoration: none; }
 .inv-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .inv-table th, .inv-table td { padding: 8px 4px; border-bottom: 1px solid var(--border); text-align: start; }
 .inv-table td.num, .inv-table th.num { text-align: end; white-space: nowrap; }
+
+/* «أعلن معنا» packages */
+.ad-packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.ad-package { display: grid; gap: 6px; align-content: start; }
+.ad-package--main { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ad-package__icon { font-size: 32px; line-height: 1; }
+.ad-package__title { margin: 0; font-size: 18px; }
+.ad-package__price { margin: 0; font-size: 28px; font-weight: 800; color: var(--primary); }
+.ad-package__price small { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+.ad-package__list { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; font-size: 14px; }

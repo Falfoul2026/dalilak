@@ -408,7 +408,9 @@
     "invText": "Bonjour {{name}}, votre facture de réservations Dalilak pour {{month}} : {{people}} personnes × {{fee}} = {{total}}. Payable sous 14 jours. Merci !",
     "invHint": "Chaque réservation scannée ou marquée « terminée » est comptée. Les réservations confirmées jamais scannées apparaissent avec ⚠️ pour un suivi avec l'établissement.",
     "fee_low_fee": "Frais 1re tranche (€)",
-    "fee_mid_from": "2e tranche à partir de (€)"
+    "fee_mid_from": "2e tranche à partir de (€)",
+    "fee_ad_design_fee": "Création pub (€)",
+    "fee_ad_monthly_fee": "Pub dans l'app par mois (€)"
   },
   "contact": {
     "title": "Ajoutez votre commerce",
@@ -510,7 +512,9 @@
     "boost": "Je veux mon annonce « En vedette » (frais en plus)",
     "terms": "J'ai lu les prix et les conditions de publication ci-dessus et je les accepte, et je sais que les frais doivent être payés avant la mise en ligne",
     "termsNeeded": "Veuillez accepter les conditions avant l'envoi.",
-    "priceNeeded": "Indiquez le prix en chiffres (ex. 8500)."
+    "priceNeeded": "Indiquez le prix en chiffres (ex. 8500).",
+    "pkgDesign": "Je veux une publicité créée",
+    "pkgMonthly": "Je veux une pub dans l'app (mensuel)"
   },
   "error": {
     "title": "Un petit problème est survenu",
@@ -829,5 +833,16 @@
     "t7": "Les acheteurs contactent d'abord Dalilak, qui les met en relation avec vous. Les annonces en double ou fictives sont interdites.",
     "t8": "En acceptant, nous enregistrons l'heure de votre accord et la version des conditions avec votre demande, et vous demandez que le service commence immédiatement.",
     "version": "Version des conditions : {{v}}"
+  },
+  "adPkg": {
+    "designTitle": "On crée votre publicité",
+    "once": "une fois",
+    "design1": "Nous créons une publicité professionnelle pour votre commerce (image ou affiche).",
+    "design2": "À utiliser dans l'app, sur vos réseaux ou dans votre magasin.",
+    "monthlyTitle": "Publicité dans l'app",
+    "perMonth": "par mois",
+    "monthly1": "Votre pub apparaît dans les espaces publicitaires de l'accueil et entre les établissements.",
+    "monthly2": "Avec un lien vers votre page ou WhatsApp, marquée « Publicité ».",
+    "note": "Pas de paiement dans l'app : envoyez votre demande ci-dessous, nous vous contactons."
   }
 }

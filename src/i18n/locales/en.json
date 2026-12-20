@@ -408,7 +408,9 @@
     "invText": "Hello {{name}}, your Dalilak booking invoice for {{month}}: {{people}} people × {{fee}} = {{total}}. Payable within 14 days. Thank you!",
     "invHint": "Every booking whose code was scanned or that was marked \"done\" is counted. Confirmed bookings that were never scanned show ⚠️ so you can follow up with the business.",
     "fee_low_fee": "First band fee (€)",
-    "fee_mid_from": "Second band from price (€)"
+    "fee_mid_from": "Second band from price (€)",
+    "fee_ad_design_fee": "Ad design (€)",
+    "fee_ad_monthly_fee": "Ad in the app per month (€)"
   },
   "contact": {
     "title": "Add your shop",
@@ -510,7 +512,9 @@
     "boost": "I want my ad \"Featured\" (extra fee)",
     "terms": "I have read the prices and listing terms above and agree to them, and I know the listing fee must be paid before the ad goes live",
     "termsNeeded": "Please accept the terms before sending.",
-    "priceNeeded": "Enter the price in numbers (e.g. 8500)."
+    "priceNeeded": "Enter the price in numbers (e.g. 8500).",
+    "pkgDesign": "I want an ad designed",
+    "pkgMonthly": "I want an ad in the app (monthly)"
   },
   "error": {
     "title": "Something went wrong",
@@ -829,5 +833,16 @@
     "t7": "Buyers contact Dalilak first and we put them in touch with you. Duplicate or fake ads are not allowed.",
     "t8": "When you agree, we store the time of your agreement and the terms version with your request, and you ask us to start the service right away.",
     "version": "Terms version: {{v}}"
+  },
+  "adPkg": {
+    "designTitle": "We design your ad",
+    "once": "one-time",
+    "design1": "We design a professional ad for your business (image or poster).",
+    "design2": "Use it in the app, on your social pages or in your shop.",
+    "monthlyTitle": "Ad in the app",
+    "perMonth": "per month",
+    "monthly1": "Your ad shows in the ad spaces on the home page and between listings.",
+    "monthly2": "With a link to your page or WhatsApp, labelled \"Ad\".",
+    "note": "No payment in the app: send your request below and we contact you."
   }
 }

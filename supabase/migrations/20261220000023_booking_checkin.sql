@@ -180,6 +180,8 @@ begin
     high_fee      = coalesce((p ->> 'high_fee')::numeric, high_fee),
     featured_fee  = coalesce((p ->> 'featured_fee')::numeric, featured_fee),
     featured_days = coalesce((p ->> 'featured_days')::int, featured_days),
+    ad_design_fee = coalesce((p ->> 'ad_design_fee')::numeric, ad_design_fee),
+    ad_monthly_fee = coalesce((p ->> 'ad_monthly_fee')::numeric, ad_monthly_fee),
     terms_version = coalesce(nullif(trim(p ->> 'terms_version'), ''), terms_version),
     booking_fee_per_person = coalesce((p ->> 'booking_fee_per_person')::numeric, booking_fee_per_person),
     updated_at    = now()

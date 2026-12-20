@@ -17,7 +17,7 @@ const FORMS: Record<FormKind, Field[]> = {
     { key: 'name', required: true }, { key: 'email', type: 'email' }, { key: 'phone', type: 'tel' },
   ],
   advertise: [
-    { key: 'business', required: true }, { key: 'name', required: true },
+    { key: 'business', required: true }, { key: 'pkgDesign', type: 'checkbox' }, { key: 'pkgMonthly', type: 'checkbox' }, { key: 'name', required: true },
     { key: 'email', type: 'email' }, { key: 'phone', type: 'tel' }, { key: 'message', type: 'textarea' },
   ],
   sell: [

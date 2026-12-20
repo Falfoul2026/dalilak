@@ -4,11 +4,11 @@ import { supabase } from './supabase'
 
 export interface MarketSettings {
   free_below: number; low_fee: number; mid_from: number; mid_fee: number; high_from: number; high_fee: number
-  featured_fee: number; featured_days: number; terms_version: string; booking_fee_per_person: number
+  featured_fee: number; featured_days: number; ad_design_fee: number; ad_monthly_fee: number; terms_version: string; booking_fee_per_person: number
 }
 
 export const DEFAULT_SETTINGS: MarketSettings = {
-  free_below: 500, low_fee: 10, mid_from: 1000, mid_fee: 35, high_from: 100000, high_fee: 100, featured_fee: 15, featured_days: 14,
+  free_below: 500, low_fee: 10, mid_from: 1000, mid_fee: 35, high_from: 100000, high_fee: 100, featured_fee: 15, featured_days: 14, ad_design_fee: 150, ad_monthly_fee: 250,
   terms_version: '2026-12-20', booking_fee_per_person: 1,
 }
 

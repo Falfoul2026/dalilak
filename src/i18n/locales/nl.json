@@ -408,7 +408,9 @@
     "invText": "Hallo {{name}}, je Dalilak-factuur voor reservaties van {{month}}: {{people}} personen × {{fee}} = {{total}}. Te betalen binnen 14 dagen. Bedankt!",
     "invHint": "Elke reservatie waarvan de code gescand is of die op \"klaar\" staat, telt. Bevestigde reservaties die nooit gescand zijn, krijgen ⚠️ zodat je kunt opvolgen met de zaak.",
     "fee_low_fee": "Kosten 1e schijf (€)",
-    "fee_mid_from": "2e schijf vanaf prijs (€)"
+    "fee_mid_from": "2e schijf vanaf prijs (€)",
+    "fee_ad_design_fee": "Advertentieontwerp (€)",
+    "fee_ad_monthly_fee": "Advertentie in de app per maand (€)"
   },
   "contact": {
     "title": "Voeg je zaak toe",
@@ -510,7 +512,9 @@
     "boost": "Ik wil mijn advertentie \"Uitgelicht\" (extra kosten)",
     "terms": "Ik heb de prijzen en publicatievoorwaarden hierboven gelezen en ga akkoord, en ik weet dat de kosten betaald moeten worden vóór de advertentie online komt",
     "termsNeeded": "Ga eerst akkoord met de voorwaarden.",
-    "priceNeeded": "Vul de prijs in cijfers in (bv. 8500)."
+    "priceNeeded": "Vul de prijs in cijfers in (bv. 8500).",
+    "pkgDesign": "Ik wil een advertentie laten ontwerpen",
+    "pkgMonthly": "Ik wil een advertentie in de app (maandelijks)"
   },
   "error": {
     "title": "Er ging iets mis",
@@ -829,5 +833,16 @@
     "t7": "Kopers nemen eerst contact op met Dalilak, dat hen met jou in contact brengt. Dubbele of nep-advertenties zijn verboden.",
     "t8": "Als je akkoord gaat, bewaren we het tijdstip van je akkoord en de versie van de voorwaarden bij je aanvraag, en vraag je ons de dienst meteen te starten.",
     "version": "Versie voorwaarden: {{v}}"
+  },
+  "adPkg": {
+    "designTitle": "Wij ontwerpen je advertentie",
+    "once": "eenmalig",
+    "design1": "We ontwerpen een professionele advertentie voor je zaak (afbeelding of affiche).",
+    "design2": "Te gebruiken in de app, op je sociale media of in je winkel.",
+    "monthlyTitle": "Advertentie in de app",
+    "perMonth": "per maand",
+    "monthly1": "Je advertentie verschijnt in de advertentieruimtes op de startpagina en tussen de zaken.",
+    "monthly2": "Met een link naar je pagina of WhatsApp, met het label \"Advertentie\".",
+    "note": "Geen betaling in de app: stuur hieronder je aanvraag, wij nemen contact op."
   }
 }

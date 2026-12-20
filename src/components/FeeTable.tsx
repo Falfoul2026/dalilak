@@ -48,3 +48,30 @@ export function SellTerms({ s }: { s: MarketSettings }) {
     </section>
   )
 }
+
+/** «أعلن معنا»: the two paid services for businesses (prices from market_settings). Contact only, no payment in the app. */
+export function AdPackages({ s }: { s: MarketSettings }) {
+  const t = useT()
+  const lang = useLang()
+  return (
+    <section className="ad-packages">
+      <div className="card ad-package">
+        <span className="ad-package__icon" aria-hidden>🎨</span>
+        <h2 className="ad-package__title">{t('adPkg.designTitle')}</h2>
+        <p className="ad-package__price">{euro(s.ad_design_fee, lang)} <small>{t('adPkg.once')}</small></p>
+        <ul className="ad-package__list">
+          <li>{t('adPkg.design1')}</li><li>{t('adPkg.design2')}</li>
+        </ul>
+      </div>
+      <div className="card ad-package ad-package--main">
+        <span className="ad-package__icon" aria-hidden>📣</span>
+        <h2 className="ad-package__title">{t('adPkg.monthlyTitle')}</h2>
+        <p className="ad-package__price">{euro(s.ad_monthly_fee, lang)} <small>{t('adPkg.perMonth')}</small></p>
+        <ul className="ad-package__list">
+          <li>{t('adPkg.monthly1')}</li><li>{t('adPkg.monthly2')}</li>
+        </ul>
+      </div>
+      <p className="fee-note" style={{ gridColumn: '1 / -1' }}>{t('adPkg.note')}</p>
+    </section>
+  )
+}

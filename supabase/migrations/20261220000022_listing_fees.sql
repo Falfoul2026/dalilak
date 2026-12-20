@@ -18,6 +18,8 @@ create table if not exists public.market_settings (
   high_fee      numeric(8, 2)  not null default 100    check (high_fee >= 0),
   featured_fee  numeric(8, 2)  not null default 15     check (featured_fee >= 0),
   featured_days int            not null default 14     check (featured_days between 1 and 365),
+  ad_design_fee  numeric(8, 2) not null default 150    check (ad_design_fee >= 0),   -- we make an advertisement for a shop
+  ad_monthly_fee numeric(8, 2) not null default 250    check (ad_monthly_fee >= 0),  -- banner placement in the app, per month
   terms_version text           not null default '2026-12-20' check (char_length(terms_version) between 1 and 40),
   updated_at    timestamptz    not null default now(),
   check (mid_from >= free_below and high_from >= mid_from)
@@ -59,6 +61,8 @@ begin
     high_fee      = coalesce((p ->> 'high_fee')::numeric, high_fee),
     featured_fee  = coalesce((p ->> 'featured_fee')::numeric, featured_fee),
     featured_days = coalesce((p ->> 'featured_days')::int, featured_days),
+    ad_design_fee = coalesce((p ->> 'ad_design_fee')::numeric, ad_design_fee),
+    ad_monthly_fee = coalesce((p ->> 'ad_monthly_fee')::numeric, ad_monthly_fee),
     terms_version = coalesce(nullif(trim(p ->> 'terms_version'), ''), terms_version),
     updated_at    = now()
   where id = 1;

@@ -1,7 +1,7 @@
 import { Head } from 'vite-react-ssg'
 import { useT } from '../i18n'
 import { ContactForm } from '../components/ContactForm'
-import { FeeTable, useMarketSettings } from '../components/FeeTable'
+import { AdPackages, FeeTable, useMarketSettings } from '../components/FeeTable'
 
 /** "أعلن معنا": how banner advertising works, and a form that goes to Yousef's email. */
 export function Component() {
@@ -15,6 +15,7 @@ export function Component() {
       </Head>
       <h1 className="page-title">{t('banners.pageTitle')}</h1>
       <p style={{ margin: 0 }}>{t('banners.pageIntro')}</p>
+      <AdPackages s={fees} />
       <ul className="card advertise-points">
         <li>{t('banners.point1')}</li>
         <li>{t('banners.point2')}</li>
