@@ -14,9 +14,9 @@ export function useRunningBanners(): Banner[] {
   return items
 }
 
-/** One small ad rectangle (4:1). Each banner is labelled "إعلان" (EU rules on advertising).
+/** One small ad rectangle (4:1); `placeholder`: an empty place shows «أعلن هنا». Each banner is labelled "إعلان" (EU rules on advertising).
  *  Several banners in the same place slide every 6 seconds; swiping works too. Nothing is shown without banners. */
-export function BannerStrip({ items, cta = false }: { items: Banner[]; cta?: boolean }) {
+export function BannerStrip({ items, cta = false, placeholder = false }: { items: Banner[]; cta?: boolean; placeholder?: boolean }) {
   const t = useT()
   const lang = useLang()
   const [index, setIndex] = useState(0)
@@ -36,7 +36,12 @@ export function BannerStrip({ items, cta = false }: { items: Banner[]; cta?: boo
     return () => clearInterval(id)
   }, [items.length, index])
 
-  if (items.length === 0) return null
+  if (items.length === 0) {
+    // A free place says so and leads to «أعلن معنا» (sells the space; never a payment link).
+    return placeholder
+      ? <Link to={localePath(lang, '/advertise')} className="banner banner--free">📣 {t('banners.placeholder')}</Link>
+      : null
+  }
   const onScroll = () => {
     const el = row.current
     if (!el) return

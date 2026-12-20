@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { useLoaderData } from 'react-router-dom'
 import { useT } from '../i18n'
 import { CategoryGrid, ProvinceSelect } from '../components/Filters'
@@ -26,6 +26,10 @@ export async function loader() {
 }
 
 type Status = 'idle' | 'loading' | 'error'
+
+const TOP_AD_SLOTS = 4
+const LIST_AD_SLOTS = 3
+const LIST_AD_EVERY = 6
 
 const isDefaultFilters = (f: Filters) => !f.q.trim() && !f.category && !f.province
 
@@ -70,25 +74,26 @@ export function Component() {
   useEffect(() => { if (ready) void load(0) }, [ready, load])
 
   const filtered = !isDefault
-  // Up to 4 small ad places: under the 3 big choices, between the two category rows,
-  // under the shortcuts and under «خياراتنا المفضلة». The last two hide while searching.
+  // Small ad places: under the 3 big choices, between the two category rows, under the shortcuts,
+  // under «خياراتنا المفضلة», then after every LIST_AD_EVERY shops in the list (only with real ads there).
+  // The first four show «أعلن هنا» while free; those after the categories hide while searching.
   const banners = useRunningBanners()
-  const slots = bannerSlots(banners, 4)
-  const ctaSlot = Math.min(banners.length, 4) - 1 // «أعلن معنا» under the last ad shown
+  const slots = bannerSlots(banners, TOP_AD_SLOTS + LIST_AD_SLOTS)
+  const ctaSlot = Math.min(banners.length, TOP_AD_SLOTS) - 1 // «أعلن معنا» under the last top ad shown
   return (
     <>
       <SectionSwitch active="places" />
-      <BannerStrip items={slots[0]} cta={ctaSlot === 0} />
+      <BannerStrip items={slots[0]} cta={ctaSlot === 0} placeholder />
       <CategoryGrid value={filters.category} onChange={(category) => update({ category })} to={5} />
-      <BannerStrip items={slots[1]} cta={ctaSlot === 1} />
+      <BannerStrip items={slots[1]} cta={ctaSlot === 1} placeholder />
       <CategoryGrid value={filters.category} onChange={(category) => update({ category })} from={5} />
       <ProvinceSelect value={filters.province} onChange={(province) => update({ province })} />
 
       {!filtered && <QuickLinks />}
       {!filtered && <RamadanStrip />}
-      {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} />}
+      {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} placeholder />}
       {!filtered && <FeaturedCarousel category={null} province={null} />}
-      {!filtered && <BannerStrip items={slots[3]} cta={ctaSlot === 3} />}
+      {!filtered && <BannerStrip items={slots[3]} cta={ctaSlot === 3} placeholder />}
 
       <section aria-labelledby="list-title" className="stack" style={{ marginTop: 16 }}>
         <h2 id="list-title" className="section-title">{filtered ? t('list.results') : t('list.allListings')}</h2>
@@ -96,10 +101,16 @@ export function Component() {
         {status === 'loading' && items.length === 0 && <Loading />}
         {status === 'idle' && items.length === 0 && <Empty text={t('list.empty')} />}
         <ul className="listing-list" aria-busy={status === 'loading'}>
-          {items.map((l) => (
-            // Premium listings are placed first because they pay (filtered results), so they carry the paid label.
-            <li key={l.id}><ListingCard l={l} featured={l.premium_active} /></li>
-          ))}
+          {items.map((l, i) => {
+            const ad = (i + 1) % LIST_AD_EVERY === 0 ? slots[TOP_AD_SLOTS + (i + 1) / LIST_AD_EVERY - 1] : undefined
+            return (
+              <Fragment key={l.id}>
+                {/* Premium listings are placed first because they pay (filtered results), so they carry the paid label. */}
+                <li><ListingCard l={l} featured={l.premium_active} /></li>
+                {ad && ad.length > 0 && <li className="listing-list__ad"><BannerStrip items={ad} /></li>}
+              </Fragment>
+            )
+          })}
         </ul>
         {more && items.length > 0 && (
           <button type="button" className="btn btn--block" disabled={status === 'loading'} onClick={() => void load(fetched.current)}>

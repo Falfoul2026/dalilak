@@ -473,3 +473,8 @@ a.chip { text-decoration: none; }
 .cat-tile[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); }
 .cat-grid ~ .select { display: block; width: 100%; margin-top: 10px; }
 .cat-grid + .cat-grid { margin-top: 8px; }
+.banner--free {
+  display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 1; margin-top: 12px; padding-inline: 12px;
+  border: 2px dashed var(--border); background: var(--surface); color: var(--text-muted); font-weight: 700; font-size: 14px; text-align: center;
+}
+.listing-list__ad .banners { margin-top: 0; }
