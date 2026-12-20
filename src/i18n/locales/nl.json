@@ -409,8 +409,13 @@
     "invHint": "Elke reservatie waarvan de code gescand is of die op \"klaar\" staat, telt. Bevestigde reservaties die nooit gescand zijn, krijgen ⚠️ zodat je kunt opvolgen met de zaak.",
     "fee_low_fee": "Kosten 1e schijf (€)",
     "fee_mid_from": "2e schijf vanaf prijs (€)",
-    "fee_ad_design_fee": "Pagina's: video + story (€)",
-    "fee_ad_monthly_fee": "Video + story + 1 maand in de app (€)"
+    "fee_ad_video_fee": "Bruno-video + story (€)",
+    "fee_ad_week1_fee": "App-advertentie 1 week (€)",
+    "fee_ad_week2_fee": "App-advertentie 2 weken (€)",
+    "fee_ad_week4_fee": "App-advertentie 4 weken (€)",
+    "fee_ad_bundle_fee": "Volledig pakket (€)",
+    "fee_sub_month_fee": "Abonnement 1 maand (€)",
+    "fee_sub_3month_fee": "Abonnement 3 maanden (€)"
   },
   "contact": {
     "title": "Voeg je zaak toe",
@@ -513,8 +518,10 @@
     "terms": "Ik heb de prijzen en publicatievoorwaarden hierboven gelezen en ga akkoord, en ik weet dat de kosten betaald moeten worden vóór de advertentie online komt",
     "termsNeeded": "Ga eerst akkoord met de voorwaarden.",
     "priceNeeded": "Vul de prijs in cijfers in (bv. 8500).",
-    "pkgDesign": "Advertentie op jullie pagina's (video + story)",
-    "pkgMonthly": "Op jullie pagina's + 1 maand in de app"
+    "pkgVideo": "Video met Bruno",
+    "pkgApp": "Advertentie in de app",
+    "pkgBundle": "Volledig pakket",
+    "pkgSub": "\"Uitgelicht\"-abonnement"
   },
   "error": {
     "title": "Er ging iets mis",
@@ -835,14 +842,24 @@
     "version": "Versie voorwaarden: {{v}}"
   },
   "adPkg": {
-    "designTitle": "Advertentie op onze pagina's",
+    "videoTitle": "Video met Bruno",
     "once": "eenmalig",
-    "design1": "We maken één promotievideo voor je zaak.",
-    "design2": "We plaatsen de video en één story op de pagina van Dalilak.",
-    "monthlyTitle": "Op onze pagina's + in de app",
-    "perMonth": "video + story + 1 maand in de app",
-    "monthly1": "Alles uit het eerste pakket: één video en één story op de pagina van Dalilak.",
-    "monthly2": "Plus je advertentie in de advertentieruimtes van de app voor één maand, met het label \"Advertentie\".",
+    "video1": "We maken een promotievideo voor je zaak met Bruno.",
+    "video2": "De video en een story komen op de pagina's van \"Bruno in Brussels\".",
+    "appTitle": "Advertentie in de app",
+    "week1": "1 week",
+    "week2": "2 weken",
+    "week4": "4 weken",
+    "app1": "Je advertentie verschijnt in de advertentieruimtes op de startpagina en tussen de zaken, met het label \"Advertentie\".",
+    "best": "Voordeligst",
+    "bundleTitle": "Volledig pakket",
+    "bundle1": "Video met Bruno + story op de pagina's van \"Bruno in Brussels\".",
+    "bundle2": "Plus je advertentie in de app voor 4 weken.",
+    "subTitle": "\"Uitgelicht\"-abonnement voor zaken",
+    "subMonth": "1 maand",
+    "sub3": "3 maanden",
+    "save": "bespaar {{x}}",
+    "sub1": "Je zaak staat \"Uitgelicht\" met logo, foto's en beschrijving, plus een dashboard (reservaties en aanbiedingen).",
     "note": "Geen betaling in de app: stuur hieronder je aanvraag, wij nemen contact op."
   }
 }

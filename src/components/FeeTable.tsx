@@ -49,27 +49,50 @@ export function SellTerms({ s }: { s: MarketSettings }) {
   )
 }
 
-/** «أعلن معنا»: the two paid services for businesses (prices from market_settings). Contact only, no payment in the app. */
+/** «أعلن معنا»: Bruno video, in-app ad (1/2/4 weeks), the full package and the shop subscription.
+ *  Prices from market_settings. Contact only, no payment in the app. */
 export function AdPackages({ s }: { s: MarketSettings }) {
   const t = useT()
   const lang = useLang()
+  const e = (n: number) => euro(n, lang)
+  const save = s.sub_month_fee * 3 - s.sub_3month_fee
   return (
     <section className="ad-packages">
       <div className="card ad-package">
-        <span className="ad-package__icon" aria-hidden>🎬</span>
-        <h2 className="ad-package__title">{t('adPkg.designTitle')}</h2>
-        <p className="ad-package__price">{euro(s.ad_design_fee, lang)} <small>{t('adPkg.once')}</small></p>
-        <ul className="ad-package__list">
-          <li>{t('adPkg.design1')}</li><li>{t('adPkg.design2')}</li>
-        </ul>
+        <span className="ad-package__icon" aria-hidden>🐻</span>
+        <h2 className="ad-package__title">{t('adPkg.videoTitle')}</h2>
+        <p className="ad-package__price">{e(s.ad_video_fee)} <small>{t('adPkg.once')}</small></p>
+        <ul className="ad-package__list"><li>{t('adPkg.video1')}</li><li>{t('adPkg.video2')}</li></ul>
+      </div>
+      <div className="card ad-package">
+        <span className="ad-package__icon" aria-hidden>📣</span>
+        <h2 className="ad-package__title">{t('adPkg.appTitle')}</h2>
+        <table className="fee-table">
+          <tbody>
+            <tr><td>{t('adPkg.week1')}</td><td>{e(s.ad_week1_fee)}</td></tr>
+            <tr><td>{t('adPkg.week2')}</td><td>{e(s.ad_week2_fee)}</td></tr>
+            <tr><td>{t('adPkg.week4')}</td><td>{e(s.ad_week4_fee)}</td></tr>
+          </tbody>
+        </table>
+        <p className="fee-note" style={{ margin: 0 }}>{t('adPkg.app1')}</p>
       </div>
       <div className="card ad-package ad-package--main">
-        <span className="ad-package__icon" aria-hidden>📣</span>
-        <h2 className="ad-package__title">{t('adPkg.monthlyTitle')}</h2>
-        <p className="ad-package__price">{euro(s.ad_monthly_fee, lang)} <small>{t('adPkg.perMonth')}</small></p>
-        <ul className="ad-package__list">
-          <li>{t('adPkg.monthly1')}</li><li>{t('adPkg.monthly2')}</li>
-        </ul>
+        <span className="ad-package__badge">{t('adPkg.best')}</span>
+        <span className="ad-package__icon" aria-hidden>🎬</span>
+        <h2 className="ad-package__title">{t('adPkg.bundleTitle')}</h2>
+        <p className="ad-package__price">{e(s.ad_bundle_fee)} <small className="ad-package__was">{e(s.ad_video_fee + s.ad_week4_fee)}</small></p>
+        <ul className="ad-package__list"><li>{t('adPkg.bundle1')}</li><li>{t('adPkg.bundle2')}</li></ul>
+      </div>
+      <div className="card ad-package">
+        <span className="ad-package__icon" aria-hidden>⭐</span>
+        <h2 className="ad-package__title">{t('adPkg.subTitle')}</h2>
+        <table className="fee-table">
+          <tbody>
+            <tr><td>{t('adPkg.subMonth')}</td><td>{e(s.sub_month_fee)}</td></tr>
+            <tr><td>{t('adPkg.sub3')}{save > 0 && <> <span className="badge badge--featured">{t('adPkg.save', { x: e(save) })}</span></>}</td><td>{e(s.sub_3month_fee)}</td></tr>
+          </tbody>
+        </table>
+        <p className="fee-note" style={{ margin: 0 }}>{t('adPkg.sub1')}</p>
       </div>
       <p className="fee-note" style={{ gridColumn: '1 / -1' }}>{t('adPkg.note')}</p>
     </section>

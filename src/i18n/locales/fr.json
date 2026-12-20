@@ -409,8 +409,13 @@
     "invHint": "Chaque réservation scannée ou marquée « terminée » est comptée. Les réservations confirmées jamais scannées apparaissent avec ⚠️ pour un suivi avec l'établissement.",
     "fee_low_fee": "Frais 1re tranche (€)",
     "fee_mid_from": "2e tranche à partir de (€)",
-    "fee_ad_design_fee": "Pub sur les pages : vidéo + story (€)",
-    "fee_ad_monthly_fee": "Vidéo + story + 1 mois dans l'app (€)"
+    "fee_ad_video_fee": "Vidéo Bruno + story (€)",
+    "fee_ad_week1_fee": "Pub app 1 semaine (€)",
+    "fee_ad_week2_fee": "Pub app 2 semaines (€)",
+    "fee_ad_week4_fee": "Pub app 4 semaines (€)",
+    "fee_ad_bundle_fee": "Pack complet (€)",
+    "fee_sub_month_fee": "Abonnement 1 mois (€)",
+    "fee_sub_3month_fee": "Abonnement 3 mois (€)"
   },
   "contact": {
     "title": "Ajoutez votre commerce",
@@ -513,8 +518,10 @@
     "terms": "J'ai lu les prix et les conditions de publication ci-dessus et je les accepte, et je sais que les frais doivent être payés avant la mise en ligne",
     "termsNeeded": "Veuillez accepter les conditions avant l'envoi.",
     "priceNeeded": "Indiquez le prix en chiffres (ex. 8500).",
-    "pkgDesign": "Pub sur vos pages (vidéo + story)",
-    "pkgMonthly": "Pub sur vos pages + 1 mois dans l'app"
+    "pkgVideo": "Vidéo avec Bruno",
+    "pkgApp": "Pub dans l'app",
+    "pkgBundle": "Pack complet",
+    "pkgSub": "Abonnement « En vedette »"
   },
   "error": {
     "title": "Un petit problème est survenu",
@@ -835,14 +842,24 @@
     "version": "Version des conditions : {{v}}"
   },
   "adPkg": {
-    "designTitle": "Pub sur nos pages",
+    "videoTitle": "Vidéo avec Bruno",
     "once": "une fois",
-    "design1": "Nous réalisons une vidéo publicitaire pour votre commerce.",
-    "design2": "Nous publions la vidéo et une story sur la page de Dalilak.",
-    "monthlyTitle": "Pub sur nos pages + dans l'app",
-    "perMonth": "vidéo + story + 1 mois dans l'app",
-    "monthly1": "Tout le premier pack : une vidéo et une story sur la page de Dalilak.",
-    "monthly2": "Plus votre pub dans les espaces publicitaires de l'app pendant un mois, marquée « Publicité ».",
+    "video1": "Nous réalisons une vidéo publicitaire pour votre commerce avec Bruno.",
+    "video2": "La vidéo et une story sont publiées sur les pages « Bruno in Brussels ».",
+    "appTitle": "Pub dans l'app",
+    "week1": "1 semaine",
+    "week2": "2 semaines",
+    "week4": "4 semaines",
+    "app1": "Votre pub apparaît dans les espaces publicitaires de l'accueil et entre les établissements, marquée « Publicité ».",
+    "best": "Meilleure offre",
+    "bundleTitle": "Pack complet",
+    "bundle1": "Vidéo avec Bruno + story sur les pages « Bruno in Brussels ».",
+    "bundle2": "Plus votre pub dans l'app pendant 4 semaines.",
+    "subTitle": "Abonnement « En vedette » pour commerces",
+    "subMonth": "1 mois",
+    "sub3": "3 mois",
+    "save": "économisez {{x}}",
+    "sub1": "Votre commerce est « En vedette » avec logo, photos et description, plus un tableau de bord (réservations et offres).",
     "note": "Pas de paiement dans l'app : envoyez votre demande ci-dessous, nous vous contactons."
   }
 }

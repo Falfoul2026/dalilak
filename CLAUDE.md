@@ -63,6 +63,6 @@
   types it in /owner (`owner_checkin`). Shops pay a per-person fee (default 1 €) for bookings checked in or marked done;
   they must accept the booking terms before turning bookings on. Yousef invoices monthly (`admin_booking_invoice`,
   /admin/fees). No payment in the app.
-- Advertising packages on /advertise (decision by Yousef 20 Dec 2026): ad on our social page = one video + one story (150 €);
-  the same + one month of in-app ad (250 €). Prices in `market_settings.ad_design_fee/ad_monthly_fee` (/admin/fees).
-  Contact form only; no payment in the app.
+- Advertising and subscription prices on /advertise (decision by Yousef 20 Dec 2026): Bruno video + story on the Bruno in
+  Brussels pages 150 €; in-app ad 1/2/4 weeks = 20/35/60 €; full package (video + story + 4 weeks) 190 €; shop subscription
+  30 €/month or 75 € for 3 months. All in `market_settings` (/admin/fees). Contact form only; no payment in the app.

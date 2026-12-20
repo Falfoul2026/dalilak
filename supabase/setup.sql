@@ -2641,8 +2641,13 @@ create table if not exists public.market_settings (
   high_fee      numeric(8, 2)  not null default 100    check (high_fee >= 0),
   featured_fee  numeric(8, 2)  not null default 15     check (featured_fee >= 0),
   featured_days int            not null default 14     check (featured_days between 1 and 365),
-  ad_design_fee  numeric(8, 2) not null default 150    check (ad_design_fee >= 0),   -- ad outside the app: one video + one story on our page
-  ad_monthly_fee numeric(8, 2) not null default 250    check (ad_monthly_fee >= 0),  -- the same + one month of in-app ad placement
+  ad_video_fee   numeric(8, 2) not null default 150    check (ad_video_fee >= 0),   -- Bruno video + story on the Bruno in Brussels pages
+  ad_week1_fee   numeric(8, 2) not null default 20     check (ad_week1_fee >= 0),   -- in-app ad, 1 week
+  ad_week2_fee   numeric(8, 2) not null default 35     check (ad_week2_fee >= 0),   -- in-app ad, 2 weeks
+  ad_week4_fee   numeric(8, 2) not null default 60     check (ad_week4_fee >= 0),   -- in-app ad, 4 weeks
+  ad_bundle_fee  numeric(8, 2) not null default 190    check (ad_bundle_fee >= 0),   -- Bruno video + story + 4 weeks in the app
+  sub_month_fee  numeric(8, 2) not null default 30     check (sub_month_fee >= 0),   -- shop subscription, 1 month
+  sub_3month_fee numeric(8, 2) not null default 75     check (sub_3month_fee >= 0),   -- shop subscription, 3 months (offer)
   terms_version text           not null default '2026-12-20' check (char_length(terms_version) between 1 and 40),
   updated_at    timestamptz    not null default now(),
   check (mid_from >= free_below and high_from >= mid_from)
@@ -2684,8 +2689,13 @@ begin
     high_fee      = coalesce((p ->> 'high_fee')::numeric, high_fee),
     featured_fee  = coalesce((p ->> 'featured_fee')::numeric, featured_fee),
     featured_days = coalesce((p ->> 'featured_days')::int, featured_days),
-    ad_design_fee = coalesce((p ->> 'ad_design_fee')::numeric, ad_design_fee),
-    ad_monthly_fee = coalesce((p ->> 'ad_monthly_fee')::numeric, ad_monthly_fee),
+    ad_video_fee = coalesce((p ->> 'ad_video_fee')::numeric, ad_video_fee),
+    ad_week1_fee = coalesce((p ->> 'ad_week1_fee')::numeric, ad_week1_fee),
+    ad_week2_fee = coalesce((p ->> 'ad_week2_fee')::numeric, ad_week2_fee),
+    ad_week4_fee = coalesce((p ->> 'ad_week4_fee')::numeric, ad_week4_fee),
+    ad_bundle_fee = coalesce((p ->> 'ad_bundle_fee')::numeric, ad_bundle_fee),
+    sub_month_fee = coalesce((p ->> 'sub_month_fee')::numeric, sub_month_fee),
+    sub_3month_fee = coalesce((p ->> 'sub_3month_fee')::numeric, sub_3month_fee),
     terms_version = coalesce(nullif(trim(p ->> 'terms_version'), ''), terms_version),
     updated_at    = now()
   where id = 1;
@@ -2976,8 +2986,13 @@ begin
     high_fee      = coalesce((p ->> 'high_fee')::numeric, high_fee),
     featured_fee  = coalesce((p ->> 'featured_fee')::numeric, featured_fee),
     featured_days = coalesce((p ->> 'featured_days')::int, featured_days),
-    ad_design_fee = coalesce((p ->> 'ad_design_fee')::numeric, ad_design_fee),
-    ad_monthly_fee = coalesce((p ->> 'ad_monthly_fee')::numeric, ad_monthly_fee),
+    ad_video_fee = coalesce((p ->> 'ad_video_fee')::numeric, ad_video_fee),
+    ad_week1_fee = coalesce((p ->> 'ad_week1_fee')::numeric, ad_week1_fee),
+    ad_week2_fee = coalesce((p ->> 'ad_week2_fee')::numeric, ad_week2_fee),
+    ad_week4_fee = coalesce((p ->> 'ad_week4_fee')::numeric, ad_week4_fee),
+    ad_bundle_fee = coalesce((p ->> 'ad_bundle_fee')::numeric, ad_bundle_fee),
+    sub_month_fee = coalesce((p ->> 'sub_month_fee')::numeric, sub_month_fee),
+    sub_3month_fee = coalesce((p ->> 'sub_3month_fee')::numeric, sub_3month_fee),
     terms_version = coalesce(nullif(trim(p ->> 'terms_version'), ''), terms_version),
     booking_fee_per_person = coalesce((p ->> 'booking_fee_per_person')::numeric, booking_fee_per_person),
     updated_at    = now()

@@ -16,7 +16,7 @@ select t_ok(market_fee(0) = 0 and market_fee(499.99) = 0, 'under 500 free');
 select t_ok(market_fee(500) = 10 and market_fee(999.99) = 10, '500-999 = 10');
 select t_ok(market_fee(1000) = 35 and market_fee(99999) = 35, '1000-99999 = 35');
 select t_ok(market_fee(100000) = 100 and market_fee(350000) = 100, '100000+ = 100');
-select t_ok((select featured_fee = 15 and ad_design_fee = 150 and ad_monthly_fee = 250 from market_settings), 'settings readable');
+select t_ok((select featured_fee = 15 and ad_video_fee = 150 and ad_week4_fee = 60 and ad_bundle_fee = 190 and sub_month_fee = 30 and sub_3month_fee = 75 from market_settings), 'settings readable');
 select t_err($$ update market_settings set high_fee = 0 $$, 'anon cannot change fees');
 select t_err($$ select admin_save_market_settings('{"high_fee":1}') $$, 'anon cannot save settings');
 select t_err($$ select submit_contact('sell', '{"whatSell":"Car","price":"5000","phone":"0470"}') $$, 'terms required');

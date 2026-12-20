@@ -409,8 +409,13 @@
     "invHint": "Every booking whose code was scanned or that was marked \"done\" is counted. Confirmed bookings that were never scanned show ⚠️ so you can follow up with the business.",
     "fee_low_fee": "First band fee (€)",
     "fee_mid_from": "Second band from price (€)",
-    "fee_ad_design_fee": "Ad on pages: video + story (€)",
-    "fee_ad_monthly_fee": "Video + story + 1 month in the app (€)"
+    "fee_ad_video_fee": "Bruno video + story (€)",
+    "fee_ad_week1_fee": "In-app ad 1 week (€)",
+    "fee_ad_week2_fee": "In-app ad 2 weeks (€)",
+    "fee_ad_week4_fee": "In-app ad 4 weeks (€)",
+    "fee_ad_bundle_fee": "Full package (€)",
+    "fee_sub_month_fee": "Subscription 1 month (€)",
+    "fee_sub_3month_fee": "Subscription 3 months (€)"
   },
   "contact": {
     "title": "Add your shop",
@@ -513,8 +518,10 @@
     "terms": "I have read the prices and listing terms above and agree to them, and I know the listing fee must be paid before the ad goes live",
     "termsNeeded": "Please accept the terms before sending.",
     "priceNeeded": "Enter the price in numbers (e.g. 8500).",
-    "pkgDesign": "Ad on your pages (video + story)",
-    "pkgMonthly": "Ad on your pages + 1 month in the app"
+    "pkgVideo": "Video with Bruno",
+    "pkgApp": "Ad in the app",
+    "pkgBundle": "Full package",
+    "pkgSub": "\"Featured\" subscription"
   },
   "error": {
     "title": "Something went wrong",
@@ -835,14 +842,24 @@
     "version": "Terms version: {{v}}"
   },
   "adPkg": {
-    "designTitle": "Ad on our pages",
+    "videoTitle": "Video with Bruno",
     "once": "one-time",
-    "design1": "We make one promotional video for your business.",
-    "design2": "We post the video and one story on Dalilak's page.",
-    "monthlyTitle": "Ad on our pages + in the app",
-    "perMonth": "video + story + 1 month in the app",
-    "monthly1": "Everything in the first package: one video and one story on Dalilak's page.",
-    "monthly2": "Plus your ad in the app's ad spaces for one month, labelled \"Ad\".",
+    "video1": "We make a promotional video for your business with Bruno.",
+    "video2": "The video and a story go on the \"Bruno in Brussels\" pages.",
+    "appTitle": "Ad in the app",
+    "week1": "1 week",
+    "week2": "2 weeks",
+    "week4": "4 weeks",
+    "app1": "Your ad shows in the ad spaces on the home page and between listings, labelled \"Ad\".",
+    "best": "Best value",
+    "bundleTitle": "Full package",
+    "bundle1": "Video with Bruno + story on the \"Bruno in Brussels\" pages.",
+    "bundle2": "Plus your ad in the app for 4 weeks.",
+    "subTitle": "\"Featured\" subscription for businesses",
+    "subMonth": "1 month",
+    "sub3": "3 months",
+    "save": "save {{x}}",
+    "sub1": "Your business is \"Featured\" with logo, photos and description, plus a dashboard (bookings and offers).",
     "note": "No payment in the app: send your request below and we contact you."
   }
 }
