@@ -248,7 +248,7 @@
     "newBanner": "New banner",
     "editBanner": "Edit banner",
     "bannerTitle": "Title",
-    "bannerImage": "Banner image (best 1200×600)",
+    "bannerImage": "Banner image (best 1200×300)",
     "uploadImage": "Upload image",
     "replaceImage": "Change image",
     "link": "Link when tapped",

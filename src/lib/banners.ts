@@ -30,6 +30,14 @@ export async function fetchRunningBanners(): Promise<Banner[]> {
   return rows
 }
 
+/** Spread the (shuffled) banners over `slots` places on a page: banner i goes to place i % slots.
+ *  With fewer banners than places, only the first places show one. */
+export function bannerSlots(items: Banner[], slots: number): Banner[][] {
+  const out: Banner[][] = Array.from({ length: slots }, () => [])
+  items.forEach((b, i) => out[i % slots].push(b))
+  return out
+}
+
 export function bannerImageUrl(path: string): string {
   const base = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
   return `${base}/storage/v1/object/public/banners/${path.split('/').map(encodeURIComponent).join('/')}`

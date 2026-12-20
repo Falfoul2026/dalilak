@@ -4,7 +4,8 @@ import { useT } from '../i18n'
 import { CategoryGrid, ProvinceSelect } from '../components/Filters'
 import { FeaturedCarousel } from '../components/FeaturedCarousel'
 import { SectionSwitch } from '../components/SectionSwitch'
-import { BannerStrip } from '../components/BannerStrip'
+import { BannerStrip, useRunningBanners } from '../components/BannerStrip'
+import { bannerSlots } from '../lib/banners'
 import { RamadanStrip } from '../components/RamadanStrip'
 import { QuickLinks } from '../components/QuickLinks'
 import { InviteFriends } from '../components/InviteFriends'
@@ -69,16 +70,25 @@ export function Component() {
   useEffect(() => { if (ready) void load(0) }, [ready, load])
 
   const filtered = !isDefault
+  // Up to 4 small ad places: under the 3 big choices, between the two category rows,
+  // under the shortcuts and under «خياراتنا المفضلة». The last two hide while searching.
+  const banners = useRunningBanners()
+  const slots = bannerSlots(banners, 4)
+  const ctaSlot = Math.min(banners.length, 4) - 1 // «أعلن معنا» under the last ad shown
   return (
     <>
       <SectionSwitch active="places" />
-      <CategoryGrid value={filters.category} onChange={(category) => update({ category })} />
+      <BannerStrip items={slots[0]} cta={ctaSlot === 0} />
+      <CategoryGrid value={filters.category} onChange={(category) => update({ category })} to={5} />
+      <BannerStrip items={slots[1]} cta={ctaSlot === 1} />
+      <CategoryGrid value={filters.category} onChange={(category) => update({ category })} from={5} />
       <ProvinceSelect value={filters.province} onChange={(province) => update({ province })} />
 
       {!filtered && <QuickLinks />}
       {!filtered && <RamadanStrip />}
-      {!filtered && <BannerStrip />}
+      {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} />}
       {!filtered && <FeaturedCarousel category={null} province={null} />}
+      {!filtered && <BannerStrip items={slots[3]} cta={ctaSlot === 3} />}
 
       <section aria-labelledby="list-title" className="stack" style={{ marginTop: 16 }}>
         <h2 id="list-title" className="section-title">{filtered ? t('list.results') : t('list.allListings')}</h2>

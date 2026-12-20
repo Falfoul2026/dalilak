@@ -21,11 +21,14 @@ export function TileGrid<T extends string>({ items, value, onChange, label }: {
   )
 }
 
-export function CategoryGrid({ value, onChange }: { value: string | null; onChange: (v: string | null) => void }) {
+/** `from`/`to`: show only part of the categories (Home puts an ad between the two rows). */
+export function CategoryGrid({ value, onChange, from = 0, to = CATEGORIES.length }: {
+  value: string | null; onChange: (v: string | null) => void; from?: number; to?: number
+}) {
   const t = useT()
   return (
     <TileGrid label={t('home.allCategories')} value={value} onChange={onChange}
-      items={CATEGORIES.map((c) => ({ slug: c.slug as string, icon: c.icon, label: t(`categories.${c.slug}`) }))} />
+      items={CATEGORIES.slice(from, to).map((c) => ({ slug: c.slug as string, icon: c.icon, label: t(`categories.${c.slug}`) }))} />
   )
 }
 
