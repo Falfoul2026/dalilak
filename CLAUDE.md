@@ -30,6 +30,8 @@
 - Scheduled jobs run on GitHub Actions (`.github/workflows/jobs.yml` → `scripts/jobs.ts`): reminders, form emails, test
   reminders. Secrets (`SUPABASE_SERVICE_ROLE_KEY`, `GMAIL_APP_PASSWORD`, `REMINDER_REPLY_TO`) only as repository secrets.
 - Contact forms (migration 0014) are stored in Supabase (`submit_contact`, admin reads `/admin/messages`), no Netlify Forms.
+- The live Supabase gives service_role no table grants (only RLS bypass); the test stub mirrors this. Security-invoker
+  functions used by the jobs need explicit grants to service_role (migration 0015).
 - Subscriptions (migration 0010): billing/logs are admin-only; reminders go through `claim_reminder` (never twice). Statistics must never block or break a page (`track()` swallows errors).
 - Owners may have only a phone (migration 0011): no paid SMS. Phone-only reminders are listed for Yousef (daily digest
   email + admin) with wa.me/sms: links; he marks them sent (`admin_mark_whatsapp_reminder`, once per period).

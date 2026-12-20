@@ -61,7 +61,9 @@ select t_ok((select count(*) from test_reminder_requests where done_at is null) 
 set role service_role;
 select t_ok((select count(*) from claim_contact_messages()) = 3, 'claims new messages');
 select t_ok((select count(*) from claim_contact_messages()) = 0, 'never twice');
+reset role;  -- (only to find the id: service_role has no table grants, like on Supabase)
 select unclaim_contact_message(id) from contact_messages where kind = 'sell';
+set role service_role;
 select t_ok((select count(*) from claim_contact_messages()) = 1, 'unclaimed comes back');
 select t_ok((select count(*) from claim_test_reminder_requests()) = 1, 'claims test request');
 select t_ok((select count(*) from claim_test_reminder_requests()) = 0, 'test request once');
