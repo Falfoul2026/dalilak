@@ -389,7 +389,7 @@
     "termsAcceptedAtLabel": "Heure d'acceptation des conditions (message du vendeur)",
     "feesTitle": "Prix des annonces et réservations",
     "fee_free_below": "Gratuit sous (€)",
-    "fee_mid_fee": "Frais standard (€)",
+    "fee_mid_fee": "Frais 2e tranche (€)",
     "fee_high_from": "Frais élevés à partir de (€)",
     "fee_high_fee": "Frais élevés (€)",
     "fee_featured_fee": "Prix « En vedette » (€)",
@@ -406,7 +406,9 @@
     "invTotal": "Total",
     "invUnchecked": "{{n}} réservation(s) confirmée(s) non scannée(s)",
     "invText": "Bonjour {{name}}, votre facture de réservations Dalilak pour {{month}} : {{people}} personnes × {{fee}} = {{total}}. Payable sous 14 jours. Merci !",
-    "invHint": "Chaque réservation scannée ou marquée « terminée » est comptée. Les réservations confirmées jamais scannées apparaissent avec ⚠️ pour un suivi avec l'établissement."
+    "invHint": "Chaque réservation scannée ou marquée « terminée » est comptée. Les réservations confirmées jamais scannées apparaissent avec ⚠️ pour un suivi avec l'établissement.",
+    "fee_low_fee": "Frais 1re tranche (€)",
+    "fee_mid_from": "2e tranche à partir de (€)"
   },
   "contact": {
     "title": "Ajoutez votre commerce",
@@ -819,7 +821,7 @@
   "sellTerms": {
     "title": "Conditions de publication",
     "t1": "Dalilak publie l'annonce après vérification. Nous pouvons refuser ou retirer toute annonce non conforme ou inexacte.",
-    "t2": "Frais de publication uniques selon le prix demandé : moins de {{free}} gratuit, de {{free}} à moins de {{from}} : {{mid}}, {{from}} et plus : {{high}}. Aucune commission sur la vente.",
+    "t2": "Des frais de publication uniques selon le prix demandé, comme indiqué dans le tableau « Prix et frais » ci-dessus (ex. moins de {{free}} : gratuit). Aucune commission sur la vente.",
     "t3": "Les frais sont payés avant la mise en ligne (virement ou Payconiq). Après publication, ils ne sont pas remboursés, même si l'article n'est pas vendu.",
     "t4": "Si vous augmentez le prix vers une tranche supérieure, vous payez la différence avant la mise à jour de l'annonce.",
     "t5": "« En vedette » est optionnel : {{feat}} pour {{days}} jours ; votre annonce apparaît en premier avec le label « En vedette ».",

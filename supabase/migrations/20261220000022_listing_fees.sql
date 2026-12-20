@@ -1,6 +1,6 @@
 -- Dalilak – 0022: listing fees and terms for Buy & Sell and housing ads (decision by Yousef, 20 Dec 2026).
 --  * No commission on the sale. A one-time fee per ad by its asking price, paid before the ad goes live:
---    under 1,000 € free, 1,000–99,999 € = 25 €, 100,000 € and more = 75 €. Optional "Featured" boost.
+--    under 500 € free, 500–999 € = 10 €, 1,000–99,999 € = 35 €, 100,000 € and more = 100 €. Optional "Featured" boost.
 --    The amounts live in market_settings (one row) so Yousef can change them from /admin/ads.
 --  * The seller must tick "I have read and agree to the terms". The server stores the terms version, the
 --    time of agreement and the fee with the request (contact_messages), so it can be shown later as proof.
@@ -10,15 +10,17 @@
 
 create table if not exists public.market_settings (
   id            smallint primary key default 1 check (id = 1),
-  free_below    numeric(12, 2) not null default 1000   check (free_below >= 0),
-  mid_fee       numeric(8, 2)  not null default 25     check (mid_fee >= 0),
+  free_below    numeric(12, 2) not null default 500    check (free_below >= 0),
+  low_fee       numeric(8, 2)  not null default 10     check (low_fee >= 0),
+  mid_from      numeric(12, 2) not null default 1000   check (mid_from >= 0),
+  mid_fee       numeric(8, 2)  not null default 35     check (mid_fee >= 0),
   high_from     numeric(12, 2) not null default 100000 check (high_from >= 0),
-  high_fee      numeric(8, 2)  not null default 75     check (high_fee >= 0),
+  high_fee      numeric(8, 2)  not null default 100    check (high_fee >= 0),
   featured_fee  numeric(8, 2)  not null default 15     check (featured_fee >= 0),
   featured_days int            not null default 14     check (featured_days between 1 and 365),
   terms_version text           not null default '2026-12-20' check (char_length(terms_version) between 1 and 40),
   updated_at    timestamptz    not null default now(),
-  check (high_from >= free_below)
+  check (mid_from >= free_below and high_from >= mid_from)
 );
 insert into public.market_settings (id) values (1) on conflict (id) do nothing;
 
@@ -39,7 +41,8 @@ returns numeric language sql stable security definer set search_path = '' as $$
   select case
     when p_price is null or p_price < s.free_below then 0
     when p_price >= s.high_from then s.high_fee
-    else s.mid_fee end
+    when p_price >= s.mid_from then s.mid_fee
+    else s.low_fee end
   from public.market_settings s where s.id = 1
 $$;
 
@@ -49,6 +52,8 @@ begin
   perform public.assert_admin();
   update public.market_settings set
     free_below    = coalesce((p ->> 'free_below')::numeric, free_below),
+    low_fee       = coalesce((p ->> 'low_fee')::numeric, low_fee),
+    mid_from      = coalesce((p ->> 'mid_from')::numeric, mid_from),
     mid_fee       = coalesce((p ->> 'mid_fee')::numeric, mid_fee),
     high_from     = coalesce((p ->> 'high_from')::numeric, high_from),
     high_fee      = coalesce((p ->> 'high_fee')::numeric, high_fee),

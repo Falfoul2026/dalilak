@@ -24,7 +24,7 @@ function AdminFees() {
   )
 }
 
-const FIELDS: (keyof MarketSettings)[] = ['free_below', 'mid_fee', 'high_from', 'high_fee', 'featured_fee', 'featured_days', 'booking_fee_per_person', 'terms_version']
+const FIELDS: (keyof MarketSettings)[] = ['free_below', 'low_fee', 'mid_from', 'mid_fee', 'high_from', 'high_fee', 'featured_fee', 'featured_days', 'booking_fee_per_person', 'terms_version']
 
 function FeeSettings() {
   const t = useT()

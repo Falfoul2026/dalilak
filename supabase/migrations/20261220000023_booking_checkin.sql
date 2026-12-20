@@ -173,6 +173,8 @@ begin
   perform public.assert_admin();
   update public.market_settings set
     free_below    = coalesce((p ->> 'free_below')::numeric, free_below),
+    low_fee       = coalesce((p ->> 'low_fee')::numeric, low_fee),
+    mid_from      = coalesce((p ->> 'mid_from')::numeric, mid_from),
     mid_fee       = coalesce((p ->> 'mid_fee')::numeric, mid_fee),
     high_from     = coalesce((p ->> 'high_from')::numeric, high_from),
     high_fee      = coalesce((p ->> 'high_fee')::numeric, high_fee),

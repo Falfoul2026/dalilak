@@ -12,9 +12,10 @@ grant execute on function public.t_ok(boolean, text), public.t_err(text, text) t
 
 set role anon;
 select set_config('request.jwt.claim.sub', '', false);
-select t_ok(market_fee(500) = 0 and market_fee(999.99) = 0, 'under 1000 free');
-select t_ok(market_fee(1000) = 25 and market_fee(99999) = 25, '1000-99999 = 25');
-select t_ok(market_fee(100000) = 75 and market_fee(350000) = 75, '100000+ = 75');
+select t_ok(market_fee(0) = 0 and market_fee(499.99) = 0, 'under 500 free');
+select t_ok(market_fee(500) = 10 and market_fee(999.99) = 10, '500-999 = 10');
+select t_ok(market_fee(1000) = 35 and market_fee(99999) = 35, '1000-99999 = 35');
+select t_ok(market_fee(100000) = 100 and market_fee(350000) = 100, '100000+ = 100');
 select t_ok((select featured_fee = 15 from market_settings), 'settings readable');
 select t_err($$ update market_settings set high_fee = 0 $$, 'anon cannot change fees');
 select t_err($$ select admin_save_market_settings('{"high_fee":1}') $$, 'anon cannot save settings');
@@ -24,20 +25,20 @@ select t_err($$ select submit_contact('sell', '{"whatSell":"Car","price":"abc","
 select submit_contact('sell', '{"whatSell":"Toyota","price":"5 000","terms":"yes","boost":"yes","phone":"0470","fee_eur":"0","terms_version":"fake"}');
 select submit_contact('sell', '{"whatSell":"Sofa","price":"120","terms":"yes","email":"a@b.c"}');
 reset role;
-select t_ok((select data ->> 'fee_eur' = '25' and data ->> 'terms_version' = '2026-12-20' and data ->> 'featured_fee_eur' = '15'
+select t_ok((select data ->> 'fee_eur' = '35' and data ->> 'terms_version' = '2026-12-20' and data ->> 'featured_fee_eur' = '15'
               and data ->> 'terms_accepted_at' like '20%Brussels' and data ->> 'price' = '5000'
              from contact_messages where kind = 'sell' and data ->> 'whatSell' = 'Toyota'), 'server stores fee, terms version and time');
 select t_ok((select data ->> 'fee_eur' = '0' and not data ? 'featured_fee_eur' from contact_messages where data ->> 'whatSell' = 'Sofa'), 'cheap item free');
 
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false);
+select admin_save_market_settings('{"high_fee":"50"}');
+select t_ok(market_fee(200000) = 50, 'admin changes fee');
 select admin_save_market_settings('{"high_fee":"100"}');
-select t_ok(market_fee(200000) = 100, 'admin changes fee');
-select admin_save_market_settings('{"high_fee":"75"}');
-select t_err($$ select admin_save_ad(null, '{"title":"BMW X5","category":"cars","city":"Gent","price_eur":"30000","fee_eur":"25","status":"active"}') $$, 'unpaid fee cannot go live');
-select admin_save_ad(null, '{"title":"BMW X5","category":"cars","city":"Gent","price_eur":"30000","fee_eur":"25","status":"hidden"}');
+select t_err($$ select admin_save_ad(null, '{"title":"BMW X5","category":"cars","city":"Gent","price_eur":"30000","fee_eur":"35","status":"active"}') $$, 'unpaid fee cannot go live');
+select admin_save_ad(null, '{"title":"BMW X5","category":"cars","city":"Gent","price_eur":"30000","fee_eur":"35","status":"hidden"}');
 select t_err($$ select admin_set_ad_status(id, 'active') from ads where title = 'BMW X5' $$, 'unpaid fee: status cannot be active');
-select admin_save_ad(id, json_build_object('title', 'BMW X5', 'category', 'cars', 'city', 'Gent', 'price_eur', '30000', 'fee_eur', '25',
+select admin_save_ad(id, json_build_object('title', 'BMW X5', 'category', 'cars', 'city', 'Gent', 'price_eur', '30000', 'fee_eur', '35',
   'fee_paid', true, 'status', 'active', 'featured_until', (today_brussels() + 14)::text, 'terms_accepted_at', '2026-12-20 10:00+01')::jsonb)
   from ads where title = 'BMW X5';
 select t_ok((select a.status = 'active' and a.featured_until is not null and p.fee_paid and p.terms_accepted_at is not null

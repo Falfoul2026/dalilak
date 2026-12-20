@@ -21,7 +21,8 @@ export function FeeTable({ s }: { s: MarketSettings }) {
       <table className="fee-table">
         <tbody>
           <tr><td>{t('fees.under', { a: e(s.free_below) })}</td><td className="is-free">{t('fees.free')}</td></tr>
-          <tr><td>{t('fees.between', { a: e(s.free_below), b: e(s.high_from) })}</td><td>{e(s.mid_fee)}</td></tr>
+          <tr><td>{t('fees.between', { a: e(s.free_below), b: e(s.mid_from) })}</td><td>{e(s.low_fee)}</td></tr>
+          <tr><td>{t('fees.between', { a: e(s.mid_from), b: e(s.high_from) })}</td><td>{e(s.mid_fee)}</td></tr>
           <tr><td>{t('fees.over', { a: e(s.high_from) })}</td><td>{e(s.high_fee)}</td></tr>
           <tr><td>⭐ {t('fees.featured')}</td><td>{t('fees.featuredValue', { fee: e(s.featured_fee), days: s.featured_days })}</td></tr>
         </tbody>
@@ -35,7 +36,7 @@ export function FeeTable({ s }: { s: MarketSettings }) {
 export function SellTerms({ s }: { s: MarketSettings }) {
   const t = useT()
   const lang = useLang()
-  const v = { free: euro(s.free_below, lang), mid: euro(s.mid_fee, lang), high: euro(s.high_fee, lang), from: euro(s.high_from, lang),
+  const v = { free: euro(s.free_below, lang), low: euro(s.low_fee, lang), midFrom: euro(s.mid_from, lang), mid: euro(s.mid_fee, lang), high: euro(s.high_fee, lang), from: euro(s.high_from, lang),
     feat: euro(s.featured_fee, lang), days: s.featured_days }
   return (
     <section className="card" id="terms">

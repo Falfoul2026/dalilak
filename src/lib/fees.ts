@@ -3,12 +3,12 @@
 import { supabase } from './supabase'
 
 export interface MarketSettings {
-  free_below: number; mid_fee: number; high_from: number; high_fee: number
+  free_below: number; low_fee: number; mid_from: number; mid_fee: number; high_from: number; high_fee: number
   featured_fee: number; featured_days: number; terms_version: string; booking_fee_per_person: number
 }
 
 export const DEFAULT_SETTINGS: MarketSettings = {
-  free_below: 1000, mid_fee: 25, high_from: 100000, high_fee: 75, featured_fee: 15, featured_days: 14,
+  free_below: 500, low_fee: 10, mid_from: 1000, mid_fee: 35, high_from: 100000, high_fee: 100, featured_fee: 15, featured_days: 14,
   terms_version: '2026-12-20', booking_fee_per_person: 1,
 }
 
@@ -40,7 +40,7 @@ export function parsePrice(raw: string): number | null {
 /** The one-time fee for an ad with this asking price. */
 export function feeFor(price: number | null, s: MarketSettings): number {
   if (price === null || price < s.free_below) return 0
-  return price >= s.high_from ? s.high_fee : s.mid_fee
+  return price >= s.high_from ? s.high_fee : price >= s.mid_from ? s.mid_fee : s.low_fee
 }
 
 export const euro = (n: number, lang: string) =>

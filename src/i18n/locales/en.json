@@ -389,7 +389,7 @@
     "termsAcceptedAtLabel": "Time the terms were accepted (from the seller's message)",
     "feesTitle": "Ad and booking prices",
     "fee_free_below": "Free below (€)",
-    "fee_mid_fee": "Standard fee (€)",
+    "fee_mid_fee": "Second band fee (€)",
     "fee_high_from": "High fee from price (€)",
     "fee_high_fee": "High fee (€)",
     "fee_featured_fee": "\"Featured\" price (€)",
@@ -406,7 +406,9 @@
     "invTotal": "Total",
     "invUnchecked": "{{n}} confirmed booking(s) not scanned",
     "invText": "Hello {{name}}, your Dalilak booking invoice for {{month}}: {{people}} people × {{fee}} = {{total}}. Payable within 14 days. Thank you!",
-    "invHint": "Every booking whose code was scanned or that was marked \"done\" is counted. Confirmed bookings that were never scanned show ⚠️ so you can follow up with the business."
+    "invHint": "Every booking whose code was scanned or that was marked \"done\" is counted. Confirmed bookings that were never scanned show ⚠️ so you can follow up with the business.",
+    "fee_low_fee": "First band fee (€)",
+    "fee_mid_from": "Second band from price (€)"
   },
   "contact": {
     "title": "Add your shop",
@@ -819,7 +821,7 @@
   "sellTerms": {
     "title": "Listing terms",
     "t1": "Dalilak publishes the ad after reviewing it. We may refuse or remove any ad that breaks the rules or is not accurate.",
-    "t2": "One-time listing fee by asking price: under {{free}} free, from {{free}} to under {{from}}: {{mid}}, {{from}} and more: {{high}}. No commission on the sale.",
+    "t2": "A one-time listing fee by asking price, as shown in the \"Prices and fees\" table above (e.g. under {{free}} is free). No commission on the sale.",
     "t3": "The fee is paid before the ad goes live (bank transfer or Payconiq). Once published it is not refunded, even if the item does not sell.",
     "t4": "If you raise the price into a higher band, you pay the difference before we update the ad.",
     "t5": "\"Featured\" is optional: {{feat}} for {{days}} days; your ad is shown first with a \"Featured\" label.",

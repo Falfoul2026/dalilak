@@ -389,7 +389,7 @@
     "termsAcceptedAtLabel": "Tijdstip akkoord met voorwaarden (uit het bericht van de verkoper)",
     "feesTitle": "Prijzen advertenties en reservaties",
     "fee_free_below": "Gratis onder (€)",
-    "fee_mid_fee": "Standaardkosten (€)",
+    "fee_mid_fee": "Kosten 2e schijf (€)",
     "fee_high_from": "Hoge kosten vanaf prijs (€)",
     "fee_high_fee": "Hoge kosten (€)",
     "fee_featured_fee": "Prijs \"Uitgelicht\" (€)",
@@ -406,7 +406,9 @@
     "invTotal": "Totaal",
     "invUnchecked": "{{n}} bevestigde reservatie(s) niet gescand",
     "invText": "Hallo {{name}}, je Dalilak-factuur voor reservaties van {{month}}: {{people}} personen × {{fee}} = {{total}}. Te betalen binnen 14 dagen. Bedankt!",
-    "invHint": "Elke reservatie waarvan de code gescand is of die op \"klaar\" staat, telt. Bevestigde reservaties die nooit gescand zijn, krijgen ⚠️ zodat je kunt opvolgen met de zaak."
+    "invHint": "Elke reservatie waarvan de code gescand is of die op \"klaar\" staat, telt. Bevestigde reservaties die nooit gescand zijn, krijgen ⚠️ zodat je kunt opvolgen met de zaak.",
+    "fee_low_fee": "Kosten 1e schijf (€)",
+    "fee_mid_from": "2e schijf vanaf prijs (€)"
   },
   "contact": {
     "title": "Voeg je zaak toe",
@@ -819,7 +821,7 @@
   "sellTerms": {
     "title": "Publicatievoorwaarden",
     "t1": "Dalilak publiceert de advertentie na controle. We mogen elke advertentie die niet klopt of de regels breekt weigeren of verwijderen.",
-    "t2": "Eenmalige publicatiekosten volgens vraagprijs: minder dan {{free}} gratis, van {{free}} tot minder dan {{from}}: {{mid}}, {{from}} en meer: {{high}}. Geen commissie op de verkoop.",
+    "t2": "Eenmalige publicatiekosten volgens vraagprijs, zoals in de tabel \"Prijzen en kosten\" hierboven (bv. minder dan {{free}} is gratis). Geen commissie op de verkoop.",
     "t3": "De kosten worden betaald vóór de advertentie online komt (overschrijving of Payconiq). Na publicatie worden ze niet terugbetaald, ook niet als het artikel niet verkocht wordt.",
     "t4": "Verhoog je de prijs naar een hogere schijf, dan betaal je het verschil vóór we de advertentie aanpassen.",
     "t5": "\"Uitgelicht\" is optioneel: {{feat}} voor {{days}} dagen; je advertentie staat bovenaan met het label \"Uitgelicht\".",
