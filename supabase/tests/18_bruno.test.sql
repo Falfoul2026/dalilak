@@ -14,7 +14,7 @@ update listings set status = 'active' where id = 1;
 
 set role anon;
 select set_config('request.jwt.claim.sub', '', false);
-select t_ok((select count(*) = 1 from bruno_settings), 'settings readable');
+select t_ok((select count(*) = 1 and bool_and(facebook_url = 'https://www.facebook.com/brunoinbrusselsbe') from bruno_settings), 'settings readable, default links');
 select t_err($$ update bruno_settings set youtube_url = 'https://evil.example' $$, 'anon cannot update settings');
 select t_err($$ select admin_save_bruno_settings('{"youtube_url":"https://evil.example"}') $$, 'anon cannot save settings');
 select t_err($$ select admin_save_bruno_pick(null, '{"listing_id":1,"starts_on":"2026-01-01","ends_on":"2030-01-01"}') $$, 'anon cannot pick');

@@ -1,5 +1,5 @@
 -- Dalilak – 0024: Bruno, Yousef's bear, is the face of the app (decision by Yousef, 20 Dec 2026).
---  * bruno_settings (one row): links to Bruno's channels (YouTube, TikTok, Instagram, Facebook), the live cam
+--  * bruno_settings (one row): links to Bruno's channels (defaults = the Bruno in Brussels accounts Yousef gave) (YouTube, TikTok, Instagram, Facebook), the live cam
 --    and his latest video. Public to read, only the admin changes them (/admin/bruno).
 --  * bruno_picks: «برونو بيرشّح», Bruno's pick of the week: a shop, or one of its offers, with a short line from
 --    Bruno and dates. A pick is public only while today (Brussels) is between its dates and its shop is active.
@@ -8,10 +8,10 @@
 
 create table if not exists public.bruno_settings (
   id            smallint primary key default 1 check (id = 1),
-  youtube_url   text check (youtube_url ~ '^https://'),
-  tiktok_url    text check (tiktok_url ~ '^https://'),
-  instagram_url text check (instagram_url ~ '^https://'),
-  facebook_url  text check (facebook_url ~ '^https://'),
+  youtube_url   text default 'https://www.youtube.com/@brunoinbrussels' check (youtube_url ~ '^https://'),
+  tiktok_url    text default 'https://www.tiktok.com/@brunoinbrussels' check (tiktok_url ~ '^https://'),
+  instagram_url text default 'https://www.instagram.com/brunoinbrussels' check (instagram_url ~ '^https://'),
+  facebook_url  text default 'https://www.facebook.com/brunoinbrusselsbe' check (facebook_url ~ '^https://'),
   live_url      text check (live_url ~ '^https://'),
   video_url     text check (video_url ~ '^https://'),
   updated_at    timestamptz not null default now()

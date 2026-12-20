@@ -19,7 +19,16 @@ export interface BrunoSettings {
   video_url: string | null
 }
 export const BRUNO_LINK_KEYS = ['youtube_url', 'tiktok_url', 'instagram_url', 'facebook_url', 'live_url', 'video_url'] as const
-export const EMPTY_BRUNO: BrunoSettings = { youtube_url: null, tiktok_url: null, instagram_url: null, facebook_url: null, live_url: null, video_url: null }
+/** Bruno in Brussels accounts (from Yousef): used until the SQL is run or when the settings cannot be loaded.
+ *  Once the table exists, what Yousef saves in /admin/bruno wins (an emptied link is hidden). */
+export const DEFAULT_BRUNO: BrunoSettings = {
+  youtube_url: 'https://www.youtube.com/@brunoinbrussels',
+  tiktok_url: 'https://www.tiktok.com/@brunoinbrussels',
+  instagram_url: 'https://www.instagram.com/brunoinbrussels',
+  facebook_url: 'https://www.facebook.com/brunoinbrusselsbe',
+  live_url: null,
+  video_url: null,
+}
 
 const missingTable = (e: { code?: string; message?: string } | null) =>
   Boolean(e && (e.code === '42P01' || e.code === 'PGRST205' || /does not exist|Could not find the table/i.test(e.message ?? '')))
@@ -27,14 +36,14 @@ const missingTable = (e: { code?: string; message?: string } | null) =>
 const httpsOnly = (v: unknown) => (typeof v === 'string' && /^https:\/\//.test(v) ? v : null)
 
 export async function fetchBrunoSettings(): Promise<BrunoSettings> {
-  if (!supabase) return EMPTY_BRUNO
+  if (!supabase) return DEFAULT_BRUNO
   try {
     const { data, error } = await supabase.from('bruno_settings').select(BRUNO_LINK_KEYS.join(',')).eq('id', 1).maybeSingle()
-    if (error || !data) return EMPTY_BRUNO
+    if (error || !data) return DEFAULT_BRUNO
     const row = data as unknown as Record<string, unknown>
     return Object.fromEntries(BRUNO_LINK_KEYS.map((k) => [k, httpsOnly(row[k])])) as unknown as BrunoSettings
   } catch {
-    return EMPTY_BRUNO
+    return DEFAULT_BRUNO
   }
 }
 
