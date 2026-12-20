@@ -6,9 +6,11 @@ import { photoUrl } from '../lib/listings'
 import type { Listing } from '../lib/types'
 import { FeaturedBadge, VerifyArabicTag } from './Badges'
 import { RatingLine } from './Stars'
+import { distanceParts } from '../lib/nearby'
 
-/** One row in a list. `featured` shows the paid label; pass it whenever the card's position comes from payment. */
-export function ListingCard({ l, featured, rank }: { l: Listing; featured?: boolean; rank?: number }) {
+/** One row in a list. `featured` shows the paid label; pass it whenever the card's position comes from payment.
+ *  `km`: distance from the visitor («الأقرب لي»). */
+export function ListingCard({ l, featured, rank, km }: { l: Listing; featured?: boolean; rank?: number; km?: number }) {
   const t = useT()
   const lang = useLang()
   const showLogo = l.premium_active && l.logo_path
@@ -27,6 +29,7 @@ export function ListingCard({ l, featured, rank }: { l: Listing; featured?: bool
           {[typeLabel(l.type_label, lang) || t(`categories.${l.category}`), l.city].filter(Boolean).join(' · ')}
         </span>
         <RatingLine rating={l.rating_google} count={l.reviews_google} />
+        {km !== undefined && (() => { const p = distanceParts(km); return <span className="listing-card__dist">📍 <bdi>{t(`near.${p.unit}`, { d: p.d })}</bdi></span> })()}
         {(featured || !l.language_verified) && (
           <span className="listing-card__badges">
             {featured && <FeaturedBadge />}

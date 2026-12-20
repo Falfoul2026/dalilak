@@ -42,6 +42,12 @@ export function daysLeft(endsOn: string, today = todayBrussels()): number {
   return Math.round((Date.parse(`${endsOn}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`)) / 86400000)
 }
 
+/** Started in the last 3 days (today, yesterday or the day before): shows «جديد». */
+export const isNewOffer = (o: Pick<Offer, 'starts_on'>, today = todayBrussels()) => {
+  const since = -daysLeft(o.starts_on, today)
+  return since >= 0 && since <= 2
+}
+
 export type OfferState = 'running' | 'scheduled' | 'expired' | 'off'
 export const OFFER_STATE_KEY = { running: 'admin.stRunning', scheduled: 'admin.stScheduled', expired: 'admin.stExpired', off: 'admin.stOff' } as const
 

@@ -132,7 +132,9 @@
     "claim": "Is dit jouw zaak? Claim ze",
     "linkCopied": "Link gekopieerd",
     "notFound": "Dit adres bestaat niet of is verborgen.",
-    "featuredNote": "Zaak met een Dalilak-abonnement"
+    "featuredNote": "Zaak met een Dalilak-abonnement",
+    "whatsapp": "WhatsApp",
+    "shareWhatsapp": "Delen via WhatsApp"
   },
   "langNames": {
     "ar": "Arabisch",
@@ -365,7 +367,7 @@
     "privacyBody": "Dalilak vraagt geen account en gebruikt geen trackingcookies. We tellen alleen anoniem paginabezoeken, klikken op bellen en route, en zoekopdrachten, zonder gegevens over jou. De gegevens staan bij Supabase (EU) en de site bij GitHub Pages. De info over zaken komt van Google Maps of van de zaken zelf. Om info van een zaak te verbeteren of te verwijderen, neem contact op. Als je een formulier stuurt (zaak toevoegen, melden, adverteren, verkopen), ontvangen we de naam, het e-mailadres of telefoonnummer en het bericht dat je schrijft, alleen om je te antwoorden; we verkopen of delen ze niet. Om ze te laten verwijderen, mail naar daliladapp@gmail.com: we verwijderen ze binnen 30 dagen.",
     "termsBody": "Dalilak is een gratis gids. We doen ons best om de info juist te houden, maar ze kan wijzigen: check bij de zaak voor je gaat. Zaken met ‘Gesponsord’ hebben een Dalilak-abonnement (betaalde vermelding). De rangorde ‘Best beoordeeld’ hangt niet af van betaling. Advertenties ‘Kopen & verkopen’: Dalilak brengt alleen partijen in contact en geeft geen garantie op wat te koop staat; controleer zelf voor je koopt.",
     "contactLine": "Contact over privacy, of om info te verbeteren of te verwijderen:",
-    "appNote": "De Android-app van Dalilak toont dezelfde inhoud als de website, vraagt geen bijzondere toestemmingen (geen locatie, contacten of camera) en verzamelt geen persoonsgegevens, behalve wat je zelf in een formulier schrijft (zie hierboven)."
+    "appNote": "De Android-app van Dalilak toont dezelfde inhoud als de website. De enige bijzondere toestemming is locatie, alleen gevraagd wanneer je op ‘In de buurt’ tikt: ze wordt op je toestel gebruikt om plaatsen op afstand te sorteren en wordt nooit naar ons verstuurd of bewaard. Ook de gebedstijden worden op je toestel berekend. De app verzamelt geen persoonsgegevens, behalve wat je zelf in een formulier schrijft (zie hierboven)."
   },
   "market": {
     "title": "Kopen & verkopen",
@@ -407,7 +409,10 @@
     "endsIn": "Eindigt over {{n}} dagen",
     "endsInMany": "Eindigt over {{n}} dagen",
     "onListing": "Aanbiedingen van deze zaak",
-    "seeAll": "Alle aanbiedingen"
+    "seeAll": "Alle aanbiedingen",
+    "new": "Nieuw",
+    "share": "Deel de aanbieding via WhatsApp",
+    "shareText": "-{{pct}}% bij {{shop}}: {{title}} (tot {{to}})"
   },
   "banners": {
     "label": "Advertenties",
@@ -448,5 +453,61 @@
     "title": "Er ging iets mis",
     "text": "De site is zojuist bijgewerkt. Tik op “Herladen” om verder te gaan.",
     "reload": "Herladen"
+  },
+  "near": {
+    "button": "In de buurt",
+    "title": "Dichtst bij jou",
+    "locating": "Je locatie wordt bepaald…",
+    "denied": "Locatie niet gevonden. Zet locatie aan, sta Dalilak toe en probeer opnieuw.",
+    "empty": "Geen plaatsen gevonden met deze filter.",
+    "privacy": "Je locatie blijft op je toestel: ze wordt niet verstuurd of bewaard.",
+    "km": "{{d}} km",
+    "m": "{{d}} m",
+    "off": "Terug naar normale volgorde"
+  },
+  "prayer": {
+    "title": "Gebedstijden",
+    "desc": "De gebedstijden van vandaag in jouw stad in België.",
+    "city": "Stad",
+    "method": "Berekeningsmethode",
+    "next": "Volgend gebed: {{name}} om {{time}}",
+    "tomorrow": "(morgen)",
+    "today": "Vandaag, {{date}}",
+    "all": "Alle tijden",
+    "note": "Tijden berekend op je toestel: ze kunnen enkele minuten afwijken van je moskee. Volg bij verschil je moskee.",
+    "names": {
+      "fajr": "Fajr",
+      "sunrise": "Zonsopgang",
+      "dhuhr": "Dhuhr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Isha"
+    },
+    "methods": {
+      "mwl": "Islamitische Wereldliga (18° / 17°)",
+      "uoif": "Moslims van Frankrijk UOIF (12° / 12°)",
+      "morocco": "Marokkaans ministerie (19° / 17°)",
+      "egypt": "Egyptische autoriteit",
+      "turkey": "Diyanet (Turkije)",
+      "ummalqura": "Umm al-Qura (Mekka)"
+    },
+    "cities": {
+      "brussels": "Brussel",
+      "antwerp": "Antwerpen",
+      "ghent": "Gent",
+      "liege": "Luik",
+      "charleroi": "Charleroi",
+      "leuven": "Leuven",
+      "mechelen": "Mechelen",
+      "namur": "Namen",
+      "mons": "Bergen",
+      "bruges": "Brugge",
+      "verviers": "Verviers",
+      "hasselt": "Hasselt",
+      "genk": "Genk",
+      "ostend": "Oostende",
+      "kortrijk": "Kortrijk",
+      "arlon": "Aarlen"
+    }
   }
 }

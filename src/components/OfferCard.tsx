@@ -4,7 +4,10 @@ import { localePath } from '../i18n/langs'
 import { CATEGORIES } from '../data/categories'
 import { photoUrl } from '../lib/listings'
 import { formatDay } from '../lib/format'
-import { daysLeft, type Offer } from '../lib/offers'
+import { daysLeft, isNewOffer, type Offer } from '../lib/offers'
+import { publicUrl } from '../lib/native'
+import { whatsappShareUrl } from '../lib/share'
+import { IconWhatsapp } from './Icons'
 
 /** "Ends in 3 days" in the visitor's language (Arabic has its own forms for 1 and 2). */
 export function useEndsLabel() {
@@ -44,7 +47,9 @@ export function OfferCard({ o, showShop = true }: { o: Offer; showShop?: boolean
             {paid && <span className="offer-card__ad">{t('banners.ad')}</span>}
           </span>
         )}
-        <span className="offer-card__title" dir="auto">{o.title}</span>
+        <span className="offer-card__title" dir="auto">
+          {isNewOffer(o) && <span className="offer-card__new">{t('offers.new')}</span>}{o.title}
+        </span>
         {o.description && <span className="offer-card__desc" dir="auto">{o.description}</span>}
         <span className="offer-card__meta">
           <span>{t('offers.dates', { from: formatDay(o.starts_on, lang), to: formatDay(o.ends_on, lang) })}</span>
@@ -54,7 +59,15 @@ export function OfferCard({ o, showShop = true }: { o: Offer; showShop?: boolean
     </>
   )
   const cls = `offer-card${paid ? ' offer-card--paid' : ''}`
-  return showShop
-    ? <Link to={localePath(lang, `/l/${shop.slug}`)} className={cls}>{body}</Link>
-    : <div className={cls}>{body}</div>
+  const shareText = t('offers.shareText', { pct: o.discount_percent, shop: shop.name, title: o.title, to: formatDay(o.ends_on, lang) })
+  // The share link sits next to the card (a link can't be inside another link).
+  return (
+    <div className="offer-card-wrap">
+      {showShop
+        ? <Link to={localePath(lang, `/l/${shop.slug}`)} className={cls}>{body}</Link>
+        : <div className={cls}>{body}</div>}
+      <a className="offer-card__wa" href={whatsappShareUrl(shareText, publicUrl(localePath(lang, `/l/${shop.slug}`)))}
+        target="_blank" rel="noopener" aria-label={t('offers.share')} title={t('offers.share')}><IconWhatsapp size={18} /></a>
+    </div>
+  )
 }

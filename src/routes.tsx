@@ -26,6 +26,7 @@ export const routes: RouteRecord[] = LANGS.map((lang) => ({
     { path: 'market/sell', lazy: () => import('./pages/market/Sell') },
     { path: 'market/:slug', lazy: () => import('./pages/market/AdPage') },
     { path: 'offers', lazy: () => import('./pages/offers/Offers') },
+    { path: 'prayer', lazy: () => import('./pages/prayer/Prayer') },
     { path: 'admin', lazy: () => import('./pages/admin/AdminList') },
     { path: 'admin/new', lazy: () => import('./pages/admin/AdminEdit') },
     { path: 'admin/l/:id', lazy: () => import('./pages/admin/AdminEdit') },

@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 const LANGS = ['ar', 'fr', 'nl', 'en'] as const
-const STATIC_PATHS = ['/', '/top', '/picks', '/offers', '/market', '/market/sell', '/add', '/advertise']
+const STATIC_PATHS = ['/', '/top', '/picks', '/offers', '/prayer', '/market', '/market/sell', '/add', '/advertise']
 
 /** `folder`: the site is in a sub-folder (GitHub Pages), where every page address ends with "/". */
 const loc = (site: string, lang: string, path: string, folder = false) => {

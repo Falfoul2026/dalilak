@@ -5,11 +5,12 @@ import { directionsUrl, pickLang, safeWebsite, telHref } from '../src/lib/format
 describe('sitemap', () => {
   const xml = buildSitemap('https://dalilak.be', ['baladi-bruxelles'], '2026-11-26')
   it('has every page in every language with alternates', () => {
-    expect(xml.match(/<url>/g)).toHaveLength((8 + 1) * 4)
+    expect(xml.match(/<url>/g)).toHaveLength((9 + 1) * 4)
     expect(xml).toContain('<loc>https://dalilak.be/l/baladi-bruxelles</loc>')
     expect(xml).toContain('<loc>https://dalilak.be/fr/l/baladi-bruxelles</loc>')
     expect(xml).toContain('<loc>https://dalilak.be/nl</loc>')
     expect(xml).toContain('<loc>https://dalilak.be/fr/offers</loc>')
+    expect(xml).toContain('<loc>https://dalilak.be/nl/prayer</loc>')
     expect(xml).toContain('hreflang="x-default" href="https://dalilak.be/top"')
   })
   it('includes ads', () => {

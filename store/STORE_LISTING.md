@@ -24,7 +24,10 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 • تقييمات Google الحقيقية لكل محل
 • قائمة «الأعلى تقييماً» مرتبة حسب التقييمات الحقيقية فقط، والاشتراك المدفوع لا يغيّر هذا الترتيب
 • قسم «بيع وشراء»: محلات وعقارات وسيارات وأغراض
-• مشاركة أي محل مع أصدقائك
+• «الأقرب لي»: المحلات مرتبة حسب المسافة منك
+• «عروض وخصومات» من مطاعم ومحلات الجالية
+• مواقيت الصلاة لمدن بلجيكا
+• مشاركة أي محل أو عرض مع أصدقائك على واتساب
 • أربع لغات: العربية والفرنسية والهولندية والإنجليزية
 
 الفئات:
@@ -53,7 +56,10 @@ Ce que vous offre Dalilak :
 • Les vraies notes Google de chaque commerce
 • « Les mieux notés » : classement selon les vraies notes uniquement ; un abonnement payant ne change pas ce classement
 • Rubrique « Acheter & vendre » : commerces, immobilier, voitures, objets
-• Partagez un commerce avec vos amis
+• « Près de moi » : les lieux triés selon la distance
+• « Offres et réductions » des restaurants et commerces
+• Horaires de prière des villes belges
+• Partagez un commerce ou une offre avec vos amis sur WhatsApp
 • Quatre langues : arabe, français, néerlandais et anglais
 
 Catégories :
@@ -82,7 +88,10 @@ Wat Dalilak biedt:
 • Echte Google-beoordelingen van elke zaak
 • "Best beoordeeld": alleen gerangschikt op echte beoordelingen; een betaald abonnement verandert die volgorde niet
 • Rubriek "Kopen & verkopen": zaken, vastgoed, auto's, spullen
-• Deel een zaak met je vrienden
+• ‘In de buurt’: plaatsen gesorteerd op afstand
+• ‘Aanbiedingen en kortingen’ van restaurants en winkels
+• Gebedstijden voor Belgische steden
+• Deel een zaak of aanbieding met je vrienden via WhatsApp
 • Vier talen: Arabisch, Frans, Nederlands en Engels
 
 Heb je een zaak?
@@ -108,7 +117,10 @@ What Dalilak offers:
 • Real Google ratings for every business
 • "Top rated": ranked by real ratings only; a paid subscription never changes this order
 • "Buy & sell" section: businesses, property, cars, items
-• Share any business with your friends
+• “Near me”: places sorted by distance
+• “Offers & discounts” from restaurants and shops
+• Prayer times for Belgian cities
+• Share any business or offer with your friends on WhatsApp
 • Four languages: Arabic, French, Dutch and English
 
 Own a business?

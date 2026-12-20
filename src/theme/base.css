@@ -346,3 +346,40 @@ button, input, select { font: inherit; color: inherit; }
 .message__fields > div { display: grid; grid-template-columns: minmax(90px, 35%) 1fr; gap: 8px; }
 .message__fields dt { color: var(--text-muted); font-size: 13px; }
 .message__fields dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+/* Offers: share on WhatsApp, «جديد» */
+.offer-card-wrap { position: relative; }
+.offer-card-wrap .offer-card__meta { padding-inline-end: 40px; }
+.offer-card__wa {
+  position: absolute; inset-inline-end: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; background: #25d366; color: #fff;
+}
+.offer-card__new {
+  display: inline-block; margin-inline-end: 6px; padding: 0 6px; border-radius: 6px; font-size: 11px; vertical-align: 2px;
+  background: var(--primary); color: var(--primary-contrast);
+}
+
+/* «الأقرب لي» */
+.near-btn {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--primary); background: var(--surface); color: var(--primary); font: inherit; font-weight: 700; cursor: pointer;
+}
+.near-btn[aria-pressed='true'] { background: var(--primary); color: var(--primary-contrast); }
+.listing-card__dist { font-size: 13px; font-weight: 700; color: var(--primary); }
+
+/* Prayer times */
+.next-prayer {
+  display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 14px;
+}
+.next-prayer__text { flex: 1; min-width: 0; font-weight: 700; }
+.next-prayer__all { flex: none; color: var(--primary); font-size: 13px; }
+.prayer-choices { display: grid; gap: 10px; margin: 12px 0; }
+.prayer-choices label { display: grid; gap: 4px; font-size: 14px; font-weight: 700; }
+.prayer-card__day { margin: 0 0 8px; font-weight: 700; }
+.prayer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.prayer-row { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 17px; }
+.prayer-row b { font-variant-numeric: tabular-nums; }
+.prayer-row--muted { color: var(--text-muted); font-size: 15px; }
+.prayer-row--next { background: var(--primary); color: var(--primary-contrast); }
+.prayer-card__next { margin: 10px 0 0; font-weight: 700; color: var(--primary); }

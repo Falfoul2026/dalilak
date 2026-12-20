@@ -1,12 +1,15 @@
 // Scheduled jobs, run by GitHub Actions (.github/workflows/jobs.yml) since the move off Netlify:
 //   messages  – email each new contact form message to Yousef (once), and send queued test reminders
-//   reminders – daily: turn off ended subscriptions and email renewal reminders (same logic as before)
-// Usage: npx tsx scripts/jobs.ts messages|reminders|all
+//   reminders – daily: turn off ended subscriptions and email renewal reminders (same logic as before),
+//               then look up coordinates of new/changed addresses («الأقرب لي»)
+//   geocode   – only the coordinates (run by hand from the Actions tab for the first time)
+// Usage: npx tsx scripts/jobs.ts messages|reminders|geocode|all
 // Secrets come from the environment: SUPABASE_SERVICE_ROLE_KEY, GMAIL_APP_PASSWORD, REMINDER_REPLY_TO (+ VITE_SUPABASE_URL).
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { gmailSender } from '../netlify/lib/mailer'
 import { buildTestReminder, readConfig, runReminders, type SendMail } from '../netlify/lib/reminders'
 import { renderContactMail, type ContactRow } from './lib/contactMail'
+import { runGeocode, type Fetch } from './lib/geocode'
 
 type Db = SupabaseClient
 
@@ -49,7 +52,7 @@ async function testReminders(db: Db, send: SendMail, config: ReturnType<typeof r
 
 async function main() {
   const task = process.argv[2] ?? 'all'
-  if (!['messages', 'reminders', 'all'].includes(task)) throw new Error(`unknown task "${task}"`)
+  if (!['messages', 'reminders', 'geocode', 'all'].includes(task)) throw new Error(`unknown task "${task}"`)
   const { config, missing } = readConfig(process.env)
   if (missing.length) {
     // Not set up yet: say so in the run summary, but do not fail every half hour.
@@ -67,6 +70,14 @@ async function main() {
     const result = await runReminders(db, send, config)
     console.log('[reminders]', JSON.stringify(result))
     failed += result.failed.length
+  }
+  if (task === 'reminders' || task === 'geocode' || task === 'all') {
+    // Never blocks the reminders: a Nominatim problem is only a warning, the next run continues.
+    try {
+      console.log('[geocode]', JSON.stringify(await runGeocode(db, fetch as unknown as Fetch)))
+    } catch (e) {
+      console.log(`::warning::geocode: ${(e as Error).message}`)
+    }
   }
   if (failed) {
     console.error(`::error::${failed} email(s) failed (see the log above)`)
