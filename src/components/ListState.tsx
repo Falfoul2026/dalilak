@@ -1,10 +1,12 @@
 import { useT } from '../i18n'
+import { BrunoFace } from './BrunoFace'
 
 export function Loading({ text }: { text?: string }) {
-  const label = useT()('list.loading')
+  const t = useT()
+  const label = t('list.loading')
   return (
     <div className="stack" aria-busy="true" aria-label={text ?? label}>
-      {text && <p className="muted" style={{ margin: 0 }}>{text}</p>}
+      <p className="bruno-loading muted"><BrunoFace size={40} className="bruno-face--bob" />{text ?? t('bruno.loading')}</p>
       {[0, 1, 2].map((i) => <div key={i} className="skeleton" />)}
     </div>
   )
@@ -20,4 +22,7 @@ export function ErrorBox({ onRetry, text }: { onRetry: () => void; text?: string
   )
 }
 
-export const Empty = ({ text }: { text: string }) => <div className="card muted">{text}</div>
+/** Nothing to show: Bruno shrugs with the message. */
+export const Empty = ({ text }: { text: string }) => (
+  <div className="card muted bruno-empty"><BrunoFace size={64} /><span>{text}</span></div>
+)

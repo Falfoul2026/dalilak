@@ -415,7 +415,28 @@
     "fee_ad_week4_fee": "App-advertentie 4 weken (€)",
     "fee_ad_bundle_fee": "Volledig pakket (€)",
     "fee_sub_month_fee": "Abonnement 1 maand (€)",
-    "fee_sub_3month_fee": "Abonnement 3 maanden (€)"
+    "fee_sub_3month_fee": "Abonnement 3 maanden (€)",
+    "tabBruno": "🐻 Bruno",
+    "brunoLinks": "Links van Bruno (op de startpagina)",
+    "bruno_youtube_url": "YouTube",
+    "bruno_tiktok_url": "TikTok",
+    "bruno_instagram_url": "Instagram",
+    "bruno_facebook_url": "Facebook",
+    "bruno_live_url": "Link van de livecam",
+    "bruno_video_url": "Link van de nieuwste video (YouTube)",
+    "brunoLinksHint": "Elke link moet met https:// beginnen. Een lege link wordt niet getoond.",
+    "brunoPickHint": "Bruno kiest elke week een zaak of aanbieding. Heeft de zaak voor deze plek betaald, vink dan « Betaald » aan: ze krijgt « Uitgelicht » en « Advertentie ».",
+    "brunoShop": "Zaak",
+    "brunoOffer": "Aanbieding van deze zaak (optioneel)",
+    "brunoNoOffer": "Geen aanbieding: de zaak zelf",
+    "brunoNote": "Bruno’s woordje",
+    "brunoNoteHint": "Bv.: de lekkerste shoarma van Brussel!",
+    "brunoFrom": "Van",
+    "brunoTo": "Tot",
+    "brunoPaid": "Betaald (advertentie)",
+    "brunoAdd": "Keuze toevoegen",
+    "brunoCancel": "Annuleren",
+    "brunoDeleteConfirm": "Deze keuze verwijderen?"
   },
   "contact": {
     "title": "Voeg je zaak toe",
@@ -861,5 +882,23 @@
     "save": "bespaar {{x}}",
     "sub1": "Je zaak staat \"Uitgelicht\" met logo, foto's en beschrijving, plus een dashboard (reservaties en aanbiedingen).",
     "note": "Geen betaling in de app: stuur hieronder je aanvraag, wij nemen contact op."
+  },
+  "bruno": {
+    "alt": "Bruno, de beer van Dalilak",
+    "welcomeHi": "Welkom! Ik ben Bruno 🐻",
+    "welcomeText": "Ik ben je gids in België: alle Arabische zaken en diensten op één plek.",
+    "welcome1": "🔎 Vind een Arabische zaak, restaurant of dienst",
+    "welcome2": "🏷️ Elke week nieuwe aanbiedingen en kortingen",
+    "welcome3": "🤝 Koop, verkoop en vind een woning en werk",
+    "welcomeGo": "Aan de slag",
+    "loading": "Bruno zoekt…",
+    "title": "Bruno",
+    "text": "Bruno is het gezicht van Dalilak. Volg zijn avonturen in Brussel en zijn ware verhalen.",
+    "latest": "De nieuwste video van Bruno",
+    "live": "Bekijk Bruno live",
+    "follow": "Volg Bruno op:",
+    "pickTitle": "Bruno raadt aan",
+    "pickWeek": "Bruno’s keuze van deze week",
+    "pickSee": "Bekijk de pagina van de zaak →"
   }
 }

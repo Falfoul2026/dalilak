@@ -415,7 +415,28 @@
     "fee_ad_week4_fee": "Pub app 4 semaines (€)",
     "fee_ad_bundle_fee": "Pack complet (€)",
     "fee_sub_month_fee": "Abonnement 1 mois (€)",
-    "fee_sub_3month_fee": "Abonnement 3 mois (€)"
+    "fee_sub_3month_fee": "Abonnement 3 mois (€)",
+    "tabBruno": "🐻 Bruno",
+    "brunoLinks": "Liens de Bruno (affichés sur l’accueil)",
+    "bruno_youtube_url": "YouTube",
+    "bruno_tiktok_url": "TikTok",
+    "bruno_instagram_url": "Instagram",
+    "bruno_facebook_url": "Facebook",
+    "bruno_live_url": "Lien de la live cam",
+    "bruno_video_url": "Lien de la dernière vidéo (YouTube)",
+    "brunoLinksHint": "Chaque lien doit commencer par https://. Un lien vide n’est pas affiché.",
+    "brunoPickHint": "Bruno choisit un commerce ou une offre chaque semaine. Si le commerce a payé cette place, coche « Payé » : elle portera « Mis en avant » et « Publicité ».",
+    "brunoShop": "Commerce",
+    "brunoOffer": "Offre de ce commerce (facultatif)",
+    "brunoNoOffer": "Sans offre : le commerce lui-même",
+    "brunoNote": "Le mot de Bruno",
+    "brunoNoteHint": "Ex. : le meilleur shawarma de Bruxelles !",
+    "brunoFrom": "Du",
+    "brunoTo": "Au",
+    "brunoPaid": "Payé (publicité)",
+    "brunoAdd": "Ajouter le choix",
+    "brunoCancel": "Annuler",
+    "brunoDeleteConfirm": "Supprimer ce choix ?"
   },
   "contact": {
     "title": "Ajoutez votre commerce",
@@ -861,5 +882,23 @@
     "save": "économisez {{x}}",
     "sub1": "Votre commerce est « En vedette » avec logo, photos et description, plus un tableau de bord (réservations et offres).",
     "note": "Pas de paiement dans l'app : envoyez votre demande ci-dessous, nous vous contactons."
+  },
+  "bruno": {
+    "alt": "Bruno, l’ours de Dalilak",
+    "welcomeHi": "Bienvenue ! Moi, c’est Bruno 🐻",
+    "welcomeText": "Je serai ton guide en Belgique : tous les commerces et services arabes au même endroit.",
+    "welcome1": "🔎 Trouve un commerce, un restaurant ou un service arabe",
+    "welcome2": "🏷️ De nouvelles offres et réductions chaque semaine",
+    "welcome3": "🤝 Achète, vends, trouve un logement et un travail",
+    "welcomeGo": "C’est parti",
+    "loading": "Bruno cherche…",
+    "title": "Bruno",
+    "text": "Bruno est le visage de Dalilak. Suis ses aventures à Bruxelles et ses histoires vraies.",
+    "latest": "La dernière vidéo de Bruno",
+    "live": "Voir Bruno en direct",
+    "follow": "Suis Bruno sur :",
+    "pickTitle": "Bruno recommande",
+    "pickWeek": "Le choix de Bruno cette semaine",
+    "pickSee": "Voir la page du commerce →"
   }
 }

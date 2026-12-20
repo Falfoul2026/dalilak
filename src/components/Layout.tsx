@@ -5,6 +5,7 @@ import { LangContext, useT } from '../i18n'
 import { LANGS, dirOf, localePath, siteHref, splitLocale, type Lang } from '../i18n/langs'
 import { BottomNav } from './BottomNav'
 import { InstallHint } from './InstallHint'
+import { BrunoWelcome } from './Bruno'
 import { Logo } from './Logo'
 import { LangMenu } from './LangMenu'
 import { CountryMenu } from './CountryMenu'
@@ -81,6 +82,7 @@ function Shell({ lang }: { lang: Lang }) {
         </HeaderSearchContext.Provider>
       </main>
       <InstallHint />
+      <BrunoWelcome />
       <BottomNav />
     </div>
   )

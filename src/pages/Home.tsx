@@ -9,6 +9,7 @@ import { bannerSlots } from '../lib/banners'
 import { RamadanStrip } from '../components/RamadanStrip'
 import { QuickLinks } from '../components/QuickLinks'
 import { InviteFriends } from '../components/InviteFriends'
+import { BrunoPickBox, BrunoSection } from '../components/Bruno'
 import { ListingCard } from '../components/ListingCard'
 import { Empty, ErrorBox, Loading } from '../components/ListState'
 import { PAGE_SIZE, logSearch, searchListings } from '../lib/listings'
@@ -94,8 +95,10 @@ export function Component() {
       {!filtered && <QuickLinks />}
       {!filtered && <RamadanStrip />}
       {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} placeholder />}
+      {!filtered && <BrunoPickBox />}
       {!filtered && <FeaturedCarousel category={null} province={null} />}
       {!filtered && <BannerStrip items={slots[3]} cta={ctaSlot === 3} placeholder />}
+      {!filtered && <BrunoSection />}
 
       <section aria-labelledby="list-title" className="stack" style={{ marginTop: 16 }}>
         <h2 id="list-title" className="section-title">{filtered ? t('list.results') : t('list.allListings')}</h2>

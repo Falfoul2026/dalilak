@@ -585,3 +585,67 @@ a.chip { text-decoration: none; }
 .ad-package__price { margin: 0; font-size: 28px; font-weight: 800; color: var(--primary); }
 .ad-package__price small { font-size: 14px; font-weight: 600; color: var(--text-muted); }
 .ad-package__list { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; font-size: 14px; }
+
+/* Bruno, the face of Dalilak (0024) */
+.bruno-face { border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff4e4, #f3dcc0); object-fit: cover; flex: none; }
+.bruno-face--bob { animation: bruno-bob 1.4s ease-in-out infinite; }
+@keyframes bruno-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px) rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { .bruno-face--bob { animation: none; } }
+.bruno-loading { display: flex; align-items: center; gap: 10px; margin: 0; }
+.bruno-empty { display: flex; align-items: center; gap: 14px; }
+
+.bruno-welcome { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px;
+  background: rgb(6 40 38 / 0.72); backdrop-filter: blur(4px); animation: bruno-fade 0.25s ease-out; }
+@keyframes bruno-fade { from { opacity: 0; } }
+.bruno-welcome__card { width: min(380px, 100%); max-height: 100%; overflow: auto; text-align: center; border-radius: 24px;
+  padding: 0 20px 20px; background: linear-gradient(180deg, #fff4e4 0, #fff4e4 40%, var(--surface) 62%); color: var(--text);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35); }
+.bruno-welcome__img { display: block; width: 220px; height: auto; margin: 12px auto 0; }
+.bruno-welcome__title { font-size: 24px; margin: 10px 0 4px; }
+.bruno-welcome__text { margin: 0 0 10px; color: var(--text-muted); }
+.bruno-welcome__list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; text-align: start; }
+.bruno-welcome__list li { background: var(--surface-2); border-radius: 12px; padding: 8px 12px; font-size: 15px; }
+
+.bruno-card { margin-top: 16px; display: grid; gap: 12px; overflow: hidden;
+  background: linear-gradient(160deg, #fff4e4, #f6e2c8); border-color: #ecd3b2; color: #3b2414; }
+.bruno-card__head { display: flex; align-items: flex-end; gap: 12px; }
+.bruno-card__img { width: 104px; height: auto; margin: -6px 0 0; flex: none; }
+.bruno-card__title { margin: 0; font-size: 22px; }
+.bruno-card__text { margin: 0; font-size: 14px; color: #6b4a33; }
+.bruno-card__follow { margin: 0; font-weight: 700; font-size: 14px; }
+.bruno-video { position: relative; display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; background: #2b1a10; }
+.bruno-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bruno-video .bruno-video__fallback { object-fit: contain; background: radial-gradient(circle, #6b4a33, #2b1a10); }
+.bruno-video__play { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: rgb(255 255 255 / 0.92); color: #c4302b; font-size: 22px; padding-inline-start: 4px; }
+.bruno-video__label { position: absolute; inset-inline: 0; bottom: 0; padding: 18px 12px 8px; color: #fff; font-weight: 700; font-size: 14px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.7)); }
+.bruno-live { background: #c4302b; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.bruno-live__dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: bruno-pulse 1.2s infinite; }
+@keyframes bruno-pulse { 50% { opacity: 0.3; } }
+.bruno-follow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.bruno-follow__btn { display: block; text-align: center; padding: 9px 8px; border-radius: 12px; color: #fff; font-weight: 700; text-decoration: none; font-size: 14px; }
+.bruno-follow__btn--yt { background: #e62117; }
+.bruno-follow__btn--tt { background: #111; }
+.bruno-follow__btn--ig { background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); }
+.bruno-follow__btn--fb { background: #1877f2; }
+
+.bruno-pick { margin-top: 16px; display: grid; gap: 10px; border: 2px solid #ecd3b2; background: linear-gradient(180deg, #fff8ee, var(--surface) 60%); }
+.bruno-pick--paid { border-color: var(--saffron-500); }
+.bruno-pick__head { display: flex; align-items: center; gap: 10px; }
+.bruno-pick__intro { display: grid; flex: 1; min-width: 0; }
+.bruno-pick__title { margin: 0; font-size: 19px; }
+.bruno-pick__week { font-size: 13px; color: var(--text-muted); }
+.bruno-pick__labels { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.bruno-pick__note { margin: 0; font-size: 16px; font-weight: 700; color: #6b4a33; background: #fff4e4; border-radius: 12px; padding: 8px 12px; }
+:root[data-theme='dark'] .bruno-card { background: linear-gradient(160deg, #3a2a1c, #2a1e14); border-color: #4b3725; color: #f6e7d4; }
+:root[data-theme='dark'] .bruno-card__text, :root[data-theme='dark'] .bruno-pick__note { color: #e9d2b5; }
+:root[data-theme='dark'] .bruno-pick { border-color: #4b3725; background: var(--surface); }
+:root[data-theme='dark'] .bruno-pick__note { background: #2a1e14; }
+:root[data-theme='dark'] .bruno-welcome__card { background: linear-gradient(180deg, #3a2a1c 0, #3a2a1c 40%, var(--surface) 62%); }
+
+.bruno-admin__title { display: flex; align-items: center; gap: 8px; }
+.bruno-admin__list { list-style: none; padding: 12px; margin: 0; }
+.bruno-admin__row { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.bruno-admin__row .badge, .bruno-admin__row .offer-card__ad { margin-inline-start: 6px; }
+.bruno-admin__actions { display: flex; gap: 10px; flex: none; }

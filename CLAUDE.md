@@ -66,3 +66,8 @@
 - Advertising and subscription prices on /advertise (decision by Yousef 20 Dec 2026): Bruno video + story on the Bruno in
   Brussels pages 150 €; in-app ad 1/2/4 weeks = 20/35/60 €; full package (video + story + 4 weeks) 190 €; shop subscription
   30 €/month or 75 € for 3 months. All in `market_settings` (/admin/fees). Contact form only; no payment in the app.
+- Bruno (migration 0024, decision by Yousef 20 Dec 2026): Yousef's bear is the face of the app. Pictures in `public/bruno/`
+  (`brunoImg()`), welcome screen on first open (localStorage `dalilak.welcomed`, browser only), Bruno in `Loading`/`Empty`.
+  Home: «برونو بيرشّح» (`bruno_picks`, a shop or one of its offers, public only within its dates; a paid pick shows
+  «مميّز» + «إعلان») and the «برونو» card (`bruno_settings`: channel links, live cam, latest video; https only, empty = hidden).
+  Both are edited in /admin/bruno and loaded in the browser only.

@@ -415,7 +415,28 @@
     "fee_ad_week4_fee": "In-app ad 4 weeks (€)",
     "fee_ad_bundle_fee": "Full package (€)",
     "fee_sub_month_fee": "Subscription 1 month (€)",
-    "fee_sub_3month_fee": "Subscription 3 months (€)"
+    "fee_sub_3month_fee": "Subscription 3 months (€)",
+    "tabBruno": "🐻 Bruno",
+    "brunoLinks": "Bruno’s links (shown on Home)",
+    "bruno_youtube_url": "YouTube",
+    "bruno_tiktok_url": "TikTok",
+    "bruno_instagram_url": "Instagram",
+    "bruno_facebook_url": "Facebook",
+    "bruno_live_url": "Live cam link",
+    "bruno_video_url": "Latest video link (YouTube)",
+    "brunoLinksHint": "Every link must start with https://. An empty link is not shown.",
+    "brunoPickHint": "Bruno picks a shop or an offer each week. If the shop paid for this spot, tick “Paid”: it then shows “Featured” and “Ad”.",
+    "brunoShop": "Shop",
+    "brunoOffer": "An offer of this shop (optional)",
+    "brunoNoOffer": "No offer: the shop itself",
+    "brunoNote": "Bruno’s words",
+    "brunoNoteHint": "E.g. the best shawarma in Brussels!",
+    "brunoFrom": "From",
+    "brunoTo": "Until",
+    "brunoPaid": "Paid (ad)",
+    "brunoAdd": "Add the pick",
+    "brunoCancel": "Cancel",
+    "brunoDeleteConfirm": "Delete this pick?"
   },
   "contact": {
     "title": "Add your shop",
@@ -861,5 +882,23 @@
     "save": "save {{x}}",
     "sub1": "Your business is \"Featured\" with logo, photos and description, plus a dashboard (bookings and offers).",
     "note": "No payment in the app: send your request below and we contact you."
+  },
+  "bruno": {
+    "alt": "Bruno, the Dalilak bear",
+    "welcomeHi": "Welcome! I’m Bruno 🐻",
+    "welcomeText": "I’ll be your guide in Belgium: every Arabic shop and service in one place.",
+    "welcome1": "🔎 Find an Arabic shop, restaurant or service",
+    "welcome2": "🏷️ New offers and discounts every week",
+    "welcome3": "🤝 Buy, sell, and find a home and a job",
+    "welcomeGo": "Let’s go",
+    "loading": "Bruno is looking…",
+    "title": "Bruno",
+    "text": "Bruno is the face of Dalilak. Follow his adventures in Brussels and his true stories.",
+    "latest": "Bruno’s latest video",
+    "live": "Watch Bruno live",
+    "follow": "Follow Bruno on:",
+    "pickTitle": "Bruno recommends",
+    "pickWeek": "Bruno’s pick of the week",
+    "pickSee": "See the shop’s page →"
   }
 }
