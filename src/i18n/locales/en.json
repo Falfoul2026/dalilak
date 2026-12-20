@@ -409,8 +409,8 @@
     "invHint": "Every booking whose code was scanned or that was marked \"done\" is counted. Confirmed bookings that were never scanned show ⚠️ so you can follow up with the business.",
     "fee_low_fee": "First band fee (€)",
     "fee_mid_from": "Second band from price (€)",
-    "fee_ad_design_fee": "Ad design (€)",
-    "fee_ad_monthly_fee": "Ad in the app per month (€)"
+    "fee_ad_design_fee": "Ad on pages: video + story (€)",
+    "fee_ad_monthly_fee": "Video + story + 1 month in the app (€)"
   },
   "contact": {
     "title": "Add your shop",
@@ -513,8 +513,8 @@
     "terms": "I have read the prices and listing terms above and agree to them, and I know the listing fee must be paid before the ad goes live",
     "termsNeeded": "Please accept the terms before sending.",
     "priceNeeded": "Enter the price in numbers (e.g. 8500).",
-    "pkgDesign": "I want an ad designed",
-    "pkgMonthly": "I want an ad in the app (monthly)"
+    "pkgDesign": "Ad on your pages (video + story)",
+    "pkgMonthly": "Ad on your pages + 1 month in the app"
   },
   "error": {
     "title": "Something went wrong",
@@ -835,14 +835,14 @@
     "version": "Terms version: {{v}}"
   },
   "adPkg": {
-    "designTitle": "We design your ad",
+    "designTitle": "Ad on our pages",
     "once": "one-time",
-    "design1": "We design a professional ad for your business (image or poster).",
-    "design2": "Use it in the app, on your social pages or in your shop.",
-    "monthlyTitle": "Ad in the app",
-    "perMonth": "per month",
-    "monthly1": "Your ad shows in the ad spaces on the home page and between listings.",
-    "monthly2": "With a link to your page or WhatsApp, labelled \"Ad\".",
+    "design1": "We make one promotional video for your business.",
+    "design2": "We post the video and one story on Dalilak's page.",
+    "monthlyTitle": "Ad on our pages + in the app",
+    "perMonth": "video + story + 1 month in the app",
+    "monthly1": "Everything in the first package: one video and one story on Dalilak's page.",
+    "monthly2": "Plus your ad in the app's ad spaces for one month, labelled \"Ad\".",
     "note": "No payment in the app: send your request below and we contact you."
   }
 }

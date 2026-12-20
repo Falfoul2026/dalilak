@@ -18,8 +18,8 @@ create table if not exists public.market_settings (
   high_fee      numeric(8, 2)  not null default 100    check (high_fee >= 0),
   featured_fee  numeric(8, 2)  not null default 15     check (featured_fee >= 0),
   featured_days int            not null default 14     check (featured_days between 1 and 365),
-  ad_design_fee  numeric(8, 2) not null default 150    check (ad_design_fee >= 0),   -- we make an advertisement for a shop
-  ad_monthly_fee numeric(8, 2) not null default 250    check (ad_monthly_fee >= 0),  -- banner placement in the app, per month
+  ad_design_fee  numeric(8, 2) not null default 150    check (ad_design_fee >= 0),   -- ad outside the app: one video + one story on our page
+  ad_monthly_fee numeric(8, 2) not null default 250    check (ad_monthly_fee >= 0),  -- the same + one month of in-app ad placement
   terms_version text           not null default '2026-12-20' check (char_length(terms_version) between 1 and 40),
   updated_at    timestamptz    not null default now(),
   check (mid_from >= free_below and high_from >= mid_from)

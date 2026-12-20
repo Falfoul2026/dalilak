@@ -56,7 +56,7 @@ export function AdPackages({ s }: { s: MarketSettings }) {
   return (
     <section className="ad-packages">
       <div className="card ad-package">
-        <span className="ad-package__icon" aria-hidden>🎨</span>
+        <span className="ad-package__icon" aria-hidden>🎬</span>
         <h2 className="ad-package__title">{t('adPkg.designTitle')}</h2>
         <p className="ad-package__price">{euro(s.ad_design_fee, lang)} <small>{t('adPkg.once')}</small></p>
         <ul className="ad-package__list">

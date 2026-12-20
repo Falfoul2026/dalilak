@@ -63,6 +63,6 @@
   types it in /owner (`owner_checkin`). Shops pay a per-person fee (default 1 €) for bookings checked in or marked done;
   they must accept the booking terms before turning bookings on. Yousef invoices monthly (`admin_booking_invoice`,
   /admin/fees). No payment in the app.
-- Advertising packages on /advertise (decision by Yousef 20 Dec 2026): we design an ad for a shop (150 € one-time) and
-  ad placement in the app (250 € per month). Prices in `market_settings.ad_design_fee/ad_monthly_fee` (/admin/fees).
+- Advertising packages on /advertise (decision by Yousef 20 Dec 2026): ad on our social page = one video + one story (150 €);
+  the same + one month of in-app ad (250 €). Prices in `market_settings.ad_design_fee/ad_monthly_fee` (/admin/fees).
   Contact form only; no payment in the app.

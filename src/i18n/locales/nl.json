@@ -409,8 +409,8 @@
     "invHint": "Elke reservatie waarvan de code gescand is of die op \"klaar\" staat, telt. Bevestigde reservaties die nooit gescand zijn, krijgen ⚠️ zodat je kunt opvolgen met de zaak.",
     "fee_low_fee": "Kosten 1e schijf (€)",
     "fee_mid_from": "2e schijf vanaf prijs (€)",
-    "fee_ad_design_fee": "Advertentieontwerp (€)",
-    "fee_ad_monthly_fee": "Advertentie in de app per maand (€)"
+    "fee_ad_design_fee": "Pagina's: video + story (€)",
+    "fee_ad_monthly_fee": "Video + story + 1 maand in de app (€)"
   },
   "contact": {
     "title": "Voeg je zaak toe",
@@ -513,8 +513,8 @@
     "terms": "Ik heb de prijzen en publicatievoorwaarden hierboven gelezen en ga akkoord, en ik weet dat de kosten betaald moeten worden vóór de advertentie online komt",
     "termsNeeded": "Ga eerst akkoord met de voorwaarden.",
     "priceNeeded": "Vul de prijs in cijfers in (bv. 8500).",
-    "pkgDesign": "Ik wil een advertentie laten ontwerpen",
-    "pkgMonthly": "Ik wil een advertentie in de app (maandelijks)"
+    "pkgDesign": "Advertentie op jullie pagina's (video + story)",
+    "pkgMonthly": "Op jullie pagina's + 1 maand in de app"
   },
   "error": {
     "title": "Er ging iets mis",
@@ -835,14 +835,14 @@
     "version": "Versie voorwaarden: {{v}}"
   },
   "adPkg": {
-    "designTitle": "Wij ontwerpen je advertentie",
+    "designTitle": "Advertentie op onze pagina's",
     "once": "eenmalig",
-    "design1": "We ontwerpen een professionele advertentie voor je zaak (afbeelding of affiche).",
-    "design2": "Te gebruiken in de app, op je sociale media of in je winkel.",
-    "monthlyTitle": "Advertentie in de app",
-    "perMonth": "per maand",
-    "monthly1": "Je advertentie verschijnt in de advertentieruimtes op de startpagina en tussen de zaken.",
-    "monthly2": "Met een link naar je pagina of WhatsApp, met het label \"Advertentie\".",
+    "design1": "We maken één promotievideo voor je zaak.",
+    "design2": "We plaatsen de video en één story op de pagina van Dalilak.",
+    "monthlyTitle": "Op onze pagina's + in de app",
+    "perMonth": "video + story + 1 maand in de app",
+    "monthly1": "Alles uit het eerste pakket: één video en één story op de pagina van Dalilak.",
+    "monthly2": "Plus je advertentie in de advertentieruimtes van de app voor één maand, met het label \"Advertentie\".",
     "note": "Geen betaling in de app: stuur hieronder je aanvraag, wij nemen contact op."
   }
 }

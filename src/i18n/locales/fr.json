@@ -409,8 +409,8 @@
     "invHint": "Chaque réservation scannée ou marquée « terminée » est comptée. Les réservations confirmées jamais scannées apparaissent avec ⚠️ pour un suivi avec l'établissement.",
     "fee_low_fee": "Frais 1re tranche (€)",
     "fee_mid_from": "2e tranche à partir de (€)",
-    "fee_ad_design_fee": "Création pub (€)",
-    "fee_ad_monthly_fee": "Pub dans l'app par mois (€)"
+    "fee_ad_design_fee": "Pub sur les pages : vidéo + story (€)",
+    "fee_ad_monthly_fee": "Vidéo + story + 1 mois dans l'app (€)"
   },
   "contact": {
     "title": "Ajoutez votre commerce",
@@ -513,8 +513,8 @@
     "terms": "J'ai lu les prix et les conditions de publication ci-dessus et je les accepte, et je sais que les frais doivent être payés avant la mise en ligne",
     "termsNeeded": "Veuillez accepter les conditions avant l'envoi.",
     "priceNeeded": "Indiquez le prix en chiffres (ex. 8500).",
-    "pkgDesign": "Je veux une publicité créée",
-    "pkgMonthly": "Je veux une pub dans l'app (mensuel)"
+    "pkgDesign": "Pub sur vos pages (vidéo + story)",
+    "pkgMonthly": "Pub sur vos pages + 1 mois dans l'app"
   },
   "error": {
     "title": "Un petit problème est survenu",
@@ -835,14 +835,14 @@
     "version": "Version des conditions : {{v}}"
   },
   "adPkg": {
-    "designTitle": "On crée votre publicité",
+    "designTitle": "Pub sur nos pages",
     "once": "une fois",
-    "design1": "Nous créons une publicité professionnelle pour votre commerce (image ou affiche).",
-    "design2": "À utiliser dans l'app, sur vos réseaux ou dans votre magasin.",
-    "monthlyTitle": "Publicité dans l'app",
-    "perMonth": "par mois",
-    "monthly1": "Votre pub apparaît dans les espaces publicitaires de l'accueil et entre les établissements.",
-    "monthly2": "Avec un lien vers votre page ou WhatsApp, marquée « Publicité ».",
+    "design1": "Nous réalisons une vidéo publicitaire pour votre commerce.",
+    "design2": "Nous publions la vidéo et une story sur la page de Dalilak.",
+    "monthlyTitle": "Pub sur nos pages + dans l'app",
+    "perMonth": "vidéo + story + 1 mois dans l'app",
+    "monthly1": "Tout le premier pack : une vidéo et une story sur la page de Dalilak.",
+    "monthly2": "Plus votre pub dans les espaces publicitaires de l'app pendant un mois, marquée « Publicité ».",
     "note": "Pas de paiement dans l'app : envoyez votre demande ci-dessous, nous vous contactons."
   }
 }
