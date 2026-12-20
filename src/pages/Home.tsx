@@ -6,7 +6,9 @@ import { CategoryChips, ProvinceSelect } from '../components/Filters'
 import { FeaturedCarousel } from '../components/FeaturedCarousel'
 import { SectionSwitch } from '../components/SectionSwitch'
 import { BannerStrip } from '../components/BannerStrip'
-import { NextPrayer } from '../components/NextPrayer'
+import { RamadanStrip } from '../components/RamadanStrip'
+import { QuickLinks } from '../components/QuickLinks'
+import { InviteFriends } from '../components/InviteFriends'
 import { ListingCard } from '../components/ListingCard'
 import { Empty, ErrorBox, Loading } from '../components/ListState'
 import { PAGE_SIZE, logSearch, searchListings } from '../lib/listings'
@@ -106,7 +108,8 @@ export function Component() {
         <IconMap size={18} /> {nearOn ? t('near.off') : t('near.button')}
       </button>
 
-      {!filtered && <NextPrayer />}
+      {!filtered && <QuickLinks />}
+      {!filtered && <RamadanStrip />}
       {!filtered && <BannerStrip />}
       {!filtered && <FeaturedCarousel category={null} province={null} />}
 
@@ -143,6 +146,7 @@ export function Component() {
         )}
       </section>
       )}
+      {!filtered && <div style={{ marginTop: 20 }}><InviteFriends /></div>}
     </>
   )
 }

@@ -253,7 +253,7 @@
     "replaceImage": "Change image",
     "link": "Link when tapped",
     "linkNone": "No link",
-    "linkUrl": "Website",
+    "linkUrl": "Link (optional, https)",
     "linkWhatsapp": "WhatsApp",
     "url": "Link (starts with https://)",
     "waNumber": "WhatsApp number (e.g. 32470000000)",
@@ -354,7 +354,31 @@
     "form_report": "⚠️ Report",
     "form_advertise": "📣 Advertise",
     "form_sell": "🛒 Sell",
-    "form_ad_interest": "🙋 Interest in an ad"
+    "form_ad_interest": "🙋 Interest in an ad",
+    "offerRamadan": "Ramadan offer (also on the Ramadan page)",
+    "form_job_apply": "Job application",
+    "tabPosts": "Jobs & events",
+    "addJob": "New job",
+    "addEvent": "New event",
+    "postVisible": "Visible",
+    "postHidden": "Hidden or over",
+    "jobTitle": "Job title (e.g. shawarma chef)",
+    "eventTitle": "Event name",
+    "employer": "Business",
+    "place": "Place (address or hall)",
+    "timeText": "Time",
+    "jobDetails": "Details (hours, pay, requirements)",
+    "eventDetails": "Details (programme, price, booking)",
+    "linkedShop": "Shop from the directory (optional)",
+    "jobFrom": "Shown from",
+    "jobUntil": "Shown until",
+    "eventFrom": "First day",
+    "eventUntil": "Last day",
+    "postActive": "Visible to the public",
+    "eventRamadan": "Ramadan iftar / invitation (on the Ramadan page)",
+    "deletePost": "Delete",
+    "confirmDeletePost": "Delete for good?",
+    "badLink": "The link must start with https://"
   },
   "contact": {
     "title": "Add your shop",
@@ -364,10 +388,10 @@
     "reportLink": "Report wrong info or a closed shop"
   },
   "legal": {
-    "privacyBody": "Dalilak asks for no account and uses no tracking cookies. We only count, anonymously, page visits, taps on call and directions, and searches, without any data about you. Data is stored with Supabase (EU) and the site is hosted by GitHub Pages. Shop details come from Google Maps or from the shops themselves. To correct or remove a shop’s details, contact us. When you send a form (add a shop, report, advertise, sell), we receive the name, email or phone and the message you write, only to reply to you; we never sell or share them. To have them deleted, write to daliladapp@gmail.com and we delete them within 30 days.",
+    "privacyBody": "Dalilak asks for no account and uses no tracking cookies. We only count, anonymously, page visits, taps on call and directions, and searches, without any data about you. Data is stored with Supabase (EU) and the site is hosted by GitHub Pages. Shop details come from Google Maps or from the shops themselves. To correct or remove a shop’s details, contact us. When you send a form (add a shop, report, advertise, sell), we receive the name, email or phone and the message you write, only to reply to you; we never sell or share them. One exception: if you apply for a job, we pass your application to that employer only. To have them deleted, write to daliladapp@gmail.com and we delete them within 30 days.",
     "termsBody": "Dalilak is a free guide. We do our best to keep details correct, but they can change: check with the shop before you go. Shops marked “Featured” have a Dalilak subscription (paid placement). The “Top rated” ranking does not depend on payment. “Buy & sell” ads: Dalilak only puts people in touch and does not guarantee the items offered; check for yourself before buying.",
     "contactLine": "Contact about privacy, or to correct or remove details:",
-    "appNote": "The Dalilak Android app shows the same content as the website. The only special permission is location, asked only when you tap “Near me”: it is used on your device to sort places by distance and is never sent to us or stored. Prayer times are also calculated on your device. The app collects no personal data except what you write yourself in a form (see above)."
+    "appNote": "The Dalilak Android app shows the same content as the website. The only special permission is location, asked only when you tap “Near me”: it is used on your device to sort places by distance and is never sent to us or stored. Ramadan times (imsak, iftar) are also calculated on your device. The app collects no personal data except what you write yourself in a form (see above)."
   },
   "market": {
     "title": "Buy & sell",
@@ -447,7 +471,8 @@
     "replyHint": "Enter your email or phone number (at least one) so we can reply.",
     "ad": "Ad",
     "shopUrl": "Shop link",
-    "adUrl": "Ad link"
+    "adUrl": "Ad link",
+    "aboutYou": "About you (experience, languages, when you can start)"
   },
   "error": {
     "title": "Something went wrong",
@@ -466,21 +491,10 @@
     "off": "Back to normal order"
   },
   "prayer": {
-    "title": "Prayer times",
-    "desc": "Today's prayer times in your city in Belgium.",
     "city": "City",
     "method": "Calculation method",
-    "next": "Next prayer: {{name}} at {{time}}",
-    "tomorrow": "(tomorrow)",
-    "today": "Today, {{date}}",
-    "all": "All times",
-    "note": "Times are calculated on your device and may differ by a few minutes from your mosque's timetable. If they differ, follow your mosque.",
     "names": {
       "fajr": "Fajr",
-      "sunrise": "Sunrise",
-      "dhuhr": "Dhuhr",
-      "asr": "Asr",
-      "maghrib": "Maghrib",
       "isha": "Isha"
     },
     "methods": {
@@ -509,5 +523,75 @@
       "kortrijk": "Kortrijk",
       "arlon": "Arlon"
     }
+  },
+  "ramadan": {
+    "title": "Ramadan",
+    "desc": "Ramadan offers from restaurants and shops, iftars and invitations, and your city's timetable.",
+    "before": "Ramadan in {{n}} days ({{date}})",
+    "dayN": "Day {{n}} of Ramadan",
+    "toIftar": "Iftar in {{h}} h {{m}} min ({{time}})",
+    "toImsak": "Imsak in {{h}} h {{m}} min ({{time}})",
+    "table": "Timetable",
+    "day": "Day",
+    "date": "Date",
+    "imsak": "Imsak",
+    "iftar": "Iftar",
+    "offers": "Ramadan offers",
+    "noOffers": "No Ramadan offers yet. Check back soon!",
+    "note": "Start of Ramadan per the Umm al-Qura calendar; it can be a day later depending on the announcement in Belgium. Imsak: 10 minutes before Fajr.",
+    "strip": "Ramadan",
+    "events": "Ramadan iftars and invitations",
+    "noEvents": "No iftars yet. Organising one? Tell us!",
+    "addYours": "Want to announce an offer or iftar?"
+  },
+  "guide": {
+    "title": "Paperwork guide",
+    "desc": "Simple steps for important paperwork in Belgium: commune, health insurance, social welfare, school, driving licence.",
+    "official": "Official websites",
+    "disclaimer": "General information only: rules change. Always check with your commune or the official website."
+  },
+  "numbers": {
+    "title": "Important numbers",
+    "desc": "Tap a number to call. In danger: 112.",
+    "embassies": "Arab embassies in Brussels",
+    "embassiesNote": "Opens on the map with address, phone and opening hours."
+  },
+  "quick": {
+    "label": "Services",
+    "jobs": "Jobs",
+    "events": "Events",
+    "guide": "Paperwork",
+    "numbers": "Numbers",
+    "ramadan": "Ramadan"
+  },
+  "posts": {
+    "jobsTitle": "Jobs",
+    "jobsDesc": "Jobs at community businesses in Belgium. Tap a job to apply.",
+    "jobsEmpty": "No jobs right now. Check back soon!",
+    "jobsAdd": "Looking for staff?",
+    "eventsTitle": "Events",
+    "eventsDesc": "Parties, markets, courses and family activities in Belgian cities.",
+    "eventsEmpty": "No upcoming events right now.",
+    "eventsAdd": "Organising an event?",
+    "contactUs": "Contact us",
+    "city": "City",
+    "allCities": "All cities",
+    "moreInfo": "More info",
+    "share": "Share on WhatsApp",
+    "shareJob": "Job: {{title}} ({{city}})",
+    "shareEvent": "Event: {{title}} – {{city}}, {{date}}",
+    "apply": "Apply",
+    "applyNote": "Your application reaches us and we pass it to the employer. Give your phone or email."
+  },
+  "invite": {
+    "title": "Invite your friends",
+    "desc": "Send Dalilak to family and friends on WhatsApp: the more of us, the better the guide.",
+    "button": "Send on WhatsApp",
+    "text": "Try Dalilak: restaurants, halal butchers, doctors, lawyers, offers and jobs for the Arab community in Belgium, free and in one place 👇"
+  },
+  "poster": {
+    "title": "Shop QR poster",
+    "help": "Print on A5 or A4 and put it in the window or at the till. Customers scan it and open the shop's page.",
+    "print": "Print"
   }
 }

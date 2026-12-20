@@ -24,12 +24,19 @@ export interface Offer {
   starts_on: string
   ends_on: string
   is_active: boolean
+  /** iftar offer (migration 0017): also listed on the Ramadan page */
+  is_ramadan?: boolean
   listing: OfferShop | null
 }
 
+const OFFER_BASE = 'id,listing_id,title,discount_percent,description,starts_on,ends_on,is_active,'
 export const OFFER_COLUMNS =
-  'id,listing_id,title,discount_percent,description,starts_on,ends_on,is_active,' +
+  OFFER_BASE + 'is_ramadan,' +
   'listing:listings(id,slug,name,category,province,city,logo_path,status,premium_active)'
+
+/** Same columns without is_ramadan, for a database where migration 0017 has not been run yet. */
+export const OFFER_COLUMNS_0013 = OFFER_COLUMNS.replace('is_ramadan,', '')
+export const missingColumn = (e: { code?: string } | null) => Boolean(e && (e.code === '42703' || e.code === 'PGRST204'))
 
 const missingTable = (e: { code?: string; message?: string } | null) =>
   Boolean(e && (e.code === '42P01' || e.code === 'PGRST205' || /does not exist|Could not find the table/i.test(e.message ?? '')))
@@ -67,9 +74,13 @@ export function runningOffers(rows: Offer[], today = todayBrussels()): Offer[] {
 
 export async function fetchRunningOffers(listingId?: number): Promise<Offer[]> {
   if (!supabase) return []
-  let q = supabase.from('offers').select(OFFER_COLUMNS).order('ends_on').limit(200)
-  if (listingId) q = q.eq('listing_id', listingId)
-  const { data, error } = await q
+  const query = (cols: string) => {
+    let q = supabase!.from('offers').select(cols).order('ends_on').limit(200)
+    if (listingId) q = q.eq('listing_id', listingId)
+    return q
+  }
+  let { data, error } = await query(OFFER_COLUMNS)
+  if (missingColumn(error)) ({ data, error } = await query(OFFER_COLUMNS_0013))
   if (missingTable(error)) return []
   if (error) throw error
   return runningOffers(data as unknown as Offer[])

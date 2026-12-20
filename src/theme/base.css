@@ -383,3 +383,68 @@ button, input, select { font: inherit; color: inherit; }
 .prayer-row--muted { color: var(--text-muted); font-size: 15px; }
 .prayer-row--next { background: var(--primary); color: var(--primary-contrast); }
 .prayer-card__next { margin: 10px 0 0; font-weight: 700; color: var(--primary); }
+
+/* Ramadan */
+.ramadan-hero { display: grid; gap: 4px; font-size: 17px; background: linear-gradient(135deg, var(--primary), #13807d); color: #fff; border: 0; }
+.ramadan-strip { background: linear-gradient(135deg, var(--primary), #13807d); color: #fff; border: 0; }
+.table-scroll { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+.imsakiya { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.imsakiya th, .imsakiya td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.imsakiya th { font-size: 12px; color: var(--text-muted); }
+.imsakiya__today td { background: var(--primary); color: var(--primary-contrast); }
+
+/* Quick links, guide, numbers */
+.quick-links { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+.quick-links__item {
+  display: grid; justify-items: center; gap: 2px; padding: 8px 2px; border-radius: var(--radius-sm); background: var(--surface);
+  border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 12px; font-weight: 700; text-align: center;
+}
+.quick-links__item span:first-child { font-size: 22px; }
+.tile-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
+.tile { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.tile__icon { font-size: 26px; }
+.tile__title { font-weight: 700; font-size: 16px; }
+.guide-steps { display: grid; gap: 10px; padding-inline-start: 32px; line-height: 1.6; }
+.guide-links { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.number-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.number { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.number__tel { flex: none; min-width: 92px; font-size: 18px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+.number__body { flex: 1; display: grid; gap: 2px; font-size: 14px; min-width: 0; }
+.number__body .muted { font-size: 12px; }
+.number--urgent { border-color: #c8102e; }
+.number--urgent .number__tel { color: #c8102e; font-size: 24px; }
+.chips--wrap { flex-wrap: wrap; padding: 0; margin: 0; }
+
+/* Jobs & events */
+.post-card { padding: 0; overflow: hidden; }
+.post-card__head { display: flex; gap: 12px; align-items: center; width: 100%; padding: 12px; background: none; border: 0; font: inherit; color: inherit; text-align: start; cursor: pointer; }
+.post-card__icon { font-size: 26px; flex: none; }
+.post-card__main { display: grid; gap: 2px; min-width: 0; }
+.post-card__main .muted { font-size: 13px; }
+.post-card__body { padding: 0 12px 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+.post-card__wa { display: inline-flex; align-items: center; gap: 6px; justify-self: start; }
+
+/* Invite friends */
+.invite__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #25d366; border-color: #25d366; color: #fff; }
+
+/* Printable QR poster (admin) */
+.poster {
+  margin: 0 auto; width: 100%; max-width: 148mm; aspect-ratio: 148 / 210; box-sizing: border-box; padding: 10mm 8mm;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
+  background: #fff; color: #0b5d5b; border: 3px solid #0b5d5b; border-radius: 16px;
+}
+.poster__brand { font-size: 22px; font-weight: 800; }
+.poster__name { font-size: 30px; font-weight: 800; color: #1a1a1a; line-height: 1.2; }
+.poster__qr { width: 70%; }
+.poster__qr svg { width: 100%; height: auto; display: block; }
+.poster__cta { font-size: 34px; font-weight: 800; }
+.poster__langs { font-size: 13px; color: #333; }
+.poster__hint { font-size: 13px; color: #555; }
+.poster__url { font-size: 11px; color: #777; word-break: break-all; }
+@media print {
+  .no-print, .app-header, .bottom-nav, header, nav { display: none !important; }
+  body, main { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+  .poster { border-width: 2px; max-width: none; width: 148mm; height: 210mm; aspect-ratio: auto; }
+  @page { size: A5; margin: 0; }
+}
+a.chip { text-decoration: none; }

@@ -26,6 +26,10 @@ const FORMS: Record<FormKind, Field[]> = {
   'ad-interest': [
     { key: 'name', required: true }, { key: 'email', type: 'email' }, { key: 'phone', type: 'tel' }, { key: 'message', type: 'textarea' },
   ],
+  'job-apply': [
+    { key: 'name', required: true }, { key: 'phone', type: 'tel' }, { key: 'email', type: 'email' },
+    { key: 'message', type: 'textarea', label: 'aboutYou' },
+  ],
 }
 
 const AUTOCOMPLETE: Record<string, string> = { name: 'name', email: 'email', phone: 'tel' }

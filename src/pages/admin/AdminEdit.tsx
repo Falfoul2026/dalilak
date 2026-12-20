@@ -78,7 +78,10 @@ function AdminEdit() {
       <Link to={localePath(lang, '/admin')}>{backArrow(lang)} {t('admin.back')}</Link>
       <h1 className="page-title" style={{ marginTop: 0 }} dir="auto">{id ? listing?.name ?? t('admin.editShop') : t('admin.newShop')}</h1>
       {listing && listing.status === 'active' && (
-        <a href={localePath(lang, `/l/${listing.slug}`)} target="_blank" rel="noopener">{t('admin.view')} ↗</a>
+        <p style={{ margin: 0, display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+          <a href={localePath(lang, `/l/${listing.slug}`)} target="_blank" rel="noopener">{t('admin.view')} ↗</a>
+          <Link to={localePath(lang, `/admin/poster/${listing.id}`)}>🖨️ {t('poster.title')}</Link>
+        </p>
       )}
 
       {listing && <FeaturedBox listing={listing} onChange={setListing} />}

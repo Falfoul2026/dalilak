@@ -26,7 +26,9 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 • قسم «بيع وشراء»: محلات وعقارات وسيارات وأغراض
 • «الأقرب لي»: المحلات مرتبة حسب المسافة منك
 • «عروض وخصومات» من مطاعم ومحلات الجالية
-• مواقيت الصلاة لمدن بلجيكا
+• قسم رمضان: عروض رمضان، عزومات وإفطارات، وإمساكية لمدن بلجيكا
+• وظائف وفعاليات للجالية
+• دليل المعاملات (البلدية، التأمين الصحي، المدارس…) وأرقام مهمة
 • مشاركة أي محل أو عرض مع أصدقائك على واتساب
 • أربع لغات: العربية والفرنسية والهولندية والإنجليزية
 
@@ -58,7 +60,9 @@ Ce que vous offre Dalilak :
 • Rubrique « Acheter & vendre » : commerces, immobilier, voitures, objets
 • « Près de moi » : les lieux triés selon la distance
 • « Offres et réductions » des restaurants et commerces
-• Horaires de prière des villes belges
+• Ramadan : offres, iftars et calendrier des villes belges
+• Offres d’emploi et événements de la communauté
+• Guide des démarches (commune, mutualité, école…) et numéros utiles
 • Partagez un commerce ou une offre avec vos amis sur WhatsApp
 • Quatre langues : arabe, français, néerlandais et anglais
 
@@ -90,7 +94,9 @@ Wat Dalilak biedt:
 • Rubriek "Kopen & verkopen": zaken, vastgoed, auto's, spullen
 • ‘In de buurt’: plaatsen gesorteerd op afstand
 • ‘Aanbiedingen en kortingen’ van restaurants en winkels
-• Gebedstijden voor Belgische steden
+• Ramadan: aanbiedingen, iftars en kalender voor Belgische steden
+• Vacatures en evenementen van de gemeenschap
+• Gids voor administratie (gemeente, ziekenfonds, school…) en belangrijke nummers
 • Deel een zaak of aanbieding met je vrienden via WhatsApp
 • Vier talen: Arabisch, Frans, Nederlands en Engels
 
@@ -119,7 +125,9 @@ What Dalilak offers:
 • "Buy & sell" section: businesses, property, cars, items
 • “Near me”: places sorted by distance
 • “Offers & discounts” from restaurants and shops
-• Prayer times for Belgian cities
+• Ramadan: offers, iftars and timetable for Belgian cities
+• Community jobs and events
+• Paperwork guide (commune, health insurance, school…) and important numbers
 • Share any business or offer with your friends on WhatsApp
 • Four languages: Arabic, French, Dutch and English
 

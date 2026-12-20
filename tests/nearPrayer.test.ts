@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { distanceKm, distanceParts, matchesQuery, sortByDistance } from '../src/lib/nearby'
-import { cityBySlug, formatPrayerTime, nextPrayer, prayerTimes } from '../src/lib/prayer'
+import { cityBySlug, formatPrayerTime, prayerTimes } from '../src/lib/prayer'
+import { ramadanRange, ramadanState } from '../src/lib/ramadan'
 import { isNewOffer } from '../src/lib/offers'
 import { whatsappShareUrl } from '../src/lib/share'
 import type { Listing } from '../src/lib/types'
@@ -39,11 +40,10 @@ describe('prayer times', () => {
     const t = prayerTimes(bxl, 'mwl', '2026-06-21')
     expect(t.fajr < t.sunrise && t.maghrib < t.isha).toBe(true)
   })
-  it('next prayer: Asr in the afternoon, tomorrow Fajr after Isha', () => {
-    expect(nextPrayer(bxl, 'mwl', new Date('2026-12-20T13:00:00Z')).name).toBe('asr')
-    const late = nextPrayer(bxl, 'mwl', new Date('2026-12-20T22:00:00Z'))
-    expect(late).toMatchObject({ name: 'fajr', tomorrow: true })
-    expect(formatPrayerTime(late.at)).toBe('06:40')
+  it('Ramadan 1448: 8 Feb – 8 Mar 2027 (Umm al-Qura), days left and iftar countdown', () => {
+    expect(ramadanRange('2026-12-20')).toEqual({ start: '2027-02-08', end: '2027-03-08', year: 1448 })
+    expect(ramadanState(bxl, 'mwl', new Date('2026-12-20T12:00:00Z'))).toMatchObject({ phase: 'before', daysLeft: 50 })
+    expect(ramadanState(bxl, 'mwl', new Date('2027-02-10T12:00:00Z'))).toMatchObject({ phase: 'during', dayN: 3, next: { what: 'iftar' } })
   })
 })
 

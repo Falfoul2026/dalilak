@@ -1,4 +1,4 @@
-// Prayer times, calculated on the device (adhan, MIT): no network, nothing sent anywhere, free.
+// Prayer times (used by the Ramadan page: imsak/iftar), calculated on the device (adhan, MIT): no network, nothing sent anywhere, free.
 // Times are shown in Brussels time. Mosques may publish slightly different times; the page says so.
 import { CalculationMethod, CalculationParameters, Coordinates, HighLatitudeRule, PrayerTimes } from 'adhan'
 
@@ -57,18 +57,6 @@ export function prayerTimes(city: PrayerCity, method: PrayerMethod, day: string)
   const date = new Date(y, m - 1, d, 12)
   const t = new PrayerTimes(c, date, params(method, c))
   return { fajr: t.fajr, sunrise: t.sunrise, dhuhr: t.dhuhr, asr: t.asr, maghrib: t.maghrib, isha: t.isha }
-}
-
-const nextDay = (day: string) => new Date(Date.parse(`${day}T12:00:00Z`) + 86400000).toISOString().slice(0, 10)
-
-/** The next prayer (sunrise is not a prayer) after `now`: today's, or tomorrow's Fajr after Isha. */
-export function nextPrayer(city: PrayerCity, method: PrayerMethod, now = new Date()): { name: Exclude<PrayerName, 'sunrise'>; at: Date; tomorrow: boolean } {
-  const day = brusselsDay(now)
-  const today = prayerTimes(city, method, day)
-  for (const name of ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const) {
-    if (today[name] > now) return { name, at: today[name], tomorrow: false }
-  }
-  return { name: 'fajr', at: prayerTimes(city, method, nextDay(day)).fajr, tomorrow: true }
 }
 
 /** "13:05" in Brussels time (Latin digits, 24 h, same for every language). */

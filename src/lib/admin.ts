@@ -3,7 +3,8 @@
 import { LISTING_COLUMNS } from './listings'
 import { AD_COLUMNS, type Ad, type AdCategory, type AdPhoto, type AdStatus } from './market'
 import { BANNER_COLUMNS, type Banner } from './banners'
-import { OFFER_COLUMNS, type Offer } from './offers'
+import { OFFER_COLUMNS, OFFER_COLUMNS_0013, missingColumn, type Offer } from './offers'
+import { POST_COLUMNS, type Post, type PostKind } from './posts'
 import type { FormKind } from './forms'
 import { supabase } from './supabase'
 import type { Listing } from './types'
@@ -389,16 +390,19 @@ export interface OfferInput {
   starts_on: string
   ends_on: string
   is_active: boolean
+  is_ramadan: boolean
 }
 
 export async function adminAllOffers(): Promise<Offer[]> {
-  const { data, error } = await db().from('offers').select(OFFER_COLUMNS).order('ends_on', { ascending: false }).limit(1000)
+  let { data, error } = await db().from('offers').select(OFFER_COLUMNS).order('ends_on', { ascending: false }).limit(1000)
+  if (missingColumn(error)) ({ data, error } = await db().from('offers').select(OFFER_COLUMNS_0013).order('ends_on', { ascending: false }).limit(1000))
   if (error) throw error
   return data as unknown as Offer[]
 }
 
 export async function adminGetOffer(id: number): Promise<Offer | null> {
-  const { data, error } = await db().from('offers').select(OFFER_COLUMNS).eq('id', id).maybeSingle()
+  let { data, error } = await db().from('offers').select(OFFER_COLUMNS).eq('id', id).maybeSingle()
+  if (missingColumn(error)) ({ data, error } = await db().from('offers').select(OFFER_COLUMNS_0013).eq('id', id).maybeSingle())
   if (error) throw error
   return data as unknown as Offer | null
 }
@@ -441,5 +445,47 @@ export async function adminMessages(limit = 200): Promise<ContactMessage[]> {
 
 export async function adminSetMessageHandled(id: number, handled: boolean): Promise<void> {
   const { error } = await db().rpc('admin_set_message_handled', { p_id: id, p_handled: handled })
+  if (error) throw error
+}
+
+// ---------------------------------------------------------------------------
+// Jobs and events (migration 0018)
+// ---------------------------------------------------------------------------
+export interface PostInput {
+  kind: PostKind
+  title: string
+  city: string
+  description: string
+  employer: string
+  place: string
+  time_text: string
+  link_url: string
+  listing_id: string
+  starts_on: string
+  ends_on: string
+  is_active: boolean
+  is_ramadan: boolean
+}
+
+export async function adminAllPosts(): Promise<Post[]> {
+  const { data, error } = await db().from('posts').select(POST_COLUMNS).order('starts_on', { ascending: false }).limit(1000)
+  if (error) throw error
+  return data as unknown as Post[]
+}
+
+export async function adminGetPost(id: number): Promise<Post | null> {
+  const { data, error } = await db().from('posts').select(POST_COLUMNS).eq('id', id).maybeSingle()
+  if (error) throw error
+  return data as unknown as Post | null
+}
+
+export async function adminSavePost(id: number | null, v: PostInput): Promise<number> {
+  const { data, error } = await db().rpc('admin_save_post', { p_id: id, p: { ...v, listing_id: v.listing_id || '' } })
+  if (error) throw error
+  return data as number
+}
+
+export async function adminDeletePost(id: number): Promise<void> {
+  const { error } = await db().rpc('admin_delete_post', { p_id: id })
   if (error) throw error
 }

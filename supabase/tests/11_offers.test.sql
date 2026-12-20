@@ -61,6 +61,13 @@ select admin_save_offer(null, json_build_object('listing_id', 1, 'title', 'To de
   'starts_on', today_brussels()::text, 'ends_on', today_brussels()::text)::jsonb);
 select admin_delete_offer(id) from offers where title = 'To delete';
 select t_ok(not exists (select 1 from offers where title = 'To delete'), 'deleted');
+-- 0017: Ramadan offers (default off, kept when not sent, switched by the admin)
+select t_ok((select not is_ramadan from offers where title = 'Starts today'), 'not Ramadan by default');
+select admin_save_offer(id, json_build_object('listing_id', 1, 'title', 'Starts today', 'discount_percent', 15, 'is_ramadan', true,
+  'starts_on', today_brussels()::text, 'ends_on', (today_brussels() + 3)::text)::jsonb) from offers where title = 'Starts today';
+select admin_save_offer(id, json_build_object('listing_id', 1, 'title', 'Starts today', 'discount_percent', 15,
+  'starts_on', today_brussels()::text, 'ends_on', (today_brussels() + 3)::text)::jsonb) from offers where title = 'Starts today';
+select t_ok((select is_ramadan from offers where title = 'Starts today'), 'Ramadan flag kept when not sent');
 select t_err($$ select admin_delete_offer(424242) $$, 'delete unknown offer');
 reset role;
 
