@@ -7,6 +7,7 @@ import { BottomNav } from './BottomNav'
 import { InstallHint } from './InstallHint'
 import { Logo } from './Logo'
 import { LangMenu } from './LangMenu'
+import { CountryMenu } from './CountryMenu'
 import { IconSearch } from './Icons'
 import { HeaderSearchContext, headerSearchKind } from '../lib/headerSearch'
 import { AuthProvider } from '../lib/auth'
@@ -37,7 +38,7 @@ function Shell({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (lastRest.current !== rest) { lastRest.current = rest; setQ('') }
   }, [rest])
-  const placeholder = kind === 'market' ? t('market.search') : t('home.searchPlaceholder')
+  const placeholder = kind === 'market' ? t('market.search') : kind === 'housing' ? t('housing.search') : kind === 'pros' ? t('pros.search') : t('home.searchPlaceholder')
   const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
   return (
     <div className="app" dir={dirOf(lang)} lang={lang}>
@@ -57,7 +58,10 @@ function Shell({ lang }: { lang: Lang }) {
             <Logo className="brand__logo" />
             <span className="brand__name">{t('app.name')}</span>
           </Link>
-          {!kind && <LangMenu lang={lang} rest={rest} />}
+          <div className="header__menus">
+            <CountryMenu />
+            {!kind && <LangMenu lang={lang} rest={rest} />}
+          </div>
         </div>
         {kind && (
           <div className="container header__tools">

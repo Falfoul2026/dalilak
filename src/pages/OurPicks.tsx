@@ -7,6 +7,7 @@ import { Empty, ErrorBox, Loading } from '../components/ListState'
 import { featuredListings } from '../lib/listings'
 import { isSupabaseConfigured } from '../lib/supabase'
 import type { Listing } from '../lib/types'
+import { useCountry } from '../lib/country'
 
 /** "خياراتنا المفضلة": all premium businesses: the pinned one (id 1) first, the rest shuffled on every visit. */
 export function Component() {
@@ -16,17 +17,18 @@ export function Component() {
   const [items, setItems] = useState<Listing[] | null>(null)
   const [error, setError] = useState(false)
   const [tick, setTick] = useState(0)
+  const country = useCountry()
 
   useEffect(() => {
     if (!isSupabaseConfigured) return
     let alive = true
     setError(false)
     setItems(null)
-    featuredListings(Math.random().toString(36).slice(2), category, province, 100)
+    featuredListings(Math.random().toString(36).slice(2), category, province, 100, country)
       .then((r) => alive && setItems(r))
       .catch(() => alive && setError(true))
     return () => { alive = false }
-  }, [category, province, tick])
+  }, [category, province, tick, country])
 
   return (
     <section className="stack">

@@ -378,7 +378,8 @@
     "eventRamadan": "Iftar / Ramadan-uitnodiging (op de Ramadanpagina)",
     "deletePost": "Verwijderen",
     "confirmDeletePost": "Definitief verwijderen?",
-    "badLink": "De link moet met https:// beginnen"
+    "badLink": "De link moet met https:// beginnen",
+    "offerCoupon": "QR-coupon (klant toont een code in de zaak)"
   },
   "contact": {
     "title": "Voeg je zaak toe",
@@ -388,7 +389,7 @@
     "reportLink": "Foute info of gesloten zaak melden"
   },
   "legal": {
-    "privacyBody": "Dalilak vraagt geen account en gebruikt geen trackingcookies. We tellen alleen anoniem paginabezoeken, klikken op bellen en route, en zoekopdrachten, zonder gegevens over jou. De gegevens staan bij Supabase (EU) en de site bij GitHub Pages. De info over zaken komt van Google Maps of van de zaken zelf. Om info van een zaak te verbeteren of te verwijderen, neem contact op. Als je een formulier stuurt (zaak toevoegen, melden, adverteren, verkopen), ontvangen we de naam, het e-mailadres of telefoonnummer en het bericht dat je schrijft, alleen om je te antwoorden; we verkopen of delen ze niet. Enige uitzondering: solliciteer je op een vacature, dan sturen we je sollicitatie alleen door naar die werkgever. Om ze te laten verwijderen, mail naar daliladapp@gmail.com: we verwijderen ze binnen 30 dagen.",
+    "privacyBody": "Dalilak vraagt geen account en gebruikt geen trackingcookies. We tellen alleen anoniem paginabezoeken, klikken op bellen en route, en zoekopdrachten, zonder gegevens over jou. De gegevens staan bij Supabase (EU) en de site bij GitHub Pages. De info over zaken komt van Google Maps of van de zaken zelf. Om info van een zaak te verbeteren of te verwijderen, neem contact op. Als je een formulier stuurt (zaak toevoegen, melden, adverteren, verkopen), ontvangen we de naam, het e-mailadres of telefoonnummer en het bericht dat je schrijft, alleen om je te antwoorden; we verkopen of delen ze niet. Enige uitzondering: solliciteer je op een vacature, dan sturen we je sollicitatie alleen door naar die werkgever. Als je een tafel of afspraak reserveert, gaan je naam, nummer en de details alleen naar die zaak, om te bevestigen. Om ze te laten verwijderen, mail naar daliladapp@gmail.com: we verwijderen ze binnen 30 dagen.",
     "termsBody": "Dalilak is een gratis gids. We doen ons best om de info juist te houden, maar ze kan wijzigen: check bij de zaak voor je gaat. Zaken met ‘Gesponsord’ hebben een Dalilak-abonnement (betaalde vermelding). De rangorde ‘Best beoordeeld’ hangt niet af van betaling. Advertenties ‘Kopen & verkopen’: Dalilak brengt alleen partijen in contact en geeft geen garantie op wat te koop staat; controleer zelf voor je koopt.",
     "contactLine": "Contact over privacy, of om info te verbeteren of te verwijderen:",
     "appNote": "De Android-app van Dalilak toont dezelfde inhoud als de website, vraagt geen bijzondere toestemmingen (geen locatie, contacten of camera) en verzamelt geen persoonsgegevens, behalve wat je zelf in een formulier schrijft (zie hierboven). De Ramadantijden (imsak, iftar) worden op je toestel berekend."
@@ -418,7 +419,9 @@
     "real_estate": "Vastgoed",
     "cars": "Auto’s",
     "furniture": "Meubels en spullen",
-    "other": "Andere"
+    "other": "Andere",
+    "room": "Kamers te huur",
+    "flat": "Appartementen te huur"
   },
   "offers": {
     "title": "Aanbiedingen en kortingen",
@@ -552,7 +555,10 @@
     "events": "Evenementen",
     "guide": "Administratie",
     "numbers": "Nummers",
-    "ramadan": "Ramadan"
+    "ramadan": "Ramadan",
+    "housing": "Wonen",
+    "pros": "Pro’s",
+    "advertise": "Adverteren"
   },
   "posts": {
     "jobsTitle": "Vacatures",
@@ -583,5 +589,157 @@
     "title": "QR-affiche van de zaak",
     "help": "Druk af op A5 of A4 en hang op in het raam of aan de kassa. De klant scant en opent de pagina van de zaak.",
     "print": "Afdrukken"
+  },
+  "country": {
+    "label": "Waar woon je?",
+    "soon": "binnenkort",
+    "names": {
+      "BE": "België",
+      "NL": "Nederland",
+      "FR": "Frankrijk",
+      "DE": "Duitsland",
+      "LU": "Luxemburg"
+    }
+  },
+  "hours": {
+    "title": "Openingsuren",
+    "openNow": "Nu open",
+    "closedNow": "Nu gesloten",
+    "tempClosed": "Tijdelijk gesloten",
+    "closedToday": "Vandaag gesloten",
+    "week": "De hele week",
+    "closed": "Gesloten",
+    "days": {
+      "mon": "Maandag",
+      "tue": "Dinsdag",
+      "wed": "Woensdag",
+      "thu": "Donderdag",
+      "fri": "Vrijdag",
+      "sat": "Zaterdag",
+      "sun": "Zondag"
+    }
+  },
+  "booking": {
+    "table": "Tafel reserveren",
+    "appointment": "Afspraak maken",
+    "name": "Je naam",
+    "phone": "Je telefoon",
+    "day": "Dag",
+    "time": "Uur",
+    "people": "Aantal personen",
+    "note": "Opmerking (optioneel)",
+    "send": "Aanvraag versturen",
+    "sending": "Bezig…",
+    "error": "Versturen mislukt. Probeer opnieuw of bel de zaak.",
+    "saved": "Je aanvraag is ontvangen",
+    "sendWaHint": "Stuur ze voor de snelheid ook via WhatsApp naar de zaak. De zaak bevestigt je reservering.",
+    "sendWa": "Versturen via WhatsApp",
+    "privacy": "Je naam en nummer gaan alleen naar deze zaak, om te bevestigen.",
+    "waTable": "Hallo {{shop}}, ik wil graag een tafel reserveren voor {{people}} personen op {{day}} om {{time}}. Naam: {{name}} (via Dalilak)",
+    "waAppointment": "Hallo {{shop}}, ik wil graag een afspraak op {{day}} om {{time}}. Naam: {{name}} (via Dalilak)"
+  },
+  "coupon": {
+    "show": "Coupon tonen",
+    "title": "Kortingscoupon",
+    "hint": "Toon deze code of QR aan de zaak voor je betaalt. De coupon werkt één keer.",
+    "close": "Sluiten"
+  },
+  "housing": {
+    "title": "Wonen",
+    "desc": "Kamers en appartementen te huur in de Arabische gemeenschap. Open de advertentie en stuur ons een bericht.",
+    "sell": "Een kamer of appartement te huur?",
+    "empty": "Nog geen woonadvertenties.",
+    "search": "Zoek: kamer, appartement, stad…",
+    "perMonth": "/ maand"
+  },
+  "pros": {
+    "title": "Arabischsprekende professionals",
+    "intro": "Artsen, advocaten en vertalers, geldtransfer en verhuizers die Arabisch spreken.",
+    "search": "Zoek: tandarts, advocaat…"
+  },
+  "owner": {
+    "title": "Zaakpaneel",
+    "noKey": "Open de privélink die Dalilak je stuurde.",
+    "noAccess": "Deze link werkt niet meer. Vraag een nieuwe link aan Dalilak.",
+    "notSubscribed": "Het zaakpaneel is voor abonnees. Je abonnement is afgelopen: neem contact op met Dalilak.",
+    "error": "Er ging iets mis. Probeer opnieuw.",
+    "logout": "Afmelden op dit toestel",
+    "viewPage": "Pagina bekijken",
+    "until": "Abonnee tot {{date}}",
+    "bookings": "Reservaties",
+    "coupon": "Coupon controleren",
+    "offers": "Mijn aanbiedingen",
+    "info": "Gegevens van de zaak",
+    "openNormally": "Normaal open",
+    "closedHint": "Ben je even dicht (vakantie, werken), dan zien klanten ‘Tijdelijk gesloten’ en stoppen reservaties.",
+    "reopen": "Weer openen",
+    "closeNow": "Tijdelijk sluiten",
+    "people": "{{n}} pers.",
+    "status": {
+      "new": "Nieuw – te bevestigen",
+      "confirmed": "Bevestigd",
+      "cancelled": "Geannuleerd",
+      "done": "Afgerond"
+    },
+    "confirm": "Bevestigen",
+    "cancel": "Annuleren",
+    "done": "Afgerond",
+    "waConfirmed": "Hallo {{name}}, je reservering bij {{shop}} op {{day}} om {{time}} is bevestigd. Tot dan!",
+    "waCancelled": "Hallo {{name}}, sorry, we kunnen je niet ontvangen op {{day}} om {{time}} bij {{shop}}.",
+    "bookingOffHint": "Reservaties staan uit. Zet ze aan bij ‘Gegevens van de zaak’.",
+    "noBookings": "Geen komende reservaties.",
+    "pastBookings": "Vorige reservaties",
+    "noCouponOffers": "Geen aanbieding met coupon. Voeg er een toe met ‘QR-coupon’.",
+    "couponHint": "Typ de code die de klant toont (6 tekens). Elke code werkt één keer.",
+    "couponCheck": "Controleren",
+    "redeem": {
+      "ok": "✅ Geldige coupon: geef de korting.",
+      "already_used": "❌ Deze coupon is al gebruikt.",
+      "bad_code": "❌ De code moet 6 tekens hebben.",
+      "not_running": "❌ De aanbieding loopt vandaag niet.",
+      "no_coupon": "❌ Deze aanbieding heeft geen coupon.",
+      "error": "❌ Fout, probeer opnieuw."
+    },
+    "noOffers": "Nog geen aanbiedingen.",
+    "offerOff": "uit",
+    "redeemed": "{{n}} gebruikt",
+    "edit": "Bewerken",
+    "newOffer": "Nieuwe aanbieding",
+    "offerTitle": "Titel",
+    "offerPercent": "Korting %",
+    "offerDesc": "Voorwaarden (optioneel)",
+    "from": "Van",
+    "to": "Tot",
+    "offerCoupon": "QR-coupon (klant toont een code)",
+    "offerActive": "Aanbieding actief",
+    "save": "Opslaan",
+    "cancelEdit": "Terug",
+    "bookingMode": "Reservaties via de app",
+    "bookingOff": "Uit",
+    "bookingTable": "Tafel (restaurant)",
+    "bookingAppointment": "Afspraak (kapper, arts, kantoor…)",
+    "about": "Over de zaak",
+    "inLang": {
+      "ar": "In het Arabisch",
+      "fr": "In het Frans",
+      "nl": "In het Nederlands",
+      "en": "In het Engels"
+    },
+    "saved": "Opgeslagen",
+    "adminTitle": "Zaakpaneel (abonnees)",
+    "adminNeedsSql": "Voer eerst SQL 0021 uit.",
+    "adminIntro": "Privélink voor de zaak: gegevens, uren, reservaties, aanbiedingen en coupons. Werkt alleen tijdens het abonnement.",
+    "adminNotSubscribed": "Deze zaak is geen abonnee: de link werkt niet.",
+    "adminHasLink": "Er is een link.",
+    "adminNoLink": "Nog geen link.",
+    "adminOnce": "Kopieer de link nu: hij wordt niet meer getoond (je kunt een nieuwe maken).",
+    "adminCopy": "Kopiëren",
+    "adminSendWa": "Naar de zaak sturen via WhatsApp",
+    "adminWaText": "Hallo, hier is het zaakpaneel van {{shop}} op Dalilak (gegevens, uren, reservaties, aanbiedingen). Deel deze link niet:\n{{url}}",
+    "adminNewLink": "Nieuwe link (de oude stopt)",
+    "adminMakeLink": "Link maken",
+    "adminRevoke": "Link uitschakelen",
+    "adminReplaceConfirm": "De oude link stopt. Doorgaan?",
+    "adminRevokeConfirm": "De zaak kan niet meer in het paneel. Doorgaan?"
   }
 }

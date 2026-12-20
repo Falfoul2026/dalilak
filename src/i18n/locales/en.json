@@ -378,7 +378,8 @@
     "eventRamadan": "Ramadan iftar / invitation (on the Ramadan page)",
     "deletePost": "Delete",
     "confirmDeletePost": "Delete for good?",
-    "badLink": "The link must start with https://"
+    "badLink": "The link must start with https://",
+    "offerCoupon": "QR coupon (customer shows a code in the shop)"
   },
   "contact": {
     "title": "Add your shop",
@@ -388,7 +389,7 @@
     "reportLink": "Report wrong info or a closed shop"
   },
   "legal": {
-    "privacyBody": "Dalilak asks for no account and uses no tracking cookies. We only count, anonymously, page visits, taps on call and directions, and searches, without any data about you. Data is stored with Supabase (EU) and the site is hosted by GitHub Pages. Shop details come from Google Maps or from the shops themselves. To correct or remove a shop’s details, contact us. When you send a form (add a shop, report, advertise, sell), we receive the name, email or phone and the message you write, only to reply to you; we never sell or share them. One exception: if you apply for a job, we pass your application to that employer only. To have them deleted, write to daliladapp@gmail.com and we delete them within 30 days.",
+    "privacyBody": "Dalilak asks for no account and uses no tracking cookies. We only count, anonymously, page visits, taps on call and directions, and searches, without any data about you. Data is stored with Supabase (EU) and the site is hosted by GitHub Pages. Shop details come from Google Maps or from the shops themselves. To correct or remove a shop’s details, contact us. When you send a form (add a shop, report, advertise, sell), we receive the name, email or phone and the message you write, only to reply to you; we never sell or share them. One exception: if you apply for a job, we pass your application to that employer only. If you book a table or an appointment, your name, number and the details go to that shop only, to confirm. To have them deleted, write to daliladapp@gmail.com and we delete them within 30 days.",
     "termsBody": "Dalilak is a free guide. We do our best to keep details correct, but they can change: check with the shop before you go. Shops marked “Featured” have a Dalilak subscription (paid placement). The “Top rated” ranking does not depend on payment. “Buy & sell” ads: Dalilak only puts people in touch and does not guarantee the items offered; check for yourself before buying.",
     "contactLine": "Contact about privacy, or to correct or remove details:",
     "appNote": "The Dalilak Android app shows the same content as the website, asks for no special permissions (no location, contacts or camera) and collects no personal data except what you write yourself in a form (see above). Ramadan times (imsak, iftar) are calculated on your device."
@@ -418,7 +419,9 @@
     "real_estate": "Real estate",
     "cars": "Cars",
     "furniture": "Furniture & items",
-    "other": "Other"
+    "other": "Other",
+    "room": "Rooms for rent",
+    "flat": "Flats for rent"
   },
   "offers": {
     "title": "Offers & discounts",
@@ -552,7 +555,10 @@
     "events": "Events",
     "guide": "Paperwork",
     "numbers": "Numbers",
-    "ramadan": "Ramadan"
+    "ramadan": "Ramadan",
+    "housing": "Housing",
+    "pros": "Pros",
+    "advertise": "Advertise"
   },
   "posts": {
     "jobsTitle": "Jobs",
@@ -583,5 +589,157 @@
     "title": "Shop QR poster",
     "help": "Print on A5 or A4 and put it in the window or at the till. Customers scan it and open the shop's page.",
     "print": "Print"
+  },
+  "country": {
+    "label": "Where do you live?",
+    "soon": "soon",
+    "names": {
+      "BE": "Belgium",
+      "NL": "Netherlands",
+      "FR": "France",
+      "DE": "Germany",
+      "LU": "Luxembourg"
+    }
+  },
+  "hours": {
+    "title": "Opening hours",
+    "openNow": "Open now",
+    "closedNow": "Closed now",
+    "tempClosed": "Temporarily closed",
+    "closedToday": "Closed today",
+    "week": "Whole week",
+    "closed": "Closed",
+    "days": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    }
+  },
+  "booking": {
+    "table": "Book a table",
+    "appointment": "Book an appointment",
+    "name": "Your name",
+    "phone": "Your phone",
+    "day": "Day",
+    "time": "Time",
+    "people": "Number of people",
+    "note": "Note (optional)",
+    "send": "Send request",
+    "sending": "Sending…",
+    "error": "Sending failed. Try again or call the shop.",
+    "saved": "Your request was received",
+    "sendWaHint": "To be quicker, also send it to the shop on WhatsApp. The shop will confirm.",
+    "sendWa": "Send on WhatsApp",
+    "privacy": "Your name and number go to this shop only, to confirm.",
+    "waTable": "Hello {{shop}}, I would like to book a table for {{people}} people on {{day}} at {{time}}. Name: {{name}} (via Dalilak)",
+    "waAppointment": "Hello {{shop}}, I would like an appointment on {{day}} at {{time}}. Name: {{name}} (via Dalilak)"
+  },
+  "coupon": {
+    "show": "Show coupon",
+    "title": "Discount coupon",
+    "hint": "Show this code or QR to the shop before you pay. The coupon works once.",
+    "close": "Close"
+  },
+  "housing": {
+    "title": "Housing",
+    "desc": "Rooms and flats for rent in the Arab community. Open an ad and message us.",
+    "sell": "A room or flat to rent out?",
+    "empty": "No housing ads yet.",
+    "search": "Search: room, flat, city…",
+    "perMonth": "/ month"
+  },
+  "pros": {
+    "title": "Arabic-speaking professionals",
+    "intro": "Doctors, lawyers and translators, money transfer and movers who speak Arabic.",
+    "search": "Search: dentist, lawyer…"
+  },
+  "owner": {
+    "title": "Shop dashboard",
+    "noKey": "Open the private link Dalilak sent you.",
+    "noAccess": "This link no longer works. Ask Dalilak for a new one.",
+    "notSubscribed": "The dashboard is for subscribers. Your subscription has ended: contact Dalilak.",
+    "error": "Something went wrong. Try again.",
+    "logout": "Log out on this device",
+    "viewPage": "View page",
+    "until": "Subscribed until {{date}}",
+    "bookings": "Bookings",
+    "coupon": "Check coupon",
+    "offers": "My offers",
+    "info": "Shop info",
+    "openNormally": "Open as usual",
+    "closedHint": "If you close for a while (holiday, works), customers see “Temporarily closed” and bookings stop.",
+    "reopen": "Reopen",
+    "closeNow": "Close temporarily",
+    "people": "{{n}} people",
+    "status": {
+      "new": "New – to confirm",
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled",
+      "done": "Done"
+    },
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "done": "Done",
+    "waConfirmed": "Hello {{name}}, your booking at {{shop}} on {{day}} at {{time}} is confirmed. See you!",
+    "waCancelled": "Hello {{name}}, sorry, we can’t welcome you on {{day}} at {{time}} at {{shop}}.",
+    "bookingOffHint": "Bookings are off. Turn them on in “Shop info” below.",
+    "noBookings": "No upcoming bookings.",
+    "pastBookings": "Past bookings",
+    "noCouponOffers": "No offer with a coupon. Add one with “QR coupon”.",
+    "couponHint": "Type the code the customer shows you (6 characters). Each code works once.",
+    "couponCheck": "Check",
+    "redeem": {
+      "ok": "✅ Valid coupon: apply the discount.",
+      "already_used": "❌ This coupon was already used.",
+      "bad_code": "❌ The code must have 6 characters.",
+      "not_running": "❌ The offer is not running today.",
+      "no_coupon": "❌ This offer has no coupon.",
+      "error": "❌ Error, try again."
+    },
+    "noOffers": "No offers yet.",
+    "offerOff": "off",
+    "redeemed": "{{n}} used",
+    "edit": "Edit",
+    "newOffer": "New offer",
+    "offerTitle": "Offer title",
+    "offerPercent": "Discount %",
+    "offerDesc": "Conditions (optional)",
+    "from": "From",
+    "to": "To",
+    "offerCoupon": "QR coupon (customer shows a code)",
+    "offerActive": "Offer active",
+    "save": "Save",
+    "cancelEdit": "Back",
+    "bookingMode": "Bookings from the app",
+    "bookingOff": "Off",
+    "bookingTable": "Table (restaurant)",
+    "bookingAppointment": "Appointment (barber, doctor, office…)",
+    "about": "About",
+    "inLang": {
+      "ar": "In Arabic",
+      "fr": "In French",
+      "nl": "In Dutch",
+      "en": "In English"
+    },
+    "saved": "Saved",
+    "adminTitle": "Shop dashboard (subscribers)",
+    "adminNeedsSql": "Run SQL 0021 first.",
+    "adminIntro": "Private link for the owner: info, hours, bookings, offers and coupons. Works only while subscribed.",
+    "adminNotSubscribed": "This shop is not subscribed: the link won’t work.",
+    "adminHasLink": "A link exists.",
+    "adminNoLink": "No link yet.",
+    "adminOnce": "Copy the link now: it won’t be shown again (you can make a new one).",
+    "adminCopy": "Copy",
+    "adminSendWa": "Send to the owner on WhatsApp",
+    "adminWaText": "Hello, here is the {{shop}} dashboard on Dalilak (info, hours, bookings, offers). Don’t share this link:\n{{url}}",
+    "adminNewLink": "New link (old one stops)",
+    "adminMakeLink": "Make link",
+    "adminRevoke": "Turn off link",
+    "adminReplaceConfirm": "The old link will stop working. Continue?",
+    "adminRevokeConfirm": "The owner won’t be able to open the dashboard. Continue?"
   }
 }

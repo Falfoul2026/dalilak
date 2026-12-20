@@ -9,6 +9,7 @@ import { IconFlag, IconGlobe, IconMap, IconPhone, IconShare, IconWhatsapp } from
 import { Loading } from '../components/ListState'
 import { OfferCard } from '../components/OfferCard'
 import { SaveButton } from '../components/SaveButton'
+import { BookingBox, HoursBox } from '../components/ShopExtras'
 import { RatingLine, StarRow } from '../components/Stars'
 import { directionsUrl, formatDate, formatRating, pickLang, safeWebsite, telHref } from '../lib/format'
 import { getListingBySlug, listingPhotos, listingReviews, photoUrl, track } from '../lib/listings'
@@ -136,6 +137,9 @@ export function Component() {
         <button type="button" className="action" onClick={() => void share()}><IconShare /><span>{t('listing.share')}</span></button>
         {flags.userAccounts && <SaveButton listingId={l.id} />}
       </div>
+
+      <HoursBox l={l} />
+      <BookingBox l={l} />
 
       {offer && <div className="offer"><b>{t('listing.offer')}:</b> {offer}</div>}
 

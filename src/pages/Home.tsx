@@ -16,6 +16,7 @@ import { isSupabaseConfigured } from '../lib/supabase'
 import { useDebounced, useFilters } from '../lib/useFilters'
 import type { Filters, Listing } from '../lib/types'
 import { useHeaderSearch } from '../lib/headerSearch'
+import { useCountry } from '../lib/country'
 
 /** Build time: the first page of "All shops" goes into the static HTML (crawlable links).
  *  Premium listings are not in it: they are in the "خياراتنا المفضلة" strip above. */
@@ -45,6 +46,7 @@ export function Component() {
   const req = useRef(0)
   /** rows received from the server so far (the next page starts here, even if some were hidden) */
   const fetched = useRef(0)
+  const country = useCountry()
 
   useEffect(() => { if (ready) setQInput(filters.q) }, [ready]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (ready && q !== filters.q) update({ q }) }, [q]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -54,7 +56,7 @@ export function Component() {
     const id = ++req.current
     setStatus('loading')
     try {
-      const rows = await searchListings(filters, offset)
+      const rows = await searchListings(filters, offset, PAGE_SIZE, country)
       if (id !== req.current) return
       fetched.current = offset + rows.length
       // Without search/filters the premium listings are shown in the strip above, so they are
@@ -68,7 +70,7 @@ export function Component() {
     } catch {
       if (id === req.current) setStatus('error')
     }
-  }, [filters])
+  }, [filters, country])
 
   // Fresh data from the database once the page is in the browser (and on every filter change).
   useEffect(() => { if (ready) void load(0) }, [ready, load])

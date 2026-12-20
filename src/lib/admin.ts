@@ -3,7 +3,7 @@
 import { LISTING_COLUMNS } from './listings'
 import { AD_COLUMNS, type Ad, type AdCategory, type AdPhoto, type AdStatus } from './market'
 import { BANNER_COLUMNS, type Banner } from './banners'
-import { OFFER_COLUMNS, OFFER_COLUMNS_0013, missingColumn, type Offer } from './offers'
+import { OFFER_COLUMNS, OFFER_COLUMN_SETS, missingColumn, type Offer } from './offers'
 import { POST_COLUMNS, type Post, type PostKind } from './posts'
 import type { FormKind } from './forms'
 import { supabase } from './supabase'
@@ -391,18 +391,19 @@ export interface OfferInput {
   ends_on: string
   is_active: boolean
   is_ramadan: boolean
+  has_coupon: boolean
 }
 
 export async function adminAllOffers(): Promise<Offer[]> {
   let { data, error } = await db().from('offers').select(OFFER_COLUMNS).order('ends_on', { ascending: false }).limit(1000)
-  if (missingColumn(error)) ({ data, error } = await db().from('offers').select(OFFER_COLUMNS_0013).order('ends_on', { ascending: false }).limit(1000))
+  for (const cols of OFFER_COLUMN_SETS.slice(1)) if (missingColumn(error)) ({ data, error } = await db().from('offers').select(cols).order('ends_on', { ascending: false }).limit(1000))
   if (error) throw error
   return data as unknown as Offer[]
 }
 
 export async function adminGetOffer(id: number): Promise<Offer | null> {
   let { data, error } = await db().from('offers').select(OFFER_COLUMNS).eq('id', id).maybeSingle()
-  if (missingColumn(error)) ({ data, error } = await db().from('offers').select(OFFER_COLUMNS_0013).eq('id', id).maybeSingle())
+  for (const cols of OFFER_COLUMN_SETS.slice(1)) if (missingColumn(error)) ({ data, error } = await db().from('offers').select(cols).eq('id', id).maybeSingle())
   if (error) throw error
   return data as unknown as Offer | null
 }
@@ -487,5 +488,25 @@ export async function adminSavePost(id: number | null, v: PostInput): Promise<nu
 
 export async function adminDeletePost(id: number): Promise<void> {
   const { error } = await db().rpc('admin_delete_post', { p_id: id })
+  if (error) throw error
+}
+
+// ---------------------------------------------------------------------------
+// Shop dashboard links (migration 0021)
+// ---------------------------------------------------------------------------
+/** null = the database does not have the dashboard yet (migration 0021 not run). */
+export async function adminHasOwnerLink(listingId: number): Promise<boolean | null> {
+  const { data, error } = await db().rpc('admin_has_owner_link', { p_listing_id: listingId })
+  if (error) { if (error.code === 'PGRST202') return null; throw error }
+  return data as boolean
+}
+/** New private key for the shop (the old link stops working). */
+export async function adminOwnerLink(listingId: number): Promise<string> {
+  const { data, error } = await db().rpc('admin_owner_link', { p_listing_id: listingId })
+  if (error) throw error
+  return data as string
+}
+export async function adminRevokeOwnerLink(listingId: number) {
+  const { error } = await db().rpc('admin_revoke_owner_link', { p_listing_id: listingId })
   if (error) throw error
 }

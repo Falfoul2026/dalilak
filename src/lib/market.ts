@@ -2,7 +2,7 @@
 import type { Lang } from '../i18n/langs'
 import { supabase } from './supabase'
 
-export type AdCategory = 'business' | 'real_estate' | 'cars' | 'furniture' | 'other'
+export type AdCategory = 'business' | 'real_estate' | 'cars' | 'furniture' | 'other' | 'room' | 'flat'
 export type AdStatus = 'active' | 'sold' | 'hidden'
 
 export interface Ad {
@@ -25,13 +25,21 @@ export interface AdPhoto {
   sort_order: number
 }
 
-export const AD_CATEGORIES: { slug: AdCategory; icon: string }[] = [
+/** Buy & Sell sections. */
+export const MARKET_CATEGORIES: { slug: AdCategory; icon: string }[] = [
   { slug: 'business', icon: '🏪' },
   { slug: 'real_estate', icon: '🏠' },
   { slug: 'cars', icon: '🚗' },
   { slug: 'furniture', icon: '🛋️' },
   { slug: 'other', icon: '📦' },
 ]
+/** Housing («سكن», migration 0020): rentals, price per month. */
+export const HOUSING_CATEGORIES: { slug: AdCategory; icon: string }[] = [
+  { slug: 'room', icon: '🛏️' },
+  { slug: 'flat', icon: '🏢' },
+]
+export const AD_CATEGORIES = [...MARKET_CATEGORIES, ...HOUSING_CATEGORIES]
+export const isRental = (c: AdCategory) => c === 'room' || c === 'flat'
 
 export const AD_COLUMNS = 'id,slug,title,category,city,price_eur,description,status,cover_path,sold_at,created_at'
 

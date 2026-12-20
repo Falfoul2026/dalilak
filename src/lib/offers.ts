@@ -26,16 +26,20 @@ export interface Offer {
   is_active: boolean
   /** iftar offer (migration 0017): also listed on the Ramadan page */
   is_ramadan?: boolean
+  /** migration 0021: the customer shows a coupon code / QR in the shop */
+  has_coupon?: boolean
   listing: OfferShop | null
 }
 
 const OFFER_BASE = 'id,listing_id,title,discount_percent,description,starts_on,ends_on,is_active,'
 export const OFFER_COLUMNS =
-  OFFER_BASE + 'is_ramadan,' +
+  OFFER_BASE + 'is_ramadan,has_coupon,' +
   'listing:listings(id,slug,name,category,province,city,logo_path,status,premium_active)'
 
-/** Same columns without is_ramadan, for a database where migration 0017 has not been run yet. */
-export const OFFER_COLUMNS_0013 = OFFER_COLUMNS.replace('is_ramadan,', '')
+/** Older databases: without has_coupon (migration 0021 not run), without is_ramadan (0017 not run). */
+export const OFFER_COLUMNS_0017 = OFFER_COLUMNS.replace('has_coupon,', '')
+export const OFFER_COLUMNS_0013 = OFFER_COLUMNS_0017.replace('is_ramadan,', '')
+export const OFFER_COLUMN_SETS = [OFFER_COLUMNS, OFFER_COLUMNS_0017, OFFER_COLUMNS_0013]
 export const missingColumn = (e: { code?: string } | null) => Boolean(e && (e.code === '42703' || e.code === 'PGRST204'))
 
 const missingTable = (e: { code?: string; message?: string } | null) =>
@@ -80,7 +84,7 @@ export async function fetchRunningOffers(listingId?: number): Promise<Offer[]> {
     return q
   }
   let { data, error } = await query(OFFER_COLUMNS)
-  if (missingColumn(error)) ({ data, error } = await query(OFFER_COLUMNS_0013))
+  for (const cols of OFFER_COLUMN_SETS.slice(1)) if (missingColumn(error)) ({ data, error } = await query(cols))
   if (missingTable(error)) return []
   if (error) throw error
   return runningOffers(data as unknown as Offer[])

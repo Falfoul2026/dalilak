@@ -8,8 +8,11 @@ export const HeaderSearchContext = createContext<HeaderSearch>({ q: '', setQ: ()
 export const useHeaderSearch = () => useContext(HeaderSearchContext)
 
 /** Pages that show the search box in the header, by path without the language prefix. */
-export function headerSearchKind(rest: string): 'places' | 'market' | null {
+export type HeaderSearchKind = 'places' | 'market' | 'housing' | 'pros'
+export function headerSearchKind(rest: string): HeaderSearchKind | null {
   if (rest === '/' || rest === '') return 'places'
   if (rest === '/market') return 'market'
+  if (rest === '/housing') return 'housing'
+  if (rest === '/pros') return 'pros'
   return null
 }

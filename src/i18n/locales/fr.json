@@ -378,7 +378,8 @@
     "eventRamadan": "Iftar / invitation du Ramadan (sur la page Ramadan)",
     "deletePost": "Supprimer",
     "confirmDeletePost": "Supprimer définitivement ?",
-    "badLink": "Le lien doit commencer par https://"
+    "badLink": "Le lien doit commencer par https://",
+    "offerCoupon": "Coupon QR (le client montre un code au commerce)"
   },
   "contact": {
     "title": "Ajoutez votre commerce",
@@ -388,7 +389,7 @@
     "reportLink": "Signaler une info erronée ou un commerce fermé"
   },
   "legal": {
-    "privacyBody": "Dalilak ne demande pas de compte et n’utilise pas de cookies de suivi. Nous comptons seulement de façon anonyme les visites des pages, les clics sur appeler et itinéraire, et les recherches, sans aucune donnée sur vous. Les données sont hébergées chez Supabase (UE) et le site chez GitHub Pages. Les infos des commerces viennent de Google Maps ou des commerçants. Pour corriger ou supprimer les infos d’un commerce, contactez-nous. Quand vous envoyez un formulaire (ajouter un commerce, signaler, publicité, vendre), nous recevons le nom, l’e-mail ou le téléphone et le message que vous écrivez, uniquement pour vous répondre ; nous ne les vendons ni ne les partageons. Seule exception : si vous postulez à une offre d’emploi, nous transmettons votre candidature à cet employeur uniquement. Pour les faire supprimer, écrivez à daliladapp@gmail.com : nous les supprimons sous 30 jours.",
+    "privacyBody": "Dalilak ne demande pas de compte et n’utilise pas de cookies de suivi. Nous comptons seulement de façon anonyme les visites des pages, les clics sur appeler et itinéraire, et les recherches, sans aucune donnée sur vous. Les données sont hébergées chez Supabase (UE) et le site chez GitHub Pages. Les infos des commerces viennent de Google Maps ou des commerçants. Pour corriger ou supprimer les infos d’un commerce, contactez-nous. Quand vous envoyez un formulaire (ajouter un commerce, signaler, publicité, vendre), nous recevons le nom, l’e-mail ou le téléphone et le message que vous écrivez, uniquement pour vous répondre ; nous ne les vendons ni ne les partageons. Seule exception : si vous postulez à une offre d’emploi, nous transmettons votre candidature à cet employeur uniquement. Si vous réservez une table ou un rendez-vous, votre nom, votre numéro et les détails vont uniquement à ce commerce, pour confirmer. Pour les faire supprimer, écrivez à daliladapp@gmail.com : nous les supprimons sous 30 jours.",
     "termsBody": "Dalilak est un guide gratuit. Nous faisons de notre mieux pour que les infos soient exactes, mais elles peuvent changer : vérifiez auprès du commerce avant de vous déplacer. Les commerces marqués « Sponsorisé » ont un abonnement Dalilak (publicité payante). Le classement « Les mieux notés » ne dépend pas du paiement. Annonces « Acheter & vendre » : Dalilak ne fait que mettre en contact et ne garantit pas les biens proposés ; vérifiez vous-même avant d’acheter.",
     "contactLine": "Contact pour la vie privée, ou pour corriger ou supprimer des infos :",
     "appNote": "L’application Android Dalilak affiche le même contenu que le site, ne demande aucune autorisation particulière (ni position, ni contacts, ni caméra) et ne collecte aucune donnée personnelle, sauf ce que vous écrivez vous-même dans un formulaire (voir ci-dessus). Les horaires du Ramadan (imsak, iftar) sont calculés sur votre appareil."
@@ -418,7 +419,9 @@
     "real_estate": "Immobilier",
     "cars": "Voitures",
     "furniture": "Meubles et objets",
-    "other": "Autres"
+    "other": "Autres",
+    "room": "Chambres à louer",
+    "flat": "Appartements à louer"
   },
   "offers": {
     "title": "Offres et réductions",
@@ -552,7 +555,10 @@
     "events": "Événements",
     "guide": "Démarches",
     "numbers": "Numéros utiles",
-    "ramadan": "Ramadan"
+    "ramadan": "Ramadan",
+    "housing": "Logement",
+    "pros": "Pros",
+    "advertise": "Publicité"
   },
   "posts": {
     "jobsTitle": "Offres d'emploi",
@@ -583,5 +589,157 @@
     "title": "Affiche QR du commerce",
     "help": "Imprimez en A5 ou A4 et affichez en vitrine ou à la caisse. Le client scanne et ouvre la page du commerce.",
     "print": "Imprimer"
+  },
+  "country": {
+    "label": "Où habitez-vous ?",
+    "soon": "bientôt",
+    "names": {
+      "BE": "Belgique",
+      "NL": "Pays-Bas",
+      "FR": "France",
+      "DE": "Allemagne",
+      "LU": "Luxembourg"
+    }
+  },
+  "hours": {
+    "title": "Horaires",
+    "openNow": "Ouvert",
+    "closedNow": "Fermé",
+    "tempClosed": "Fermé temporairement",
+    "closedToday": "Fermé aujourd’hui",
+    "week": "Toute la semaine",
+    "closed": "Fermé",
+    "days": {
+      "mon": "Lundi",
+      "tue": "Mardi",
+      "wed": "Mercredi",
+      "thu": "Jeudi",
+      "fri": "Vendredi",
+      "sat": "Samedi",
+      "sun": "Dimanche"
+    }
+  },
+  "booking": {
+    "table": "Réserver une table",
+    "appointment": "Prendre rendez-vous",
+    "name": "Votre nom",
+    "phone": "Votre téléphone",
+    "day": "Jour",
+    "time": "Heure",
+    "people": "Nombre de personnes",
+    "note": "Remarque (facultatif)",
+    "send": "Envoyer la demande",
+    "sending": "Envoi…",
+    "error": "L’envoi a échoué. Réessayez ou appelez le commerce.",
+    "saved": "Votre demande est enregistrée",
+    "sendWaHint": "Pour aller plus vite, envoyez-la aussi au commerce sur WhatsApp. Le commerce vous confirmera.",
+    "sendWa": "Envoyer sur WhatsApp",
+    "privacy": "Votre nom et votre numéro vont uniquement à ce commerce, pour confirmer.",
+    "waTable": "Bonjour {{shop}}, je voudrais réserver une table pour {{people}} personnes le {{day}} à {{time}}. Nom : {{name}} (via Dalilak)",
+    "waAppointment": "Bonjour {{shop}}, je voudrais un rendez-vous le {{day}} à {{time}}. Nom : {{name}} (via Dalilak)"
+  },
+  "coupon": {
+    "show": "Afficher le coupon",
+    "title": "Coupon de réduction",
+    "hint": "Montrez ce code ou le QR au commerce avant de payer. Le coupon ne sert qu’une fois.",
+    "close": "Fermer"
+  },
+  "housing": {
+    "title": "Logement",
+    "desc": "Chambres et appartements à louer dans la communauté arabe. Ouvrez l’annonce et écrivez-nous.",
+    "sell": "Une chambre ou un appartement à louer ?",
+    "empty": "Pas d’annonce de logement pour le moment.",
+    "search": "Rechercher : chambre, appartement, ville…",
+    "perMonth": "/ mois"
+  },
+  "pros": {
+    "title": "Professionnels arabophones",
+    "intro": "Médecins, avocats et traducteurs, transferts d’argent et déménageurs qui parlent arabe.",
+    "search": "Rechercher : dentiste, avocat…"
+  },
+  "owner": {
+    "title": "Espace commerce",
+    "noKey": "Ouvrez le lien privé que Dalilak vous a envoyé.",
+    "noAccess": "Ce lien ne fonctionne plus. Demandez un nouveau lien à Dalilak.",
+    "notSubscribed": "L’espace commerce est réservé aux abonnés. Votre abonnement a pris fin : contactez Dalilak.",
+    "error": "Une erreur est survenue. Réessayez.",
+    "logout": "Se déconnecter sur cet appareil",
+    "viewPage": "Voir la page",
+    "until": "Abonné jusqu’au {{date}}",
+    "bookings": "Réservations",
+    "coupon": "Vérifier un coupon",
+    "offers": "Mes offres",
+    "info": "Infos du commerce",
+    "openNormally": "Ouvert normalement",
+    "closedHint": "Si vous fermez un moment (vacances, travaux), les clients voient « Fermé temporairement » et les réservations s’arrêtent.",
+    "reopen": "Rouvrir",
+    "closeNow": "Fermer temporairement",
+    "people": "{{n}} pers.",
+    "status": {
+      "new": "Nouveau – à confirmer",
+      "confirmed": "Confirmé",
+      "cancelled": "Annulé",
+      "done": "Terminé"
+    },
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "done": "Terminé",
+    "waConfirmed": "Bonjour {{name}}, votre réservation chez {{shop}} le {{day}} à {{time}} est confirmée. À bientôt !",
+    "waCancelled": "Bonjour {{name}}, désolé, nous ne pouvons pas vous recevoir le {{day}} à {{time}} chez {{shop}}.",
+    "bookingOffHint": "Les réservations sont désactivées. Activez-les dans « Infos du commerce ».",
+    "noBookings": "Aucune réservation à venir.",
+    "pastBookings": "Réservations passées",
+    "noCouponOffers": "Aucune offre avec coupon. Ajoutez une offre avec « coupon QR ».",
+    "couponHint": "Tapez le code que le client vous montre (6 caractères). Chaque code ne sert qu’une fois.",
+    "couponCheck": "Vérifier",
+    "redeem": {
+      "ok": "✅ Coupon valable : appliquez la réduction.",
+      "already_used": "❌ Ce coupon a déjà été utilisé.",
+      "bad_code": "❌ Le code doit avoir 6 caractères.",
+      "not_running": "❌ L’offre n’est pas valable aujourd’hui.",
+      "no_coupon": "❌ Cette offre n’a pas de coupon.",
+      "error": "❌ Erreur, réessayez."
+    },
+    "noOffers": "Pas encore d’offre.",
+    "offerOff": "désactivée",
+    "redeemed": "{{n}} utilisés",
+    "edit": "Modifier",
+    "newOffer": "Nouvelle offre",
+    "offerTitle": "Titre de l’offre",
+    "offerPercent": "Réduction %",
+    "offerDesc": "Conditions (facultatif)",
+    "from": "Du",
+    "to": "Au",
+    "offerCoupon": "Coupon QR (le client montre un code)",
+    "offerActive": "Offre active",
+    "save": "Enregistrer",
+    "cancelEdit": "Retour",
+    "bookingMode": "Réservations via l’app",
+    "bookingOff": "Désactivées",
+    "bookingTable": "Table (restaurant)",
+    "bookingAppointment": "Rendez-vous (coiffeur, médecin, bureau…)",
+    "about": "À propos",
+    "inLang": {
+      "ar": "En arabe",
+      "fr": "En français",
+      "nl": "En néerlandais",
+      "en": "En anglais"
+    },
+    "saved": "Enregistré",
+    "adminTitle": "Espace commerce (abonnés)",
+    "adminNeedsSql": "Exécutez d’abord le SQL 0021.",
+    "adminIntro": "Lien privé pour le commerçant : infos, horaires, réservations, offres et coupons. Fonctionne seulement pendant l’abonnement.",
+    "adminNotSubscribed": "Ce commerce n’est pas abonné : le lien ne fonctionnera pas.",
+    "adminHasLink": "Un lien existe.",
+    "adminNoLink": "Pas encore de lien.",
+    "adminOnce": "Copiez le lien maintenant : il ne sera plus affiché (vous pouvez en créer un nouveau).",
+    "adminCopy": "Copier",
+    "adminSendWa": "Envoyer au commerçant sur WhatsApp",
+    "adminWaText": "Bonjour, voici l’espace commerce de {{shop}} sur Dalilak (infos, horaires, réservations, offres). Ne partagez pas ce lien :\n{{url}}",
+    "adminNewLink": "Nouveau lien (l’ancien s’arrête)",
+    "adminMakeLink": "Créer le lien",
+    "adminRevoke": "Désactiver le lien",
+    "adminReplaceConfirm": "L’ancien lien cessera de fonctionner. Continuer ?",
+    "adminRevokeConfirm": "Le commerçant ne pourra plus accéder à son espace. Continuer ?"
   }
 }

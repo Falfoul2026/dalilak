@@ -13,7 +13,7 @@
 - Paid placement is always labelled "مميّز / Featured" (EU law).
 - Free listing shows only: name, category, address, phone, Google rating, directions.
   Premium only: website link, logo, gallery (max 8), description, offer line, verified badge, stats (decision by Yousef).
-- Current business model (decision by Yousef): no shop-owner login, no Stripe, no domain/emails for now.
+- Current business model (decision by Yousef): no shop-owner accounts/passwords, no Stripe, no domain/emails for now.
   Shops pay Yousef directly; he adds/edits shops, uploads logo/photos and toggles Featured in /admin.
   Visitor accounts are behind `flags.userAccounts` (VITE_USER_ACCOUNTS, off).
 - Buy & Sell (`/market`, migration 0007): ads are created only by the admin (`/admin/ads`). Buyers contact Yousef on
@@ -37,7 +37,7 @@
   email + admin) with wa.me/sms: links; he marks them sent (`admin_mark_whatsapp_reminder`, once per period).
 - Offers (migration 0013, `/offers`, `/admin/offers`): admin-only writes (`admin_save_offer`, `admin_delete_offer`);
   RLS shows an offer only while active, its shop active and today (Brussels) within its dates. Loaded in the browser
-  only (never pre-rendered). Offers of Featured shops carry «إعلان». No booking/QR/payments yet (decision by Yousef).
+  only (never pre-rendered). Offers of Featured shops carry «إعلان». No payments in the app.
 - M et Mme Falfoul (id 1) is always the first featured place (migration 0012, `listings.pinned` generated from id):
   first in «خياراتنا المفضلة» and among featured search results. Never in "الأعلى تقييماً" (ratings only).
 - No «near me» / location feature (removed by Yousef, 20 Dec 2026): the Android app asks for no location permission.
@@ -46,3 +46,11 @@
   (0017), Ramadan iftars/invitations «عزومات» = events with `posts.is_ramadan` (0018)).
 - Jobs and events (migration 0018, `posts`, `/jobs`, `/events`, `/admin/posts`): admin-only writes; job seekers apply
   through the 'job-apply' contact form to Yousef (never the employer). Loaded in the browser only.
+- Europe-ready (migration 0019): `countries` (BE active; NL/FR/DE/LU inactive = «قريباً»), `provinces.country`.
+  The visitor picks a country (`CountryMenu`, localStorage `dalilak.country`); search/top_rated/featured take `p_country`.
+- Housing (0020): `ad_category` room/flat on the same admin-only market board, `/housing`. Professionals: `/pros`.
+- Owner tools (0021, decision by Yousef 20 Dec 2026): ONLY subscribed shops (premium_active) get a dashboard (`/owner`)
+  through a private link Yousef makes in /admin (`admin_owner_link`; key in URL fragment `#k=`, only its sha256 stored in
+  `owner_access`). Owners edit phone/website/hours/description/offer line, open/close (`temp_closed`), booking mode,
+  manage bookings and offers, and redeem QR coupons (`owner_redeem_coupon`, once per code). Bookings (`submit_booking`)
+  only for premium shops with booking on; the customer sends them to the shop on WhatsApp. Bookings are never public.

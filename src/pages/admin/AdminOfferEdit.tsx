@@ -9,7 +9,7 @@ import { normalizeForSearch, backArrow } from '../../lib/format'
 import { OFFER_STATE_KEY, offerState, todayBrussels, type Offer } from '../../lib/offers'
 import type { Listing } from '../../lib/types'
 
-const empty = (): OfferInput => ({ listing_id: '', title: '', discount_percent: '', description: '', starts_on: todayBrussels(), ends_on: '', is_active: true, is_ramadan: false })
+const empty = (): OfferInput => ({ listing_id: '', title: '', discount_percent: '', description: '', starts_on: todayBrussels(), ends_on: '', is_active: true, is_ramadan: false, has_coupon: false })
 
 export function Component() {
   return <AdminGate><AdminOfferEdit /></AdminGate>
@@ -38,7 +38,7 @@ function AdminOfferEdit() {
     setOffer(o)
     setForm({
       listing_id: String(o.listing_id), title: o.title, discount_percent: String(o.discount_percent), description: o.description ?? '',
-      starts_on: o.starts_on, ends_on: o.ends_on, is_active: o.is_active, is_ramadan: Boolean(o.is_ramadan),
+      starts_on: o.starts_on, ends_on: o.ends_on, is_active: o.is_active, is_ramadan: Boolean(o.is_ramadan), has_coupon: Boolean(o.has_coupon),
     })
   }
   useEffect(() => {
@@ -119,6 +119,7 @@ function AdminOfferEdit() {
         </div>
         <label className="check"><input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} />{t('admin.offerActive')}</label>
         <label className="check"><input type="checkbox" checked={form.is_ramadan} onChange={(e) => set('is_ramadan', e.target.checked)} />{t('admin.offerRamadan')}</label>
+        <label className="check"><input type="checkbox" checked={form.has_coupon} onChange={(e) => set('has_coupon', e.target.checked)} />{t('admin.offerCoupon')}</label>
         {msg && <p className="form__msg" role="status">{msg}</p>}
         <button className="btn" disabled={busy}>{busy ? t('admin.saving') : id ? t('admin.save') : t('admin.createOffer')}</button>
       </form>

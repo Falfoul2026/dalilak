@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
-import { AD_CATEGORIES, adPhotoUrl, formatPrice, type Ad } from '../lib/market'
+import { AD_CATEGORIES, adPhotoUrl, formatPrice, isRental, type Ad } from '../lib/market'
 
 export function AdCard({ ad }: { ad: Ad }) {
   const t = useT()
   const lang = useLang()
-  const price = formatPrice(ad.price_eur, lang)
+  const price = formatPrice(ad.price_eur, lang)?.concat(isRental(ad.category) ? ` ${t('housing.perMonth')}` : '') ?? null
   const icon = AD_CATEGORIES.find((c) => c.slug === ad.category)?.icon ?? '📦'
   return (
     <Link to={localePath(lang, `/market/${ad.slug}`)} className={`ad-card${ad.status === 'sold' ? ' ad-card--sold' : ''}`}>

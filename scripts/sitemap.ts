@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { GUIDES } from '../src/data/guides'
 
 const LANGS = ['ar', 'fr', 'nl', 'en'] as const
-const STATIC_PATHS = ['/', '/top', '/picks', '/offers', '/ramadan', '/jobs', '/events', '/guide', '/numbers', '/market', '/market/sell', '/add', '/advertise',
+const STATIC_PATHS = ['/', '/top', '/picks', '/offers', '/ramadan', '/jobs', '/events', '/guide', '/numbers', '/market', '/housing', '/pros', '/market/sell', '/add', '/advertise',
   ...GUIDES.map((g) => `/guide/${g.slug}`)]
 
 /** `folder`: the site is in a sub-folder (GitHub Pages), where every page address ends with "/". */

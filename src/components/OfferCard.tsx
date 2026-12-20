@@ -8,6 +8,7 @@ import { daysLeft, isNewOffer, type Offer } from '../lib/offers'
 import { publicUrl } from '../lib/native'
 import { whatsappShareUrl } from '../lib/share'
 import { IconWhatsapp } from './Icons'
+import { CouponButton } from './CouponButton'
 
 /** "Ends in 3 days" in the visitor's language (Arabic has its own forms for 1 and 2). */
 export function useEndsLabel() {
@@ -68,6 +69,7 @@ export function OfferCard({ o, showShop = true }: { o: Offer; showShop?: boolean
         : <div className={cls}>{body}</div>}
       <a className="offer-card__wa" href={whatsappShareUrl(shareText, publicUrl(localePath(lang, `/l/${shop.slug}`)))}
         target="_blank" rel="noopener" aria-label={t('offers.share')} title={t('offers.share')}><IconWhatsapp size={18} /></a>
+      {o.has_coupon && <CouponButton o={o} />}
     </div>
   )
 }
