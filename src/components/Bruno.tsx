@@ -66,7 +66,7 @@ const CHANNELS = [
   { key: 'facebook_url', name: 'Facebook', cls: 'fb' },
 ] as const
 
-/** Home: «برونو» – who he is, his live cam and latest video, and follow buttons for his channels.
+/** Home: «برونو» – who he is, his latest video, and follow buttons for his channels.
  *  Links come from /admin/bruno; a link that is not set is not shown. */
 export function BrunoSection() {
   const t = useT()
@@ -92,11 +92,6 @@ export function BrunoSection() {
             : <img src={brunoImg('face')} alt="" loading="lazy" className="bruno-video__fallback" />}
           <span className="bruno-video__play" aria-hidden>▶</span>
           <span className="bruno-video__label">{t('bruno.latest')}</span>
-        </a>
-      )}
-      {s?.live_url && (
-        <a className="btn btn--block bruno-live" href={s.live_url} target="_blank" rel="noopener noreferrer">
-          <span className="bruno-live__dot" aria-hidden /> {t('bruno.live')}
         </a>
       )}
       {channels.length > 0 && (

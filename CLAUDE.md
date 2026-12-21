@@ -69,7 +69,7 @@
 - Bruno (migration 0024, decision by Yousef 20 Dec 2026): Yousef's bear is the face of the app. Pictures in `public/bruno/`
   (`brunoImg()`), welcome screen on first open (localStorage `dalilak.welcomed`, browser only), Bruno in `Loading`/`Empty`.
   Home: «برونو بيرشّح» (`bruno_picks`, a shop or one of its offers, public only within its dates; a paid pick shows
-  «مميّز» + «إعلان») and the «برونو» card (`bruno_settings`: channel links, live cam, latest video; https only, empty = hidden).
+  «مميّز» + «إعلان») and the «برونو» card (`bruno_settings`: channel links, latest video; https only, empty = hidden; no live cam in the app, decision by Yousef 21 Dec 2026, `live_url` column unused).
   Both are edited in /admin/bruno and loaded in the browser only. A paid pick costs `market_settings.bruno_pick_fee` (40 €/week).
 - «اسأل برونو» (decision by Yousef 20 Dec 2026): floating Bruno (`BrunoFab`) and Bruno's picture open a chat (`AskBruno`).
   No paid AI: `src/lib/askBruno.ts` matches words (ar/fr/nl/en, Arabic prefixes) to categories, pages and regions, then uses

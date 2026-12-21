@@ -15,10 +15,9 @@ export interface BrunoSettings {
   tiktok_url: string | null
   instagram_url: string | null
   facebook_url: string | null
-  live_url: string | null
   video_url: string | null
 }
-export const BRUNO_LINK_KEYS = ['youtube_url', 'tiktok_url', 'instagram_url', 'facebook_url', 'live_url', 'video_url'] as const
+export const BRUNO_LINK_KEYS = ['youtube_url', 'tiktok_url', 'instagram_url', 'facebook_url', 'video_url'] as const
 /** Bruno in Brussels accounts (from Yousef): used until the SQL is run or when the settings cannot be loaded.
  *  Once the table exists, what Yousef saves in /admin/bruno wins (an emptied link is hidden). */
 export const DEFAULT_BRUNO: BrunoSettings = {
@@ -26,7 +25,6 @@ export const DEFAULT_BRUNO: BrunoSettings = {
   tiktok_url: 'https://www.tiktok.com/@brunoinbrussels',
   instagram_url: 'https://www.instagram.com/brunoinbrussels',
   facebook_url: 'https://www.facebook.com/brunoinbrusselsbe',
-  live_url: null,
   video_url: null,
 }
 
