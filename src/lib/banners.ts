@@ -17,25 +17,37 @@ export const BANNER_COLUMNS = 'id,title,image_path,link_url,starts_on,ends_on,is
 const missingTable = (e: { code?: string; message?: string } | null) =>
   Boolean(e && (e.code === '42P01' || e.code === 'PGRST205' || /does not exist|Could not find the table/i.test(e.message ?? '')))
 
-/** Running banners in a fresh random order on every visit (equal exposure for advertisers). */
+/** Order of the ad places (decision by Yousef, 21 Dec 2026): the newest ad is place 1, older ones move down.
+ *  Higher `sort_order` first (a new banner gets the highest; the admin can move one up or down), then newest id. */
+export function sortBanners<T extends Pick<Banner, 'id' | 'sort_order'>>(items: T[]): T[] {
+  return [...items].sort((a, b) => b.sort_order - a.sort_order || b.id - a.id)
+}
+
+/** Running banners, newest first (see `sortBanners`). */
 export async function fetchRunningBanners(): Promise<Banner[]> {
   if (!supabase) return []
   const { data, error } = await supabase.from('banners').select(BANNER_COLUMNS).limit(20)
   if (missingTable(error) || error) return []
-  const rows = (data as Banner[]).filter((b) => b.image_path)
-  for (let i = rows.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[rows[i], rows[j]] = [rows[j], rows[i]]
-  }
-  return rows
+  return sortBanners((data as Banner[]).filter((b) => b.image_path))
 }
 
-/** Spread the (shuffled) banners over `slots` places on a page: banner i goes to place i % slots.
- *  With fewer banners than places, only the first places show one. */
+/** Home ad places: 5 near the top (decision by Yousef 21 Dec 2026), then 3 inside the list of shops (after shops 6, 12 and 18). */
+export const TOP_AD_SLOTS = 5
+export const LIST_AD_SLOTS = 3
+export const LIST_AD_EVERY = 6
+export const HOME_AD_SLOTS = TOP_AD_SLOTS + LIST_AD_SLOTS
+
+/** Spread the ordered banners over `slots` places: banner i goes to place i % slots, so banner 1 is in place 1,
+ *  banner 2 in place 2 …; with more banners than places they share a place and slide. */
 export function bannerSlots(items: Banner[], slots: number): Banner[][] {
   const out: Banner[][] = Array.from({ length: slots }, () => [])
   items.forEach((b, i) => out[i % slots].push(b))
   return out
+}
+
+/** The Home place (1-based) of the i-th running banner, for the admin list. */
+export function bannerPlace(index: number, slots = HOME_AD_SLOTS): number {
+  return (index % slots) + 1
 }
 
 export function bannerImageUrl(path: string): string {

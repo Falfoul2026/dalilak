@@ -4,8 +4,9 @@ import { useLang, useT } from '../../i18n'
 import { localePath } from '../../i18n/langs'
 import { AdminGate } from '../../components/AdminGate'
 import { Loading } from '../../components/ListState'
-import { adminGetBanner, adminSaveBanner, adminUploadBannerImage, bannerState, type BannerInput } from '../../lib/admin'
-import { bannerImageUrl, buildWhatsappUrl, parseWhatsappUrl, type Banner } from '../../lib/banners'
+import { adminGetBanner, adminSaveBanner, adminUploadBannerImage, bannerState, nextBannerSortOrder, type BannerInput } from '../../lib/admin'
+import { BannerStrip } from '../../components/BannerStrip'
+import { buildWhatsappUrl, parseWhatsappUrl, type Banner } from '../../lib/banners'
 import { backArrow } from '../../lib/format'
 
 type LinkKind = 'none' | 'url' | 'whatsapp'
@@ -58,7 +59,9 @@ function AdminBannerEdit() {
     setBusy(true)
     setMsg(t('admin.saving'))
     try {
-      const savedId = await adminSaveBanner(id, { ...form, link_url: link })
+      // A new banner goes above all others: place 1 on Home (older ones move down).
+      const sort_order = id ? form.sort_order : String(await nextBannerSortOrder())
+      const savedId = await adminSaveBanner(id, { ...form, link_url: link, sort_order })
       if (!id) navigate(localePath(lang, `/admin/banners/${savedId}`), { replace: true })
       else await load(savedId)
       setMsg(t('admin.saved'))
@@ -95,7 +98,13 @@ function AdminBannerEdit() {
       {id && (
         <section className="card stack">
           <h2 className="section-title">{t('admin.bannerImage')}</h2>
-          {banner?.image_path && <img className="banner-preview" src={bannerImageUrl(banner.image_path)} alt="" />}
+          <p className="muted" style={{ margin: 0 }}>{t('admin.bannerImageHint')}</p>
+          {banner?.image_path && (
+            <>
+              <p style={{ margin: 0, fontWeight: 700 }}>{t('admin.bannerPreview')}:</p>
+              <BannerStrip items={[{ ...banner, title: form.title, link_url: null }]} />
+            </>
+          )}
           <label className={`btn btn--ghost upload-btn${busy ? ' upload--busy' : ''}`}>
             <input ref={file} type="file" accept="image/*" disabled={busy} onChange={(e) => void upload(e.target.files)} />
             {banner?.image_path ? t('admin.replaceImage') : t('admin.uploadImage')}
@@ -104,7 +113,8 @@ function AdminBannerEdit() {
       )}
 
       <form className="card form" onSubmit={(e) => void save(e)}>
-        <label>{t('admin.bannerTitle')}<input required minLength={2} maxLength={120} dir="auto" value={form.title} onChange={(e) => set('title', e.target.value)} /></label>
+        <label>{t('admin.bannerTitle')}<input required minLength={2} maxLength={120} dir="auto" value={form.title} onChange={(e) => set('title', e.target.value)} />
+          <small className="muted">{t('admin.bannerTitleHint')}</small></label>
         <fieldset>
           <legend>{t('admin.link')}</legend>
           <div className="segmented">

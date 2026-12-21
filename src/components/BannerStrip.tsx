@@ -5,7 +5,7 @@ import { localePath } from '../i18n/langs'
 import { bannerImageUrl, fetchRunningBanners, type Banner } from '../lib/banners'
 import { isSupabaseConfigured } from '../lib/supabase'
 
-/** Running banners, loaded once in the browser (dates always current), in a random order per visit. */
+/** Running banners, loaded once in the browser (dates always current), newest first. */
 export function useRunningBanners(): Banner[] {
   const [items, setItems] = useState<Banner[]>([])
   useEffect(() => {
@@ -14,7 +14,7 @@ export function useRunningBanners(): Banner[] {
   return items
 }
 
-/** One small ad rectangle (4:1); `placeholder`: an empty place shows «أعلن هنا». Each banner is labelled "إعلان" (EU rules on advertising).
+/** One small ad rectangle (4:1) with its title written on it; `placeholder`: an empty place shows «أعلن هنا». Each banner is labelled "إعلان" (EU rules on advertising).
  *  Several banners in the same place slide every 6 seconds; swiping works too. Nothing is shown without banners. */
 export function BannerStrip({ items, cta = false, placeholder = false }: { items: Banner[]; cta?: boolean; placeholder?: boolean }) {
   const t = useT()
@@ -55,8 +55,9 @@ export function BannerStrip({ items, cta = false, placeholder = false }: { items
         {items.map((b) => {
           const body = (
             <>
-              <img src={bannerImageUrl(b.image_path!)} alt={b.title} loading="lazy" />
+              <img src={bannerImageUrl(b.image_path!)} alt="" loading="lazy" />
               <span className="banner__ad">{t('banners.ad')}</span>
+              {b.title.trim() && <span className="banner__title" dir="auto">{b.title}</span>}
             </>
           )
           return b.link_url

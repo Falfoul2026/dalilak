@@ -21,7 +21,10 @@
   them in public code. No payments in the app.
 - Banner ads (migration 0008): `banners` are public only while visible, with an image, and today (Brussels) is
   between `starts_on` and `ends_on` (RLS does this). Advertiser/price/notes live in `banners_private` (admin-only).
-  Every banner is labelled "إعلان" and links use rel="sponsored".
+  Every banner is labelled "إعلان" and links use rel="sponsored". Home has 8 ad places (5 at the top + 3 in the list,
+  `TOP_AD_SLOTS`/`LIST_AD_SLOTS` in src/lib/banners.ts); newest banner = place 1, older ones move down (`sortBanners`:
+  sort_order desc, id desc; a new banner gets the highest sort_order; /admin/banners shows place numbers and ▲▼).
+  The banner title is written on the ad. Bruno's card is always first on Home, above the ads (decisions by Yousef 21 Dec 2026).
 - Android: never commit the upload key or its passwords (kept outside the repo, `DALILAK_SIGNING`). Raise
   `versionCode` for every Play upload. The app build (`CAP_BUILD=1`) must not register a service worker.
 - Hosting (decision by Yousef, Dec 2026, Netlify out of credits): GitHub Pages at https://falfoul2026.github.io/dalilak/

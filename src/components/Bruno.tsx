@@ -66,7 +66,7 @@ const CHANNELS = [
   { key: 'facebook_url', name: 'Facebook', cls: 'fb' },
 ] as const
 
-/** Home: «برونو» – who he is, his latest video, and follow buttons for his channels.
+/** Home (always first, compact – decision by Yousef 21 Dec 2026): «برونو» – who he is, his latest video, and follow buttons for his channels.
  *  Links come from /admin/bruno; a link that is not set is not shown. */
 export function BrunoSection() {
   const t = useT()
@@ -77,7 +77,7 @@ export function BrunoSection() {
     <section className="bruno-card card" aria-labelledby="bruno-title">
       <div className="bruno-card__head">
         <button type="button" className="bruno-card__imgbtn" onClick={openAskBruno} aria-label={t('bruno.askTitle')}>
-          <img className="bruno-card__img" src={brunoImg('full')} alt="" width={112} height={141} loading="lazy" />
+          <img className="bruno-card__img" src={brunoImg('full')} alt="" width={72} height={91} />
         </button>
         <div className="bruno-card__intro">
           <h2 id="bruno-title" className="bruno-card__title">🐻 {t('bruno.title')}</h2>
