@@ -620,8 +620,6 @@ a.chip { text-decoration: none; }
   background: rgb(255 255 255 / 0.92); color: #c4302b; font-size: 22px; padding-inline-start: 4px; }
 .bruno-video__label { position: absolute; inset-inline: 0; bottom: 0; padding: 18px 12px 8px; color: #fff; font-weight: 700; font-size: 14px;
   background: linear-gradient(transparent, rgb(0 0 0 / 0.7)); }
-.bruno-live { background: #c4302b; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.bruno-live__dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: bruno-pulse 1.2s infinite; }
 @keyframes bruno-pulse { 50% { opacity: 0.3; } }
 .bruno-follow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .bruno-follow__btn { display: block; text-align: center; padding: 9px 8px; border-radius: 12px; color: #fff; font-weight: 700; text-decoration: none; font-size: 14px; }
