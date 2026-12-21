@@ -3,7 +3,7 @@
 import { LISTING_COLUMNS } from './listings'
 import type { MarketSettings } from './fees'
 import { withAdColumns, type Ad, type AdCategory, type AdPhoto, type AdStatus } from './market'
-import { BANNER_COLUMNS, type Banner } from './banners'
+import { BANNER_COLUMNS, sortBanners, type Banner } from './banners'
 import { OFFER_COLUMNS, OFFER_COLUMN_SETS, missingColumn, type Offer } from './offers'
 import { POST_COLUMNS, type Post, type PostKind } from './posts'
 import type { FormKind } from './forms'
@@ -278,7 +278,29 @@ export interface BannerPrivate { advertiser_name: string | null; price_paid: str
 export async function adminAllBanners(): Promise<Banner[]> {
   const { data, error } = await db().from('banners').select(BANNER_COLUMNS).order('created_at', { ascending: false })
   if (error) throw error
-  return data as Banner[]
+  return sortBanners(data as Banner[])
+}
+
+/** sort_order for a new banner: above every other one, so it takes place 1. */
+export async function nextBannerSortOrder(): Promise<number> {
+  const all = await adminAllBanners()
+  return all.reduce((m, b) => Math.max(m, b.sort_order), 0) + 1
+}
+
+/** Save the order the admin chose: the first id gets the highest sort_order (place 1). */
+export async function adminSetBannerOrder(ids: number[]): Promise<void> {
+  for (const [k, id] of ids.entries()) {
+    const r = await adminGetBanner(id)
+    if (!r) continue
+    const sort = ids.length - k
+    if (r.banner.sort_order === sort) continue
+    const b = r.banner
+    await adminSaveBanner(id, {
+      title: b.title, link_url: b.link_url ?? '', starts_on: b.starts_on ?? '', ends_on: b.ends_on ?? '', is_visible: b.is_visible,
+      sort_order: String(sort),
+      advertiser_name: r.priv?.advertiser_name ?? '', price_paid: r.priv?.price_paid ?? '', notes: r.priv?.notes ?? '',
+    })
+  }
 }
 
 export async function adminGetBanner(id: number): Promise<{ banner: Banner; priv: BannerPrivate | null } | null> {

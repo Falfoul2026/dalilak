@@ -5,7 +5,7 @@ import { CategoryGrid, ProvinceSelect } from '../components/Filters'
 import { FeaturedCarousel } from '../components/FeaturedCarousel'
 import { SectionSwitch } from '../components/SectionSwitch'
 import { BannerStrip, useRunningBanners } from '../components/BannerStrip'
-import { bannerSlots } from '../lib/banners'
+import { bannerSlots, LIST_AD_EVERY, LIST_AD_SLOTS, TOP_AD_SLOTS } from '../lib/banners'
 import { RamadanStrip } from '../components/RamadanStrip'
 import { QuickLinks } from '../components/QuickLinks'
 import { InviteFriends } from '../components/InviteFriends'
@@ -29,10 +29,6 @@ export async function loader() {
 }
 
 type Status = 'idle' | 'loading' | 'error'
-
-const TOP_AD_SLOTS = 4
-const LIST_AD_SLOTS = 3
-const LIST_AD_EVERY = 6
 
 const isDefaultFilters = (f: Filters) => !f.q.trim() && !f.category && !f.province
 
@@ -78,15 +74,16 @@ export function Component() {
   useEffect(() => { if (ready) void load(0) }, [ready, load])
 
   const filtered = !isDefault
-  // Small ad places: under the 3 big choices, between the two category rows, under the shortcuts,
-  // under «خياراتنا المفضلة», then after every LIST_AD_EVERY shops in the list (only with real ads there).
-  // The first four show «أعلن هنا» while free; those after the categories hide while searching.
+  // Bruno first (always), then small ad places: at the top, between the two category rows, under the shortcuts,
+  // before «برونو بيرشّح», under «خياراتنا المفضلة», then after every LIST_AD_EVERY shops in the list (only with real ads there).
+  // The first five show «أعلن هنا» while free; those after the categories hide while searching.
   const banners = useRunningBanners()
   const slots = bannerSlots(banners, TOP_AD_SLOTS + LIST_AD_SLOTS)
   const ctaSlot = Math.min(banners.length, TOP_AD_SLOTS) - 1 // «أعلن معنا» under the last top ad shown
   return (
     <>
       <SectionSwitch active="places" />
+      <BrunoSection />
       <BannerStrip items={slots[0]} cta={ctaSlot === 0} placeholder />
       <CategoryGrid value={filters.category} onChange={(category) => update({ category })} to={5} />
       <BannerStrip items={slots[1]} cta={ctaSlot === 1} placeholder />
@@ -94,13 +91,13 @@ export function Component() {
       <ProvinceSelect value={filters.province} onChange={(province) => update({ province })} />
 
       {!filtered && <QuickLinks />}
+      {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} placeholder />}
       {!filtered && <NewcomerCard />}
       {!filtered && <RamadanStrip />}
-      {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} placeholder />}
+      {!filtered && <BannerStrip items={slots[3]} cta={ctaSlot === 3} placeholder />}
       {!filtered && <BrunoPickBox />}
       {!filtered && <FeaturedCarousel category={null} province={null} />}
-      {!filtered && <BannerStrip items={slots[3]} cta={ctaSlot === 3} placeholder />}
-      {!filtered && <BrunoSection />}
+      {!filtered && <BannerStrip items={slots[4]} cta={ctaSlot === 4} placeholder />}
 
       <section aria-labelledby="list-title" className="stack" style={{ marginTop: 16 }}>
         <h2 id="list-title" className="section-title">{filtered ? t('list.results') : t('list.allListings')}</h2>
