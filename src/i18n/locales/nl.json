@@ -462,7 +462,10 @@
     "bannerTitleHint": "Deze tekst staat onderaan op de advertentie (naam van de zaak of aanbieding). Hou het kort.",
     "bannerPreview": "Zo ziet de advertentie eruit",
     "bannerImageHint": "De advertentie is breed (4 op 1), dus boven en onder wordt de foto bijgesneden. Best: een brede foto van 1200×300.",
-    "adPlace8": "In de lijst (na zaak 18)"
+    "adPlace8": "In de lijst (na zaak 18)",
+    "linkShop": "Een zaak in Dalilak",
+    "linkShopPick": "Kies de zaak",
+    "linkShopHint": "Wie op de advertentie tikt, opent de pagina van deze zaak."
   },
   "contact": {
     "title": "Voeg je zaak toe",

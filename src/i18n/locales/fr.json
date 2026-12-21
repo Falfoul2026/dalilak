@@ -462,7 +462,10 @@
     "bannerTitleHint": "Ce texte est écrit en bas de la publicité (nom du commerce ou offre). Restez court.",
     "bannerPreview": "Voici à quoi ressemblera la publicité",
     "bannerImageHint": "La publicité est large (4 sur 1) : le haut et le bas de l'image sont coupés. Idéal : une image large de 1200×300.",
-    "adPlace8": "Dans la liste (après le commerce 18)"
+    "adPlace8": "Dans la liste (après le commerce 18)",
+    "linkShop": "Un commerce de Dalilak",
+    "linkShopPick": "Choisir le commerce",
+    "linkShopHint": "Un clic sur la publicité ouvre la page de ce commerce."
   },
   "contact": {
     "title": "Ajoutez votre commerce",

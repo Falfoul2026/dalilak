@@ -55,6 +55,27 @@ export function bannerImageUrl(path: string): string {
   return `${base}/storage/v1/object/public/banners/${path.split('/').map(encodeURIComponent).join('/')}`
 }
 
+/** A banner can open a shop page of Dalilak (chosen in the admin): stored as the shop's public https address,
+ *  opened inside the app/site by the router. */
+const DEFAULT_SITE = 'https://falfoul2026.github.io/dalilak'
+const siteUrls = (): string[] => {
+  const env = ((import.meta.env.VITE_SITE_URL as string | undefined) ?? '').replace(/\/$/, '')
+  return [...new Set([env, DEFAULT_SITE].filter((u) => /^https:\/\//i.test(u)))]
+}
+
+export function shopLink(slug: string): string {
+  return `${siteUrls()[0]}/l/${encodeURIComponent(slug)}/`
+}
+
+export function shopSlugFromLink(url: string | null): string | null {
+  if (!url) return null
+  for (const site of siteUrls()) {
+    const m = url.startsWith(`${site}/l/`) ? url.slice(site.length + 3).match(/^([^/?#]+)\/?$/) : null
+    if (m) return decodeURIComponent(m[1])
+  }
+  return null
+}
+
 /** wa.me link <-> number + message, for the admin form. */
 export function buildWhatsappUrl(number: string, message: string): string {
   const digits = number.replace(/[^\d]/g, '').replace(/^00/, '')

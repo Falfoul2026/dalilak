@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
-import { bannerImageUrl, fetchRunningBanners, type Banner } from '../lib/banners'
+import { bannerImageUrl, fetchRunningBanners, shopSlugFromLink, type Banner } from '../lib/banners'
 import { isSupabaseConfigured } from '../lib/supabase'
 
 /** Running banners, loaded once in the browser (dates always current), newest first. */
@@ -60,6 +60,8 @@ export function BannerStrip({ items, cta = false, placeholder = false }: { items
               {b.title.trim() && <span className="banner__title" dir="auto">{b.title}</span>}
             </>
           )
+          const shop = shopSlugFromLink(b.link_url)
+          if (shop) return <Link key={b.id} className="banner" to={localePath(lang, `/l/${shop}`)}>{body}</Link>
           return b.link_url
             ? <a key={b.id} className="banner" href={b.link_url} target="_blank" rel="sponsored noopener">{body}</a>
             : <div key={b.id} className="banner">{body}</div>

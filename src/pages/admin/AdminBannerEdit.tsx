@@ -4,12 +4,13 @@ import { useLang, useT } from '../../i18n'
 import { localePath } from '../../i18n/langs'
 import { AdminGate } from '../../components/AdminGate'
 import { Loading } from '../../components/ListState'
-import { adminGetBanner, adminSaveBanner, adminUploadBannerImage, bannerState, nextBannerSortOrder, type BannerInput } from '../../lib/admin'
+import { adminAllListings, adminGetBanner, adminSaveBanner, adminUploadBannerImage, bannerState, nextBannerSortOrder, type BannerInput } from '../../lib/admin'
 import { BannerStrip } from '../../components/BannerStrip'
-import { buildWhatsappUrl, parseWhatsappUrl, type Banner } from '../../lib/banners'
+import { buildWhatsappUrl, parseWhatsappUrl, shopLink, shopSlugFromLink, type Banner } from '../../lib/banners'
+import type { Listing } from '../../lib/types'
 import { backArrow } from '../../lib/format'
 
-type LinkKind = 'none' | 'url' | 'whatsapp'
+type LinkKind = 'none' | 'shop' | 'url' | 'whatsapp'
 
 const EMPTY: BannerInput = { title: '', link_url: '', starts_on: '', ends_on: '', is_visible: true, sort_order: '', advertiser_name: '', price_paid: '', notes: '' }
 
@@ -27,6 +28,9 @@ function AdminBannerEdit() {
   const [form, setForm] = useState<BannerInput | null>(id ? null : EMPTY)
   const [kind, setKind] = useState<LinkKind>('none')
   const [wa, setWa] = useState({ number: '', message: '' })
+  const [shop, setShop] = useState('')
+  const [shops, setShops] = useState<Listing[]>([])
+  useEffect(() => { adminAllListings().then((l) => setShops(l.filter((x) => x.status === 'active'))).catch(() => setShops([])) }, [])
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
   const file = useRef<HTMLInputElement>(null)
@@ -36,10 +40,12 @@ function AdminBannerEdit() {
     if (!r) { setMsg(t('admin.error', { msg: 'not found' })); return }
     setBanner(r.banner)
     const w = parseWhatsappUrl(r.banner.link_url)
-    setKind(w ? 'whatsapp' : r.banner.link_url ? 'url' : 'none')
+    const slug = shopSlugFromLink(r.banner.link_url)
+    setKind(slug ? 'shop' : w ? 'whatsapp' : r.banner.link_url ? 'url' : 'none')
     setWa(w ?? { number: '', message: '' })
+    setShop(slug ?? '')
     setForm({
-      title: r.banner.title, link_url: w ? '' : r.banner.link_url ?? '', starts_on: r.banner.starts_on ?? '', ends_on: r.banner.ends_on ?? '',
+      title: r.banner.title, link_url: w || slug ? '' : r.banner.link_url ?? '', starts_on: r.banner.starts_on ?? '', ends_on: r.banner.ends_on ?? '',
       is_visible: r.banner.is_visible, sort_order: String(r.banner.sort_order || ''),
       advertiser_name: r.priv?.advertiser_name ?? '', price_paid: r.priv?.price_paid ?? '', notes: r.priv?.notes ?? '',
     })
@@ -54,7 +60,7 @@ function AdminBannerEdit() {
 
   const save = async (e: FormEvent) => {
     e.preventDefault()
-    const link = kind === 'none' ? '' : kind === 'whatsapp' ? (wa.number.replace(/\D/g, '') ? buildWhatsappUrl(wa.number, wa.message) : '') : form.link_url.trim()
+    const link = kind === 'none' ? '' : kind === 'shop' ? (shop ? shopLink(shop) : '') : kind === 'whatsapp' ? (wa.number.replace(/\D/g, '') ? buildWhatsappUrl(wa.number, wa.message) : '') : form.link_url.trim()
     if (link && !/^https:\/\//i.test(link)) { setMsg(t('admin.badUrl')); return }
     setBusy(true)
     setMsg(t('admin.saving'))
@@ -118,12 +124,21 @@ function AdminBannerEdit() {
         <fieldset>
           <legend>{t('admin.link')}</legend>
           <div className="segmented">
-            {(['none', 'url', 'whatsapp'] as const).map((k) => (
+            {(['none', 'shop', 'url', 'whatsapp'] as const).map((k) => (
               <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
-                {t(k === 'none' ? 'admin.linkNone' : k === 'url' ? 'admin.linkUrl' : 'admin.linkWhatsapp')}
+                {t(k === 'none' ? 'admin.linkNone' : k === 'shop' ? 'admin.linkShop' : k === 'url' ? 'admin.linkUrl' : 'admin.linkWhatsapp')}
               </button>
             ))}
           </div>
+          {kind === 'shop' && (
+            <label>{t('admin.linkShopPick')}
+              <select required value={shop} onChange={(e) => setShop(e.target.value)}>
+                <option value="">—</option>
+                {shops.map((l) => <option key={l.id} value={l.slug}>{l.name}{l.city ? ` – ${l.city}` : ''}</option>)}
+              </select>
+              <small className="muted">{t('admin.linkShopHint')}</small>
+            </label>
+          )}
           {kind === 'url' && <label>{t('admin.url')}<input type="url" dir="ltr" placeholder="https://" value={form.link_url} onChange={(e) => set('link_url', e.target.value)} /></label>}
           {kind === 'whatsapp' && (
             <>

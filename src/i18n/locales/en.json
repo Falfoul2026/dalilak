@@ -462,7 +462,10 @@
     "bannerTitleHint": "This text is written at the bottom of the ad (shop name or offer). Keep it short.",
     "bannerPreview": "This is how the ad will look",
     "bannerImageHint": "The ad is wide (4 to 1), so the top and bottom of the picture are cut. Best: a wide 1200×300 picture.",
-    "adPlace8": "In the list (after shop 18)"
+    "adPlace8": "In the list (after shop 18)",
+    "linkShop": "A Dalilak shop",
+    "linkShopPick": "Choose the shop",
+    "linkShopHint": "Tapping the ad opens this shop's page."
   },
   "contact": {
     "title": "Add your shop",
