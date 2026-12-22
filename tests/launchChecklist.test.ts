@@ -3,7 +3,6 @@ import i18n from '../src/i18n/locales/ar.json'
 import { reviewsText } from '../src/components/Stars'
 import { cityLabel, countCities, inRegion, provinceOfCity, unknownCities } from '../src/data/cities'
 import { detailRows, isValuable } from '../src/lib/adDetails'
-import { houseAds } from '../src/lib/banners'
 import data from '../data/dalilak-data.json'
 
 describe('one spelling per city', () => {
@@ -42,19 +41,6 @@ describe('Google rating line', () => {
     expect(reviewsText(t, 7, 'ar')).toBe('7 مراجعات')
     expect(reviewsText(t, 45, 'ar')).toBe('45 مراجعة')
     expect(reviewsText(t, 2701, 'ar')).toBe('2,701 مراجعة')
-  })
-})
-
-describe('our own ads in free places', () => {
-  it('shows at most one empty ad space, never on the first screen', () => {
-    for (let sold = 0; sold <= 5; sold++) {
-      const h = houseAds(sold)
-      expect(h.filter((x) => x === 'ad').length).toBeLessThanOrEqual(1)
-      expect(h.filter((x) => x === 'add').length).toBeLessThanOrEqual(1)
-      expect(h.slice(0, Math.max(2, sold)).every((x) => x === null)).toBe(true)
-    }
-    expect(houseAds(0)).toEqual([null, null, 'add', null, 'ad'])
-    expect(houseAds(5)).toEqual([null, null, null, null, null])
   })
 })
 

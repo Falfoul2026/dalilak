@@ -54,7 +54,7 @@ export function BrunoWelcome() {
 }
 
 function useBrunoSettings() {
-  const [s, setS] = useState<BrunoSettings | null>(null)
+  const [s, setS] = useState<BrunoSettings | null | undefined>(undefined) // undefined: still loading
   useEffect(() => { void fetchBrunoSettings().then(setS) }, [])
   return s
 }
@@ -66,30 +66,41 @@ const CHANNELS = [
   { key: 'facebook_url', name: 'Facebook', cls: 'fb' },
 ] as const
 
-/** Home (Bruno first – decision by Yousef 21 Dec 2026): one slim row with his picture and «اسأل برونو».
- *  His video and channels are at the end of Home (`BrunoFollow`), so the first screen stays calm (22 Dec 2026). */
+/** Home (Bruno first – decision by Yousef 21 Dec 2026): a slim row with his picture and «اسأل برونو»,
+ *  and small buttons to his channels under it (back on 22 Dec 2026 at his request). Links come from /admin/bruno; a
+ *  link that is not set is not shown. His latest video is at the end of Home (`BrunoVideo`). */
 export function BrunoSection() {
   const t = useT()
+  const s = useBrunoSettings()
+  const channels = s ? CHANNELS.filter((c) => s[c.key]) : []
   return (
-    <button type="button" className="bruno-card bruno-card--slim card" onClick={openAskBruno}>
-      <BrunoFace size={48} />
-      <span className="bruno-card__intro">
-        <b className="bruno-card__title">{t('bruno.askTitle')}</b>
-        <span className="bruno-card__text">{t('bruno.short')}</span>
-      </span>
-      <span className="bruno-card__go" aria-hidden>💬</span>
-    </button>
+    <section className="bruno-card bruno-card--slim card">
+      <button type="button" className="bruno-card__ask" onClick={openAskBruno}>
+        <BrunoFace size={48} />
+        <span className="bruno-card__intro">
+          <b className="bruno-card__title">{t('bruno.askTitle')}</b>
+          <span className="bruno-card__text">{t('bruno.short')}</span>
+        </span>
+        <span className="bruno-card__go" aria-hidden>💬</span>
+      </button>
+      {/* the row keeps its height while loading, so the page does not jump */}
+      {(s === undefined || channels.length > 0) && (
+        <div className="bruno-follow" role="group" aria-label={t('bruno.followTitle')}>
+          {channels.map((c) => (
+            <a key={c.key} className={`bruno-follow__btn bruno-follow__btn--${c.cls}`} href={s![c.key]!} target="_blank" rel="noopener noreferrer">{c.name}</a>
+          ))}
+        </div>
+      )}
+    </section>
   )
 }
 
-/** End of Home: who Bruno is, his latest video and follow buttons. Links come from /admin/bruno; a link that is
- *  not set is not shown. */
-export function BrunoFollow() {
+/** End of Home: who Bruno is and his latest video (/admin/bruno). Hidden without a video. */
+export function BrunoVideo() {
   const t = useT()
   const s = useBrunoSettings()
   const vid = youtubeId(s?.video_url ?? null)
-  const channels = s ? CHANNELS.filter((c) => s[c.key]) : []
-  if (!s?.video_url && channels.length === 0) return null
+  if (!s?.video_url) return null
   return (
     <section className="bruno-card card" aria-labelledby="bruno-title">
       <div className="bruno-card__head">
@@ -99,7 +110,6 @@ export function BrunoFollow() {
           <p className="bruno-card__text">{t('bruno.text')}</p>
         </div>
       </div>
-      {s?.video_url && (
         <a className="bruno-video" href={s.video_url} target="_blank" rel="noopener noreferrer">
           {vid
             ? <img src={`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} alt="" loading="lazy" width={480} height={360} />
@@ -107,14 +117,6 @@ export function BrunoFollow() {
           <span className="bruno-video__play" aria-hidden>▶</span>
           <span className="bruno-video__label">{t('bruno.latest')}</span>
         </a>
-      )}
-      {channels.length > 0 && (
-        <div className="bruno-follow">
-          {channels.map((c) => (
-            <a key={c.key} className={`bruno-follow__btn bruno-follow__btn--${c.cls}`} href={s![c.key]!} target="_blank" rel="noopener noreferrer">{c.name}</a>
-          ))}
-        </div>
-      )}
     </section>
   )
 }

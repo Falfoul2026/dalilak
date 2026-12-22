@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
-import { bannerImageUrl, fetchRunningBanners, shopSlugFromLink, type Banner, type HouseAdKind } from '../lib/banners'
+import { bannerImageUrl, fetchRunningBanners, shopSlugFromLink, type Banner } from '../lib/banners'
 import { isSupabaseConfigured } from '../lib/supabase'
 
 /** Running banners, loaded once in the browser (dates always current), newest first. */
@@ -14,13 +14,12 @@ export function useRunningBanners(): Banner[] {
   return items
 }
 
-/** Our own ad in a free place: «add your shop for free» or «your ad here» (never a payment link). */
-export function HouseAd({ kind }: { kind: HouseAdKind }) {
+/** Our own ad: «your ad here» in a free place, or «add your shop for free» at the end of Home (never a payment link). */
+export function HouseAd({ add = false }: { add?: boolean }) {
   const t = useT()
   const lang = useLang()
-  const add = kind === 'add'
   return (
-    <Link to={localePath(lang, add ? '/add' : '/advertise')} className={`house-ad house-ad--${kind}`}>
+    <Link to={localePath(lang, add ? '/add' : '/advertise')} className="house-ad">
       <span className="house-ad__icon" aria-hidden>{add ? '🏪' : '📣'}</span>
       <span className="house-ad__body">
         <b>{t(add ? 'home.houseAddTitle' : 'home.houseAdTitle')}</b>
@@ -30,9 +29,9 @@ export function HouseAd({ kind }: { kind: HouseAdKind }) {
   )
 }
 
-/** One small ad rectangle (4:1) with its title written on it; `house`: what an empty place shows (our own ad), else nothing. Each banner is labelled "إعلان" (EU rules on advertising).
+/** One small ad rectangle (4:1) with its title written on it; `house`: an empty place shows «إعلانك هون», else nothing. Each banner is labelled "إعلان" (EU rules on advertising).
  *  Several banners in the same place slide every 6 seconds; swiping works too. Nothing is shown without banners. */
-export function BannerStrip({ items, cta = false, house }: { items: Banner[]; cta?: boolean; house?: HouseAdKind | null }) {
+export function BannerStrip({ items, cta = false, house = false }: { items: Banner[]; cta?: boolean; house?: boolean }) {
   const t = useT()
   const lang = useLang()
   const [index, setIndex] = useState(0)
@@ -53,7 +52,7 @@ export function BannerStrip({ items, cta = false, house }: { items: Banner[]; ct
   }, [items.length, index])
 
   if (items.length === 0) {
-    return house ? <HouseAd kind={house} /> : null
+    return house ? <HouseAd /> : null
   }
   const onScroll = () => {
     const el = row.current

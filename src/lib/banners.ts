@@ -45,17 +45,6 @@ export function bannerSlots(items: Banner[], slots: number): Banner[][] {
   return out
 }
 
-export type HouseAdKind = 'add' | 'ad'
-/** Free places near the top show at most two of our own ads: «أضف محلك مجاناً» and one «إعلانك هون». The other free
- *  places collapse, so Home never has more than one empty ad space, and none on the first screen. */
-export function houseAds(sold: number, slots = TOP_AD_SLOTS): (HouseAdKind | null)[] {
-  const out: (HouseAdKind | null)[] = Array.from({ length: slots }, () => null)
-  const free = out.map((_, i) => i).filter((i) => i >= sold && i >= 2)
-  if (free.length > 0) out[free[free.length - 1]] = 'ad'
-  if (free.length > 1) out[free[0]] = 'add'
-  return out
-}
-
 /** The Home place (1-based) of the i-th running banner, for the admin list. */
 export function bannerPlace(index: number, slots = HOME_AD_SLOTS): number {
   return (index % slots) + 1
