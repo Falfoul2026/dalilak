@@ -62,7 +62,7 @@ export function Component() {
       <p className="muted" style={{ margin: 0 }}>{t('pros.intro')}</p>
       <TileGrid label={t('pros.title')} value={cat} onChange={setCat}
         items={PROS.map((p) => ({ slug: p.slug, icon: p.icon, label: t(`categories.${p.slug}`) }))} />
-      <BannerStrip items={banners.slice(0, 1)} house="ad" />
+      <BannerStrip items={banners.slice(0, 1)} house />
       {error ? <ErrorBox onRetry={() => setTick((n) => n + 1)} /> : items === null ? <Loading /> : items.length === 0 ? <Empty text={t('list.empty')} /> : (
         <ul className="listing-list">
           {items.map((l) => <li key={l.id}><ListingCard l={l} featured={l.premium_active} /></li>)}

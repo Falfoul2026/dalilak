@@ -92,9 +92,11 @@
   - Every Google rating says «تقييم Google» + number of reviews (`RatingLine`, `reviewsText`). `/top` explains its formula (`pages.top.how`).
   - «بيحكي عربي – تم التحقق» only with `listings.arabic_verified_on` (button in /admin, dated). `language_verified` came from the
     import and proves nothing: never use it for a claim.
-  - Ad places on Home: real ads, else at most «أضف محلك مجاناً» + one «إعلانك هون» (`houseAds`), never on the first screen.
+  - Ad places on Home: all 5 top places are always shown: a real ad, else «إعلانك هون» (Yousef, 22 Dec 2026; do not reduce them again).
   - Housing, jobs, events: not promoted while empty (`useSections`), their pages say «قريباً».
-  - `BrunoFab` rests in the page margin (16 px visible) and must never cover text or buttons; hidden on forms and while typing.
+  - `BrunoFab` is 64 px and fully visible at rest (Yousef, 22 Dec 2026: the docked one was not noticed); he slips aside while scrolling
+    and settles where he covers the fewest buttons; hidden on forms and while typing.
+  - Home keeps small buttons to Bruno's channels in his card at the top (`BrunoSection`).
   - One city filter everywhere (`ProvinceSelect`), one spelling per city (`src/data/cities.ts`: show cities with `cityLabel`).
   - Valuable ads (business, property, car, rental, or 1,000 €+) need a photo and a known seller to go live (`assert_ad_ready` in SQL,
     `src/lib/adDetails.ts` for the fields). The ad page shows a scam warning before the contact form.

@@ -6,12 +6,12 @@ import { formatNumber } from '../lib/format'
 import { CategoryGrid, ProvinceSelect, ResultsBar } from '../components/Filters'
 import { FeaturedCarousel } from '../components/FeaturedCarousel'
 import { SectionSwitch } from '../components/SectionSwitch'
-import { BannerStrip, useRunningBanners } from '../components/BannerStrip'
-import { bannerSlots, houseAds, LIST_AD_EVERY, LIST_AD_SLOTS, TOP_AD_SLOTS } from '../lib/banners'
+import { BannerStrip, HouseAd, useRunningBanners } from '../components/BannerStrip'
+import { bannerSlots, LIST_AD_EVERY, LIST_AD_SLOTS, TOP_AD_SLOTS } from '../lib/banners'
 import { RamadanStrip } from '../components/RamadanStrip'
 import { QuickLinks } from '../components/QuickLinks'
 import { InviteFriends } from '../components/InviteFriends'
-import { BrunoFollow, BrunoPickBox, BrunoSection } from '../components/Bruno'
+import { BrunoPickBox, BrunoSection, BrunoVideo } from '../components/Bruno'
 import { NewcomerCard } from '../components/NewcomerCard'
 import { ListingCard } from '../components/ListingCard'
 import { NoResults } from '../components/NoResults'
@@ -95,10 +95,10 @@ export function Component() {
   const filtered = !isDefault
   // One sentence on what Dalilak is, Bruno (slim), then small ad places: at the top, between the two category rows,
   // under the shortcuts, before «برونو بيرشّح», under «أماكن مميزة», then after every LIST_AD_EVERY shops in the list.
-  // Free places show at most two of our own ads (`houseAds`); those after the categories hide while searching.
+  // All five top places show «إعلانك هون» while free (decision by Yousef 22 Dec 2026); those after the categories,
+  // and the free ones, hide while searching.
   const banners = useRunningBanners()
   const slots = bannerSlots(banners, TOP_AD_SLOTS + LIST_AD_SLOTS)
-  const house = houseAds(banners.length)
   const ctaSlot = Math.min(banners.length, TOP_AD_SLOTS) - 1 // «أعلن معنا» under the last top ad shown
   return (
     <>
@@ -113,20 +113,20 @@ export function Component() {
       </div>}
       <SectionSwitch active="places" />
       {!filters.q.trim() && <BrunoSection />}
-      <BannerStrip items={slots[0]} cta={ctaSlot === 0} />
+      <BannerStrip items={slots[0]} cta={ctaSlot === 0} house={!filtered} />
       <CategoryGrid value={filters.category} onChange={(category) => update({ category })} to={5} />
-      <BannerStrip items={slots[1]} cta={ctaSlot === 1} />
+      <BannerStrip items={slots[1]} cta={ctaSlot === 1} house={!filtered} />
       <CategoryGrid value={filters.category} onChange={(category) => update({ category })} from={5} />
       <ProvinceSelect value={filters.province} onChange={(province) => update({ province })} />
 
       {!filtered && <QuickLinks />}
-      {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} house={house[2]} />}
+      {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} house />}
       {!filtered && <NewcomerCard />}
       {!filtered && <RamadanStrip />}
-      {!filtered && <BannerStrip items={slots[3]} cta={ctaSlot === 3} house={house[3]} />}
+      {!filtered && <BannerStrip items={slots[3]} cta={ctaSlot === 3} house />}
       {!filtered && <BrunoPickBox />}
       {!filtered && <FeaturedCarousel category={null} province={null} />}
-      {!filtered && <BannerStrip items={slots[4]} cta={ctaSlot === 4} house={house[4]} />}
+      {!filtered && <BannerStrip items={slots[4]} cta={ctaSlot === 4} house />}
 
       <section aria-labelledby="list-title" className="stack" style={{ marginTop: 16 }}>
         <h2 id="list-title" className="section-title">{filtered ? t('list.results') : t('list.allListings')}</h2>
@@ -152,7 +152,8 @@ export function Component() {
           </button>
         )}
       </section>
-      {!filtered && <BrunoFollow />}
+      {!filtered && <BrunoVideo />}
+      {!filtered && <HouseAd add />}
       {!filtered && <div style={{ marginTop: 20 }}><InviteFriends /></div>}
     </>
   )

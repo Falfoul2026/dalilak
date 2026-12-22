@@ -658,12 +658,14 @@ a.chip { text-decoration: none; }
 .bruno-admin__actions { display: flex; gap: 10px; flex: none; }
 
 /* «اسأل برونو» */
-/* At rest only his edge shows, inside the page margin (--gutter), so he never covers text or buttons. */
-.bruno-fab { --fab: 50px; position: fixed; z-index: 9; bottom: calc(var(--nav-h) + var(--safe-bottom) + 14px);
-  inset-inline-end: max(0px, calc((100vw - var(--app-w)) / 2)); width: var(--fab); height: var(--fab); padding: 0; border: 0; background: none; cursor: pointer;
-  transform: translateX(calc(var(--fab) - var(--gutter))) }
-[dir='rtl'] .bruno-fab { transform: translateX(calc(var(--gutter) - var(--fab))); }
+/* Fully visible at rest; while the page scrolls only his edge shows (`BrunoFab` also picks a spot free of buttons). */
+.bruno-fab { --fab: 64px; position: fixed; z-index: 9; bottom: calc(var(--nav-h) + var(--safe-bottom) + 14px);
+  inset-inline-end: calc(max(0px, (100vw - var(--app-w)) / 2) + 8px); width: var(--fab); height: var(--fab); padding: 0; border: 0; background: none; cursor: pointer;
+  transition: transform 0.2s ease-out; }
+.bruno-fab--away { transform: translateX(calc(var(--fab) - 8px)); }
+[dir='rtl'] .bruno-fab--away { transform: translateX(calc(8px - var(--fab))); }
 .bruno-fab:focus-visible, [dir='rtl'] .bruno-fab:focus-visible { transform: none; }
+@media (prefers-reduced-motion: reduce) { .bruno-fab { transition: none; } }
 .bruno-fab .bruno-face { display: block; border: 3px solid #fff; box-shadow: 0 3px 10px rgb(0 0 0 / 0.25); }
 
 .ask-bruno { position: fixed; inset: 0; z-index: 90; background: rgb(6 40 38 / 0.55); display: flex; align-items: flex-end; justify-content: center; }
@@ -730,15 +732,17 @@ a.chip { text-decoration: none; }
 .home-hero__value { margin: 0; font-size: 20px; line-height: 1.45; font-weight: 700; }
 .home-hero__stats { display: flex; gap: 18px; margin: 4px 0 0; color: var(--text-muted); font-size: 14px; }
 .home-hero__stats b { color: var(--primary); font-size: 18px; }
-.bruno-card--slim { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 12px; text-align: start; cursor: pointer; font: inherit; }
+.bruno-card--slim { padding: 8px 12px 10px; }
+.bruno-card__ask { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: start; cursor: pointer; font: inherit; }
+.bruno-card--slim .bruno-follow { min-height: 30px; }
+.bruno-card--slim .bruno-follow__btn { padding: 6px 4px; line-height: 18px; }
 .bruno-card--slim .bruno-card__intro { display: grid; flex: 1; min-width: 0; }
 .bruno-card--slim .bruno-card__title { font-size: 16px; }
 .bruno-card__go { font-size: 20px; }
 
 /* Our own ads in a free place */
-.house-ad { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 14px; border-radius: var(--radius); text-decoration: none;
+.house-ad { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 9px 14px; border-radius: var(--radius); text-decoration: none;
   color: var(--text); background: var(--surface); border: 1px dashed var(--primary); }
-.house-ad--ad { border-color: var(--accent); }
 .house-ad__icon { font-size: 26px; }
 .house-ad__body { display: grid; font-size: 13px; }
 .house-ad__body b { font-size: 15px; }

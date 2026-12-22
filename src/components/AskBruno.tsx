@@ -24,13 +24,59 @@ const isHiddenPath = (rest: string) => /^\/(admin|owner)/.test(rest)
 /** Pages with a form to fill in: Bruno stays away. */
 const isFormPath = (rest: string) => /^\/(add|advertise|report|review|contact|market\/sell)/.test(rest)
 
-/** The floating Bruno: tap him to ask. He never covers text or buttons (Yousef, 22 Dec 2026): he rests in the page
- *  margin with only his edge showing, and leaves while someone types. Not on the admin/owner pages, not on forms. */
+const FAB_SIZE = 64
+const FAB_STEP = 32
+const FAB_STEPS = 9
+
+/** How far to lift Bruno (px) so he covers as few small controls as possible; the lowest free spot wins.
+ *  Wide links (whole cards) do not count: his spot is the empty end of the card. */
+function freeSpot(el: HTMLElement): number {
+  const left = el.offsetLeft // his place at rest, also while he is slipped aside (offsetLeft ignores transforms)
+  const bottom = window.innerHeight - parseFloat(getComputedStyle(el).bottom || '0') + Number(el.dataset.lift ?? 0)
+  const wide = document.documentElement.clientWidth * 0.6
+  const controls = [...document.querySelectorAll<HTMLElement>('main a, main button, main select, main input')]
+    .filter((c) => !(c.tagName === 'A' && c.offsetWidth > wide))
+    .map((c) => c.getBoundingClientRect())
+    .filter((r) => r.width > 0 && r.bottom > 0 && r.top < window.innerHeight && r.right > left && r.left < left + FAB_SIZE)
+  let best = 0
+  let least = Infinity
+  for (let i = 0; i < FAB_STEPS; i++) {
+    const lift = i * FAB_STEP
+    const covered = controls.reduce((sum, r) => sum + Math.max(0, Math.min(r.bottom, bottom - lift) - Math.max(r.top, bottom - lift - FAB_SIZE)), 0)
+    if (covered < least) { least = covered; best = lift }
+    if (least === 0) break
+  }
+  return best
+}
+
+/** The floating Bruno: tap him to ask. Fully visible at rest (Yousef, 22 Dec 2026: the small docked one was not
+ *  noticed). He slips to the edge while the page scrolls, comes back at a spot that is free of buttons, and leaves
+ *  while someone types. Not on the admin/owner pages, not on forms. */
 export function BrunoFab() {
   const t = useT()
   const rest = splitLocale(useLocation().pathname).rest
   const hidden = isHiddenPath(rest) || isFormPath(rest)
   const [typing, setTyping] = useState(false)
+  const [scrolling, setScrolling] = useState(false)
+  const [lift, setLift] = useState(0)
+  const fab = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (hidden) return
+    const settle = () => { if (fab.current) setLift(freeSpot(fab.current)); setScrolling(false) }
+    let timer = window.setTimeout(settle, 1200) // once the page has loaded its data
+    const onMove = () => {
+      setScrolling(true)
+      window.clearTimeout(timer)
+      timer = window.setTimeout(settle, 450)
+    }
+    window.addEventListener('scroll', onMove, { passive: true })
+    window.addEventListener('resize', onMove)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('scroll', onMove)
+      window.removeEventListener('resize', onMove)
+    }
+  }, [hidden, rest])
   useEffect(() => {
     if (hidden) return
     const onFocus = () => setTyping(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? ''))
@@ -45,8 +91,9 @@ export function BrunoFab() {
   }, [hidden, rest])
   if (hidden || typing) return null
   return (
-    <button type="button" className="bruno-fab" onClick={openAskBruno} aria-label={t('bruno.askTitle')}>
-      <BrunoFace size={44} />
+    <button type="button" ref={fab} data-lift={lift} style={{ bottom: `calc(var(--nav-h) + var(--safe-bottom) + ${14 + lift}px)` }}
+      className={`bruno-fab${scrolling ? ' bruno-fab--away' : ''}`} onClick={openAskBruno} aria-label={t('bruno.askTitle')}>
+      <BrunoFace size={58} />
     </button>
   )
 }
