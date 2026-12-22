@@ -7,6 +7,7 @@ import type { Listing } from '../lib/types'
 import { FeaturedBadge, VerifyArabicTag } from './Badges'
 import { RatingLine } from './Stars'
 import { hasHours, openNow } from '../lib/hours'
+import { SaveButton } from './SaveButton'
 
 /** One row in a list. `featured` shows the paid label; pass it whenever the card's position comes from payment. */
 export function ListingCard({ l, featured, rank }: { l: Listing; featured?: boolean; rank?: number }) {
@@ -14,6 +15,7 @@ export function ListingCard({ l, featured, rank }: { l: Listing; featured?: bool
   const lang = useLang()
   const showLogo = l.premium_active && l.logo_path
   return (
+    <div className="listing-card-wrap">
     <Link to={localePath(lang, `/l/${l.slug}`)} className={`listing-card${featured ? ' listing-card--featured' : ''}`}>
       {rank !== undefined && <span className="listing-card__rank" aria-label={t('top.rank', { n: rank })}>{rank}</span>}
       {/* Logo only for premium listings; free listings stay text-only. */}
@@ -40,5 +42,7 @@ export function ListingCard({ l, featured, rank }: { l: Listing; featured?: bool
         )}
       </span>
     </Link>
+    <SaveButton listingId={l.id} compact />
+    </div>
   )
 }

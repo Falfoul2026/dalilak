@@ -66,7 +66,7 @@
     },
     "saved": {
       "title": "Enregistrés",
-      "desc": "Les adresses que vous enregistrez apparaissent ici."
+      "desc": "Les commerces que vous avez enregistrés, le plus récent en premier. Touchez 🔖 à côté d'un commerce pour l'enregistrer."
     }
   },
   "settings": {
@@ -153,7 +153,8 @@
     "soon": "La connexion arrive à la prochaine étape."
   },
   "saved": {
-    "empty": "Vous n’avez encore rien enregistré. Touchez « Enregistrer » sur la page d’une adresse."
+    "empty": "Vous n’avez encore rien enregistré. Touchez « Enregistrer » sur la page d’une adresse.",
+    "onDevice": "Gardés sur ce téléphone uniquement. Pas besoin de compte, personne d'autre ne les voit."
   },
   "soonPage": {
     "report": "Formulaire de signalement",

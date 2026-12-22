@@ -33,3 +33,12 @@ describe('offers & sharing', () => {
     expect(whatsappShareUrl('خصم 20%', 'https://x.be/l/a')).toBe(`https://wa.me/?text=${encodeURIComponent('خصم 20%\nhttps://x.be/l/a')}`)
   })
 })
+
+describe('saved places on the phone', async () => {
+  const { toggleSavedId } = await import('../src/lib/favorites')
+  it('adds to the front and removes', () => {
+    expect(toggleSavedId([], 5)).toEqual([5])
+    expect(toggleSavedId([5, 2], 7)).toEqual([7, 5, 2])
+    expect(toggleSavedId([7, 5, 2], 5)).toEqual([7, 2])
+  })
+})
