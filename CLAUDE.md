@@ -28,6 +28,8 @@
   The banner title is written on the ad; a banner can link to a Dalilak shop (`shopLink`, opened by the router). Bruno's card is always first on Home, above the ads (decisions by Yousef 21 Dec 2026).
 - Android: never commit the upload key or its passwords (kept outside the repo, `DALILAK_SIGNING`). Raise
   `versionCode` for every Play upload. The app build (`CAP_BUILD=1`) must not register a service worker.
+  Yousef builds from his tablet with `.github/workflows/android.yml` (run by hand on `main`): test APK + signed `.aab`. The key is
+  only in the secret `ANDROID_SIGNING`; the repo and its build artifacts are public, so never print or upload it.
 - Hosting (decision by Yousef, Dec 2026, Netlify out of credits): GitHub Pages at https://falfoul2026.github.io/dalilak/
   (`.github/workflows/pages.yml`, folder `/dalilak/` via `SITE_BASE`, nested `page/index.html`). Never hard-code "/" paths:
   use router links, `import.meta.env.BASE_URL`, `stripBase`/`siteHref` (src/i18n/langs.ts). Netlify files are kept untouched.
