@@ -136,7 +136,7 @@ export function Component() {
         <a className="action" href={whatsappShareUrl(`${l.name} – ${kind}${comma}${place}`, publicUrl(localePath(lang, `/l/${l.slug}`)))}
           target="_blank" rel="noopener" aria-label={t('listing.shareWhatsapp')} onClick={() => track(l.id, 'share')}><IconWhatsapp /><span>{t('listing.whatsapp')}</span></a>
         <button type="button" className="action" onClick={() => void share()}><IconShare /><span>{t('listing.share')}</span></button>
-        {flags.userAccounts && <SaveButton listingId={l.id} />}
+        <SaveButton listingId={l.id} />
       </div>
 
       <HoursBox l={l} />

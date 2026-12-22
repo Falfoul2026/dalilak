@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
-import { LangContext, useT } from '../i18n'
+import { LangContext, useLang, useT } from '../i18n'
 import { LANGS, dirOf, localePath, siteHref, splitLocale, type Lang } from '../i18n/langs'
 import { BottomNav } from './BottomNav'
 import { InstallHint } from './InstallHint'
@@ -10,10 +10,10 @@ import { AskBruno, BrunoFab } from './AskBruno'
 import { Logo } from './Logo'
 import { LangMenu } from './LangMenu'
 import { CountryMenu } from './CountryMenu'
-import { IconSearch } from './Icons'
+import { IconBookmark, IconSearch } from './Icons'
 import { HeaderSearchContext, headerSearchKind } from '../lib/headerSearch'
 import { AuthProvider } from '../lib/auth'
-import { FavoritesProvider } from '../lib/favorites'
+import { FavoritesProvider, useFavorites } from '../lib/favorites'
 import { initNative } from '../lib/native'
 
 export function Layout({ lang }: { lang: Lang }) {
@@ -61,6 +61,7 @@ function Shell({ lang }: { lang: Lang }) {
             <span className="brand__name">{t('app.name')}</span>
           </Link>
           <div className="header__menus">
+            <SavedLink />
             <CountryMenu />
             {!kind && <LangMenu lang={lang} rest={rest} />}
           </div>
@@ -88,5 +89,18 @@ function Shell({ lang }: { lang: Lang }) {
       <AskBruno />
       <BottomNav />
     </div>
+  )
+}
+
+/** Header shortcut to «محفوظاتي», with how many places are saved. */
+function SavedLink() {
+  const t = useT()
+  const lang = useLang()
+  const { order } = useFavorites()
+  return (
+    <Link to={localePath(lang, '/saved')} className="saved-link" aria-label={`${t('nav.saved')} (${order.length})`} title={t('nav.saved')}>
+      <IconBookmark size={20} />
+      {order.length > 0 && <span className="saved-link__n" aria-hidden>{order.length > 99 ? '99+' : order.length}</span>}
+    </Link>
   )
 }

@@ -66,7 +66,7 @@
     },
     "saved": {
       "title": "Bewaard",
-      "desc": "Adressen die je bewaart, verschijnen hier."
+      "desc": "De zaken die je bewaard hebt, de nieuwste eerst. Tik op 🔖 naast een zaak om ze te bewaren."
     }
   },
   "settings": {
@@ -153,7 +153,8 @@
     "soon": "Inloggen komt in de volgende stap."
   },
   "saved": {
-    "empty": "Je hebt nog niets bewaard. Tik op ‘Bewaren’ op de pagina van een adres."
+    "empty": "Je hebt nog niets bewaard. Tik op ‘Bewaren’ op de pagina van een adres.",
+    "onDevice": "Alleen op deze telefoon bewaard. Geen account nodig, niemand anders ziet ze."
   },
   "soonPage": {
     "report": "Meldformulier",

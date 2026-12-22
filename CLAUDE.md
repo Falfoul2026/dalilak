@@ -83,3 +83,7 @@
   approved ones are public (`proof_ref` stays private). Shown on the shop page (`VerifiedReviews`). Not used in rankings.
 - «وصلت جديد؟» (`/newcomer`, data in `src/data/newcomer.ts`): 10 first steps in Belgium in 4 languages, each linked to the
   app's guides/categories/pages; ticks are kept on the phone only (localStorage `dalilak.newcomer`). General info only.
+- «محفوظاتي» (decision by Yousef 22 Dec 2026): visitors save places with 🔖 (beside every `ListingCard` and on the shop page);
+  `/saved` lists them newest first; the header bookmark shows the count. Without visitor accounts they are kept on the phone
+  only (localStorage `dalilak.saved`, `src/lib/favorites.tsx`), no login, nothing sent to the server. Distinct from
+  «خياراتنا المفضلة» (`/picks`, Featured shops).
