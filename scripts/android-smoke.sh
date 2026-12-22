@@ -4,7 +4,9 @@
 set -euo pipefail
 apk=$1 shot=$2
 pkg=be.dalilak.app.test
-image='system-images;android-34;google_apis;x86_64'
+# Plain Android, without Google Play services: on a fresh emulator those update themselves a minute after the start,
+# and Android then kills every app that has used their font provider (AppCompat's emoji support does).
+image='system-images;android-34;default;x86_64'
 sdk=${ANDROID_HOME:?}
 export PATH="$sdk/cmdline-tools/latest/bin:$sdk/platform-tools:$sdk/emulator:$PATH"
 
@@ -22,7 +24,7 @@ adb install -r "$apk"
 
 report() { # the app's own lines, page errors, and why Android stopped it
   adb logcat -d > /tmp/logcat.txt
-  grep -E "Capacitor|chromium: \[|Fatal signal|has died|lowmemorykiller: Kill|lmkd.*kill|Force finishing|Killing .*$pkg|ANR in|FATAL EXCEPTION" -A3 /tmp/logcat.txt \
+  grep -E "Capacitor|chromium: \[(ERROR:console|INFO:CONSOLE)|Fatal signal|has died|lowmemorykiller: Kill|lmkd.*kill|Force finishing|Killing .*$pkg|ANR in|FATAL EXCEPTION" -A3 /tmp/logcat.txt \
     | cut -c1-300 | tail -100 || true
 }
 fail() { report; adb exec-out screencap -p > "$shot" || true; echo "::error::$1"; exit 1; }
