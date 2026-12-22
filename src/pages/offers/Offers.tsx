@@ -6,6 +6,8 @@ import { Empty, ErrorBox, Loading } from '../../components/ListState'
 import { OfferCard } from '../../components/OfferCard'
 import { SectionSwitch } from '../../components/SectionSwitch'
 import { fetchRunningOffers, type Offer } from '../../lib/offers'
+import { countryOfRegion } from '../../data/provinces'
+import { useCountry } from '../../lib/country'
 import { isSupabaseConfigured } from '../../lib/supabase'
 import { useFilters } from '../../lib/useFilters'
 
@@ -14,14 +16,16 @@ import { useFilters } from '../../lib/useFilters'
 export function Component() {
   const t = useT()
   const { filters, update } = useFilters()
-  const [offers, setOffers] = useState<Offer[] | null>(isSupabaseConfigured ? null : [])
+  const country = useCountry()
+  const [all, setAll] = useState<Offer[] | null>(isSupabaseConfigured ? null : [])
+  const offers = useMemo(() => all?.filter((o) => !o.listing || countryOfRegion(o.listing.province) === country) ?? null, [all, country])
   const [error, setError] = useState(false)
   const [tick, setTick] = useState(0)
 
   useEffect(() => {
     if (!isSupabaseConfigured) return
     setError(false)
-    fetchRunningOffers().then(setOffers).catch(() => setError(true))
+    fetchRunningOffers().then(setAll).catch(() => setError(true))
   }, [tick])
 
   const shown = useMemo(() => (offers ?? []).filter((o) =>

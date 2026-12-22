@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { useT } from '../i18n'
 import { COUNTRIES } from '../data/countries'
-import { setCountry, useCountry } from '../lib/country'
+import { setCountry, useCountry, useOpenCountries } from '../lib/country'
 
 /** Where the visitor lives: the lists only show places in that country. Countries not open yet say "soon". */
 export function CountryMenu() {
   const t = useT()
   const country = useCountry()
+  const open = useOpenCountries()
   const ref = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
     const close = (e: Event) => {
@@ -25,10 +26,10 @@ export function CountryMenu() {
       <div className="lang-menu__list" role="group" aria-label={t('country.label')}>
         <p className="country-menu__hint">{t('country.label')}</p>
         {COUNTRIES.map((c) => (
-          <button key={c.code} type="button" disabled={!c.active} aria-current={c.code === country ? 'true' : undefined}
+          <button key={c.code} type="button" disabled={!open.includes(c.code)} aria-current={c.code === country ? 'true' : undefined}
             onClick={() => { setCountry(c.code); if (ref.current) ref.current.open = false }}>
             <span aria-hidden>{c.flag}</span> {t(`country.names.${c.code}`)}
-            {!c.active && <small className="country-menu__soon">{t('country.soon')}</small>}
+            {!open.includes(c.code) && <small className="country-menu__soon">{t('country.soon')}</small>}
           </button>
         ))}
       </div>

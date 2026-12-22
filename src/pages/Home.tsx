@@ -21,7 +21,7 @@ import { isSupabaseConfigured } from '../lib/supabase'
 import { useDebounced, useFilters } from '../lib/useFilters'
 import type { Filters, Listing } from '../lib/types'
 import { useHeaderSearch } from '../lib/headerSearch'
-import { useCountry } from '../lib/country'
+import { hasBelgianPages, useCountry } from '../lib/country'
 
 /** Build time: the first page of "All shops" goes into the static HTML (crawlable links).
  *  Premium listings are not in it: they are in the «أماكن مميزة» strip above. */
@@ -104,7 +104,7 @@ export function Component() {
     <>
       {!filters.q.trim() && <div className="home-hero">
         <h1 className="home-hero__value">{t('home.value')}</h1>
-        {pre && pre.places > 0 && (
+        {pre && pre.places > 0 && country === 'BE' && (
           <p className="home-hero__stats">
             <span><b>{formatNumber(pre.places, lang)}</b> {t('home.places')}</span>
             <span><b>{formatNumber(pre.cities, lang)}</b> {t('home.cities')}</span>
@@ -121,8 +121,8 @@ export function Component() {
 
       {!filtered && <QuickLinks />}
       {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} house />}
-      {!filtered && <NewcomerCard />}
-      {!filtered && <RamadanStrip />}
+      {!filtered && hasBelgianPages(country) && <NewcomerCard />}
+      {!filtered && hasBelgianPages(country) && <RamadanStrip />}
       {!filtered && <BannerStrip items={slots[3]} cta={ctaSlot === 3} house />}
       {!filtered && <BrunoPickBox />}
       {!filtered && <FeaturedCarousel category={null} province={null} />}

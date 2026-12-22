@@ -9,7 +9,9 @@ import { HoursEditor } from '../../components/HoursEditor'
 import { OwnerLinkBox } from '../../components/OwnerLinkBox'
 import { Loading } from '../../components/ListState'
 import { CATEGORIES } from '../../data/categories'
-import { LAUNCH_PROVINCE_SLUGS, OTHER_PROVINCE_SLUGS } from '../../data/provinces'
+import { RegionOptions } from '../../components/Filters'
+import { COUNTRIES, type CountryCode } from '../../data/countries'
+import { REGIONS, countryOfRegion } from '../../data/provinces'
 import {
   MAX_GALLERY, adminCreateListing, adminDeletePhoto, adminGetListing, adminPhotos, adminSetArabicVerified, adminSetFeatured, adminSetHours,
   adminUpdateListing, adminUploadPhoto, type AdminPhoto, type ListingInput,
@@ -54,6 +56,8 @@ function AdminEdit() {
   if (!form) return msg ? <div className="card">{msg}</div> : <Loading />
   const set = <K extends keyof ListingInput>(k: K, v: ListingInput[K]) => setForm({ ...form, [k]: v })
 
+  const country = countryOfRegion(form.province) ?? 'BE'
+
   const save = async (e: FormEvent) => {
     e.preventDefault()
     setBusy(true)
@@ -87,7 +91,7 @@ function AdminEdit() {
       )}
 
       {listing && <FeaturedBox listing={listing} onChange={setListing} />}
-      {listing && <SubscriptionBox listingId={listing.id} name={listing.name} slug={listing.slug} onChange={() => void adminGetListing(listing.id).then(setListing)} />}
+      {listing && <SubscriptionBox listingId={listing.id} name={listing.name} slug={listing.slug} country={countryOfRegion(listing.province)} onChange={() => void adminGetListing(listing.id).then(setListing)} />}
       {listing && <OwnerLinkBox listing={listing} />}
       {listing && <ArabicBox listing={listing} onChange={(l) => { setListing(l); setForm((f) => f && { ...f, languages: l.languages, language_verified: l.language_verified }) }} />}
       {listing && <HoursForm listing={listing} />}
@@ -100,12 +104,17 @@ function AdminEdit() {
               {CATEGORIES.map((c) => <option key={c.slug} value={c.slug}>{c.icon} {t(`categories.${c.slug}`)}</option>)}
             </select>
           </label>
-          <label>{t('admin.province')}
-            <select value={form.province} onChange={(e) => set('province', e.target.value)}>
-              {[...LAUNCH_PROVINCE_SLUGS, ...OTHER_PROVINCE_SLUGS].map((p) => <option key={p} value={p}>{t(`provinces.${p}`)}</option>)}
+          <label>{t('admin.country')}
+            <select value={country} onChange={(e) => set('province', REGIONS[e.target.value as CountryCode][0])}>
+              {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.flag} {t(`country.names.${c.code}`)}</option>)}
             </select>
           </label>
         </div>
+        <label>{t('admin.province')}
+          <select value={form.province} onChange={(e) => set('province', e.target.value)}>
+            <RegionOptions country={country} />
+          </select>
+        </label>
         <label>{t('admin.typeLabel')}<input dir="auto" value={form.type_label} onChange={(e) => set('type_label', e.target.value)} /></label>
         <div className="form__row">
           <label>{t('admin.city')}<input dir="auto" value={form.city} onChange={(e) => set('city', e.target.value)} /></label>
@@ -193,6 +202,7 @@ function HoursForm({ listing }: { listing: Listing }) {
   const t = useT()
   const [hours, setHours] = useState<Hours>(listing.hours ?? {})
   const [msg, setMsg] = useState('')
+
   const save = async (e: FormEvent) => {
     e.preventDefault()
     setMsg(t('admin.saving'))

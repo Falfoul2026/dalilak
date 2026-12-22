@@ -8,6 +8,7 @@ import { ProvinceSelect, TileGrid } from '../../components/Filters'
 import { ComingSoon, Empty, ErrorBox, Loading } from '../../components/ListState'
 import { SectionSwitch } from '../../components/SectionSwitch'
 import { cityLabel, inRegion, unknownCities } from '../../data/cities'
+import { inCountry, useCountry } from '../../lib/country'
 import { formatNumber, normalizeForSearch } from '../../lib/format'
 import { HOUSING_CATEGORIES, MARKET_CATEGORIES, fetchAds, type Ad, type AdCategory } from '../../lib/market'
 import { isSupabaseConfigured } from '../../lib/supabase'
@@ -37,6 +38,7 @@ function Board({ section }: { section: 'market' | 'housing' }) {
   const [error, setError] = useState(false)
   const [tick, setTick] = useState(0)
   const { q } = useHeaderSearch()
+  const country = useCountry()
   const [category, setCategory] = useState<AdCategory | null>(null)
   const [city, setCity] = useState<string | null>(null)
 
@@ -48,7 +50,7 @@ function Board({ section }: { section: 'market' | 'housing' }) {
 
   const cats = section === 'housing' ? HOUSING_CATEGORIES : MARKET_CATEGORIES
   const k = section === 'housing' ? 'housing' : 'market'
-  const inSection = useMemo(() => (ads ?? []).filter((a) => cats.some((c) => c.slug === a.category)), [ads, cats])
+  const inSection = useMemo(() => (ads ?? []).filter((a) => cats.some((c) => c.slug === a.category) && inCountry(a.city, country)), [ads, cats, country])
   const extra = useMemo(() => unknownCities(inSection.map((a) => a.city)), [inSection])
   const shown = useMemo(() => {
     const nq = normalizeForSearch(q)

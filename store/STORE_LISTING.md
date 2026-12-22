@@ -9,13 +9,15 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 ## العربية (ar)
 
 **App name**
-دليلك - دليل الجالية العربية
+دليلك
 
 **Short description**
-مطاعم وملاحم حلال وأطباء ومحامون للجالية العربية في بلجيكا، في مكان واحد
+مطاعم وملاحم حلال وأطباء ومحامون وخدمات عربية، في مكان واحد
 
 **Full description**
-دليلك هو دليل مجاني للجالية العربية في بلجيكا. اعثر بسهولة على المطاعم والملاحم الحلال والأطباء والمحامين والمساجد وغيرها، في بروكسل وأنتويرب ولييج وكل المناطق.
+دليلك هو دليل مجاني للأماكن والخدمات العربية، مفتوح للجميع. اعثر بسهولة على المطاعم والملاحم الحلال والأطباء والمحامين والمساجد وغيرها.
+
+المحلات المتوفرة الآن في بلجيكا (بروكسل وأنتويرب ولييج وكل المناطق)، وبلدان أوروبية أخرى قريباً.
 
 ما الذي يقدمه دليلك؟
 • بحث سريع بالاسم أو الفئة أو المنطقة
@@ -25,7 +27,7 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 • قائمة «الأعلى تقييماً» مرتبة حسب تقييم Google وعدد المراجعات، والدفع لا يغيّر هذا الترتيب
 • قسم «بيع وشراء»: محلات وعقارات وسيارات وأغراض
 • «عروض وخصومات» من مطاعم ومحلات الجالية
-• قسم رمضان: عروض رمضان، عزومات وإفطارات، وإمساكية لمدن بلجيكا
+• قسم رمضان: عروض رمضان، عزومات وإفطارات، وإمساكية
 • «محفوظاتي»: احفظ أماكنك المفضلة على هاتفك بدون حساب
 • شارة «بيحكي عربي – تم التحقق» فقط للمحلات التي تأكدنا منها بأنفسنا
 • دليل المعاملات (البلدية، التأمين الصحي، المدارس…) وأرقام مهمة
@@ -43,13 +45,15 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 ## Français (fr-FR)
 
 **App name**
-Dalilak - Guide arabe Belgique
+Dalilak
 
 **Short description**
-Restaurants, boucheries halal, médecins, avocats : le guide arabe en Belgique
+Restaurants, boucheries halal, médecins, avocats : les adresses arabes
 
 **Full description**
-Dalilak est le guide gratuit de la communauté arabe en Belgique. Trouvez facilement restaurants, boucheries halal, médecins, avocats, mosquées et bien plus, à Bruxelles, Anvers, Liège et partout en Belgique.
+Dalilak est le guide gratuit des adresses et services arabes, ouvert à tous. Trouvez facilement restaurants, boucheries halal, médecins, avocats, mosquées et bien plus.
+
+Les adresses sont aujourd’hui en Belgique (Bruxelles, Anvers, Liège et toutes les régions). D’autres pays d’Europe arrivent bientôt.
 
 Ce que vous offre Dalilak :
 • Recherche rapide par nom, catégorie ou région
@@ -59,7 +63,7 @@ Ce que vous offre Dalilak :
 • « Les mieux notés » : classement selon la note Google et le nombre d’avis ; payer ne change pas ce classement
 • Rubrique « Acheter & vendre » : commerces, immobilier, voitures, objets
 • « Offres et réductions » des restaurants et commerces
-• Ramadan : offres, iftars et calendrier des villes belges
+• Ramadan : offres, iftars et calendrier
 • « Enregistrés » : gardez vos adresses sur votre téléphone, sans compte
 • Badge « Parle arabe – vérifié » seulement pour les commerces que nous avons vérifiés nous-mêmes
 • Guide des démarches (commune, mutualité, école…) et numéros utiles
@@ -77,13 +81,15 @@ Une information est erronée ? Signalez-la depuis la page du commerce et nous la
 ## Nederlands (nl-NL)
 
 **App name**
-Dalilak - Arabische gids
+Dalilak
 
 **Short description**
-Restaurants, halal slagers, artsen en advocaten voor de Arabische gemeenschap
+Arabische restaurants, halal slagers, artsen en advocaten op één plek
 
 **Full description**
-Dalilak is de gratis gids voor de Arabische gemeenschap in België. Vind eenvoudig restaurants, halal slagers, artsen, advocaten, moskeeën en meer, in Brussel, Antwerpen, Luik en heel België.
+Dalilak is de gratis gids voor Arabische adressen en diensten, voor iedereen. Vind eenvoudig restaurants, halal slagers, artsen, advocaten, moskeeën en meer.
+
+De adressen liggen nu in België (Brussel, Antwerpen, Luik en alle regio’s). Andere Europese landen volgen binnenkort.
 
 Wat Dalilak biedt:
 • Snel zoeken op naam, categorie of regio
@@ -93,7 +99,7 @@ Wat Dalilak biedt:
 • "Best beoordeeld": gerangschikt op Google-beoordeling en aantal reviews; betalen verandert die volgorde niet
 • Rubriek "Kopen & verkopen": zaken, vastgoed, auto's, spullen
 • ‘Aanbiedingen en kortingen’ van restaurants en winkels
-• Ramadan: aanbiedingen, iftars en kalender voor Belgische steden
+• Ramadan: aanbiedingen, iftars en kalender
 • "Bewaard": bewaar je adressen op je telefoon, zonder account
 • Label "Spreekt Arabisch – gecontroleerd" alleen voor zaken die we zelf hebben gecontroleerd
 • Gids voor administratie (gemeente, ziekenfonds, school…) en belangrijke nummers
@@ -108,13 +114,15 @@ Klopt er iets niet? Meld het via de pagina van de zaak en we passen het aan.
 ## English (en-GB)
 
 **App name**
-Dalilak - Arab guide Belgium
+Dalilak
 
 **Short description**
-Restaurants, halal butchers, doctors, lawyers: the Arab guide to Belgium
+Arab restaurants, halal butchers, doctors and lawyers, all in one place
 
 **Full description**
-Dalilak is the free guide for the Arab community in Belgium. Easily find restaurants, halal butchers, doctors, lawyers, mosques and more, in Brussels, Antwerp, Liège and across Belgium.
+Dalilak is the free guide to Arab places and services, open to everyone. Easily find restaurants, halal butchers, doctors, lawyers, mosques and more.
+
+The places are in Belgium today (Brussels, Antwerp, Liège and every region). More European countries are coming soon.
 
 What Dalilak offers:
 • Quick search by name, category or region
@@ -124,7 +132,7 @@ What Dalilak offers:
 • "Top rated": ranked by Google rating and number of reviews; paying never changes this order
 • "Buy & sell" section: businesses, property, cars, items
 • “Offers & discounts” from restaurants and shops
-• Ramadan: offers, iftars and timetable for Belgian cities
+• Ramadan: offers, iftars and timetable
 • "Saved": keep your places on your phone, no account needed
 • "Speaks Arabic – checked" badge only for places we checked ourselves
 • Paperwork guide (commune, health insurance, school…) and important numbers

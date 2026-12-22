@@ -1,6 +1,6 @@
 # دليلك · Dalilak
 
-The directory of the Arab community in Belgium – website, installable PWA and Android app from one codebase.
+The directory of Arab places and services (Belgium first, more European countries next) – website, installable PWA and Android app from one codebase.
 
 - **Web:** React 19 + Vite + TypeScript, pre-rendered with `vite-react-ssg` (every page is static HTML for Google), PWA via `vite-plugin-pwa`.
 - **Languages:** Arabic (default, RTL, `/`), French `/fr`, Dutch `/nl`, English `/en` – i18next.

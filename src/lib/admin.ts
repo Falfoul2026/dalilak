@@ -1,5 +1,8 @@
 // Admin panel data access. Every write goes through admin_* SQL functions that
 // check is_admin() on the server, so these calls are useless to anyone else.
+import { isCountry, type CountryCode } from '../data/countries'
+import { countryOfRegion } from '../data/provinces'
+import { intlPhone } from './country'
 import { withColumns } from './listings'
 import type { MarketSettings } from './fees'
 import { withAdColumns, type Ad, type AdCategory, type AdPhoto, type AdStatus } from './market'
@@ -72,7 +75,25 @@ export async function adminGetListing(id: number): Promise<Listing | null> {
 const compact = (m: Record<string, string>) =>
   Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v !== ''))
 
-const payload = (v: ListingInput) => ({ ...v, description: compact(v.description), offer_text: compact(v.offer_text) })
+const payload = (v: ListingInput) => ({ ...v, phone: intlPhone(v.phone, countryOfRegion(v.province)), description: compact(v.description), offer_text: compact(v.offer_text) })
+
+/** Every country with its state and number of shops (0027). */
+export interface CountryRow { code: CountryCode; is_active: boolean; shops: number }
+export async function adminCountries(): Promise<CountryRow[]> {
+  const { data, error } = await db().from('countries').select('code,is_active').order('sort_order')
+  if (error) throw error
+  const rows = (data as { code: string; is_active: boolean }[]).filter((r): r is { code: CountryCode; is_active: boolean } => isCountry(r.code))
+  return Promise.all(rows.map(async (r) => {
+    const n = await db().rpc('count_listings', { p_country: r.code })
+    if (n.error) throw n.error
+    return { ...r, shops: n.data as number }
+  }))
+}
+
+export async function adminSetCountryActive(code: CountryCode, active: boolean): Promise<void> {
+  const { error } = await db().rpc('admin_set_country_active', { p_code: code, p_active: active })
+  if (error) throw error
+}
 
 export async function adminCreateListing(v: ListingInput): Promise<number> {
   const { data, error } = await db().rpc('admin_create_listing', { p: payload(v) })
