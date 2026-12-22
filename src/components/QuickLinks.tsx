@@ -4,7 +4,7 @@ import { localePath } from '../i18n/langs'
 import { hasBelgianPages, useCountry } from '../lib/country'
 import { useSections } from '../lib/sections'
 
-/** Shortcuts on Home: professionals, paperwork guide, numbers, Ramadan, advertise, and housing, jobs and events only
+/** Shortcuts on Home: professionals, paperwork guide, numbers, Ramadan, feedback, advertise, and housing, jobs and events only
  *  while they have something to show (an empty section is not promoted). The pages written for Belgium are left out abroad. */
 export function QuickLinks() {
   const t = useT()
@@ -19,9 +19,10 @@ export function QuickLinks() {
     belgian && { to: '/guide', icon: '📄', label: t('quick.guide') },
     belgian && { to: '/numbers', icon: '☎️', label: t('quick.numbers') },
     belgian && { to: '/ramadan', icon: '🌙', label: t('quick.ramadan') },
+    { to: '/feedback', icon: '💬', label: t('quick.feedback') },
     { to: '/advertise', icon: '📣', label: t('quick.advertise') },
   ].filter((i) => i !== false)
-  const cols = items.length <= 4 || items.length > 6 ? 4 : items.length === 5 ? 5 : 3
+  const cols = items.length === 9 ? 3 : items.length <= 4 || items.length > 6 ? 4 : items.length === 5 ? 5 : 3
   return (
     <nav className="quick-links" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }} aria-label={t('quick.label')}>
       {items.map((i) => (

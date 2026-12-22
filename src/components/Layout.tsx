@@ -4,6 +4,7 @@ import { Head } from 'vite-react-ssg'
 import { LangContext, useLang, useT } from '../i18n'
 import { LANGS, dirOf, localePath, siteHref, splitLocale, type Lang } from '../i18n/langs'
 import { BottomNav } from './BottomNav'
+import { FeedbackBar } from './FeedbackBar'
 import { InstallHint } from './InstallHint'
 import { BrunoWelcome } from './Bruno'
 import { AskBruno, BrunoFab } from './AskBruno'
@@ -83,6 +84,7 @@ function Shell({ lang }: { lang: Lang }) {
         <HeaderSearchContext.Provider value={{ q, setQ }}>
           <Outlet />
         </HeaderSearchContext.Provider>
+        <FeedbackBar />
       </main>
       <InstallHint />
       <BrunoWelcome />

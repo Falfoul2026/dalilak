@@ -6,11 +6,11 @@ import { provinceOfCity } from '../data/cities'
 import type { CountryCode } from '../data/countries'
 import { countryOfRegion } from '../data/provinces'
 
-export type BrunoPage = 'housing' | 'jobs' | 'market' | 'offers' | 'events' | 'guide' | 'numbers' | 'ramadan' | 'pros' | 'newcomer'
+export type BrunoPage = 'housing' | 'jobs' | 'market' | 'offers' | 'events' | 'guide' | 'numbers' | 'ramadan' | 'pros' | 'newcomer' | 'feedback'
 
 export const PAGE_PATH: Record<BrunoPage, string> = {
   housing: '/housing', jobs: '/jobs', market: '/market', offers: '/offers', events: '/events', guide: '/guide', numbers: '/numbers',
-  ramadan: '/ramadan', pros: '/pros', newcomer: '/newcomer',
+  ramadan: '/ramadan', pros: '/pros', newcomer: '/newcomer', feedback: '/feedback',
 }
 
 export interface BrunoQuery {
@@ -61,6 +61,7 @@ const PAGE_WORDS: Record<BrunoPage, string[]> = {
   newcomer: ['جديد', 'وصلت', 'واصل', 'لاجي', 'لجوء', 'قادم', 'nouveau', 'nouvelle', 'arrive', 'arrivee', 'nieuwkomer', 'nieuw', 'aangekomen', 'newcomer', 'arrived', 'new', 'refugee', 'refugie', 'vluchteling'],
   pros: ['اختصاصي', 'مهني', 'معلم', 'صنايعي', 'سباك', 'كهربجي', 'كهربائي', 'دهان', 'ميكانيكي', 'plombier', 'electricien', 'peintre', 'mecanicien', 'loodgieter', 'elektricien', 'schilder',
     'plumber', 'electrician', 'painter', 'mechanic'],
+  feedback: ['ملاحظه', 'ملاحظات', 'اقتراح', 'اقتراحات', 'شكوى', 'شكوي', 'مشكله', 'feedback', 'suggestion', 'remarque', 'reclamation', 'opmerking', 'suggestie', 'klacht', 'complaint'],
 }
 
 const PROVINCE_WORDS: Record<string, string[]> = {

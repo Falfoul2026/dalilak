@@ -598,7 +598,9 @@
     "openCountry": "Land openen",
     "closeCountry": "Land sluiten",
     "countryEmpty": "Nog geen zaken in dit land. Voeg er toe voor je het opent.",
-    "country": "Land"
+    "country": "Land",
+    "form_feedback": "💬 Feedback van gebruikers",
+    "allMessages": "Alle berichten"
   },
   "contact": {
     "title": "Voeg je zaak toe",
@@ -608,7 +610,7 @@
     "reportLink": "Foute info of gesloten zaak melden"
   },
   "legal": {
-    "privacyBody": "Dalilak vraagt geen account en gebruikt geen trackingcookies. We tellen alleen anoniem paginabezoeken, klikken op bellen en route, en zoekopdrachten, zonder gegevens over jou. De gegevens staan bij Supabase (EU) en de site bij GitHub Pages. De info over zaken komt van Google Maps of van de zaken zelf. Om info van een zaak te verbeteren of te verwijderen, neem contact op. Als je een formulier stuurt (zaak toevoegen, melden, adverteren, verkopen), ontvangen we de naam, het e-mailadres of telefoonnummer en het bericht dat je schrijft, alleen om je te antwoorden; we verkopen of delen ze niet. Enige uitzondering: solliciteer je op een vacature, dan sturen we je sollicitatie alleen door naar die werkgever. Als je een tafel of afspraak reserveert, gaan je naam, nummer en de details alleen naar die zaak, om te bevestigen. Om ze te laten verwijderen, mail naar daliladapp@gmail.com: we verwijderen ze binnen 30 dagen.",
+    "privacyBody": "Dalilak vraagt geen account en gebruikt geen trackingcookies. We tellen alleen anoniem paginabezoeken, klikken op bellen en route, en zoekopdrachten, zonder gegevens over jou. De gegevens staan bij Supabase (EU) en de site bij GitHub Pages. De info over zaken komt van Google Maps of van de zaken zelf. Om info van een zaak te verbeteren of te verwijderen, neem contact op. Als je een formulier stuurt (zaak toevoegen, melden, adverteren, verkopen, feedback), ontvangen we de naam, het e-mailadres of telefoonnummer en het bericht dat je schrijft, alleen om je te antwoorden; we verkopen of delen ze niet. Feedback kan zonder naam, e-mail of telefoon; we ontvangen dan alleen ook de pagina en de taal waaruit je ze stuurt, en of het via de app of de website was. Enige uitzondering: solliciteer je op een vacature, dan sturen we je sollicitatie alleen door naar die werkgever. Als je een tafel of afspraak reserveert, gaan je naam, nummer en de details alleen naar die zaak, om te bevestigen. Om ze te laten verwijderen, mail naar daliladapp@gmail.com: we verwijderen ze binnen 30 dagen.",
     "termsBody": "Dalilak is een gratis gids. We doen ons best om de info juist te houden, maar ze kan wijzigen: check bij de zaak voor je gaat. Zaken met ‘Advertentie · Uitgelicht’ hebben een Dalilak-abonnement (betaalde vermelding). De rangorde ‘Best beoordeeld’ hangt niet af van betaling. Advertenties ‘Kopen & verkopen’: Dalilak brengt alleen partijen in contact en geeft geen garantie op wat te koop staat; controleer zelf voor je koopt.",
     "contactLine": "Contact over privacy, of om info te verbeteren of te verwijderen:",
     "appNote": "De Android-app van Dalilak toont dezelfde inhoud als de website, vraagt geen bijzondere toestemmingen (geen locatie, contacten of camera) en verzamelt geen persoonsgegevens, behalve wat je zelf in een formulier schrijft (zie hierboven). De Ramadantijden (imsak, iftar) worden op je toestel berekend.",
@@ -825,7 +827,8 @@
     "ramadan": "Ramadan",
     "housing": "Wonen",
     "pros": "Pro’s",
-    "advertise": "Adverteren"
+    "advertise": "Adverteren",
+    "feedback": "Feedback"
   },
   "posts": {
     "jobsTitle": "Vacatures",
@@ -1129,7 +1132,8 @@
     "page_pros": "🧰 Professionals",
     "page_newcomer": "🧳 Nieuw in België",
     "followTitle": "Volg Bruno",
-    "short": "Zeg me wat je zoekt."
+    "short": "Zeg me wat je zoekt.",
+    "page_feedback": "💬 Feedback geven"
   },
   "review": {
     "title": "Beoordeel je bezoek",
@@ -1189,5 +1193,26 @@
   "contactPage": {
     "title": "Contact",
     "intro": "Mail ons, of kies een onderwerp:"
+  },
+  "feedback": {
+    "title": "Feedback geven",
+    "intro": "Vertel ons wat we moeten verbeteren of veranderen aan Dalilak. Zonder account, zonder naam.",
+    "barTitle": "Een opmerking over Dalilak?",
+    "barSub": "Iets werkt niet, ontbreekt, of je hebt een idee: laat het ons weten.",
+    "topic": "Onderwerp",
+    "topic_problem": "🛠️ Een probleem",
+    "topic_idea": "💡 Een idee",
+    "topic_dislike": "👎 Niet goed",
+    "topic_like": "👍 Goed",
+    "message": "Je opmerking",
+    "messageHint": "Bv.: ik vond geen tandarts in mijn stad, of een knop gaat niet open…",
+    "contact": "E-mail of telefoon als je een antwoord wilt (optioneel)",
+    "sent": "We hebben je opmerking ontvangen, bedankt ✓",
+    "sentSub": "We lezen elke opmerking en verbeteren Dalilak ermee.",
+    "another": "Nog een opmerking sturen",
+    "from": "Vanaf pagina",
+    "via": "Verstuurd via",
+    "via_app": "Android-app",
+    "via_web": "Website"
   }
 }

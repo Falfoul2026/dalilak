@@ -5,6 +5,7 @@ import { localePath, splitLocale, type Lang } from '../i18n/langs'
 import { countryOfRegion } from '../data/provinces'
 import { PAGE_PATH, understand, type BrunoQuery } from '../lib/askBruno'
 import { currentCountry } from '../lib/country'
+import { isFormPath, isHiddenPath } from '../lib/pagePaths'
 import { searchListings } from '../lib/listings'
 import { fetchRunningOffers, type Offer } from '../lib/offers'
 import { isSupabaseConfigured } from '../lib/supabase'
@@ -20,11 +21,6 @@ export const openAskBruno = () => window.dispatchEvent(new Event(ASK_BRUNO_EVENT
 
 interface Answer { q: BrunoQuery; listings: Listing[]; offers: Offer[]; error?: boolean }
 type Msg = { from: 'me'; text: string } | { from: 'bruno'; answer: Answer | null }
-
-const isHiddenPath = (rest: string) => /^\/(admin|owner)/.test(rest)
-
-/** Pages with a form to fill in: Bruno stays away. */
-const isFormPath = (rest: string) => /^\/(add|advertise|report|review|contact|market\/sell)/.test(rest)
 
 const FAB_SIZE = 64
 const FAB_STEP = 32

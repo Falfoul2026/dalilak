@@ -11,10 +11,10 @@ export function Component() {
 }
 
 /** Field order in a message card; anything else follows. */
-const ORDER = ['shopName', 'business', 'sellCategory', 'whatSell', 'sellerType', 'ad', 'city', 'price', 'name', 'email', 'phone', 'featured', 'message', 'shopUrl', 'adUrl']
+const ORDER = ['topic', 'shopName', 'business', 'sellCategory', 'whatSell', 'sellerType', 'ad', 'city', 'price', 'name', 'email', 'phone', 'featured', 'message', 'shopUrl', 'adUrl', 'from', 'via']
 const HIDDEN = new Set(['lang', 'page'])
 
-/** Contact form messages (add shop, report, advertise, sell, ad interest), newest first. */
+/** Contact form messages (add shop, report, advertise, sell, ad interest, job application) and feedback, newest first. */
 function AdminMessages() {
   const t = useT()
   const lang = useLang()
@@ -22,6 +22,7 @@ function AdminMessages() {
   const [error, setError] = useState('')
   const [tick, setTick] = useState(0)
   const [showDone, setShowDone] = useState(false)
+  const [onlyFeedback, setOnlyFeedback] = useState(false)
   useEffect(() => {
     setError('')
     adminMessages().then(setItems).catch((e) => setError((e as Error).message))
@@ -36,13 +37,18 @@ function AdminMessages() {
     }
   }
 
-  const shown = (items ?? []).filter((m) => showDone || !m.handled)
+  const shown = (items ?? []).filter((m) => (showDone || !m.handled) && (!onlyFeedback || m.kind === 'feedback'))
+  const feedbackCount = (items ?? []).filter((m) => m.kind === 'feedback').length
   return (
     <section className="stack">
       <AdminTabs active="messages" />
       <p className="muted" style={{ margin: 0 }}>{t('admin.messagesNote')}</p>
       {error ? <><p className="form__error">{t('admin.error', { msg: error })}</p><ErrorBox onRetry={() => setTick((n) => n + 1)} /></> : items === null ? <Loading /> : (
         <>
+          <div className="segmented">
+            <button type="button" aria-pressed={!onlyFeedback} onClick={() => setOnlyFeedback(false)}>{t('admin.allMessages')}</button>
+            <button type="button" aria-pressed={onlyFeedback} onClick={() => setOnlyFeedback(true)}>{t('admin.form_feedback')} ({feedbackCount})</button>
+          </div>
           <label className="check"><input type="checkbox" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} />{t('admin.showHandled')}</label>
           {shown.length === 0 && <div className="card muted">{t('admin.noMessages')}</div>}
           <ul className="admin-list">
@@ -58,13 +64,14 @@ function AdminMessages() {
                   <dl className="message__fields">
                     {keys.map((k) => (
                       <div key={k}>
-                        <dt>{t(`form.${k === 'message' && m.kind === 'report' ? 'whatWrong' : k}`, { defaultValue: k })}</dt>
+                        <dt>{m.kind === 'feedback' && ['topic', 'message', 'from', 'via'].includes(k) ? t(`feedback.${k}`) : t(`form.${k === 'message' && m.kind === 'report' ? 'whatWrong' : k}`, { defaultValue: k })}</dt>
                         <dd dir="auto">
                           {k === 'email' ? <a href={`mailto:${m.data[k]}`} dir="ltr">{m.data[k]}</a>
                             : k === 'phone' ? <a href={telHref(m.data[k])} dir="ltr">{m.data[k]}</a>
                             : /^https?:\/\//.test(m.data[k]) ? <a href={m.data[k]} target="_blank" rel="noopener" dir="ltr">{m.data[k]}</a>
                             : k === 'sellCategory' ? t(`adCategories.${m.data[k]}`, { defaultValue: m.data[k] })
                             : k === 'sellerType' ? t(`market.seller_${m.data[k]}`, { defaultValue: m.data[k] })
+                            : k === 'topic' || k === 'via' ? t(`feedback.${k}_${m.data[k]}`, { defaultValue: m.data[k] })
                             : m.data[k]}
                         </dd>
                       </div>

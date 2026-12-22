@@ -1,4 +1,4 @@
-// Email to Yousef for one contact form message (add shop, report, advertise, sell, ad interest).
+// Email to Yousef for one contact form message (add shop, report, advertise, sell, ad interest, job application, feedback).
 import type { Mail } from '../../netlify/lib/reminders'
 
 export interface ContactRow { id: number; kind: string; data: Record<string, string>; created_at: string }
@@ -10,6 +10,7 @@ const KIND: Record<string, string> = {
   sell: 'بيع وشراء / Sell',
   'ad-interest': 'مهتم بإعلان / Ad interest',
   'job-apply': 'طلب وظيفة / Job application',
+  feedback: 'ملاحظة على التطبيق / Feedback',
 }
 const LABEL: Record<string, string> = {
   shopName: 'المحل / Shop', business: 'الشركة / Business', whatSell: 'شو بدو يبيع / Selling', ad: 'الإعلان / Ad', job: 'الوظيفة / Job',
@@ -19,17 +20,19 @@ const LABEL: Record<string, string> = {
   d_kind: 'النوع / Kind', d_rent: 'الإيجار / Rent', d_area: 'المساحة / Area', d_lease: 'مدة العقد / Lease', d_equipment: 'المعدات / Equipment',
   d_reason: 'سبب البيع / Reason', d_bedrooms: 'غرف النوم / Bedrooms', d_epc: 'PEB / EPC', d_year: 'سنة الصنع / Year', d_km: 'Km',
   d_fuel: 'الوقود / Fuel', d_gearbox: 'الغيار / Gearbox', d_inspection: 'الفحص الفني / Inspection', d_deposit: 'التأمين / Deposit', d_available: 'متوفر من / Available',
+  topic: 'الموضوع / Topic', from: 'من أي صفحة / From page', via: 'app / web',
   lang: 'Language', page: 'Page',
 }
-const ORDER = ['shopName', 'business', 'sellCategory', 'whatSell', 'sellerType', 'ad', 'job', 'city', 'price', 'name', 'email', 'phone', 'featured', 'message', 'shopUrl', 'adUrl', 'jobUrl', 'lang', 'page']
+const ORDER = ['topic', 'shopName', 'business', 'sellCategory', 'whatSell', 'sellerType', 'ad', 'job', 'city', 'price', 'name', 'email', 'phone', 'featured', 'message', 'shopUrl', 'adUrl', 'jobUrl', 'lang', 'page']
+const TOPIC: Record<string, string> = { problem: 'مشكلة / Problem', idea: 'فكرة / Idea', dislike: 'ما عجبه / Dislike', like: 'عجبه / Like' }
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const isEmail = (s: string | undefined) => Boolean(s && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(s))
 
 export function renderContactMail(m: ContactRow, to: string, adminUrl: string): Mail {
   const keys = Object.keys(m.data).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99))
-  const who = m.data.shopName || m.data.business || m.data.whatSell || m.data.ad || m.data.name || ''
+  const who = m.data.shopName || m.data.business || m.data.whatSell || m.data.ad || m.data.name || (m.kind === 'feedback' ? m.data.message : '') || ''
   const subject = `[دليلك] ${KIND[m.kind] ?? m.kind}${who ? ` – ${who}` : ''}`.slice(0, 180)
-  const rows = keys.map((k) => [LABEL[k] ?? k, m.data[k]] as const)
+  const rows = keys.map((k) => [LABEL[k] ?? k, k === 'topic' ? TOPIC[m.data[k]] ?? m.data[k] : m.data[k]] as const)
   const text = [
     `${KIND[m.kind] ?? m.kind} (#${m.id}, ${m.created_at})`,
     '',
