@@ -21,6 +21,7 @@ export const routes: RouteRecord[] = LANGS.map((lang) => ({
     { path: 'saved', lazy: () => import('./pages/Saved') },
     { path: 'settings', Component: Settings },
     { path: 'add', lazy: () => import('./pages/Contact') },
+    { path: 'contact', lazy: () => import('./pages/ContactUs') },
     { path: 'advertise', lazy: () => import('./pages/Advertise') },
     { path: 'market', lazy: () => import('./pages/market/Market') },
     { path: 'housing', lazy: () => import('./pages/market/Market').then((m) => ({ Component: m.Housing, loader: m.loader })) },

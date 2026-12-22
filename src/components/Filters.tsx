@@ -1,5 +1,8 @@
-import { useT } from '../i18n'
+import { useLang, useT } from '../i18n'
 import { CATEGORIES } from '../data/categories'
+import { formatNumber } from '../lib/format'
+import { SORTS } from '../lib/useFilters'
+import type { SortKey } from '../lib/types'
 import { LAUNCH_PROVINCE_SLUGS, OTHER_PROVINCE_SLUGS } from '../data/provinces'
 
 /** Grid of icon tiles; tapping the selected tile again shows everything. */
@@ -32,7 +35,9 @@ export function CategoryGrid({ value, onChange, from = 0, to = CATEGORIES.length
   )
 }
 
-export function ProvinceSelect({ value, onChange, id = 'province' }: { value: string | null; onChange: (v: string | null) => void; id?: string }) {
+/** The one city filter of the whole app (places, offers, Buy & Sell, housing, jobs, events): Brussels with all its
+ *  communes, Antwerp, Liège, then the other regions. `extra`: places we do not know, as they were written. */
+export function ProvinceSelect({ value, onChange, id = 'province', extra = [] }: { value: string | null; onChange: (v: string | null) => void; id?: string; extra?: string[] }) {
   const t = useT()
   return (
     <>
@@ -43,7 +48,25 @@ export function ProvinceSelect({ value, onChange, id = 'province' }: { value: st
         <optgroup label={t('provinces.other')}>
           {OTHER_PROVINCE_SLUGS.map((p) => <option key={p} value={p}>{t(`provinces.${p}`)}</option>)}
         </optgroup>
+        {extra.map((c) => <option key={c} value={c}>{c}</option>)}
       </select>
     </>
+  )
+}
+
+/** «120 نتيجة» and the order of the list. */
+export function ResultsBar({ count, busy, sort, onSort }: { count: number | null; busy: boolean; sort: SortKey; onSort: (s: SortKey) => void }) {
+  const t = useT()
+  const lang = useLang()
+  return (
+    <div className="results-bar">
+      <span className="results-bar__count" role="status">{busy ? t('list.searching') : count === null ? '' : t('list.count', { n: formatNumber(count, lang) })}</span>
+      <label className="results-bar__sort">
+        <span>{t('list.sort')}</span>
+        <select className="select" value={sort} onChange={(e) => onSort(e.target.value as SortKey)}>
+          {SORTS.map((s) => <option key={s} value={s}>{t(`list.sort_${s}`)}</option>)}
+        </select>
+      </label>
+    </div>
   )
 }

@@ -8,7 +8,7 @@ import type { Listing } from '../lib/types'
 import { ListingCard } from './ListingCard'
 import { useCountry } from '../lib/country'
 
-/** "خياراتنا المفضلة" strip on the home page. Order is reshuffled on every visit. */
+/** «أماكن مميزة» (paid) strip on the home page. Order is reshuffled on every visit. */
 export function FeaturedCarousel({ category, province }: { category: string | null; province: string | null }) {
   const t = useT()
   const lang = useLang()
@@ -26,7 +26,7 @@ export function FeaturedCarousel({ category, province }: { category: string | nu
   return (
     <section className="featured" aria-labelledby="featured-title">
       <div className="section-head">
-        <h2 id="featured-title">{t('nav.picks')}</h2>
+        <h2 id="featured-title">{t('nav.picks')} <span className="paid-note">{t('labels.paid')}</span></h2>
         <Link to={localePath(lang, '/picks')}>{t('list.seeAll')}</Link>
       </div>
       <div className="featured__row">

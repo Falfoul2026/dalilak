@@ -4,10 +4,11 @@ import { Head } from 'vite-react-ssg'
 import { useLang, useT } from '../../i18n'
 import { localePath } from '../../i18n/langs'
 import { AdCard } from '../../components/AdCard'
-import { TileGrid } from '../../components/Filters'
-import { Empty, ErrorBox, Loading } from '../../components/ListState'
+import { ProvinceSelect, TileGrid } from '../../components/Filters'
+import { ComingSoon, Empty, ErrorBox, Loading } from '../../components/ListState'
 import { SectionSwitch } from '../../components/SectionSwitch'
-import { normalizeForSearch } from '../../lib/format'
+import { cityLabel, inRegion, unknownCities } from '../../data/cities'
+import { formatNumber, normalizeForSearch } from '../../lib/format'
 import { HOUSING_CATEGORIES, MARKET_CATEGORIES, fetchAds, type Ad, type AdCategory } from '../../lib/market'
 import { isSupabaseConfigured } from '../../lib/supabase'
 import { useHeaderSearch } from '../../lib/headerSearch'
@@ -37,7 +38,7 @@ function Board({ section }: { section: 'market' | 'housing' }) {
   const [tick, setTick] = useState(0)
   const { q } = useHeaderSearch()
   const [category, setCategory] = useState<AdCategory | null>(null)
-  const [city, setCity] = useState('')
+  const [city, setCity] = useState<string | null>(null)
 
   useEffect(() => {
     if (!isSupabaseConfigured) return
@@ -48,14 +49,14 @@ function Board({ section }: { section: 'market' | 'housing' }) {
   const cats = section === 'housing' ? HOUSING_CATEGORIES : MARKET_CATEGORIES
   const k = section === 'housing' ? 'housing' : 'market'
   const inSection = useMemo(() => (ads ?? []).filter((a) => cats.some((c) => c.slug === a.category)), [ads, cats])
-  const cities = useMemo(() => [...new Set(inSection.map((a) => a.city.trim()))].sort((a, b) => a.localeCompare(b)), [inSection])
+  const extra = useMemo(() => unknownCities(inSection.map((a) => a.city)), [inSection])
   const shown = useMemo(() => {
     const nq = normalizeForSearch(q)
     return inSection.filter((a) =>
       (!category || a.category === category) &&
-      (!city || a.city.trim() === city) &&
-      (!nq || normalizeForSearch(`${a.title} ${a.description} ${a.city}`).includes(nq)))
-  }, [inSection, q, category, city])
+      inRegion(a.city, city) &&
+      (!nq || normalizeForSearch(`${a.title} ${a.description} ${a.city} ${cityLabel(a.city, lang)}`).includes(nq)))
+  }, [inSection, q, category, city, lang])
 
   return (
     <>
@@ -69,15 +70,16 @@ function Board({ section }: { section: 'market' | 'housing' }) {
 
       <TileGrid label={t('admin.adCategory')} value={category} onChange={setCategory}
         items={cats.map((c) => ({ slug: c.slug, icon: c.icon, label: t(`adCategories.${c.slug}`) }))} />
-      <label className="visually-hidden" htmlFor="mcity">{t('market.allCities')}</label>
-      <select id="mcity" className="select" value={city} onChange={(e) => setCity(e.target.value)}>
-        <option value="">{t('market.allCities')}</option>
-        {cities.map((c) => <option key={c} value={c}>{c}</option>)}
-      </select>
+      <ProvinceSelect id="mcity" value={city} onChange={setCity} extra={extra} />
 
       <section className="stack" style={{ marginTop: 16 }} aria-label={t(`${k}.title`)}>
-        {error ? <ErrorBox onRetry={() => setTick((n) => n + 1)} /> : ads === null ? <Loading /> : shown.length === 0 ? <Empty text={t(`${k}.empty`)} /> : (
-          <ul className="ad-list">{shown.map((a) => <li key={a.id}><AdCard ad={a} /></li>)}</ul>
+        {error ? <ErrorBox onRetry={() => setTick((n) => n + 1)} /> : ads === null ? <Loading /> 
+          : section === 'housing' && inSection.length === 0 ? <ComingSoon text={t('housing.soon')} />
+          : shown.length === 0 ? <Empty text={t(`${k}.empty`)} /> : (
+          <>
+            <p className="results-bar__count" role="status" style={{ margin: 0 }}>{t('market.count', { n: formatNumber(shown.length, lang) })}</p>
+            <ul className="ad-list">{shown.map((a) => <li key={a.id}><AdCard ad={a} /></li>)}</ul>
+          </>
         )}
       </section>
     </>

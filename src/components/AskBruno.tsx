@@ -21,15 +21,32 @@ type Msg = { from: 'me'; text: string } | { from: 'bruno'; answer: Answer | null
 
 const isHiddenPath = (rest: string) => /^\/(admin|owner)/.test(rest)
 
-/** The floating Bruno (bottom corner, above the menu): tap him to ask. Not on the admin/owner pages. */
+/** Pages with a form to fill in: Bruno stays away. */
+const isFormPath = (rest: string) => /^\/(add|advertise|report|review|contact|market\/sell)/.test(rest)
+
+/** The floating Bruno: tap him to ask. He never covers text or buttons (Yousef, 22 Dec 2026): he rests in the page
+ *  margin with only his edge showing, and leaves while someone types. Not on the admin/owner pages, not on forms. */
 export function BrunoFab() {
   const t = useT()
   const rest = splitLocale(useLocation().pathname).rest
-  if (isHiddenPath(rest)) return null
+  const hidden = isHiddenPath(rest) || isFormPath(rest)
+  const [typing, setTyping] = useState(false)
+  useEffect(() => {
+    if (hidden) return
+    const onFocus = () => setTyping(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? ''))
+    const onBlur = () => setTyping(false)
+    document.addEventListener('focusin', onFocus)
+    document.addEventListener('focusout', onBlur)
+    return () => {
+      document.removeEventListener('focusin', onFocus)
+      document.removeEventListener('focusout', onBlur)
+      setTyping(false)
+    }
+  }, [hidden, rest])
+  if (hidden || typing) return null
   return (
     <button type="button" className="bruno-fab" onClick={openAskBruno} aria-label={t('bruno.askTitle')}>
-      <BrunoFace size={58} />
-      <span className="bruno-fab__bubble" aria-hidden>{t('bruno.askShort')}</span>
+      <BrunoFace size={44} />
     </button>
   )
 }

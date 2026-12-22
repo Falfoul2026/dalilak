@@ -1,26 +1,27 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLang, useT } from '../../i18n'
-import { backArrow } from '../../lib/format'
+import { backArrow, formatDate } from '../../lib/format'
 import { LANGS, LANG_NAMES, localePath } from '../../i18n/langs'
 import { AdminGate } from '../../components/AdminGate'
 import { SubscriptionBox } from '../../components/SubscriptionBox'
+import { HoursEditor } from '../../components/HoursEditor'
 import { OwnerLinkBox } from '../../components/OwnerLinkBox'
 import { Loading } from '../../components/ListState'
 import { CATEGORIES } from '../../data/categories'
 import { LAUNCH_PROVINCE_SLUGS, OTHER_PROVINCE_SLUGS } from '../../data/provinces'
 import {
-  MAX_GALLERY, adminCreateListing, adminDeletePhoto, adminGetListing, adminPhotos, adminSetFeatured,
+  MAX_GALLERY, adminCreateListing, adminDeletePhoto, adminGetListing, adminPhotos, adminSetArabicVerified, adminSetFeatured, adminSetHours,
   adminUpdateListing, adminUploadPhoto, type AdminPhoto, type ListingInput,
 } from '../../lib/admin'
 import { photoUrl } from '../../lib/listings'
-import type { Listing } from '../../lib/types'
+import type { Hours, Listing } from '../../lib/types'
 
 const SPOKEN = ['ar', 'fr', 'nl', 'en', 'de', 'es', 'tr', 'ber'] as const
 
 const EMPTY: ListingInput = {
   name: '', category: 'food', type_label: '', province: 'brussels', city: '', address: '', phone: '', website: '',
-  languages: ['ar'], language_verified: true, status: 'active', is_verified: false, description: {}, offer_text: {},
+  languages: [], language_verified: false, status: 'active', is_verified: false, description: {}, offer_text: {},
 }
 
 const toInput = (l: Listing): ListingInput => ({
@@ -88,6 +89,8 @@ function AdminEdit() {
       {listing && <FeaturedBox listing={listing} onChange={setListing} />}
       {listing && <SubscriptionBox listingId={listing.id} name={listing.name} slug={listing.slug} onChange={() => void adminGetListing(listing.id).then(setListing)} />}
       {listing && <OwnerLinkBox listing={listing} />}
+      {listing && <ArabicBox listing={listing} onChange={(l) => { setListing(l); setForm((f) => f && { ...f, languages: l.languages, language_verified: l.language_verified }) }} />}
+      {listing && <HoursForm listing={listing} />}
 
       <form className="card form" onSubmit={(e) => void save(e)}>
         <label>{t('admin.name')}<input required minLength={2} maxLength={200} dir="auto" value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
@@ -122,7 +125,6 @@ function AdminEdit() {
               </label>
             ))}
           </div>
-          <label className="check"><input type="checkbox" checked={form.language_verified} onChange={(e) => set('language_verified', e.target.checked)} />{t('admin.languageVerified')}</label>
         </fieldset>
 
         <label className="check"><input type="checkbox" checked={form.status === 'active'} onChange={(e) => set('status', e.target.checked ? 'active' : 'hidden')} />{t('admin.visible')}</label>
@@ -155,6 +157,67 @@ function AdminEdit() {
     </section>
   )
 }
+
+/** «بيحكي عربي – تم التحقق»: only after calling or visiting the shop; the day is stored and shown. */
+function ArabicBox({ listing, onChange }: { listing: Listing; onChange: (l: Listing) => void }) {
+  const t = useT()
+  const lang = useLang()
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const on = Boolean(listing.arabic_verified_on)
+  const apply = async () => {
+    setBusy(true)
+    setMsg('')
+    try {
+      await adminSetArabicVerified(listing.id, !on)
+      const fresh = await adminGetListing(listing.id)
+      if (fresh) onChange(fresh)
+    } catch (e) {
+      setMsg(sqlMsg(t, e))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="card stack">
+      <b>{t('admin.arabicTitle')}</b>
+      <p className="muted" style={{ margin: 0 }}>{on ? t('labels.arabicVerifiedOn', { date: formatDate(`${listing.arabic_verified_on}T12:00:00Z`, lang) }) : t('admin.arabicHint')}</p>
+      <button type="button" className={`btn${on ? ' btn--ghost' : ''}`} disabled={busy} onClick={() => void apply()}>{on ? t('admin.arabicOff') : t('admin.arabicOn')}</button>
+      {msg && <p className="form__msg" role="status">{msg}</p>}
+    </div>
+  )
+}
+
+/** Opening hours, for any shop. */
+function HoursForm({ listing }: { listing: Listing }) {
+  const t = useT()
+  const [hours, setHours] = useState<Hours>(listing.hours ?? {})
+  const [msg, setMsg] = useState('')
+  const save = async (e: FormEvent) => {
+    e.preventDefault()
+    setMsg(t('admin.saving'))
+    try {
+      await adminSetHours(listing.id, hours)
+      setMsg(t('admin.saved'))
+    } catch (err) {
+      setMsg(sqlMsg(t, err))
+    }
+  }
+  return (
+    <details className="card">
+      <summary><b>🕒 {t('hours.title')}</b></summary>
+      <form className="form" onSubmit={(e) => void save(e)}>
+        <HoursEditor value={hours} onChange={setHours} />
+        {msg && <p className="form__msg" role="status">{msg}</p>}
+        <button className="btn">{t('admin.saveHours')}</button>
+      </form>
+    </details>
+  )
+}
+
+/** The function is missing until the SQL of migration 0026 is run: say that instead of a code. */
+const sqlMsg = (t: ReturnType<typeof useT>, e: unknown) =>
+  (e as { code?: string }).code === 'PGRST202' ? t('admin.needsSql') : t('admin.error', { msg: (e as Error).message })
 
 /** Featured on/off with an optional end date. */
 function FeaturedBox({ listing, onChange }: { listing: Listing; onChange: (l: Listing) => void }) {

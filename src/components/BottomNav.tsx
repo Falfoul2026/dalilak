@@ -1,8 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
-import { IconBookmark, IconHeart, IconHome, IconPlus, IconSettings, IconStar, IconTag } from './Icons'
-import { flags } from '../lib/flags'
+import { IconHeart, IconHome, IconPlus, IconSettings, IconStar, IconTag } from './Icons'
 
 export function BottomNav() {
   const t = useT()
@@ -11,10 +10,9 @@ export function BottomNav() {
     { to: '/', label: t('nav.home'), icon: <IconHome />, end: true },
     { to: '/offers', label: t('nav.offers'), icon: <IconTag /> },
     { to: '/top', label: t('nav.top'), icon: <IconStar /> },
-    { to: '/picks', label: t('nav.picks'), icon: <IconHeart /> },
-    flags.userAccounts
-      ? { to: '/saved', label: t('nav.saved'), icon: <IconBookmark /> }
-      : { to: '/add', label: t('nav.add'), icon: <IconPlus /> },
+    // the heart is for what the visitor saved, never for paid places (those are reached from Home)
+    { to: '/saved', label: t('nav.saved'), icon: <IconHeart /> },
+    { to: '/add', label: t('nav.add'), icon: <IconPlus /> },
     { to: '/settings', label: t('nav.settings'), icon: <IconSettings /> },
   ]
   return (

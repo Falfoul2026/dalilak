@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
+import { cityLabel } from '../data/cities'
 import { localePath } from '../i18n/langs'
 import { AD_CATEGORIES, adPhotoUrl, formatPrice, isFeaturedAd, isRental, type Ad } from '../lib/market'
 
@@ -18,7 +19,7 @@ export function AdCard({ ad }: { ad: Ad }) {
         {isFeaturedAd(ad) && <span className="badge badge--featured ad-card__badge">{t('labels.featured')}</span>}
         <span className="ad-card__title" dir="auto">{ad.title}</span>
         <span className="ad-card__price">{price ?? t('market.priceOnRequest')}</span>
-        <span className="ad-card__meta">{ad.city} · {t(`adCategories.${ad.category}`)}</span>
+        <span className="ad-card__meta">{cityLabel(ad.city, lang)} · {t(`adCategories.${ad.category}`)}</span>
       </span>
     </Link>
   )

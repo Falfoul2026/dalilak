@@ -32,6 +32,10 @@ export interface Listing {
   hours?: Hours
   temp_closed?: boolean
   booking_mode?: 'off' | 'table' | 'appointment'
+  /** migration 0026: the day Yousef checked himself that Arabic is spoken there (null = not checked) */
+  arabic_verified_on?: string | null
+  /** migration 0026: the day the public details last changed */
+  info_updated_on?: string
 }
 
 export type DayKey = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'
@@ -60,4 +64,8 @@ export interface Filters {
   q: string
   category: string | null
   province: string | null
+  sort?: SortKey
 }
+
+/** 'best': paid places first (labelled), then text match and rating. The other orders ignore payment. */
+export type SortKey = 'best' | 'rating' | 'reviews' | 'name'

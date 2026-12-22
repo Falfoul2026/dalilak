@@ -11,11 +11,11 @@ import { bookingQrText, canBook, submitBooking, waLink } from '../lib/owner'
 import { reviewPath } from '../lib/reviews'
 import type { Listing } from '../lib/types'
 
-/** «مفتوح الآن / مسكّر الآن», today's hours and the week (hours are set by the shop in its dashboard). */
+/** «مفتوح الآن / مسكّر الآن», today's hours and the week (set by the shop in its dashboard or by the admin; for every shop that has them). */
 export function HoursBox({ l }: { l: Listing }) {
   const t = useT()
   const [week, setWeek] = useState(false)
-  if (!l.premium_active || (!hasHours(l.hours) && !l.temp_closed)) return null
+  if (!hasHours(l.hours) && !l.temp_closed) return null
   const open = l.temp_closed ? false : openNow(l.hours)
   const today = brusselsNow().day
   return (

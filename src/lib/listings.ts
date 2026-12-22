@@ -10,16 +10,25 @@ export const LISTING_COLUMNS =
   'app_rating_avg,app_reviews_count,premium_active'
 /** Opening hours, temporarily closed, bookings (migration 0021). */
 const COLUMNS_0021 = ',hours,temp_closed,booking_mode'
+/** Arabic checked (date) and last update of the details (migration 0026). */
+export const COLUMNS_0026 = ',arabic_verified_on,info_updated_on'
 
 const missingColumn = (e: { code?: string } | null) => Boolean(e && (e.code === '42703' || e.code === 'PGRST204'))
 const missingFunction = (e: { code?: string } | null) => Boolean(e && e.code === 'PGRST202')
 
 // Until Yousef runs the new SQL, the site keeps working with what the database has.
+let has0026 = true
 let has0021 = true
 let hasCountry = true
+let hasSort = true
 
-/** Runs a listings query with the newest columns, or the older ones on a database without migration 0021. */
-async function withColumns<R extends { error: { code?: string } | null }>(run: (cols: string) => PromiseLike<R>): Promise<R> {
+/** Runs a listings query with the newest columns, or the older ones on a database without migrations 0026/0021. */
+export async function withColumns<R extends { error: { code?: string } | null }>(run: (cols: string) => PromiseLike<R>): Promise<R> {
+  if (has0026) {
+    const r = await run(LISTING_COLUMNS + COLUMNS_0021 + COLUMNS_0026)
+    if (!missingColumn(r.error)) return r
+    has0026 = false
+  }
   if (has0021) {
     const r = await run(LISTING_COLUMNS + COLUMNS_0021)
     if (!missingColumn(r.error)) return r
@@ -33,7 +42,7 @@ async function rpcList(name: string, args: Record<string, unknown>, country: str
   const call = (withCountry: boolean) => withColumns((cols) =>
     db().rpc(name, withCountry && country ? { ...args, p_country: country } : args).select(cols))
   let r = await call(hasCountry)
-  if (hasCountry && country && missingFunction(r.error)) { hasCountry = false; r = await call(false) }
+  if (hasCountry && country && !('p_sort' in args) && missingFunction(r.error)) { hasCountry = false; r = await call(false) }
   if (r.error) throw r.error
   return r.data as unknown as Listing[]
 }
@@ -48,14 +57,30 @@ function db() {
 /** Home list / search: subscribed (premium) listings first – the UI labels them "مميّز" – then Google rating.
  *  Not used by "الأعلى تقييماً", which ranks by real ratings only (top_rated). */
 export async function searchListings(f: Filters, offset = 0, limit = PAGE_SIZE, country: string | null = currentCountry()): Promise<Listing[]> {
-  return rpcList('search_listings', {
+  const sort = f.sort ?? 'best'
+  const args = {
     q: f.q.trim() || null,
     p_category: f.category,
     p_province: f.province,
-    p_boost: true,
+    p_boost: sort === 'best', // any other order is free of payment
     p_limit: limit,
     p_offset: offset,
-  }, country)
+  }
+  if (sort !== 'best' && hasSort) {
+    try {
+      return await rpcList('search_listings', { ...args, p_sort: sort }, country)
+    } catch (e) {
+      if (!missingFunction(e as { code?: string })) throw e
+      hasSort = false
+    }
+  }
+  return rpcList('search_listings', args, country)
+}
+
+/** How many places match (migration 0026); null when the database cannot tell yet. */
+export async function countListings(f: Filters, country: string | null = currentCountry()): Promise<number | null> {
+  const { data, error } = await db().rpc('count_listings', { q: f.q.trim() || null, p_category: f.category, p_province: f.province, p_country: country })
+  return error ? null : (data as number)
 }
 
 export async function topRated(category: string | null, province: string | null, limit = 50, country: string | null = currentCountry()): Promise<Listing[]> {

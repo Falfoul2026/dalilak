@@ -6,7 +6,7 @@
   "nav": {
     "home": "Home",
     "top": "Top rated",
-    "picks": "Our favourites",
+    "picks": "Sponsored places",
     "saved": "Saved",
     "settings": "Settings",
     "add": "Add shop",
@@ -15,13 +15,20 @@
   "home": {
     "searchPlaceholder": "Search: restaurant, halal butcher, doctor…",
     "allCategories": "All",
-    "allProvinces": "All regions",
+    "allProvinces": "All cities",
     "choicePlaces": "Find places",
     "choicePlacesSub": "Restaurants, butchers, doctors, mosques…",
     "choiceMarket": "Buy & sell",
     "choiceMarketSub": "Businesses, property, cars, items…",
     "choiceOffers": "Offers & discounts",
-    "choiceOffersSub": "Deals from restaurants and shops"
+    "choiceOffersSub": "Deals from restaurants and shops",
+    "value": "Every Arab place and service in Belgium, in one place and free.",
+    "places": "places",
+    "cities": "cities and towns",
+    "houseAddTitle": "Have a business? Add it for free",
+    "houseAddText": "Help the community find you on Dalilak.",
+    "houseAdTitle": "Your ad here",
+    "houseAdText": "See prices and duration →"
   },
   "categories": {
     "food": "Restaurants",
@@ -50,23 +57,27 @@
     "luxembourg": "Luxembourg"
   },
   "labels": {
-    "featured": "Featured",
+    "featured": "Ad · Featured",
     "verified": "Verified",
     "verifyArabic": "Call to confirm Arabic is spoken",
-    "sourceNote": "Info from Google Maps, may change"
+    "sourceNote": "Info from Google Maps, may change",
+    "paid": "Paid ads",
+    "arabicVerified": "Speaks Arabic – checked",
+    "arabicVerifiedOn": "Checked by us on {{date}}"
   },
   "pages": {
     "top": {
       "title": "Top rated",
-      "desc": "Ranked only by real ratings (Google + Dalilak reviews). A paid subscription never affects this ranking."
+      "desc": "Google ratings, not ratings by Dalilak. Paying never changes this order.",
+      "how": "How do we rank? Rating + number of reviews: 4.7 from 2,000 reviews comes before 5.0 from 3 reviews."
     },
     "picks": {
-      "title": "Our favourites",
-      "desc": "Businesses subscribed to Dalilak (paid placement), shown in rotation."
+      "title": "Sponsored places",
+      "desc": "Paid advertising: businesses subscribed to Dalilak. Their place does not depend on their rating."
     },
     "saved": {
       "title": "Saved",
-      "desc": "The places you saved, newest first. Tap 🔖 next to any place to save it."
+      "desc": "The places you saved, newest first. Tap ❤️ next to any place to save it."
     }
   },
   "settings": {
@@ -90,14 +101,15 @@
   },
   "common": {
     "soon": "Coming soon",
-    "back": "Back to home"
+    "back": "Back to home",
+    "soonTitle": "Coming soon to Dalilak"
   },
   "notFound": {
     "title": "Page not found"
   },
   "list": {
     "reviews": "{{count}} reviews",
-    "noRating": "No rating yet",
+    "noRating": "No Google rating",
     "empty": "No results. Try another word or category.",
     "loadMore": "Show more",
     "loading": "Loading…",
@@ -105,7 +117,25 @@
     "retry": "Retry",
     "results": "Results",
     "allListings": "All places",
-    "seeAll": "See all"
+    "seeAll": "See all",
+    "googleRating": "Google rating",
+    "reviewsOne": "1 review",
+    "reviewsTwo": "{{count}} reviews",
+    "reviewsFew": "{{count}} reviews",
+    "count": "{{n}} results",
+    "searching": "Searching…",
+    "sort": "Sort",
+    "sort_best": "Best match (ads first)",
+    "sort_rating": "Highest Google rating",
+    "sort_reviews": "Most reviews",
+    "sort_name": "By name",
+    "noneTitle": "No results",
+    "noneHint": "Try one of these:",
+    "clearCity": "All cities",
+    "clearCategory": "All categories",
+    "clearText": "Clear “{{q}}”",
+    "clearAll": "Clear filters",
+    "maybe": "Places you might like"
   },
   "listing": {
     "call": "Call",
@@ -134,7 +164,11 @@
     "notFound": "This place does not exist or has been hidden.",
     "featuredNote": "Business subscribed to Dalilak",
     "whatsapp": "WhatsApp",
-    "shareWhatsapp": "Share on WhatsApp"
+    "shareWhatsapp": "Share on WhatsApp",
+    "autoDesc": "{{kind}} in {{place}}, Belgium.",
+    "category": "Type",
+    "updated": "Details last updated",
+    "hoursOnGoogle": "Opening hours and photos on Google Maps"
   },
   "langNames": {
     "ar": "Arabic",
@@ -196,7 +230,7 @@
     "visible": "Visible on the site",
     "hidden": "Hidden",
     "verified": "“Verified” badge",
-    "description": "Description (Featured only)",
+    "description": "Description (free: first 160 characters)",
     "offer": "Special offer (Featured only)",
     "save": "Save",
     "saving": "Saving…",
@@ -204,8 +238,8 @@
     "create": "Create shop",
     "error": "Error: {{msg}}",
     "featured": "Featured (subscribed)",
-    "featuredOn": "Featured – in “Our favourites” with logo and photos",
-    "featuredOff": "Not featured – name, address and phone only",
+    "featuredOn": "Featured – in “Sponsored places” with logo and photos",
+    "featuredOff": "Not featured – no logo, photos or website",
     "featuredUntil": "\"Featured\" until",
     "turnOn": "Turn Featured on",
     "turnOff": "Turn Featured off",
@@ -453,7 +487,7 @@
     "adPlace2": "Between the two category rows",
     "adPlace3": "Under the shortcuts",
     "adPlace4": "Before «Bruno recommends»",
-    "adPlace5": "Under «Our favourites»",
+    "adPlace5": "Under «Sponsored places»",
     "adPlace6": "In the list (after shop 6)",
     "adPlace7": "In the list (after shop 12)",
     "adShared": "Shares this place with another ad",
@@ -466,26 +500,42 @@
     "adPlace8": "In the list (after shop 18)",
     "linkShop": "A Dalilak shop",
     "linkShopPick": "Choose the shop",
-    "linkShopHint": "Tapping the ad opens this shop's page."
+    "linkShopHint": "Tapping the ad opens this shop's page.",
+    "arabicTitle": "Arabic checked?",
+    "arabicHint": "Only after you spoke to the shop yourself. The badge appears with today’s date.",
+    "arabicOn": "Checked: they speak Arabic ✓",
+    "arabicOff": "Remove the badge",
+    "unverifiedOnly": "Arabic to check",
+    "saveHours": "Save opening hours",
+    "photoNeeded": "Valuable ad: add at least one photo before publishing. Save it as hidden, upload the photos, then publish.",
+    "sellerNeeded": "Choose the kind of seller and enter their name (kept private) before publishing.",
+    "needsSql": "Run SQL 0026 first."
   },
   "contact": {
     "title": "Add your shop",
-    "intro": "Do you run a shop or service for the Arab community in Belgium? Contact us to list it for free, or to make it “Featured” with a logo, photos and a place in “Our favourites”.",
+    "intro": "Do you run a shop or service for the Arab community in Belgium? Contact us to list it for free, or to make it “Featured” with a logo, photos and a place in “Sponsored places”.",
     "email": "Email",
     "fix": "Spotted wrong info or a closed shop? Tell us and we will fix it.",
     "reportLink": "Report wrong info or a closed shop"
   },
   "legal": {
     "privacyBody": "Dalilak asks for no account and uses no tracking cookies. We only count, anonymously, page visits, taps on call and directions, and searches, without any data about you. Data is stored with Supabase (EU) and the site is hosted by GitHub Pages. Shop details come from Google Maps or from the shops themselves. To correct or remove a shop’s details, contact us. When you send a form (add a shop, report, advertise, sell), we receive the name, email or phone and the message you write, only to reply to you; we never sell or share them. One exception: if you apply for a job, we pass your application to that employer only. If you book a table or an appointment, your name, number and the details go to that shop only, to confirm. To have them deleted, write to daliladapp@gmail.com and we delete them within 30 days.",
-    "termsBody": "Dalilak is a free guide. We do our best to keep details correct, but they can change: check with the shop before you go. Shops marked “Featured” have a Dalilak subscription (paid placement). The “Top rated” ranking does not depend on payment. “Buy & sell” ads: Dalilak only puts people in touch and does not guarantee the items offered; check for yourself before buying.",
+    "termsBody": "Dalilak is a free guide. We do our best to keep details correct, but they can change: check with the shop before you go. Shops marked “Ad · Featured” have a Dalilak subscription (paid placement). The “Top rated” ranking does not depend on payment. “Buy & sell” ads: Dalilak only puts people in touch and does not guarantee the items offered; check for yourself before buying.",
     "contactLine": "Contact about privacy, or to correct or remove details:",
-    "appNote": "The Dalilak Android app shows the same content as the website, asks for no special permissions (no location, contacts or camera) and collects no personal data except what you write yourself in a form (see above). Ramadan times (imsak, iftar) are calculated on your device."
+    "appNote": "The Dalilak Android app shows the same content as the website, asks for no special permissions (no location, contacts or camera) and collects no personal data except what you write yourself in a form (see above). Ramadan times (imsak, iftar) are calculated on your device.",
+    "operatorTitle": "Who runs Dalilak?",
+    "operatorIntro": "Dalilak – a website and app run from Belgium.",
+    "opName": "Responsible person",
+    "opAddress": "Address",
+    "opCompany": "Company number (BCE/KBO)",
+    "opVat": "VAT number",
+    "opEmail": "Email",
+    "updated": "Last updated: 22 December 2026"
   },
   "market": {
     "title": "Buy & sell",
     "desc": "Sale ads from the Arab community in Belgium. Questions? Open an ad and send us a message.",
     "search": "Search: car, flat, shop…",
-    "allCities": "All cities",
     "sell": "Selling something?",
     "empty": "No ads for this search yet.",
     "priceOnRequest": "Price on request",
@@ -499,7 +549,19 @@
     "middleman": "Dalilak handles the contact between you and the seller.",
     "sellTitle": "Sell something",
     "sellIntro": "Selling a business, property, a car or items? Fill in the form: we post the ad and follow up with buyers.",
-    "sellSteps": "Tell us what you sell, the city and the price. When we reply by email, send the photos (up to 8) as a reply."
+    "sellSteps": "Fill in the details below. After we reply, send the photos (up to 8). Businesses, property, cars, rentals and anything from €1,000 are not published without photos or without knowing the seller.",
+    "count": "{{n}} ads",
+    "seller": "Seller",
+    "seller_owner": "Owner",
+    "seller_broker": "Broker",
+    "seller_shop": "Shop or company",
+    "sellerNote": "Dalilak knows who the seller is.",
+    "details": "Details",
+    "safeTitle": "Beware of scams",
+    "safe1": "Never pay a deposit before you have seen the item or place yourself.",
+    "safe2": "Never send your ID card, card number or a bank code.",
+    "safe3": "Businesses, property, cars: ask for the papers and sign a written contract before paying.",
+    "safe4": "Dalilak never asks you to pay for an item through us. Not sure about an ad? Report it."
   },
   "adCategories": {
     "business": "Businesses for sale",
@@ -532,9 +594,8 @@
     "label": "Ads",
     "ad": "Ad",
     "advertise": "Advertise with us",
-    "placeholder": "Ad space – advertise here",
     "pageTitle": "Advertise with us",
-    "pageIntro": "Reach thousands of people in the Arab community in Belgium: a banner with an image, title and link on Dalilak’s home page.",
+    "pageIntro": "Show your business to the Arab community in Belgium: a banner with an image, title and link on Dalilak’s home page.",
     "point1": "Small banners in several places on the home page, labelled “Ad”.",
     "point2": "An image and a title, linking to your website.",
     "point3": "You choose the period (from one date to another); it disappears by itself after the last day.",
@@ -573,7 +634,27 @@
     "pkgApp": "Ad in the app",
     "pkgBundle": "Full package",
     "pkgSub": "\"Featured\" subscription",
-    "pkgPick": "“Bruno recommends” for one week"
+    "pkgPick": "“Bruno recommends” for one week",
+    "d_kind": "Type of business or property",
+    "d_rent": "Monthly rent (€)",
+    "d_area": "Area (m²)",
+    "d_lease": "Time left on the lease",
+    "d_equipment": "Included (equipment, licence…)",
+    "d_reason": "Reason for selling",
+    "d_bedrooms": "Bedrooms",
+    "d_epc": "Energy certificate (EPC)",
+    "d_year": "Year",
+    "d_km": "Mileage (km)",
+    "d_fuel": "Fuel",
+    "d_gearbox": "Gearbox",
+    "d_inspection": "Inspection valid until",
+    "d_deposit": "Rental deposit (€)",
+    "d_available": "Available from",
+    "sellCategory": "What kind of ad?",
+    "sellerType": "Who is selling?",
+    "choose": "— Choose —",
+    "hasPhotos": "I have real, clear photos and will send them when you contact me",
+    "adTerms": "I have read the advertising and subscription terms"
   },
   "error": {
     "title": "Something went wrong",
@@ -667,20 +748,20 @@
     "eventsEmpty": "No upcoming events right now.",
     "eventsAdd": "Organising an event?",
     "contactUs": "Contact us",
-    "city": "City",
-    "allCities": "All cities",
     "moreInfo": "More info",
     "share": "Share on WhatsApp",
     "shareJob": "Job: {{title}} ({{city}})",
     "shareEvent": "Event: {{title}} – {{city}}, {{date}}",
     "apply": "Apply",
-    "applyNote": "Your application reaches us and we pass it to the employer. Give your phone or email."
+    "applyNote": "Your application reaches us and we pass it to the employer. Give your phone or email.",
+    "jobsSoon": "We are collecting the first jobs from community businesses. They will appear here.",
+    "eventsSoon": "The first events are on their way. They will appear here once confirmed."
   },
   "invite": {
     "title": "Invite your friends",
     "desc": "Send Dalilak to family and friends on WhatsApp: the more of us, the better the guide.",
     "button": "Send on WhatsApp",
-    "text": "Try Dalilak: restaurants, halal butchers, doctors, lawyers, offers and jobs for the Arab community in Belgium, free and in one place 👇"
+    "text": "Try Dalilak: restaurants, halal butchers, doctors, lawyers and offers for the Arab community in Belgium, free and in one place 👇"
   },
   "poster": {
     "title": "Shop QR poster",
@@ -750,11 +831,12 @@
     "sell": "A room or flat to rent out?",
     "empty": "No housing ads yet.",
     "search": "Search: room, flat, city…",
-    "perMonth": "/ month"
+    "perMonth": "/ month",
+    "soon": "The first housing ads are on their way; each one is reviewed before it goes live."
   },
   "pros": {
-    "title": "Arabic-speaking professionals",
-    "intro": "Doctors, lawyers and translators, money transfer and movers who speak Arabic.",
+    "title": "Professionals for the Arab community",
+    "intro": "Doctors, lawyers and translators, money transfer and movers. Call to check that Arabic is spoken. The badge “Speaks Arabic – checked” means we checked it ourselves.",
     "search": "Search: dentist, lawyer…"
   },
   "owner": {
@@ -924,20 +1006,17 @@
     "welcomeText": "I’ll be your guide in Belgium: every Arabic shop and service in one place.",
     "welcome1": "🔎 Find an Arabic shop, restaurant or service",
     "welcome2": "🏷️ New offers and discounts every week",
-    "welcome3": "🤝 Buy, sell, and find a home and a job",
+    "welcome3": "🤝 Buy, sell, and follow the paperwork guide",
     "welcomeGo": "Let’s go",
     "loading": "Bruno is looking…",
-    "title": "Bruno",
     "text": "Bruno is the face of Dalilak. Follow his adventures in Brussels and his true stories.",
     "latest": "Bruno’s latest video",
-    "follow": "Follow Bruno on:",
     "pickTitle": "Bruno recommends",
     "pickWeek": "Bruno’s pick of the week",
     "pickSee": "See the shop’s page →",
     "askTitle": "Ask Bruno",
-    "askShort": "Ask me!",
     "askClose": "Close",
-    "askHello": "Hi! I’m Bruno 🐻 Tell me what you need: a restaurant, barber, doctor, lawyer, a home, a job… and I’ll look for it in Dalilak.",
+    "askHello": "Hi! I’m Bruno 🐻 Tell me what you need: a restaurant, barber, doctor, lawyer, butcher… and I’ll look for it in Dalilak.",
     "askPlaceholder": "E.g. a Syrian restaurant in Brussels",
     "askSend": "Ask",
     "askFound": "Here’s what I found 👇",
@@ -948,7 +1027,7 @@
     "askEx1": "Restaurant in Brussels",
     "askEx2": "Barber in Antwerp",
     "askEx3": "I need a lawyer",
-    "askEx4": "A room to rent",
+    "askEx4": "Halal butcher in Liège",
     "page_housing": "🏠 Housing",
     "page_jobs": "💼 Jobs",
     "page_market": "🛒 Buy & sell",
@@ -957,8 +1036,10 @@
     "page_guide": "📄 Paperwork guide",
     "page_numbers": "☎️ Useful numbers",
     "page_ramadan": "🌙 Ramadan",
-    "page_pros": "🧰 Arabic-speaking pros",
-    "page_newcomer": "🧳 New in Belgium"
+    "page_pros": "🧰 Professionals",
+    "page_newcomer": "🧳 New in Belgium",
+    "followTitle": "Follow Bruno",
+    "short": "Tell me what you need."
   },
   "review": {
     "title": "Rate your visit",
@@ -1002,5 +1083,21 @@
     "disclaimer": "General information: rules change, always check with your commune or the official service.",
     "cardTitle": "New in Belgium?",
     "cardText": "The first steps: housing, commune, bank, health insurance, school and work."
+  },
+  "adTerms": {
+    "title": "Advertising and subscription terms",
+    "taxIncluded": "Price: the amount shown is the final amount, all taxes included.",
+    "taxExcluded": "Price: amounts exclude VAT. Any VAT due is added on the invoice.",
+    "t1": "Invoice and payment: you get an invoice by email, paid by bank transfer or Payconiq before the start. No payment in the app.",
+    "t2": "Duration: from the agreed day until the end of the last day. A week = 7 full days.",
+    "t3": "Renewal: never automatic. We remind you before a subscription ends and you decide.",
+    "t4": "Cancelling: full refund before the start. After that no refund, unless the mistake is ours: we then extend or refund the missed days.",
+    "t5": "Bruno video: you can cancel and get a refund as long as we have not started making it.",
+    "t6": "Every paid placement is labelled “Ad” and never changes “Top rated”. We do not promise a number of customers.",
+    "t7": "We may refuse an illegal or misleading ad; you then get your money back."
+  },
+  "contactPage": {
+    "title": "Contact us",
+    "intro": "Email us, or choose a topic:"
   }
 }

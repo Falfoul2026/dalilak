@@ -1,14 +1,15 @@
 // Admin panel data access. Every write goes through admin_* SQL functions that
 // check is_admin() on the server, so these calls are useless to anyone else.
-import { LISTING_COLUMNS } from './listings'
+import { withColumns } from './listings'
 import type { MarketSettings } from './fees'
 import { withAdColumns, type Ad, type AdCategory, type AdPhoto, type AdStatus } from './market'
 import { BANNER_COLUMNS, sortBanners, type Banner } from './banners'
 import { OFFER_COLUMNS, OFFER_COLUMN_SETS, missingColumn, type Offer } from './offers'
 import { POST_COLUMNS, type Post, type PostKind } from './posts'
+import type { SellerType } from './adDetails'
 import type { FormKind } from './forms'
 import { supabase } from './supabase'
-import type { Listing } from './types'
+import type { Hours, Listing } from './types'
 
 export interface AdminPhoto {
   id: number
@@ -53,7 +54,7 @@ export async function checkIsAdmin(userId: string): Promise<boolean> {
 export async function adminAllListings(): Promise<Listing[]> {
   const rows: Listing[] = []
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await db().from('listings').select(LISTING_COLUMNS).order('name').range(from, from + 999)
+    const { data, error } = await withColumns((cols) => db().from('listings').select(cols).order('name').range(from, from + 999))
     if (error) throw error
     rows.push(...(data as unknown as Listing[]))
     if (!data || data.length < 1000) break
@@ -62,7 +63,7 @@ export async function adminAllListings(): Promise<Listing[]> {
 }
 
 export async function adminGetListing(id: number): Promise<Listing | null> {
-  const { data, error } = await db().from('listings').select(LISTING_COLUMNS).eq('id', id).maybeSingle()
+  const { data, error } = await withColumns((cols) => db().from('listings').select(cols).eq('id', id).maybeSingle())
   if (error) throw error
   return data as unknown as Listing | null
 }
@@ -81,6 +82,19 @@ export async function adminCreateListing(v: ListingInput): Promise<number> {
 
 export async function adminUpdateListing(id: number, v: ListingInput): Promise<void> {
   const { error } = await db().rpc('admin_update_listing', { p_id: id, p: payload(v) })
+  if (error) throw error
+}
+
+/** «بيحكي عربي – تم التحقق» on/off (0026). Returns the day it was checked, or null. */
+export async function adminSetArabicVerified(id: number, on: boolean): Promise<string | null> {
+  const { data, error } = await db().rpc('admin_set_arabic_verified', { p_id: id, p_on: on })
+  if (error) throw error
+  return data as string | null
+}
+
+/** Opening hours of any shop (0026); subscribed shops can also edit them in their dashboard. */
+export async function adminSetHours(id: number, hours: Hours): Promise<void> {
+  const { error } = await db().rpc('admin_set_hours', { p_id: id, p_hours: hours })
   if (error) throw error
 }
 
@@ -170,6 +184,9 @@ export interface AdInput {
   fee_eur: string
   fee_paid: boolean
   terms_accepted_at: string
+  /** 0026: who sells ('' = not chosen) and the structured details */
+  seller_type: SellerType | ''
+  details: Record<string, string>
 }
 
 export interface AdPrivate {

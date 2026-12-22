@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
-import { bannerImageUrl, fetchRunningBanners, shopSlugFromLink, type Banner } from '../lib/banners'
+import { bannerImageUrl, fetchRunningBanners, shopSlugFromLink, type Banner, type HouseAdKind } from '../lib/banners'
 import { isSupabaseConfigured } from '../lib/supabase'
 
 /** Running banners, loaded once in the browser (dates always current), newest first. */
@@ -14,9 +14,25 @@ export function useRunningBanners(): Banner[] {
   return items
 }
 
-/** One small ad rectangle (4:1) with its title written on it; `placeholder`: an empty place shows «أعلن هنا». Each banner is labelled "إعلان" (EU rules on advertising).
+/** Our own ad in a free place: «add your shop for free» or «your ad here» (never a payment link). */
+export function HouseAd({ kind }: { kind: HouseAdKind }) {
+  const t = useT()
+  const lang = useLang()
+  const add = kind === 'add'
+  return (
+    <Link to={localePath(lang, add ? '/add' : '/advertise')} className={`house-ad house-ad--${kind}`}>
+      <span className="house-ad__icon" aria-hidden>{add ? '🏪' : '📣'}</span>
+      <span className="house-ad__body">
+        <b>{t(add ? 'home.houseAddTitle' : 'home.houseAdTitle')}</b>
+        <span>{t(add ? 'home.houseAddText' : 'home.houseAdText')}</span>
+      </span>
+    </Link>
+  )
+}
+
+/** One small ad rectangle (4:1) with its title written on it; `house`: what an empty place shows (our own ad), else nothing. Each banner is labelled "إعلان" (EU rules on advertising).
  *  Several banners in the same place slide every 6 seconds; swiping works too. Nothing is shown without banners. */
-export function BannerStrip({ items, cta = false, placeholder = false }: { items: Banner[]; cta?: boolean; placeholder?: boolean }) {
+export function BannerStrip({ items, cta = false, house }: { items: Banner[]; cta?: boolean; house?: HouseAdKind | null }) {
   const t = useT()
   const lang = useLang()
   const [index, setIndex] = useState(0)
@@ -37,10 +53,7 @@ export function BannerStrip({ items, cta = false, placeholder = false }: { items
   }, [items.length, index])
 
   if (items.length === 0) {
-    // A free place says so and leads to «أعلن معنا» (sells the space; never a payment link).
-    return placeholder
-      ? <Link to={localePath(lang, '/advertise')} className="banner banner--free">📣 {t('banners.placeholder')}</Link>
-      : null
+    return house ? <HouseAd kind={house} /> : null
   }
   const onScroll = () => {
     const el = row.current

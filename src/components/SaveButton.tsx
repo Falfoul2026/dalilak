@@ -3,10 +3,10 @@ import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
 import { useAuth } from '../lib/auth'
 import { savedOnDevice, useFavorites } from '../lib/favorites'
-import { IconBookmark } from './Icons'
+import { IconHeart } from './Icons'
 
 /** Save to "محفوظاتي" (on this phone; with visitor accounts on, logged-out visitors are sent to login first).
- *  `compact`: a small bookmark beside a card in a list. */
+ *  `compact`: a small heart beside a card in a list. */
 export function SaveButton({ listingId, compact = false }: { listingId: number; compact?: boolean }) {
   const t = useT()
   const lang = useLang()
@@ -23,7 +23,7 @@ export function SaveButton({ listingId, compact = false }: { listingId: number; 
     return (
       <button type="button" className={`save-mini${saved ? ' save-mini--on' : ''}`} aria-pressed={saved}
         aria-label={saved ? t('listing.saved') : t('listing.save')} title={saved ? t('listing.saved') : t('listing.save')} onClick={onClick}>
-        <IconBookmark size={20} />
+        <IconHeart size={20} />
       </button>
     )
   }
@@ -37,7 +37,7 @@ export function SaveButton({ listingId, compact = false }: { listingId: number; 
         else void toggle(listingId)
       }}
     >
-      <IconBookmark />
+      <IconHeart />
       <span>{saved ? t('listing.saved') : t('listing.save')}</span>
     </button>
   )

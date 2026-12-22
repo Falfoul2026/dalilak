@@ -10,14 +10,19 @@ import {
   adminUploadAdPhoto, type AdInput,
 } from '../../lib/admin'
 import { AD_CATEGORIES, adPhotoUrl, type Ad, type AdPhoto, type AdStatus } from '../../lib/market'
+import { NUMERIC_DETAILS, SELLER_TYPES, detailFields } from '../../lib/adDetails'
 import { euro, feeFor, parsePrice } from '../../lib/fees'
 import { useMarketSettings } from '../../components/FeeTable'
 
 const EMPTY: AdInput = {
-  title: '', category: 'other', city: '', price_eur: '', description: '', status: 'active',
+  title: '', category: 'other', city: '', price_eur: '', description: '', status: 'hidden',
   commission: '', seller_name: '', seller_phone: '', notes: '',
-  featured_until: '', fee_eur: '', fee_paid: false, terms_accepted_at: '',
+  featured_until: '', fee_eur: '', fee_paid: false, terms_accepted_at: '', seller_type: '', details: {},
 }
+
+/** Why the server refuses to publish the ad. */
+const notReady = (m: string) =>
+  m.includes('fee_unpaid') ? 'admin.feeUnpaid' : m.includes('photo_needed') ? 'admin.photoNeeded' : m.includes('seller_needed') ? 'admin.sellerNeeded' : null
 
 export function Component() {
   return <AdminGate><AdminAdEdit /></AdminGate>
@@ -45,6 +50,7 @@ function AdminAdEdit() {
       commission: r.priv?.commission ?? '', seller_name: r.priv?.seller_name ?? '', seller_phone: r.priv?.seller_phone ?? '', notes: r.priv?.notes ?? '',
       featured_until: r.ad.featured_until ?? '', fee_eur: r.priv?.fee_eur == null ? '' : String(Number(r.priv.fee_eur)),
       fee_paid: !!r.priv?.fee_paid, terms_accepted_at: r.priv?.terms_accepted_at ?? '',
+      seller_type: r.ad.seller_type ?? '', details: { ...(r.ad.details ?? {}) },
     })
   }
   useEffect(() => {
@@ -66,7 +72,7 @@ function AdminAdEdit() {
       setMsg(t('admin.saved'))
     } catch (err) {
       const m = (err as Error).message
-      setMsg(m.includes('fee_unpaid') ? t('admin.feeUnpaid') : t('admin.error', { msg: m === 'price' ? t('admin.price') : m }))
+      setMsg(notReady(m) ? t(notReady(m)!) : t('admin.error', { msg: m === 'price' ? t('admin.price') : m }))
     } finally {
       setBusy(false)
     }
@@ -81,7 +87,7 @@ function AdminAdEdit() {
       setMsg(t('admin.saved'))
     } catch (err) {
       const m = (err as Error).message
-      setMsg(m.includes('fee_unpaid') ? t('admin.feeUnpaid') : t('admin.error', { msg: m }))
+      setMsg(notReady(m) ? t(notReady(m)!) : t('admin.error', { msg: m }))
     } finally {
       setBusy(false)
     }
@@ -115,13 +121,28 @@ function AdminAdEdit() {
           <label>{t('admin.city')}<input required maxLength={80} dir="auto" value={form.city} onChange={(e) => set('city', e.target.value)} /></label>
         </div>
         <label>{t('admin.price')}<input inputMode="decimal" dir="ltr" placeholder="8500" value={form.price_eur} onChange={(e) => set('price_eur', e.target.value)} /></label>
+        <label>{t('form.sellerType')}
+          <select value={form.seller_type} onChange={(e) => set('seller_type', e.target.value as AdInput['seller_type'])}>
+            <option value="">{t('form.choose')}</option>
+            {SELLER_TYPES.map((v) => <option key={v} value={v}>{t(`market.seller_${v}`)}</option>)}
+          </select>
+        </label>
+        {detailFields(form.category).length > 0 && (
+          <fieldset>
+            <legend>{t('market.details')}</legend>
+            {detailFields(form.category).map((k) => (
+              <label key={k}>{t(`form.d_${k}`)}<input dir={NUMERIC_DETAILS.has(k) ? 'ltr' : 'auto'} inputMode={NUMERIC_DETAILS.has(k) ? 'decimal' : undefined} maxLength={200}
+                value={form.details[k] ?? ''} onChange={(e) => set('details', { ...form.details, [k]: e.target.value })} /></label>
+            ))}
+          </fieldset>
+        )}
         <label>⭐ {t('admin.featuredUntil')}<input type="date" value={form.featured_until} onChange={(e) => set('featured_until', e.target.value)} /></label>
         <label>{t('admin.adDescription')}<textarea rows={6} dir="auto" maxLength={5000} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
         {!id && (
           <label>{t('admin.status')}
             <select value={form.status} onChange={(e) => set('status', e.target.value as AdStatus)}>
-              <option value="active">{t('admin.statusActive')}</option>
               <option value="hidden">{t('admin.statusHidden')}</option>
+              <option value="active">{t('admin.statusActive')}</option>
             </select>
           </label>
         )}

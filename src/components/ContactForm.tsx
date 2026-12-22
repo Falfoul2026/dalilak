@@ -2,8 +2,10 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { useLang, useT } from '../i18n'
 import { submitForm, type FormKind } from '../lib/forms'
 import { parsePrice } from '../lib/fees'
+import { NUMERIC_DETAILS, SELLER_TYPES, detailFields, isValuable } from '../lib/adDetails'
+import { AD_CATEGORIES, type AdCategory } from '../lib/market'
 
-type Field = { key: string; required?: boolean; type?: 'text' | 'email' | 'tel' | 'textarea' | 'checkbox' | 'price'; label?: string }
+type Field = { key: string; required?: boolean; type?: 'text' | 'email' | 'tel' | 'textarea' | 'checkbox' | 'price' | 'number' | 'select'; label?: string; options?: { value: string; label: string }[] }
 
 /** Which fields each form has (stored as-is in contact_messages.data). */
 const FORMS: Record<FormKind, Field[]> = {
@@ -19,8 +21,11 @@ const FORMS: Record<FormKind, Field[]> = {
   advertise: [
     { key: 'business', required: true }, { key: 'pkgVideo', type: 'checkbox' }, { key: 'pkgApp', type: 'checkbox' }, { key: 'pkgBundle', type: 'checkbox' }, { key: 'pkgPick', type: 'checkbox' }, { key: 'pkgSub', type: 'checkbox' }, { key: 'name', required: true },
     { key: 'email', type: 'email' }, { key: 'phone', type: 'tel' }, { key: 'message', type: 'textarea' },
+    { key: 'adTerms', type: 'checkbox', required: true },
   ],
   sell: [
+    { key: 'sellCategory', required: true, type: 'select', options: AD_CATEGORIES.map((c) => ({ value: c.slug, label: `adCategories.${c.slug}` })) },
+    { key: 'sellerType', required: true, type: 'select', options: SELLER_TYPES.map((v) => ({ value: v, label: `market.seller_${v}` })) },
     { key: 'whatSell', required: true }, { key: 'city', required: true }, { key: 'price', required: true, type: 'price', label: 'askingPrice' },
     { key: 'name', required: true }, { key: 'email', type: 'email' }, { key: 'phone', type: 'tel' }, { key: 'message', type: 'textarea' },
     { key: 'boost', type: 'checkbox' }, { key: 'terms', type: 'checkbox', required: true },
@@ -32,6 +37,14 @@ const FORMS: Record<FormKind, Field[]> = {
     { key: 'name', required: true }, { key: 'phone', type: 'tel' }, { key: 'email', type: 'email' },
     { key: 'message', type: 'textarea', label: 'aboutYou' },
   ],
+}
+
+/** The sell form asks for the details of the chosen section (restaurant, property, car…), and for real photos when the
+ *  ad is worth a lot (migration 0026 refuses it without photos). */
+function sellFields(category: AdCategory | '', price: number | null): Field[] {
+  const extra: Field[] = category ? detailFields(category).map((k) => ({ key: `d_${k}`, type: NUMERIC_DETAILS.has(k) ? 'number' : 'text' })) : []
+  const photos: Field[] = category && isValuable(category, price) ? [{ key: 'hasPhotos', type: 'checkbox', required: true }] : []
+  return FORMS.sell.flatMap((f) => (f.key === 'name' ? [...extra, ...photos, f] : [f]))
 }
 
 const AUTOCOMPLETE: Record<string, string> = { name: 'name', email: 'email', phone: 'tel' }
@@ -46,13 +59,15 @@ export function ContactForm({ kind, hidden = {}, defaults = {}, extra }: {
   const lang = useLang()
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
   const [error, setError] = useState('')
+  const [sell, setSell] = useState<{ category: AdCategory | ''; price: number | null }>({ category: '', price: null })
+  const fields = kind === 'sell' ? sellFields(sell.category, sell.price) : FORMS[kind]
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const fd = new FormData(e.currentTarget)
     if (fd.get('bot-field')) return // a bot filled the hidden field
     const data: Record<string, string> = { ...hidden, lang, page: window.location.href }
-    for (const f of FORMS[kind]) {
+    for (const f of fields) {
       const v = fd.get(f.key)
       if (v !== null && String(v).trim()) data[f.key] = f.type === 'price' ? String(parsePrice(String(v)) ?? String(v).trim()) : String(v).trim()
     }
@@ -83,7 +98,7 @@ export function ContactForm({ kind, hidden = {}, defaults = {}, extra }: {
       <p className="visually-hidden" aria-hidden>
         <label>Do not fill this: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
       </p>
-      {FORMS[kind].map((f) => {
+      {fields.map((f) => {
         const label = t(`form.${f.label ?? f.key}`)
         if (f.type === 'checkbox') {
           return (
@@ -92,14 +107,28 @@ export function ContactForm({ kind, hidden = {}, defaults = {}, extra }: {
             </label>
           )
         }
+        if (f.type === 'select') {
+          return (
+            <label key={f.key}>
+              <span>{label}{f.required ? ' *' : ''}</span>
+              <select name={f.key} required={f.required} defaultValue={defaults[f.key] ?? ''}
+                onChange={(e) => { if (f.key === 'sellCategory') setSell((s) => ({ ...s, category: e.target.value as AdCategory | '' })) }}>
+                <option value="">{t('form.choose')}</option>
+                {f.options!.map((o) => <option key={o.value} value={o.value}>{t(o.label)}</option>)}
+              </select>
+            </label>
+          )
+        }
         return (
           <label key={f.key}>
             <span>{label}{f.required ? ' *' : ''}</span>
             {f.type === 'textarea'
               ? <textarea name={f.key} rows={4} required={f.required} dir="auto" defaultValue={defaults[f.key]} />
-              : <input name={f.key} type={f.type === 'price' ? 'text' : f.type ?? 'text'} required={f.required} autoComplete={AUTOCOMPLETE[f.key] ?? 'off'}
-                  defaultValue={defaults[f.key]} dir={f.type === 'email' || f.type === 'tel' || f.type === 'price' ? 'ltr' : 'auto'}
-                  inputMode={f.type === 'tel' ? 'tel' : f.type === 'price' ? 'decimal' : undefined}
+              : <input name={f.key} type={f.type === 'price' || f.type === 'number' ? 'text' : f.type ?? 'text'} required={f.required} autoComplete={AUTOCOMPLETE[f.key] ?? 'off'}
+                  defaultValue={defaults[f.key]} dir={f.type === 'email' || f.type === 'tel' || f.type === 'price' || f.type === 'number' ? 'ltr' : 'auto'}
+                  inputMode={f.type === 'tel' ? 'tel' : f.type === 'price' || f.type === 'number' ? 'decimal' : undefined}
+                  maxLength={f.key.startsWith('d_') ? 200 : undefined}
+                  onInput={f.key === 'price' && kind === 'sell' ? (e) => { const v = parsePrice(e.currentTarget.value); setSell((s) => ({ ...s, price: v })) } : undefined}
                   pattern={f.type === 'price' ? '[0-9 .,€]{1,15}' : undefined} placeholder={f.type === 'price' ? '8500' : undefined} />}
           </label>
         )

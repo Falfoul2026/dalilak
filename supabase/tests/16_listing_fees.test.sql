@@ -38,7 +38,9 @@ select admin_save_market_settings('{"high_fee":"100"}');
 select t_err($$ select admin_save_ad(null, '{"title":"BMW X5","category":"cars","city":"Gent","price_eur":"30000","fee_eur":"35","status":"active"}') $$, 'unpaid fee cannot go live');
 select admin_save_ad(null, '{"title":"BMW X5","category":"cars","city":"Gent","price_eur":"30000","fee_eur":"35","status":"hidden"}');
 select t_err($$ select admin_set_ad_status(id, 'active') from ads where title = 'BMW X5' $$, 'unpaid fee: status cannot be active');
-select admin_save_ad(id, json_build_object('title', 'BMW X5', 'category', 'cars', 'city', 'Gent', 'price_eur', '30000', 'fee_eur', '35',
+insert into storage.objects (bucket_id, name) select 'ad-photos', id || '/a.webp' from ads where title = 'BMW X5';
+select admin_add_ad_photo(id, id || '/a.webp') from ads where title = 'BMW X5';
+select admin_save_ad(id, json_build_object('seller_type', 'owner', 'seller_name', 'Omar', 'title', 'BMW X5', 'category', 'cars', 'city', 'Gent', 'price_eur', '30000', 'fee_eur', '35',
   'fee_paid', true, 'status', 'active', 'featured_until', (today_brussels() + 14)::text, 'terms_accepted_at', '2026-12-20 10:00+01')::jsonb)
   from ads where title = 'BMW X5';
 select t_ok((select a.status = 'active' and a.featured_until is not null and p.fee_paid and p.terms_accepted_at is not null

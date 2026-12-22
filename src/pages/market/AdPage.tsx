@@ -5,6 +5,8 @@ import { useLang, useT } from '../../i18n'
 import { localePath, siteHref } from '../../i18n/langs'
 import { Loading } from '../../components/ListState'
 import { ContactForm } from '../../components/ContactForm'
+import { cityLabel } from '../../data/cities'
+import { detailRows } from '../../lib/adDetails'
 import { backArrow, formatDate } from '../../lib/format'
 import { AD_CATEGORIES, adPhotoUrl, adPhotos, formatPrice, isRental, getAdBySlug, type Ad, type AdPhoto } from '../../lib/market'
 import { isSupabaseConfigured } from '../../lib/supabase'
@@ -45,6 +47,8 @@ export function Component() {
   const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
   const pageUrl = siteUrl ? siteHref(siteUrl, localePath(lang, `/market/${ad.slug}`)) : null
   const price = formatPrice(ad.price_eur, lang)?.concat(isRental(ad.category) ? ` ${t('housing.perMonth')}` : '') ?? null
+  const city = cityLabel(ad.city, lang)
+  const details = detailRows(ad.category, ad.details)
   const sold = ad.status === 'sold'
   const icon = AD_CATEGORIES.find((c) => c.slug === ad.category)?.icon ?? '📦'
   const shownPhotos = photos.length ? photos : ad.cover_path ? [{ id: 0, storage_path: ad.cover_path, sort_order: 0 }] : []
@@ -53,9 +57,9 @@ export function Component() {
     <article className="listing">
       <Head>
         <title>{`${ad.title}${price ? ` – ${price}` : ''} | ${t('app.name')}`}</title>
-        <meta name="description" content={`${t(`adCategories.${ad.category}`)} · ${ad.city}${price ? ` · ${price}` : ''}. ${ad.description.slice(0, 140)}`} />
+        <meta name="description" content={`${t(`adCategories.${ad.category}`)} · ${city}${price ? ` · ${price}` : ''}. ${ad.description.slice(0, 140)}`} />
         <meta property="og:title" content={`${ad.title}${price ? ` – ${price}` : ''}`} />
-        <meta property="og:description" content={`${t(`adCategories.${ad.category}`)} · ${ad.city}`} />
+        <meta property="og:description" content={`${t(`adCategories.${ad.category}`)} · ${city}`} />
         {ad.cover_path && <meta property="og:image" content={adPhotoUrl(ad.cover_path)} />}
         {pageUrl && <meta property="og:url" content={pageUrl} />}
       </Head>
@@ -66,17 +70,31 @@ export function Component() {
       <header>
         <h1 className="listing__name" dir="auto">{ad.title}</h1>
         <p className="ad-price">{price ?? t('market.priceOnRequest')} {sold && <span className="badge badge--sold">{t('market.sold')}</span>}</p>
-        <p className="listing__kind">{ad.city} · {t(`adCategories.${ad.category}`)} · {t('market.adNumber', { id: ad.id })}</p>
+        <p className="listing__kind">{city} · {t(`adCategories.${ad.category}`)} · {t('market.adNumber', { id: ad.id })}</p>
       </header>
       {sold && <div className="card">{t('market.soldNote')}</div>}
+      {(details.length > 0 || ad.seller_type) && (
+        <section className="card" aria-label={t('market.details')}>
+          <h2 className="section-title">{t('market.details')}</h2>
+          <dl className="details" style={{ margin: 0 }}>
+            {details.map(([k, v]) => <div key={k} className="details__row"><dt>{t(`form.d_${k}`)}</dt><dd dir="auto">{v}</dd></div>)}
+            {ad.seller_type && <div className="details__row"><dt>{t('market.seller')}</dt><dd>{t(`market.seller_${ad.seller_type}`)}<br /><small className="muted">✓ {t('market.sellerNote')}</small></dd></div>}
+          </dl>
+        </section>
+      )}
+      {ad.description && <section className="card"><p dir="auto" style={{ margin: 0, whiteSpace: 'pre-line' }}>{ad.description}</p></section>}
       {!sold && (
         <>
+          <aside className="card safety">
+            <h2 className="section-title">⚠️ {t('market.safeTitle')}</h2>
+            <ul>{[1, 2, 3, 4].map((i) => <li key={i}>{t(`market.safe${i}`)}</li>)}</ul>
+            <Link to={`${localePath(lang, '/report')}?shop=${encodeURIComponent(`#${ad.id} ${ad.title}`)}&url=${encodeURIComponent(pageUrl ?? '')}`}>{t('listing.report')}</Link>
+          </aside>
           <h2 className="section-title">{t('market.contact')}</h2>
           <ContactForm kind="ad-interest" hidden={{ ad: `#${ad.id} ${ad.title}`, ...(pageUrl ? { adUrl: pageUrl } : {}) }} />
           <p className="muted" style={{ margin: 0, fontSize: 14 }}>{t('market.middleman')}</p>
         </>
       )}
-      {ad.description && <section className="card"><p dir="auto" style={{ margin: 0, whiteSpace: 'pre-line' }}>{ad.description}</p></section>}
       <p className="muted" style={{ fontSize: 13 }}>{t('market.posted', { date: formatDate(ad.created_at, lang) })}</p>
     </article>
   )

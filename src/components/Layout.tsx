@@ -10,7 +10,7 @@ import { AskBruno, BrunoFab } from './AskBruno'
 import { Logo } from './Logo'
 import { LangMenu } from './LangMenu'
 import { CountryMenu } from './CountryMenu'
-import { IconBookmark, IconSearch } from './Icons'
+import { IconHeart, IconSearch } from './Icons'
 import { HeaderSearchContext, headerSearchKind } from '../lib/headerSearch'
 import { AuthProvider } from '../lib/auth'
 import { FavoritesProvider, useFavorites } from '../lib/favorites'
@@ -99,7 +99,7 @@ function SavedLink() {
   const { order } = useFavorites()
   return (
     <Link to={localePath(lang, '/saved')} className="saved-link" aria-label={`${t('nav.saved')} (${order.length})`} title={t('nav.saved')}>
-      <IconBookmark size={20} />
+      <IconHeart size={20} />
       {order.length > 0 && <span className="saved-link__n" aria-hidden>{order.length > 99 ? '99+' : order.length}</span>}
     </Link>
   )

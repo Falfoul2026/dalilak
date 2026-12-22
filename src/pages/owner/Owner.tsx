@@ -5,7 +5,7 @@ import { useLang, useT } from '../../i18n'
 import { LANGS, localePath } from '../../i18n/langs'
 import { Loading } from '../../components/ListState'
 import { formatDay, telHref } from '../../lib/format'
-import { DAY_KEYS } from '../../lib/hours'
+import { HoursEditor } from '../../components/HoursEditor'
 import { todayBrussels } from '../../lib/offers'
 import { euro } from '../../lib/fees'
 import {
@@ -13,7 +13,6 @@ import {
   type BookingStatus, type CheckinResult, type OwnerData, type OwnerInfo, type OwnerOfferInput, type RedeemResult,
 } from '../../lib/owner'
 import { isSupabaseConfigured } from '../../lib/supabase'
-import type { DayKey, Hours } from '../../lib/types'
 
 /** «لوحة المحل»: private page for subscribed shops, opened from the link Yousef sends (#k=…). No account. */
 export function Component() {
@@ -305,35 +304,6 @@ function Offers({ k, data, reload }: P) {
         </form>
       )}
     </section>
-  )
-}
-
-function HoursEditor({ value, onChange }: { value: Hours; onChange: (h: Hours) => void }) {
-  const t = useT()
-  const setDay = (d: DayKey, r: [string, string][] | undefined) => {
-    const next = { ...value }
-    if (r && r.length) next[d] = r
-    else delete next[d]
-    onChange(next)
-  }
-  return (
-    <div className="hours-edit">
-      {DAY_KEYS.map((d) => {
-        const r = value[d]?.[0]
-        return (
-          <div key={d} className="hours-edit__row">
-            <label className="check"><input type="checkbox" checked={Boolean(r)} onChange={(e) => setDay(d, e.target.checked ? [['09:00', '18:00']] : undefined)} />{t(`hours.days.${d}`)}</label>
-            {r ? (
-              <span dir="ltr" className="hours-edit__times">
-                <input type="time" required value={r[0]} onChange={(e) => setDay(d, [[e.target.value, r[1]]])} />
-                –
-                <input type="time" required value={r[1]} onChange={(e) => setDay(d, [[r[0], e.target.value]])} />
-              </span>
-            ) : <span className="muted">{t('hours.closed')}</span>}
-          </div>
-        )
-      })}
-    </div>
   )
 }
 

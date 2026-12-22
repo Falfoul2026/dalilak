@@ -20,7 +20,8 @@ const PROS = [
   { slug: 'shipping', icon: '🚚' },
 ] as const
 
-/** «مهنيين بيحكوا عربي»: doctors, lawyers and translators, money transfer and movers who speak Arabic. */
+/** «مهنيين للجالية العربية»: doctors, lawyers and translators, money transfer and movers. Nobody is presented as an
+ *  Arabic speaker unless it was checked (`arabic_verified_on`). */
 export function Component() {
   const t = useT()
   const country = useCountry()
@@ -41,8 +42,8 @@ export function Component() {
     Promise.all(cats.map((c) => searchListings({ q, category: c, province: null }, 0, 100, country)))
       .then((lists) => {
         if (!alive) return
-        // Paid (premium) first – labelled «مميّز» – then Google rating; Arabic speakers before the rest.
-        const ar = (l: Listing) => (l.languages.includes('ar') ? 0 : 1)
+        // Paid (premium) first – labelled «إعلان · مميّز» – then Google rating; those whose Arabic is checked before the rest.
+        const ar = (l: Listing) => (l.arabic_verified_on ? 0 : 1)
         const rows = lists.flat().sort((a, b) =>
           Number(b.premium_active) - Number(a.premium_active) || ar(a) - ar(b) || (b.rating_google ?? 0) - (a.rating_google ?? 0) || a.id - b.id)
         setItems(rows)
@@ -61,7 +62,7 @@ export function Component() {
       <p className="muted" style={{ margin: 0 }}>{t('pros.intro')}</p>
       <TileGrid label={t('pros.title')} value={cat} onChange={setCat}
         items={PROS.map((p) => ({ slug: p.slug, icon: p.icon, label: t(`categories.${p.slug}`) }))} />
-      <BannerStrip items={banners.slice(0, 1)} placeholder />
+      <BannerStrip items={banners.slice(0, 1)} house="ad" />
       {error ? <ErrorBox onRetry={() => setTick((n) => n + 1)} /> : items === null ? <Loading /> : items.length === 0 ? <Empty text={t('list.empty')} /> : (
         <ul className="listing-list">
           {items.map((l) => <li key={l.id}><ListingCard l={l} featured={l.premium_active} /></li>)}

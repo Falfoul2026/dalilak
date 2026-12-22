@@ -10,9 +10,10 @@
 - Language comes from the URL (`/`, `/fr`, `/nl`, `/en`) via `LangContext`; use `useT()`, not global i18n state,
   so pre-rendering never mixes languages. Every new string goes in all four locale files (a test checks).
 - The Android app must never show a purchase button or payment link (`isNativeApp()`).
-- Paid placement is always labelled "مميّز / Featured" (EU law).
-- Free listing shows only: name, category, address, phone, Google rating, directions.
-  Premium only: website link, logo, gallery (max 8), description, offer line, verified badge, stats (decision by Yousef).
+- Paid placement always says «إعلان» (`labels.featured` = «إعلان · مميّز», EU law; decision by Yousef 22 Dec 2026).
+- Free listing shows: name, category, address, phone, Google rating, directions, short description (auto or first 160 characters),
+  opening hours if known, languages, last update. Premium only: website link, logo, gallery (max 8), full description, offer line,
+  verified badge, stats.
 - Current business model (decision by Yousef): no shop-owner accounts/passwords, no Stripe, no domain/emails for now.
   Shops pay Yousef directly; he adds/edits shops, uploads logo/photos and toggles Featured in /admin.
   Visitor accounts are behind `flags.userAccounts` (VITE_USER_ACCOUNTS, off).
@@ -42,7 +43,7 @@
   RLS shows an offer only while active, its shop active and today (Brussels) within its dates. Loaded in the browser
   only (never pre-rendered). Offers of Featured shops carry «إعلان». No payments in the app.
 - M et Mme Falfoul (id 1) is always the first featured place (migration 0012, `listings.pinned` generated from id):
-  first in «خياراتنا المفضلة» and among featured search results. Never in "الأعلى تقييماً" (ratings only).
+  first in «أماكن مميزة» (the paid places, formerly «خياراتنا المفضلة») and among featured search results. Never in "الأعلى تقييماً" (ratings only).
 - No «near me» / location feature (removed by Yousef, 20 Dec 2026): the Android app asks for no location permission.
 - No prayer-times page or prayer notifications (decision by Yousef, 20 Dec 2026). `src/lib/prayer.ts` (adhan, on device)
   only feeds the Ramadan page (`/ramadan`: imsakiya, iftar countdown, Ramadan offers of any shop = `offers.is_ramadan`
@@ -83,7 +84,19 @@
   approved ones are public (`proof_ref` stays private). Shown on the shop page (`VerifiedReviews`). Not used in rankings.
 - «وصلت جديد؟» (`/newcomer`, data in `src/data/newcomer.ts`): 10 first steps in Belgium in 4 languages, each linked to the
   app's guides/categories/pages; ticks are kept on the phone only (localStorage `dalilak.newcomer`). General info only.
-- «محفوظاتي» (decision by Yousef 22 Dec 2026): visitors save places with 🔖 (beside every `ListingCard` and on the shop page);
-  `/saved` lists them newest first; the header bookmark shows the count. Without visitor accounts they are kept on the phone
+- «محفوظاتي» (decision by Yousef 22 Dec 2026): visitors save places with ❤️ (beside every `ListingCard` and on the shop page);
+  `/saved` lists them newest first; the header heart shows the count. Without visitor accounts they are kept on the phone
   only (localStorage `dalilak.saved`, `src/lib/favorites.tsx`), no login, nothing sent to the server. Distinct from
-  «خياراتنا المفضلة» (`/picks`, Featured shops).
+  «أماكن مميزة» (`/picks`, paid places). The heart is only for saved places.
+- Pre-launch checklist (migration 0026, Yousef 22 Dec 2026):
+  - Every Google rating says «تقييم Google» + number of reviews (`RatingLine`, `reviewsText`). `/top` explains its formula (`pages.top.how`).
+  - «بيحكي عربي – تم التحقق» only with `listings.arabic_verified_on` (button in /admin, dated). `language_verified` came from the
+    import and proves nothing: never use it for a claim.
+  - Ad places on Home: real ads, else at most «أضف محلك مجاناً» + one «إعلانك هون» (`houseAds`), never on the first screen.
+  - Housing, jobs, events: not promoted while empty (`useSections`), their pages say «قريباً».
+  - `BrunoFab` rests in the page margin (16 px visible) and must never cover text or buttons; hidden on forms and while typing.
+  - One city filter everywhere (`ProvinceSelect`), one spelling per city (`src/data/cities.ts`: show cities with `cityLabel`).
+  - Valuable ads (business, property, car, rental, or 1,000 €+) need a photo and a known seller to go live (`assert_ad_ready` in SQL,
+    `src/lib/adDetails.ts` for the fields). The ad page shows a scam warning before the contact form.
+  - Operator identity and `PRICES_INCLUDE_TAX`: `src/data/operator.ts` (used in privacy, terms, `/contact`). Terms of ads: `AdTerms`.
+  - `docs/privacy.html` is a static copy of the privacy text: update it with the locale files.

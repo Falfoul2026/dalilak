@@ -3,8 +3,10 @@ import { Link, useLoaderData, useParams } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { useLang, useT } from '../i18n'
 import { localePath, siteHref } from '../i18n/langs'
+import { CATEGORIES } from '../data/categories'
+import { cityLabel } from '../data/cities'
 import { typeLabel } from '../data/typeLabels'
-import { FeaturedBadge, VerifiedBadge, VerifyArabicTag } from '../components/Badges'
+import { ArabicBadge, FeaturedBadge, VerifiedBadge } from '../components/Badges'
 import { IconFlag, IconGlobe, IconMap, IconPhone, IconShare, IconWhatsapp } from '../components/Icons'
 import { Loading } from '../components/ListState'
 import { OfferCard } from '../components/OfferCard'
@@ -18,6 +20,7 @@ import { isSupabaseConfigured } from '../lib/supabase'
 import { flags } from '../lib/flags'
 import { publicUrl, shareLink } from '../lib/native'
 import { whatsappShareUrl } from '../lib/share'
+import { hasHours } from '../lib/hours'
 import { fetchRunningOffers, type Offer } from '../lib/offers'
 import type { Listing, Photo, Review } from '../lib/types'
 
@@ -82,10 +85,14 @@ export function Component() {
   }
 
   const kind = typeLabel(l.type_label, lang) || t(`categories.${l.category}`)
-  const place = l.city || t(`provinces.${l.province}`)
+  const place = cityLabel(l.city, lang) || t(`provinces.${l.province}`)
   const comma = lang === 'ar' ? '، ' : ', '
   const website = premium ? safeWebsite(l.website) : null           // website link is premium only
-  const description = premium ? pickLang(l.description, lang) : ''
+  // Every shop gets a short description: the admin's text (free shops: its first part), or one made from the data.
+  const written = pickLang(l.description, lang).trim()
+  const description = !written ? t('listing.autoDesc', { kind, place }) : premium ? written : shorten(written)
+  // Arabic only when Yousef checked it himself; the imported data just assumed it.
+  const spoken = l.languages.filter((c) => c !== 'ar' || l.arabic_verified_on)
   const offer = premium ? pickLang(l.offer_text, lang) : ''
   const gallery = photos.filter((p) => p.kind === 'gallery')
   const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
@@ -117,14 +124,16 @@ export function Component() {
       </Head>
 
       <header className="listing__head">
-        {premium && l.logo_path && <img className="listing__logo" src={photoUrl(l.logo_path)} alt="" width={72} height={72} />}
+        {premium && l.logo_path
+          ? <img className="listing__logo" src={photoUrl(l.logo_path)} alt="" width={72} height={72} />
+          : <span className="listing__logo listing__logo--icon" aria-hidden>{CATEGORIES.find((c) => c.slug === l.category)?.icon ?? '🏪'}</span>}
         <div>
           <h1 className="listing__name" dir="auto">{l.name}</h1>
           <p className="listing__kind">{kind} · {place}</p>
           <div className="listing__badges">
             {premium && <FeaturedBadge />}
             {premium && l.is_verified && <VerifiedBadge />}
-            {!l.language_verified && <VerifyArabicTag />}
+            <ArabicBadge l={l} withDate />
           </div>
         </div>
       </header>
@@ -138,6 +147,8 @@ export function Component() {
         <button type="button" className="action" onClick={() => void share()}><IconShare /><span>{t('listing.share')}</span></button>
         <SaveButton listingId={l.id} />
       </div>
+
+      <section className="card"><h2 className="section-title">{t('listing.about')}</h2><p dir="auto" style={{ marginBottom: 0, whiteSpace: 'pre-line' }}>{description}</p></section>
 
       <HoursBox l={l} />
       <BookingBox l={l} />
@@ -158,14 +169,15 @@ export function Component() {
         {l.address && <><dt>{t('listing.address')}</dt><dd dir="auto"><a href={directionsUrl(l.name, l.address, l.city)} target="_blank" rel="noopener" onClick={() => track(l.id, 'directions')}>{l.address}</a></dd></>}
         {l.phone && <><dt>{t('listing.phone')}</dt><dd><a href={telHref(l.phone)} dir="ltr" onClick={() => track(l.id, 'call')}>{l.phone}</a></dd></>}
         {!(premium && l.rating_google == null) && <><dt>{t('listing.googleRating')}</dt>
-        <dd><RatingLine rating={l.rating_google} count={l.reviews_google} /></dd></>}
+        <dd><RatingLine rating={l.rating_google} count={l.reviews_google} labelled={false} /></dd></>}
         {l.app_reviews_count > 0 && l.app_rating_avg !== null && (
           <><dt>{t('listing.appRating')}</dt><dd><span className="rating"><span className="rating__star" aria-hidden>★</span><b>{formatRating(l.app_rating_avg, lang)}</b><span className="muted">({l.app_reviews_count})</span></span></dd></>
         )}
-        {l.languages.length > 0 && <><dt>{t('listing.languages')}</dt><dd>{l.languages.map((c) => t(`langNames.${c}`, { defaultValue: c })).join('، ')}</dd></>}
+        {!hasHours(l.hours) && !l.temp_closed && <><dt>{t('hours.title')}</dt><dd><a href={directionsUrl(l.name, l.address, l.city)} target="_blank" rel="noopener" onClick={() => track(l.id, 'directions')}>{t('listing.hoursOnGoogle')} ↗</a></dd></>}
+        {spoken.length > 0 && <><dt>{t('listing.languages')}</dt><dd>{spoken.map((c) => t(`langNames.${c}`, { defaultValue: c })).join(comma)}</dd></>}
+        <dt>{t('listing.category')}</dt><dd>{t(`categories.${l.category}`)}</dd>
+        {l.info_updated_on && <><dt>{t('listing.updated')}</dt><dd>{formatDate(`${l.info_updated_on}T12:00:00Z`, lang)}</dd></>}
       </dl>
-
-      {description && <section className="card"><h2 className="section-title">{t('listing.about')}</h2><p dir="auto" style={{ marginBottom: 0, whiteSpace: 'pre-line' }}>{description}</p></section>}
 
       {gallery.length > 0 && (
         <section aria-label={t('listing.photos')}>
@@ -203,6 +215,13 @@ export function Component() {
       {toast && <div className="toast" role="status">{toast}</div>}
     </article>
   )
+}
+
+/** The first part of a text, cut at a word (free shops show a short description). */
+function shorten(s: string, max = 160): string {
+  if (s.length <= max) return s
+  const cut = s.slice(0, max)
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 80))}…`
 }
 
 /** schema.org LocalBusiness. Google ratings are not included (third-party ratings are not allowed in this markup). */
