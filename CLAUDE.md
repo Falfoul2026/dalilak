@@ -54,7 +54,8 @@
   through the 'job-apply' contact form to Yousef (never the employer). Loaded in the browser only.
 - Name (decision by Yousef 22 Dec 2026): the app is just «دليلك» / "Dalilak", never with a country in the name, tagline or store
   title. Dalilak is for everyone, Belgians and other Europeans too: no «عربية»/«الجالية» ("Arab", "community") in general texts, only
-  for facts (languages spoken, Arab embassies). Belgium is only
+  for facts (languages spoken, Arab embassies). The Arab character stays: «وصلت جديد؟» and the paperwork guide are offered in the
+  Arabic interface only (`hasSettlingPages`). Belgium is only
   named in content that is really about Belgium (paperwork guide, numbers, newcomer steps, Ramadan timetable, operator).
 - Countries (0019, 0027): BE, FR, DE, NL, ES, IT. Only BE is open; the admin opens a country in /admin/countries
   (`countries.is_active`, read in the browser by `src/lib/country.ts`, no app update needed). Regions: `REGIONS` in
