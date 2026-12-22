@@ -110,9 +110,9 @@ async function findShops(q: BrunoQuery): Promise<Listing[]> {
   return searchListings({ ...base, q: q.category ? '' : q.rest }, 0, 5)
 }
 
-async function answerFor(text: string): Promise<Answer> {
+async function answerFor(text: string, lang: Lang): Promise<Answer> {
   const country = currentCountry()
-  const q = understand(text, country)
+  const q = understand(text, country, lang)
   if (!isSupabaseConfigured) return { q, listings: [], offers: [] }
   const wantsShops = q.category !== null || (q.rest !== '' && q.pages.length === 0)
   try {
@@ -162,7 +162,7 @@ export function AskBruno() {
     setText('')
     setBusy(true)
     setMsgs((m) => [...m, { from: 'me', text: v }, { from: 'bruno', answer: null }])
-    const a = await answerFor(v)
+    const a = await answerFor(v, lang)
     setMsgs((m) => [...m.slice(0, -1), { from: 'bruno', answer: a }])
     setBusy(false)
   }

@@ -9,7 +9,7 @@ import fr from '../src/i18n/locales/fr.json'
 import nl from '../src/i18n/locales/nl.json'
 import en from '../src/i18n/locales/en.json'
 import { understand } from '../src/lib/askBruno'
-import { countryOfPhone, inCountry, intlPhone } from '../src/lib/country'
+import { countryOfPhone, hasSettlingPages, inCountry, intlPhone } from '../src/lib/country'
 
 describe('Dalilak is for everyone', () => {
   it.each([['ar', ar], ['fr', fr], ['nl', nl], ['en', en]])('%s', (_l, d) => {
@@ -63,5 +63,12 @@ describe('countries', () => {
     expect(understand('restaurant in Berlin', 'DE')).toMatchObject({ category: 'food', province: 'de-berlin' })
     expect(understand('nice restaurant', 'BE').province).toBeNull()
     expect(understand('papiers commune', 'FR').pages).toEqual([])
+  })
+  it('offers the paperwork guide and newcomer steps in the Arabic interface only', () => {
+    expect(hasSettlingPages('BE', 'ar')).toBe(true)
+    expect(hasSettlingPages('BE', 'fr')).toBe(false)
+    expect(hasSettlingPages('FR', 'ar')).toBe(false)
+    expect(understand('papiers commune', 'BE', 'ar').pages).toEqual(['guide'])
+    expect(understand('papiers commune', 'BE', 'fr').pages).toEqual([])
   })
 })

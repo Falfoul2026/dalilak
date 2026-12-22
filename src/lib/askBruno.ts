@@ -3,6 +3,7 @@
 // words for each category, page and region. A real AI version is possible later but costs money per question.
 
 import { provinceOfCity } from '../data/cities'
+import type { Lang } from '../i18n/langs'
 import type { CountryCode } from '../data/countries'
 import { countryOfRegion } from '../data/provinces'
 
@@ -98,6 +99,8 @@ const hit = (word: string, stems: string[]) =>
 
 /** Written for Belgium only: not offered in another country. */
 const BELGIAN_PAGES: BrunoPage[] = ['guide', 'numbers', 'ramadan', 'newcomer']
+/** Offered in the Arabic interface only (see `hasSettlingPages`). */
+const SETTLING_PAGES: BrunoPage[] = ['guide', 'newcomer']
 
 /** The region of a city abroad («باريس», "Berlin"), only in the visitor's country, so "nice" is a city in France only. */
 function regionAbroad(word: string, country: CountryCode): string | null {
@@ -108,7 +111,7 @@ function regionAbroad(word: string, country: CountryCode): string | null {
   return null
 }
 
-export function understand(text: string, country: CountryCode = 'BE'): BrunoQuery {
+export function understand(text: string, country: CountryCode = 'BE', lang: Lang = 'ar'): BrunoQuery {
   const belgian = country === 'BE'
   const norm = normalize(text)
   const words = norm.split(' ').filter(Boolean)
@@ -128,5 +131,5 @@ export function understand(text: string, country: CountryCode = 'BE'): BrunoQuer
     if (belgian) for (const [p, stems] of Object.entries(PROVINCE_WORDS)) if (hit(w, stems)) { province ??= p; used = true; break }
     if (!used && !variants(w).some((v) => STOP.has(v)) && w.length > 1) rest.push(w)
   }
-  return { category, province, pages: belgian ? pages : pages.filter((p) => !BELGIAN_PAGES.includes(p)), rest: rest.join(' ') }
+  return { category, province, pages: pages.filter((p) => (belgian || !BELGIAN_PAGES.includes(p)) && (lang === 'ar' || !SETTLING_PAGES.includes(p))), rest: rest.join(' ') }
 }

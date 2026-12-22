@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
-import { hasBelgianPages, useCountry } from '../lib/country'
+import { hasBelgianPages, hasSettlingPages, useCountry } from '../lib/country'
 import { useSections } from '../lib/sections'
 
 /** Shortcuts on Home: professionals, paperwork guide, numbers, Ramadan, advertise, and housing, jobs and events only
@@ -10,13 +10,14 @@ export function QuickLinks() {
   const t = useT()
   const lang = useLang()
   const has = useSections()
-  const belgian = hasBelgianPages(useCountry())
+  const country = useCountry()
+  const belgian = hasBelgianPages(country)
   const items = [
     has.housing && { to: '/housing', icon: '🏠', label: t('quick.housing') },
     { to: '/pros', icon: '👨‍⚕️', label: t('quick.pros') },
     has.jobs && { to: '/jobs', icon: '💼', label: t('quick.jobs') },
     has.events && { to: '/events', icon: '📅', label: t('quick.events') },
-    belgian && { to: '/guide', icon: '📄', label: t('quick.guide') },
+    hasSettlingPages(country, lang) && { to: '/guide', icon: '📄', label: t('quick.guide') },
     belgian && { to: '/numbers', icon: '☎️', label: t('quick.numbers') },
     belgian && { to: '/ramadan', icon: '🌙', label: t('quick.ramadan') },
     { to: '/advertise', icon: '📣', label: t('quick.advertise') },

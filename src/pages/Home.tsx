@@ -21,7 +21,7 @@ import { isSupabaseConfigured } from '../lib/supabase'
 import { useDebounced, useFilters } from '../lib/useFilters'
 import type { Filters, Listing } from '../lib/types'
 import { useHeaderSearch } from '../lib/headerSearch'
-import { hasBelgianPages, useCountry } from '../lib/country'
+import { hasBelgianPages, hasSettlingPages, useCountry } from '../lib/country'
 
 /** Build time: the first page of "All shops" goes into the static HTML (crawlable links).
  *  Premium listings are not in it: they are in the «أماكن مميزة» strip above. */
@@ -121,7 +121,7 @@ export function Component() {
 
       {!filtered && <QuickLinks />}
       {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} house />}
-      {!filtered && hasBelgianPages(country) && <NewcomerCard />}
+      {!filtered && hasSettlingPages(country, lang) && <NewcomerCard />}
       {!filtered && hasBelgianPages(country) && <RamadanStrip />}
       {!filtered && <BannerStrip items={slots[3]} cta={ctaSlot === 3} house />}
       {!filtered && <BrunoPickBox />}
