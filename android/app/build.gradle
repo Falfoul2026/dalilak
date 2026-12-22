@@ -6,6 +6,13 @@ apply plugin: 'com.android.application'
 def signingPropsFile = System.getenv('DALILAK_SIGNING') ? new File(System.getenv('DALILAK_SIGNING')) : rootProject.file('keystore.properties')
 def signingProps = new Properties()
 if (signingPropsFile.exists()) { signingPropsFile.withInputStream { signingProps.load(it) } }
+// GitHub Actions (.github/workflows/android.yml) passes the same four values as environment variables.
+if (System.getenv('DALILAK_STORE_FILE')) {
+    signingProps['storeFile'] = System.getenv('DALILAK_STORE_FILE')
+    signingProps['storePassword'] = System.getenv('DALILAK_STORE_PASSWORD')
+    signingProps['keyAlias'] = System.getenv('DALILAK_KEY_ALIAS')
+    signingProps['keyPassword'] = System.getenv('DALILAK_KEY_PASSWORD')
+}
 
 android {
     // Java package/namespace stays com.dalilak.app; the Play package name is be.dalilak.app (com.dalilak.app was taken).
@@ -41,6 +48,15 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        // Test app for phones: same code and R8 as release, but its own id and name («دليلك تجربة»), so it installs
+        // beside the Google Play app. Signed with a throwaway debug key, never with the upload key.
+        trial {
+            initWith release
+            signingConfig signingConfigs.debug
+            applicationIdSuffix ".test"
+            versionNameSuffix "-test"
+            matchingFallbacks = ['release']
         }
     }
 }

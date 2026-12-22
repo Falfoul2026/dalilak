@@ -96,6 +96,9 @@ Sample offer for M et Mme Falfoul: `supabase/snippets/offer-falfoul-sample.sql`.
   (storeFile, storePassword, keyAlias, keyPassword), then:
   - `npm run android:aab` → `android/app/build/outputs/bundle/release/app-release.aab` (Google Play)
   - `npm run android:apk` → `android/app/build/outputs/apk/release/app-release.apk` (install directly for testing)
+- **Without a computer:** Actions → "Android app" → Run workflow on `main` (`.github/workflows/android.yml`) builds the test
+  APK («دليلك تجربة», `be.dalilak.app.test`, installs beside the Play app) and the signed `.aab`. The upload key is one
+  repository secret, `ANDROID_SIGNING`, made once with `tools/signing-secret.html` (offline page). PRs build only the test APK.
 - Before every new Play upload raise `versionCode` (and `versionName`) in `android/app/build.gradle`.
 - Icons/splash: `node scripts/make-app-assets.cjs && npx capacitor-assets generate --android ...` (sources in `assets/`);
   Play Store graphics in `store/`.

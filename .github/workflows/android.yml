@@ -1,0 +1,113 @@
+# Android app without Android Studio.
+#  - Pull requests that touch the app build: test APK only, started once on an emulator.
+#  - Run by hand on main (Actions → "Android app" → Run workflow): test APK + signed .aab for Google Play.
+# The upload key lives only in the repository secret ANDROID_SIGNING (made with tools/signing-secret.html).
+# This repository is public: anyone signed in to GitHub can download the artifacts, so they must never hold secrets.
+# Raise versionCode in android/app/build.gradle before every new Play upload.
+name: Android app
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'capacitor.config.ts'
+      - 'package-lock.json'
+      - 'scripts/android-smoke.sh'
+      - '.github/workflows/android.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm test
+      - name: Build the web code and copy it into the app
+        env:
+          VITE_SITE_URL: https://falfoul2026.github.io/dalilak
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+            echo "::error::Repository variables VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are missing."
+            exit 1
+          fi
+          npm run build:app
+      - name: Build the test APK
+        run: |
+          version=$(sed -n 's/.*versionName "\(.*\)"/\1/p' android/app/build.gradle)
+          code=$(sed -n 's/.*versionCode \([0-9]*\)/\1/p' android/app/build.gradle)
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$code" >> "$GITHUB_ENV"
+          (cd android && ./gradlew --no-daemon assembleTrial)
+          mkdir -p out
+          cp android/app/build/outputs/apk/trial/app-trial.apk "out/dalilak-$version-test.apk"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: out/dalilak-${{ env.VERSION }}-test.apk
+          archive: false
+          if-no-files-found: error
+      - name: Start the test APK on an emulator
+        run: bash scripts/android-smoke.sh "out/dalilak-$VERSION-test.apk" out/smoke.png
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          path: out/smoke.png
+          archive: false
+          if-no-files-found: ignore
+
+      - name: Build the signed .aab for Google Play
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        env:
+          ANDROID_SIGNING: ${{ secrets.ANDROID_SIGNING }}
+        run: |
+          if [ -z "$ANDROID_SIGNING" ]; then
+            echo "::error::مفتاح التوقيع لسا مو محطوط: Settings → Secrets → ANDROID_SIGNING"
+            exit 1
+          fi
+          export DALILAK_STORE_FILE="$RUNNER_TEMP/upload-key"
+          trap 'rm -f "$DALILAK_STORE_FILE"' EXIT
+          json=$(printf %s "$ANDROID_SIGNING" | tr -d '[:space:]' | base64 -d 2>/dev/null) \
+            && jq -e '.keystore and .storePassword and .keyAlias and .keyPassword' <<<"$json" >/dev/null 2>&1 \
+            || { echo "::error::ANDROID_SIGNING مو كامل. انسخه من جديد من صفحة تجهيز المفتاح."; exit 1; }
+          for name in keystore storePassword keyPassword; do echo "::add-mask::$(jq -r ".$name" <<<"$json")"; done
+          jq -r .keystore <<<"$json" | base64 -d > "$DALILAK_STORE_FILE"
+          export DALILAK_STORE_PASSWORD="$(jq -r .storePassword <<<"$json")"
+          export DALILAK_KEY_ALIAS="$(jq -r .keyAlias <<<"$json")"
+          export DALILAK_KEY_PASSWORD="$(jq -r .keyPassword <<<"$json")"
+          unset json ANDROID_SIGNING
+          (cd android && ./gradlew --no-daemon bundleRelease)
+          cp android/app/build/outputs/bundle/release/app-release.aab "out/dalilak-$VERSION.aab"
+          # An unsigned bundle would only be refused later, by Google Play.
+          sha1=$(keytool -printcert -jarfile "out/dalilak-$VERSION.aab" | sed -n 's/^[[:space:]]*SHA1: //p' | head -1)
+          [ -n "$sha1" ] || { echo "::error::The .aab is not signed."; exit 1; }
+          {
+            echo "### دليلك $VERSION ($VERSION_CODE) جاهز ✅"
+            echo "- \`dalilak-$VERSION.aab\`: ارفعه على Google Play"
+            echo "- \`dalilak-$VERSION-test.apk\`: للتجربة على الموبايل"
+            echo
+            echo "SHA-1 (Play Console → App integrity → Upload key certificate): \`$sha1\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        with:
+          path: out/dalilak-${{ env.VERSION }}.aab
+          archive: false
+          if-no-files-found: error
