@@ -4,7 +4,7 @@ import { localePath } from '../i18n/langs'
 import { hasBelgianPages, hasSettlingPages, useCountry } from '../lib/country'
 import { useSections } from '../lib/sections'
 
-/** Shortcuts on Home: professionals, paperwork guide, numbers, Ramadan, feedback, advertise, and housing, jobs and events only
+/** Shortcuts on Home: professionals, paperwork guide, numbers, Ramadan, feedback, advertise, and housing, businesses for sale, jobs and events only
  *  while they have something to show (an empty section is not promoted). The pages written for Belgium are left out abroad. */
 export function QuickLinks() {
   const t = useT()
@@ -14,6 +14,7 @@ export function QuickLinks() {
   const belgian = hasBelgianPages(country)
   const items = [
     has.housing && { to: '/housing', icon: '🏠', label: t('quick.housing') },
+    has.shops && { to: '/shops-for-sale', icon: '🏪', label: t('quick.shops') },
     { to: '/pros', icon: '👨‍⚕️', label: t('quick.pros') },
     has.jobs && { to: '/jobs', icon: '💼', label: t('quick.jobs') },
     has.events && { to: '/events', icon: '📅', label: t('quick.events') },

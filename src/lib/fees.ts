@@ -45,5 +45,10 @@ export function feeFor(price: number | null, s: MarketSettings): number {
   return price >= s.high_from ? s.high_fee : price >= s.mid_from ? s.mid_fee : s.low_fee
 }
 
+/** Complete package for a business for sale: the ad, the Featured boost and the video with Bruno, at their normal prices.
+ *  Without a price yet: the fee of the usual 1,000–99,999 € range. */
+export const shopPackageFee = (price: number | null, s: MarketSettings) =>
+  (price === null ? s.mid_fee : feeFor(price, s)) + s.featured_fee + s.ad_video_fee
+
 export const euro = (n: number, lang: string) =>
   new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n)

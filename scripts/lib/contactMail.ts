@@ -16,7 +16,7 @@ const LABEL: Record<string, string> = {
   shopName: 'المحل / Shop', business: 'الشركة / Business', whatSell: 'شو بدو يبيع / Selling', ad: 'الإعلان / Ad', job: 'الوظيفة / Job',
   city: 'المدينة / City', price: 'السعر / Price', name: 'الاسم / Name', email: 'Email', phone: 'Phone',
   featured: 'مهتم بالمميّز / Featured', message: 'الرسالة / Message', shopUrl: 'Shop link', adUrl: 'Ad link', jobUrl: 'Job link',
-  sellCategory: 'القسم / Section', sellerType: 'مين البائع / Seller', hasPhotos: 'عنده صور / Has photos', adTerms: 'وافق على شروط الإعلان / Ad terms',
+  sellCategory: 'القسم / Section', sellerType: 'مين البائع / Seller', hasPhotos: 'عنده صور / Has photos', saleVideo: 'بدو فيديو مع برونو / Wants the video', adTerms: 'وافق على شروط الإعلان / Ad terms',
   d_kind: 'النوع / Kind', d_rent: 'الإيجار / Rent', d_area: 'المساحة / Area', d_lease: 'مدة العقد / Lease', d_equipment: 'المعدات / Equipment',
   d_reason: 'سبب البيع / Reason', d_bedrooms: 'غرف النوم / Bedrooms', d_epc: 'PEB / EPC', d_year: 'سنة الصنع / Year', d_km: 'Km',
   d_fuel: 'الوقود / Fuel', d_gearbox: 'الغيار / Gearbox', d_inspection: 'الفحص الفني / Inspection', d_deposit: 'التأمين / Deposit', d_available: 'متوفر من / Available',
