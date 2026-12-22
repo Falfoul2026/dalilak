@@ -2,6 +2,7 @@
 // the database (`countries.is_active`), so a country opens in the installed app too, without an update.
 import { useEffect, useState } from 'react'
 import { COUNTRIES, DEFAULT_COUNTRY, isCountry, type CountryCode } from '../data/countries'
+import type { Lang } from '../i18n/langs'
 import { provinceOfCity } from '../data/cities'
 import { countryOfRegion } from '../data/provinces'
 import { supabase } from './supabase'
@@ -80,6 +81,9 @@ export const inCountry = (city: string | null, country: CountryCode): boolean =>
 
 /** Paperwork guide, important numbers, newcomer steps and the Ramadan timetable are written for Belgium only. */
 export const hasBelgianPages = (country: CountryCode) => country === 'BE'
+
+/** «وصلت جديد؟» and the paperwork guide are offered in the Arabic interface only (Yousef, 22 Dec 2026). Old links keep working. */
+export const hasSettlingPages = (country: CountryCode, lang: Lang) => hasBelgianPages(country) && lang === 'ar'
 
 /** The country of an international number («+33…»), null for a local one. */
 export const countryOfPhone = (phone: string | null): CountryCode | null =>
