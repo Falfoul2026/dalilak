@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Dalilak",
-    "tagline": "Arab restaurants, shops and services, for everyone"
+    "tagline": "Restaurants, shops and services, in one place"
   },
   "nav": {
     "home": "Home",
@@ -22,11 +22,11 @@
     "choiceMarketSub": "Businesses, property, cars, items…",
     "choiceOffers": "Offers & discounts",
     "choiceOffersSub": "Deals from restaurants and shops",
-    "value": "Every Arab place and service, in one place and free.",
+    "value": "Restaurants, shops and services in your city, in one place and free.",
     "places": "places",
     "cities": "cities and towns",
     "houseAddTitle": "Have a business? Add it for free",
-    "houseAddText": "Help the community find you on Dalilak.",
+    "houseAddText": "Help customers find you on Dalilak.",
     "houseAdTitle": "Your ad here",
     "houseAdText": "See prices and duration →"
   },
@@ -623,7 +623,7 @@
   },
   "market": {
     "title": "Buy & sell",
-    "desc": "Sale ads from the Arab community. Questions? Open an ad and send us a message.",
+    "desc": "Items for sale. Questions? Open an ad and send us a message.",
     "search": "Search: car, flat, shop…",
     "sell": "Selling something?",
     "empty": "No ads for this search yet.",
@@ -663,7 +663,7 @@
   },
   "offers": {
     "title": "Offers & discounts",
-    "desc": "Discounts from community restaurants and shops. Tap an offer to see the shop.",
+    "desc": "Discounts from restaurants and shops. Tap an offer to see the shop.",
     "empty": "No offers right now. Check back soon!",
     "emptyFiltered": "No offers with these filters.",
     "off": "off",
@@ -684,7 +684,7 @@
     "ad": "Ad",
     "advertise": "Advertise with us",
     "pageTitle": "Advertise with us",
-    "pageIntro": "Show your business to the Arab community: a banner with an image, title and link on Dalilak’s home page.",
+    "pageIntro": "Show your business to Dalilak’s visitors: a banner with an image, title and link on the home page.",
     "point1": "Small banners in several places on the home page, labelled “Ad”.",
     "point2": "An image and a title, linking to your website.",
     "point3": "You choose the period (from one date to another); it disappears by itself after the last day.",
@@ -829,7 +829,7 @@
   },
   "posts": {
     "jobsTitle": "Jobs",
-    "jobsDesc": "Jobs at community businesses. Tap a job to apply.",
+    "jobsDesc": "Jobs at shops and businesses. Tap a job to apply.",
     "jobsEmpty": "No jobs right now. Check back soon!",
     "jobsAdd": "Looking for staff?",
     "eventsTitle": "Events",
@@ -843,7 +843,7 @@
     "shareEvent": "Event: {{title}} – {{city}}, {{date}}",
     "apply": "Apply",
     "applyNote": "Your application reaches us and we pass it to the employer. Give your phone or email.",
-    "jobsSoon": "We are collecting the first jobs from community businesses. They will appear here.",
+    "jobsSoon": "We are collecting the first jobs. They will appear here.",
     "eventsSoon": "The first events are on their way. They will appear here once confirmed."
   },
   "invite": {
@@ -917,7 +917,7 @@
   },
   "housing": {
     "title": "Housing",
-    "desc": "Rooms and flats for rent in the Arab community. Open an ad and message us.",
+    "desc": "Rooms and flats for rent. Open an ad and message us.",
     "sell": "A room or flat to rent out?",
     "empty": "No housing ads yet.",
     "search": "Search: room, flat, city…",
@@ -925,7 +925,7 @@
     "soon": "The first housing ads are on their way; each one is reviewed before it goes live."
   },
   "pros": {
-    "title": "Professionals for the Arab community",
+    "title": "Professionals and services",
     "intro": "Doctors, lawyers and translators, money transfer and movers. Call to check that Arabic is spoken. The badge “Speaks Arabic – checked” means we checked it ourselves.",
     "search": "Search: dentist, lawyer…"
   },
@@ -1093,8 +1093,8 @@
   "bruno": {
     "alt": "Bruno, the Dalilak bear",
     "welcomeHi": "Welcome! I’m Bruno 🐻",
-    "welcomeText": "I’ll be your guide: every Arabic shop and service in one place.",
-    "welcome1": "🔎 Find an Arabic shop, restaurant or service",
+    "welcomeText": "I’ll be your guide: restaurants, shops and services in one place.",
+    "welcome1": "🔎 Find a shop, restaurant or service",
     "welcome2": "🏷️ New offers and discounts every week",
     "welcome3": "🤝 Buy, sell, and follow the paperwork guide",
     "welcomeGo": "Let’s go",

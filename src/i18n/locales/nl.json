@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Dalilak",
-    "tagline": "Arabische restaurants, winkels en diensten, voor iedereen"
+    "tagline": "Restaurants, winkels en diensten op één plek"
   },
   "nav": {
     "home": "Home",
@@ -22,11 +22,11 @@
     "choiceMarketSub": "Zaken, vastgoed, auto’s, spullen…",
     "choiceOffers": "Aanbiedingen en kortingen",
     "choiceOffersSub": "Kortingen van restaurants en winkels",
-    "value": "Alle Arabische adressen en diensten, op één plek en gratis.",
+    "value": "Restaurants, winkels en diensten in je stad, op één plek en gratis.",
     "places": "adressen",
     "cities": "steden en gemeenten",
     "houseAddTitle": "Heb je een zaak? Voeg ze gratis toe",
-    "houseAddText": "Zo vindt de gemeenschap je op Dalilak.",
+    "houseAddText": "Zo vinden klanten je op Dalilak.",
     "houseAdTitle": "Jouw advertentie hier",
     "houseAdText": "Bekijk prijzen en looptijd →"
   },
@@ -623,7 +623,7 @@
   },
   "market": {
     "title": "Kopen & verkopen",
-    "desc": "Verkoopadvertenties van de Arabische gemeenschap. Vragen? Open de advertentie en stuur ons een bericht.",
+    "desc": "Verkoopadvertenties. Vragen? Open de advertentie en stuur ons een bericht.",
     "search": "Zoek: auto, appartement, zaak…",
     "sell": "Iets te koop?",
     "empty": "Nog geen advertenties voor deze zoekopdracht.",
@@ -663,7 +663,7 @@
   },
   "offers": {
     "title": "Aanbiedingen en kortingen",
-    "desc": "Kortingen van restaurants en winkels van de gemeenschap. Tik op een aanbieding om de zaak te zien.",
+    "desc": "Kortingen van restaurants en winkels. Tik op een aanbieding om de zaak te zien.",
     "empty": "Nu geen aanbiedingen. Kom snel terug!",
     "emptyFiltered": "Geen aanbiedingen met deze filters.",
     "off": "korting",
@@ -684,7 +684,7 @@
     "ad": "Advertentie",
     "advertise": "Adverteer bij ons",
     "pageTitle": "Adverteer bij ons",
-    "pageIntro": "Toon je zaak aan de Arabische gemeenschap: een banner met afbeelding, titel en link op de homepage van Dalilak.",
+    "pageIntro": "Toon je zaak aan de bezoekers van Dalilak: een banner met afbeelding, titel en link op de homepage.",
     "point1": "Kleine banners op meerdere plaatsen op de homepage, gemarkeerd als ‘Advertentie’.",
     "point2": "Een afbeelding en titel, met een link naar uw website.",
     "point3": "Jij kiest de periode (van datum tot datum); daarna verdwijnt hij vanzelf.",
@@ -829,7 +829,7 @@
   },
   "posts": {
     "jobsTitle": "Vacatures",
-    "jobsDesc": "Vacatures bij zaken en bedrijven van de gemeenschap. Tik op een vacature om te solliciteren.",
+    "jobsDesc": "Vacatures bij zaken en bedrijven. Tik op een vacature om te solliciteren.",
     "jobsEmpty": "Momenteel geen vacatures. Kom snel terug!",
     "jobsAdd": "Zoek je personeel?",
     "eventsTitle": "Evenementen",
@@ -843,7 +843,7 @@
     "shareEvent": "Evenement: {{title}} – {{city}}, {{date}}",
     "apply": "Solliciteren",
     "applyNote": "Je sollicitatie komt bij ons en we sturen ze door naar de werkgever. Vul je telefoon of e-mail in.",
-    "jobsSoon": "We verzamelen de eerste vacatures van zaken uit de gemeenschap. Ze komen hier.",
+    "jobsSoon": "We verzamelen de eerste vacatures. Ze komen hier.",
     "eventsSoon": "De eerste evenementen komen eraan. Ze verschijnen hier zodra ze bevestigd zijn."
   },
   "invite": {
@@ -917,7 +917,7 @@
   },
   "housing": {
     "title": "Wonen",
-    "desc": "Kamers en appartementen te huur in de Arabische gemeenschap. Open de advertentie en stuur ons een bericht.",
+    "desc": "Kamers en appartementen te huur. Open de advertentie en stuur ons een bericht.",
     "sell": "Een kamer of appartement te huur?",
     "empty": "Nog geen woonadvertenties.",
     "search": "Zoek: kamer, appartement, stad…",
@@ -925,7 +925,7 @@
     "soon": "De eerste woonadvertenties komen eraan; elke advertentie wordt vooraf nagekeken."
   },
   "pros": {
-    "title": "Professionals voor de Arabische gemeenschap",
+    "title": "Professionals en diensten",
     "intro": "Artsen, advocaten en vertalers, geldtransfer en verhuizers. Bel om te checken of er Arabisch gesproken wordt. Bij de badge ‘Spreekt Arabisch – gecontroleerd’ hebben we dat zelf gecontroleerd.",
     "search": "Zoek: tandarts, advocaat…"
   },
@@ -1093,8 +1093,8 @@
   "bruno": {
     "alt": "Bruno, de beer van Dalilak",
     "welcomeHi": "Welkom! Ik ben Bruno 🐻",
-    "welcomeText": "Ik ben je gids: alle Arabische zaken en diensten op één plek.",
-    "welcome1": "🔎 Vind een Arabische zaak, restaurant of dienst",
+    "welcomeText": "Ik ben je gids: restaurants, winkels en diensten op één plek.",
+    "welcome1": "🔎 Vind een zaak, restaurant of dienst",
     "welcome2": "🏷️ Elke week nieuwe aanbiedingen en kortingen",
     "welcome3": "🤝 Koop, verkoop en volg de papierwerkgids",
     "welcomeGo": "Aan de slag",

@@ -11,9 +11,9 @@ import en from '../src/i18n/locales/en.json'
 import { understand } from '../src/lib/askBruno'
 import { countryOfPhone, inCountry, intlPhone } from '../src/lib/country'
 
-describe('the name has no country', () => {
+describe('Dalilak is for everyone', () => {
   it.each([['ar', ar], ['fr', fr], ['nl', nl], ['en', en]])('%s', (_l, d) => {
-    for (const s of [d.app.name, d.app.tagline, d.home.value, d.bruno.welcomeText, d.invite.text]) expect(s).not.toMatch(/بلجيك|belgi/i)
+    for (const s of [d.app.name, d.app.tagline, d.home.value, d.bruno.welcomeText, d.invite.text]) expect(s).not.toMatch(/بلجيك|belgi|عربي|جالية|arab/i)
   })
   it('app and web manifest', () => {
     expect(readFileSync('vite.config.ts', 'utf8')).not.toMatch(/بلجيك/)

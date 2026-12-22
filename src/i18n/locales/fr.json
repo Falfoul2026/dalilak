@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Dalilak",
-    "tagline": "Restaurants, commerces et services arabes, ouverts à tous"
+    "tagline": "Restaurants, commerces et services, au même endroit"
   },
   "nav": {
     "home": "Accueil",
@@ -22,11 +22,11 @@
     "choiceMarketSub": "Commerces, immobilier, voitures, objets…",
     "choiceOffers": "Offres et réductions",
     "choiceOffersSub": "Réductions des restaurants et commerces",
-    "value": "Toutes les adresses et services arabes, au même endroit et gratuitement.",
+    "value": "Restaurants, commerces et services dans votre ville, au même endroit et gratuitement.",
     "places": "adresses",
     "cities": "villes et communes",
     "houseAddTitle": "Vous avez un commerce ? Ajoutez-le gratuitement",
-    "houseAddText": "La communauté vous trouvera sur Dalilak.",
+    "houseAddText": "Les clients vous trouveront sur Dalilak.",
     "houseAdTitle": "Votre publicité ici",
     "houseAdText": "Voir les prix et durées →"
   },
@@ -623,7 +623,7 @@
   },
   "market": {
     "title": "Acheter & vendre",
-    "desc": "Annonces de vente de la communauté arabe. Pour toute question, ouvrez l’annonce et écrivez-nous.",
+    "desc": "Annonces de vente. Pour toute question, ouvrez l’annonce et écrivez-nous.",
     "search": "Rechercher : voiture, appartement, commerce…",
     "sell": "Vous vendez quelque chose ?",
     "empty": "Aucune annonce pour cette recherche pour le moment.",
@@ -663,7 +663,7 @@
   },
   "offers": {
     "title": "Offres et réductions",
-    "desc": "Réductions des restaurants et commerces de la communauté. Touchez une offre pour voir le commerce.",
+    "desc": "Réductions des restaurants et commerces. Touchez une offre pour voir le commerce.",
     "empty": "Aucune offre pour le moment. Revenez bientôt !",
     "emptyFiltered": "Aucune offre avec ces filtres.",
     "off": "de réduction",
@@ -684,7 +684,7 @@
     "ad": "Publicité",
     "advertise": "Annoncez chez nous",
     "pageTitle": "Annoncez chez nous",
-    "pageIntro": "Présentez votre commerce à la communauté arabe : une bannière avec image, titre et lien sur la page d’accueil de Dalilak.",
+    "pageIntro": "Présentez votre commerce aux visiteurs de Dalilak : une bannière avec image, titre et lien sur la page d’accueil.",
     "point1": "De petites bannières à plusieurs endroits de la page d’accueil, marquées « Publicité ».",
     "point2": "Une image et un titre, avec un lien vers votre site.",
     "point3": "Vous choisissez la période (d’une date à une autre) ; elle disparaît seule après le dernier jour.",
@@ -829,7 +829,7 @@
   },
   "posts": {
     "jobsTitle": "Offres d'emploi",
-    "jobsDesc": "Offres d'emploi chez les commerces et entreprises de la communauté. Touchez une offre pour postuler.",
+    "jobsDesc": "Offres d'emploi chez des commerces et entreprises. Touchez une offre pour postuler.",
     "jobsEmpty": "Pas d'offre pour le moment. Revenez bientôt !",
     "jobsAdd": "Vous cherchez du personnel ?",
     "eventsTitle": "Événements",
@@ -843,7 +843,7 @@
     "shareEvent": "Événement : {{title}} – {{city}}, {{date}}",
     "apply": "Postuler",
     "applyNote": "Votre demande nous parvient et nous la transmettons à l'employeur. Indiquez votre téléphone ou e-mail.",
-    "jobsSoon": "Nous rassemblons les premières offres des commerces de la communauté. Elles arriveront ici.",
+    "jobsSoon": "Nous rassemblons les premières offres. Elles arriveront ici.",
     "eventsSoon": "Les premiers événements arrivent. Ils seront publiés ici dès leur confirmation."
   },
   "invite": {
@@ -917,7 +917,7 @@
   },
   "housing": {
     "title": "Logement",
-    "desc": "Chambres et appartements à louer dans la communauté arabe. Ouvrez l’annonce et écrivez-nous.",
+    "desc": "Chambres et appartements à louer. Ouvrez l’annonce et écrivez-nous.",
     "sell": "Une chambre ou un appartement à louer ?",
     "empty": "Pas d’annonce de logement pour le moment.",
     "search": "Rechercher : chambre, appartement, ville…",
@@ -925,7 +925,7 @@
     "soon": "Les premières annonces de logement arrivent ; chacune est contrôlée avant publication."
   },
   "pros": {
-    "title": "Professionnels pour la communauté arabe",
+    "title": "Professionnels et services",
     "intro": "Médecins, avocats et traducteurs, transferts d’argent et déménageurs. Appelez pour vérifier qu’on y parle arabe. Le badge « Parle arabe – vérifié » signifie que nous l’avons vérifié nous-mêmes.",
     "search": "Rechercher : dentiste, avocat…"
   },
@@ -1093,8 +1093,8 @@
   "bruno": {
     "alt": "Bruno, l’ours de Dalilak",
     "welcomeHi": "Bienvenue ! Moi, c’est Bruno 🐻",
-    "welcomeText": "Je serai ton guide : tous les commerces et services arabes au même endroit.",
-    "welcome1": "🔎 Trouve un commerce, un restaurant ou un service arabe",
+    "welcomeText": "Je serai ton guide : restaurants, commerces et services au même endroit.",
+    "welcome1": "🔎 Trouve un commerce, un restaurant ou un service",
     "welcome2": "🏷️ De nouvelles offres et réductions chaque semaine",
     "welcome3": "🤝 Achète, vends, et suis les démarches pas à pas",
     "welcomeGo": "C’est parti",

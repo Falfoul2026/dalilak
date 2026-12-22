@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => ({
       manifest: {
         name: 'دليلك',
         short_name: 'دليلك',
-        description: 'مطاعم ومحلات وخدمات عربية بمكان واحد: مطاعم، ملاحم حلال، أطباء، محامون، مساجد وأكثر.',
+        description: 'مطاعم ومحلات وخدمات بمكان واحد: ملاحم حلال، أطباء، محامون، مساجد وأكثر.',
         lang: 'ar',
         dir: 'rtl',
         start_url: siteBase,

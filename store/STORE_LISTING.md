@@ -12,10 +12,10 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 دليلك
 
 **Short description**
-مطاعم وملاحم حلال وأطباء ومحامون وخدمات عربية، في مكان واحد
+مطاعم وملاحم حلال وأطباء ومحامون وخدمات، في مكان واحد
 
 **Full description**
-دليلك هو دليل مجاني للأماكن والخدمات العربية، مفتوح للجميع. اعثر بسهولة على المطاعم والملاحم الحلال والأطباء والمحامين والمساجد وغيرها.
+دليلك هو دليل مجاني للمطاعم والمحلات والخدمات، مفتوح للجميع. اعثر بسهولة على المطاعم والملاحم الحلال والأطباء والمحامين والمساجد وغيرها.
 
 المحلات المتوفرة الآن في بلجيكا (بروكسل وأنتويرب ولييج وكل المناطق)، وبلدان أوروبية أخرى قريباً.
 
@@ -26,7 +26,7 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 • تقييم Google مع عدد المراجعات لكل محل
 • قائمة «الأعلى تقييماً» مرتبة حسب تقييم Google وعدد المراجعات، والدفع لا يغيّر هذا الترتيب
 • قسم «بيع وشراء»: محلات وعقارات وسيارات وأغراض
-• «عروض وخصومات» من مطاعم ومحلات الجالية
+• «عروض وخصومات» من المطاعم والمحلات
 • قسم رمضان: عروض رمضان، عزومات وإفطارات، وإمساكية
 • «محفوظاتي»: احفظ أماكنك المفضلة على هاتفك بدون حساب
 • شارة «بيحكي عربي – تم التحقق» فقط للمحلات التي تأكدنا منها بأنفسنا
@@ -48,10 +48,10 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 Dalilak
 
 **Short description**
-Restaurants, boucheries halal, médecins, avocats : les adresses arabes
+Restaurants, boucheries halal, médecins, avocats : tout au même endroit
 
 **Full description**
-Dalilak est le guide gratuit des adresses et services arabes, ouvert à tous. Trouvez facilement restaurants, boucheries halal, médecins, avocats, mosquées et bien plus.
+Dalilak est le guide gratuit des restaurants, commerces et services, ouvert à tous. Trouvez facilement restaurants, boucheries halal, médecins, avocats, mosquées et bien plus.
 
 Les adresses sont aujourd’hui en Belgique (Bruxelles, Anvers, Liège et toutes les régions). D’autres pays d’Europe arrivent bientôt.
 
@@ -84,10 +84,10 @@ Une information est erronée ? Signalez-la depuis la page du commerce et nous la
 Dalilak
 
 **Short description**
-Arabische restaurants, halal slagers, artsen en advocaten op één plek
+Restaurants, halal slagers, artsen en advocaten op één plek
 
 **Full description**
-Dalilak is de gratis gids voor Arabische adressen en diensten, voor iedereen. Vind eenvoudig restaurants, halal slagers, artsen, advocaten, moskeeën en meer.
+Dalilak is de gratis gids voor restaurants, winkels en diensten, voor iedereen. Vind eenvoudig restaurants, halal slagers, artsen, advocaten, moskeeën en meer.
 
 De adressen liggen nu in België (Brussel, Antwerpen, Luik en alle regio’s). Andere Europese landen volgen binnenkort.
 
@@ -117,10 +117,10 @@ Klopt er iets niet? Meld het via de pagina van de zaak en we passen het aan.
 Dalilak
 
 **Short description**
-Arab restaurants, halal butchers, doctors and lawyers, all in one place
+Restaurants, halal butchers, doctors and lawyers, all in one place
 
 **Full description**
-Dalilak is the free guide to Arab places and services, open to everyone. Easily find restaurants, halal butchers, doctors, lawyers, mosques and more.
+Dalilak is the free guide to restaurants, shops and services, open to everyone. Easily find restaurants, halal butchers, doctors, lawyers, mosques and more.
 
 The places are in Belgium today (Brussels, Antwerp, Liège and every region). More European countries are coming soon.
 
