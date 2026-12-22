@@ -112,5 +112,9 @@
     `src/lib/adDetails.ts` for the fields). The ad page shows a scam warning before the contact form.
   - Operator identity and `PRICES_INCLUDE_TAX`: `src/data/operator.ts` (used in privacy, terms, `/contact`). Terms of ads: `AdTerms`.
   - `docs/privacy.html` is a static copy of the privacy text: update it with the locale files.
+- Feedback «ملاحظاتك» (migration 0028, Yousef 22 Dec 2026, needed for Google Play's closed test): `/feedback`, only the message is
+  required (no name, email or phone). Linked at the end of every page (`FeedbackBar`), on Home (`QuickLinks`), in Settings, `/contact` and
+  «اسأل برونو». Stored as contact kind `feedback`; read in /admin/messages (own filter) and emailed by the job. Keep handled ones: they are
+  the record of tester feedback for Google.
 - Logo (decision by Yousef 22 Dec 2026): a signpost with one arrow each way + the name "Dalilak" in Latin letters, the same in every language, no
   Arabic script in the logo. Drawing: `src/components/Logo.tsx` and `scripts/logo-mark.cjs` (icons: `make-icons.cjs`, `make-app-assets.cjs`).

@@ -598,7 +598,9 @@
     "openCountry": "Open country",
     "closeCountry": "Close country",
     "countryEmpty": "No shops in this country yet. Add some before opening it.",
-    "country": "Country"
+    "country": "Country",
+    "form_feedback": "💬 User feedback",
+    "allMessages": "All messages"
   },
   "contact": {
     "title": "Add your shop",
@@ -608,7 +610,7 @@
     "reportLink": "Report wrong info or a closed shop"
   },
   "legal": {
-    "privacyBody": "Dalilak asks for no account and uses no tracking cookies. We only count, anonymously, page visits, taps on call and directions, and searches, without any data about you. Data is stored with Supabase (EU) and the site is hosted by GitHub Pages. Shop details come from Google Maps or from the shops themselves. To correct or remove a shop’s details, contact us. When you send a form (add a shop, report, advertise, sell), we receive the name, email or phone and the message you write, only to reply to you; we never sell or share them. One exception: if you apply for a job, we pass your application to that employer only. If you book a table or an appointment, your name, number and the details go to that shop only, to confirm. To have them deleted, write to daliladapp@gmail.com and we delete them within 30 days.",
+    "privacyBody": "Dalilak asks for no account and uses no tracking cookies. We only count, anonymously, page visits, taps on call and directions, and searches, without any data about you. Data is stored with Supabase (EU) and the site is hosted by GitHub Pages. Shop details come from Google Maps or from the shops themselves. To correct or remove a shop’s details, contact us. When you send a form (add a shop, report, advertise, sell, feedback), we receive the name, email or phone and the message you write, only to reply to you; we never sell or share them. Feedback can be sent without a name, email or phone; with it we only receive the page and language you sent it from, and whether it came from the app or the website. One exception: if you apply for a job, we pass your application to that employer only. If you book a table or an appointment, your name, number and the details go to that shop only, to confirm. To have them deleted, write to daliladapp@gmail.com and we delete them within 30 days.",
     "termsBody": "Dalilak is a free guide. We do our best to keep details correct, but they can change: check with the shop before you go. Shops marked “Ad · Featured” have a Dalilak subscription (paid placement). The “Top rated” ranking does not depend on payment. “Buy & sell” ads: Dalilak only puts people in touch and does not guarantee the items offered; check for yourself before buying.",
     "contactLine": "Contact about privacy, or to correct or remove details:",
     "appNote": "The Dalilak Android app shows the same content as the website, asks for no special permissions (no location, contacts or camera) and collects no personal data except what you write yourself in a form (see above). Ramadan times (imsak, iftar) are calculated on your device.",
@@ -825,7 +827,8 @@
     "ramadan": "Ramadan",
     "housing": "Housing",
     "pros": "Pros",
-    "advertise": "Advertise"
+    "advertise": "Advertise",
+    "feedback": "Feedback"
   },
   "posts": {
     "jobsTitle": "Jobs",
@@ -1129,7 +1132,8 @@
     "page_pros": "🧰 Professionals",
     "page_newcomer": "🧳 New in Belgium",
     "followTitle": "Follow Bruno",
-    "short": "Tell me what you need."
+    "short": "Tell me what you need.",
+    "page_feedback": "💬 Send feedback"
   },
   "review": {
     "title": "Rate your visit",
@@ -1189,5 +1193,26 @@
   "contactPage": {
     "title": "Contact us",
     "intro": "Email us, or choose a topic:"
+  },
+  "feedback": {
+    "title": "Send feedback",
+    "intro": "Tell us what to fix or change in Dalilak. No account, no name needed.",
+    "barTitle": "Any feedback on Dalilak?",
+    "barSub": "Something broken, something missing, or an idea: tell us.",
+    "topic": "Topic",
+    "topic_problem": "🛠️ A problem",
+    "topic_idea": "💡 An idea",
+    "topic_dislike": "👎 I don’t like",
+    "topic_like": "👍 I like",
+    "message": "Your feedback",
+    "messageHint": "E.g. I found no dentist in my city, or a button does not open…",
+    "contact": "Email or phone if you want a reply (optional)",
+    "sent": "We got your feedback, thank you ✓",
+    "sentSub": "We read every message and use it to improve Dalilak.",
+    "another": "Send more feedback",
+    "from": "From page",
+    "via": "Sent from",
+    "via_app": "Android app",
+    "via_web": "Website"
   }
 }

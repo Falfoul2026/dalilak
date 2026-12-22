@@ -7,8 +7,11 @@ import { AD_CATEGORIES, type AdCategory } from '../lib/market'
 
 type Field = { key: string; required?: boolean; type?: 'text' | 'email' | 'tel' | 'textarea' | 'checkbox' | 'price' | 'number' | 'select'; label?: string; options?: { value: string; label: string }[] }
 
+/** Feedback has its own short page (pages/Feedback.tsx). */
+type ContactFormKind = Exclude<FormKind, 'feedback'>
+
 /** Which fields each form has (stored as-is in contact_messages.data). */
-const FORMS: Record<FormKind, Field[]> = {
+const FORMS: Record<ContactFormKind, Field[]> = {
   'add-shop': [
     { key: 'shopName', required: true }, { key: 'city', required: true }, { key: 'name', required: true },
     { key: 'email', type: 'email' }, { key: 'phone', type: 'tel' },
@@ -51,7 +54,7 @@ const AUTOCOMPLETE: Record<string, string> = { name: 'name', email: 'email', pho
 
 /** A short form that is sent to Yousef's email (no WhatsApp). At least an email or a phone is needed to reply. */
 export function ContactForm({ kind, hidden = {}, defaults = {}, extra }: {
-  kind: FormKind; hidden?: Record<string, string>; defaults?: Record<string, string>
+  kind: ContactFormKind; hidden?: Record<string, string>; defaults?: Record<string, string>
   /** Shown just above the send button (e.g. the live fee on the sell form). */
   extra?: ReactNode
 }) {

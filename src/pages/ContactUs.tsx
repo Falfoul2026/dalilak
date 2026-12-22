@@ -17,6 +17,7 @@ export function Component() {
       <h1 className="page-title">{t('contactPage.title')}</h1>
       <p style={{ margin: 0 }}>{t('contactPage.intro')}</p>
       <div className="card stack">
+        <Link to={localePath(lang, '/feedback')}>💬 {t('feedback.title')}</Link>
         <Link to={localePath(lang, '/add')}>🏪 {t('contact.title')}</Link>
         <Link to={localePath(lang, '/advertise')}>📣 {t('banners.pageTitle')}</Link>
         <Link to={localePath(lang, '/report')}>⚠️ {t('contact.reportLink')}</Link>

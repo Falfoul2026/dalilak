@@ -33,6 +33,8 @@ export default function Settings() {
     <section className="stack">
       <h1 className="page-title">{t('settings.title')}</h1>
 
+      <Link className="btn btn--block" to={localePath(lang, '/feedback')}>💬 {t('feedback.title')}</Link>
+
       <div className="card stack">
         <h2 style={{ margin: 0, fontSize: 17 }}>{t('settings.language')}</h2>
         <div className="segmented">
