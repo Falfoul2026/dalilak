@@ -745,7 +745,8 @@
     "sellerType": "Wie verkoopt?",
     "choose": "— Kies —",
     "hasPhotos": "Ik heb echte, duidelijke foto’s en stuur ze wanneer jullie contact opnemen",
-    "adTerms": "Ik heb de advertentie- en abonnementsvoorwaarden gelezen"
+    "adTerms": "Ik heb de advertentie- en abonnementsvoorwaarden gelezen",
+    "saleVideo": "Ik wil ook een video met Bruno om mijn zaak te verkopen (extra kosten)"
   },
   "error": {
     "title": "Er ging iets mis",
@@ -828,7 +829,8 @@
     "housing": "Wonen",
     "pros": "Pro’s",
     "advertise": "Adverteren",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "shops": "Over te nemen"
   },
   "posts": {
     "jobsTitle": "Vacatures",
@@ -1133,7 +1135,8 @@
     "page_newcomer": "🧳 Nieuw in België",
     "followTitle": "Volg Bruno",
     "short": "Zeg me wat je zoekt.",
-    "page_feedback": "💬 Feedback geven"
+    "page_feedback": "💬 Feedback geven",
+    "page_shops": "🏪 Zaken over te nemen"
   },
   "review": {
     "title": "Beoordeel je bezoek",
@@ -1214,5 +1217,25 @@
     "via": "Verstuurd via",
     "via_app": "Android-app",
     "via_web": "Website"
+  },
+  "shopSale": {
+    "title": "Zaken over te nemen",
+    "desc": "Restaurants, winkels en salons waarvan de eigenaar een overnemer zoekt. Open de advertentie voor prijs, huur en oppervlakte.",
+    "search": "Zoek: restaurant, salon, stad…",
+    "sell": "Uw zaak overlaten?",
+    "empty": "Nog geen zaken voor deze zoekopdracht.",
+    "soon": "De eerste zaken komen eraan; elke advertentie wordt vooraf nagekeken.",
+    "back": "Alle zaken over te nemen",
+    "rent": "Huur {{v}} €",
+    "area": "{{v}} m²",
+    "lease": "Huurtermijn: {{v}}",
+    "noBroker": "Dalilak plaatst de advertentie en geeft uw bericht door aan de verkoper. We onderhandelen niet en nemen geen deel van de verkoop: u maakt rechtstreeks afspraken met de verkoper.",
+    "sellTitle": "Uw zaak overlaten",
+    "sellIntro": "Vul prijs, huur, oppervlakte en resterende huurtermijn in. We kijken de advertentie na, plaatsen ze in het Arabisch, Frans, Nederlands en Engels, en brengen geïnteresseerden rechtstreeks met u in contact.",
+    "pkgTitle": "Het volledige pakket om uw zaak te verkopen",
+    "pkg1": "Advertentie met foto’s en details: {{fee}}",
+    "pkg2": "\"Uitgelichte\" advertentie gedurende {{days}} dagen: {{fee}}",
+    "pkg3": "Video met Bruno op zijn pagina’s: {{fee}}",
+    "pkgNote": "Alleen de advertentie kost {{ad}}. Vanaf een vraagprijs van {{from}} kost de advertentie {{fee}}. Geen commissie op de verkoop."
   }
 }

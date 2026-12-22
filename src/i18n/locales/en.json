@@ -745,7 +745,8 @@
     "sellerType": "Who is selling?",
     "choose": "— Choose —",
     "hasPhotos": "I have real, clear photos and will send them when you contact me",
-    "adTerms": "I have read the advertising and subscription terms"
+    "adTerms": "I have read the advertising and subscription terms",
+    "saleVideo": "I also want a video with Bruno to sell my business (extra fee)"
   },
   "error": {
     "title": "Something went wrong",
@@ -828,7 +829,8 @@
     "housing": "Housing",
     "pros": "Pros",
     "advertise": "Advertise",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "shops": "Shops for sale"
   },
   "posts": {
     "jobsTitle": "Jobs",
@@ -1133,7 +1135,8 @@
     "page_newcomer": "🧳 New in Belgium",
     "followTitle": "Follow Bruno",
     "short": "Tell me what you need.",
-    "page_feedback": "💬 Send feedback"
+    "page_feedback": "💬 Send feedback",
+    "page_shops": "🏪 Businesses for sale"
   },
   "review": {
     "title": "Rate your visit",
@@ -1214,5 +1217,25 @@
     "via": "Sent from",
     "via_app": "Android app",
     "via_web": "Website"
+  },
+  "shopSale": {
+    "title": "Businesses for sale",
+    "desc": "Restaurants, shops and salons whose owners are looking for a buyer. Open an ad to see the price, rent and size.",
+    "search": "Search: restaurant, salon, city…",
+    "sell": "Selling your business?",
+    "empty": "No businesses for this search yet.",
+    "soon": "The first businesses are on their way; each ad is reviewed before it goes live.",
+    "back": "All businesses for sale",
+    "rent": "Rent €{{v}}",
+    "area": "{{v}} m²",
+    "lease": "Lease: {{v}}",
+    "noBroker": "Dalilak publishes the ad and passes your message to the seller. We do not negotiate or take a share of the sale: you agree directly with the seller.",
+    "sellTitle": "Sell your business",
+    "sellIntro": "Fill in the price, rent, size and time left on the lease. We review the ad, publish it in Arabic, French, Dutch and English, and put interested buyers in direct contact with you.",
+    "pkgTitle": "The complete package to sell your business",
+    "pkg1": "Ad with photos and details: {{fee}}",
+    "pkg2": "\"Featured\" ad for {{days}} days: {{fee}}",
+    "pkg3": "Video with Bruno on his pages: {{fee}}",
+    "pkgNote": "The ad alone costs {{ad}}. For an asking price of {{from}} or more, the ad costs {{fee}}. No commission on the sale."
   }
 }

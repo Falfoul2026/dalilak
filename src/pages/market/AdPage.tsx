@@ -41,7 +41,8 @@ export function Component() {
     if (ad) adPhotos(ad.id).then(setPhotos).catch(() => setPhotos([]))
   }, [ad?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const back = <Link to={localePath(lang, '/market')}>{backArrow(lang)} {t('market.back')}</Link>
+  const business = ad?.category === 'business'
+  const back = <Link to={localePath(lang, business ? '/shops-for-sale' : '/market')}>{backArrow(lang)} {t(business ? 'shopSale.back' : 'market.back')}</Link>
   if (!ad) return missing ? <section className="stack">{back}<p className="muted">{t('market.notFound')}</p></section> : <Loading />
 
   const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
@@ -92,7 +93,7 @@ export function Component() {
           </aside>
           <h2 className="section-title">{t('market.contact')}</h2>
           <ContactForm kind="ad-interest" hidden={{ ad: `#${ad.id} ${ad.title}`, ...(pageUrl ? { adUrl: pageUrl } : {}) }} />
-          <p className="muted" style={{ margin: 0, fontSize: 14 }}>{t('market.middleman')}</p>
+          <p className="muted" style={{ margin: 0, fontSize: 14 }}>{t(business ? 'shopSale.noBroker' : 'market.middleman')}</p>
         </>
       )}
       <p className="muted" style={{ fontSize: 13 }}>{t('market.posted', { date: formatDate(ad.created_at, lang) })}</p>

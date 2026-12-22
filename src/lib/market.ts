@@ -44,6 +44,8 @@ export const HOUSING_CATEGORIES: { slug: AdCategory; icon: string }[] = [
   { slug: 'room', icon: '🛏️' },
   { slug: 'flat', icon: '🏢' },
 ]
+/** «محلات للتسليم»: the business ads of Buy & Sell on their own page (they stay in Buy & Sell too). */
+export const SHOP_SALE_CATEGORIES = MARKET_CATEGORIES.filter((c) => c.slug === 'business')
 export const AD_CATEGORIES = [...MARKET_CATEGORIES, ...HOUSING_CATEGORIES]
 export const isRental = (c: AdCategory) => c === 'room' || c === 'flat'
 

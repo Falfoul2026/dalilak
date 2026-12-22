@@ -73,6 +73,10 @@
   `ads.featured_until`, labelled «مميّز»). Amounts live in `market_settings` (admin-editable, /admin/fees). The sell form
   needs a price and a ticked terms box; `submit_contact` stores the terms version, time and fee server-side as proof.
   Payment is manual (bank transfer/Payconiq); an ad with an unpaid fee cannot be active (`fee_unpaid`).
+- «محلات للتسليم» (`/shops-for-sale`, decision by Yousef 22 Dec 2026): the `business` ads of Buy & Sell on their own page (they stay in Buy & Sell
+  too; no new table). On Home only while there is one (`useSections`). Package = ad fee + Featured + Bruno video at the normal prices
+  (`shopPackageFee`). Dalilak only publishes and passes the buyer's message on: never write that it negotiates or takes a share
+  (in Belgium brokering a "fonds de commerce" for others is an estate agent's job).
 - Booking fee (0023, decision by Yousef): each booking gets a check-in code/QR (`DALILAK-B-<code>`); the shop scans or
   types it in /owner (`owner_checkin`). Shops pay a per-person fee (default 1 €) for bookings checked in or marked done;
   they must accept the booking terms before turning bookings on. Yousef invoices monthly (`admin_booking_invoice`,

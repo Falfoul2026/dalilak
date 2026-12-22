@@ -745,7 +745,8 @@
     "sellerType": "Qui vend ?",
     "choose": "— Choisir —",
     "hasPhotos": "J’ai de vraies photos nettes et je les enverrai quand vous me contacterez",
-    "adTerms": "J’ai lu les conditions de publicité et d’abonnement"
+    "adTerms": "J’ai lu les conditions de publicité et d’abonnement",
+    "saleVideo": "Je veux aussi une vidéo avec Bruno pour vendre mon commerce (frais en plus)"
   },
   "error": {
     "title": "Un petit problème est survenu",
@@ -828,7 +829,8 @@
     "housing": "Logement",
     "pros": "Pros",
     "advertise": "Publicité",
-    "feedback": "Votre avis"
+    "feedback": "Votre avis",
+    "shops": "À remettre"
   },
   "posts": {
     "jobsTitle": "Offres d'emploi",
@@ -1133,7 +1135,8 @@
     "page_newcomer": "🧳 Nouveau en Belgique",
     "followTitle": "Suivez Bruno",
     "short": "Dis-moi ce que tu cherches.",
-    "page_feedback": "💬 Donner mon avis"
+    "page_feedback": "💬 Donner mon avis",
+    "page_shops": "🏪 Commerces à remettre"
   },
   "review": {
     "title": "Évalue ta visite",
@@ -1214,5 +1217,25 @@
     "via": "Envoyé depuis",
     "via_app": "Application Android",
     "via_web": "Site web"
+  },
+  "shopSale": {
+    "title": "Commerces à remettre",
+    "desc": "Restaurants, magasins et salons dont les propriétaires cherchent un repreneur. Ouvrez l’annonce pour voir le prix, le loyer et la surface.",
+    "search": "Rechercher : restaurant, salon, ville…",
+    "sell": "Vous remettez votre commerce ?",
+    "empty": "Aucun commerce pour cette recherche pour le moment.",
+    "soon": "Les premiers commerces arrivent ; chaque annonce est contrôlée avant publication.",
+    "back": "Tous les commerces à remettre",
+    "rent": "Loyer {{v}} €",
+    "area": "{{v}} m²",
+    "lease": "Bail : {{v}}",
+    "noBroker": "Dalilak publie l’annonce et transmet votre message au vendeur. Nous ne négocions pas et ne prenons aucune part sur la vente : l’accord se fait directement entre vous et le vendeur.",
+    "sellTitle": "Remettre votre commerce",
+    "sellIntro": "Indiquez le prix, le loyer, la surface et la durée du bail. Nous contrôlons l’annonce, la publions en arabe, français, néerlandais et anglais, et vous mettons directement en contact avec les intéressés.",
+    "pkgTitle": "La formule complète pour vendre votre commerce",
+    "pkg1": "Annonce avec photos et détails : {{fee}}",
+    "pkg2": "Annonce « En vedette » pendant {{days}} jours : {{fee}}",
+    "pkg3": "Vidéo avec Bruno sur ses pages : {{fee}}",
+    "pkgNote": "L’annonce seule coûte {{ad}}. Pour un prix demandé de {{from}} ou plus, l’annonce coûte {{fee}}. Aucune commission sur la vente."
   }
 }

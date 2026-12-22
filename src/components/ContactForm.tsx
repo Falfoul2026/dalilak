@@ -47,7 +47,8 @@ const FORMS: Record<ContactFormKind, Field[]> = {
 function sellFields(category: AdCategory | '', price: number | null): Field[] {
   const extra: Field[] = category ? detailFields(category).map((k) => ({ key: `d_${k}`, type: NUMERIC_DETAILS.has(k) ? 'number' : 'text' })) : []
   const photos: Field[] = category && isValuable(category, price) ? [{ key: 'hasPhotos', type: 'checkbox', required: true }] : []
-  return FORMS.sell.flatMap((f) => (f.key === 'name' ? [...extra, ...photos, f] : [f]))
+  const video: Field[] = category === 'business' ? [{ key: 'saleVideo', type: 'checkbox' }] : []
+  return FORMS.sell.flatMap((f) => (f.key === 'name' ? [...extra, ...photos, f] : f.key === 'terms' ? [...video, f] : [f]))
 }
 
 const AUTOCOMPLETE: Record<string, string> = { name: 'name', email: 'email', phone: 'tel' }
@@ -62,7 +63,7 @@ export function ContactForm({ kind, hidden = {}, defaults = {}, extra }: {
   const lang = useLang()
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
   const [error, setError] = useState('')
-  const [sell, setSell] = useState<{ category: AdCategory | ''; price: number | null }>({ category: '', price: null })
+  const [sell, setSell] = useState<{ category: AdCategory | ''; price: number | null }>({ category: (defaults.sellCategory ?? '') as AdCategory | '', price: null })
   const fields = kind === 'sell' ? sellFields(sell.category, sell.price) : FORMS[kind]
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {

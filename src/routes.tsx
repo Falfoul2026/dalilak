@@ -28,6 +28,8 @@ export const routes: RouteRecord[] = LANGS.map((lang) => ({
     { path: 'housing', lazy: () => import('./pages/market/Market').then((m) => ({ Component: m.Housing, loader: m.loader })) },
     { path: 'pros', lazy: () => import('./pages/pros/Pros') },
     { path: 'owner', lazy: () => import('./pages/owner/Owner') },
+    { path: 'shops-for-sale', lazy: () => import('./pages/market/Market').then((m) => ({ Component: m.ShopsForSale, loader: m.loader })) },
+    { path: 'shops-for-sale/sell', lazy: () => import('./pages/market/Sell').then((m) => ({ Component: m.SellShop })) },
     { path: 'market/sell', lazy: () => import('./pages/market/Sell') },
     { path: 'market/:slug', lazy: () => import('./pages/market/AdPage') },
     { path: 'offers', lazy: () => import('./pages/offers/Offers') },

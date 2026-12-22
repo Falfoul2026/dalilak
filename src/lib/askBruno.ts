@@ -7,10 +7,10 @@ import type { Lang } from '../i18n/langs'
 import type { CountryCode } from '../data/countries'
 import { countryOfRegion } from '../data/provinces'
 
-export type BrunoPage = 'housing' | 'jobs' | 'market' | 'offers' | 'events' | 'guide' | 'numbers' | 'ramadan' | 'pros' | 'newcomer' | 'feedback'
+export type BrunoPage = 'housing' | 'shops' | 'jobs' | 'market' | 'offers' | 'events' | 'guide' | 'numbers' | 'ramadan' | 'pros' | 'newcomer' | 'feedback'
 
 export const PAGE_PATH: Record<BrunoPage, string> = {
-  housing: '/housing', jobs: '/jobs', market: '/market', offers: '/offers', events: '/events', guide: '/guide', numbers: '/numbers',
+  housing: '/housing', shops: '/shops-for-sale', jobs: '/jobs', market: '/market', offers: '/offers', events: '/events', guide: '/guide', numbers: '/numbers',
   ramadan: '/ramadan', pros: '/pros', newcomer: '/newcomer', feedback: '/feedback',
 }
 
@@ -51,6 +51,9 @@ const CATEGORY_WORDS: Record<string, string[]> = {
 const PAGE_WORDS: Record<BrunoPage, string[]> = {
   housing: ['سكن', 'بيت', 'شقه', 'غرفه', 'ايجار', 'اجار', 'استوديو', 'logement', 'appartement', 'chambre', 'louer', 'location', 'kot', 'studio', 'woning', 'kamer', 'huren', 'huis',
     'housing', 'flat', 'room', 'rent', 'apartment'],
+  // «محل» alone is any shop: only phrases and clear words lead here
+  shops: ['محل للبيع', 'محلات للبيع', 'مطعم للبيع', 'مطاعم للبيع', 'ابيع محل', 'ابيع مطعم', 'بيع محل', 'بيع مطعم', 'اشتري محل', 'اشتري مطعم', 'للتسليم', 'a remettre', 'repreneur', 'fonds de commerce', 'over te nemen', 'overname', 'overnemen',
+    'business for sale', 'shop for sale', 'restaurant for sale', 'sell my shop', 'sell my restaurant', 'sell my business'],
   jobs: ['شغل', 'وظيفه', 'وظايف', 'وظائف', 'عمل', 'موظف', 'emploi', 'travail', 'job', 'boulot', 'werk', 'vacature', 'work'],
   market: ['بيع', 'ابيع', 'شراء', 'اشتري', 'مستعمل', 'سياره', 'اغراض', 'vendre', 'acheter', 'occasion', 'voiture', 'verkopen', 'kopen', 'tweedehands', 'auto', 'sell', 'buy', 'used', 'car'],
   offers: ['عرض', 'عروض', 'خصم', 'خصومات', 'تخفيض', 'تنزيلات', 'promo', 'reduction', 'offre', 'solde', 'korting', 'aanbieding', 'discount', 'deal', 'offer', 'sale'],
@@ -123,6 +126,7 @@ export function understand(text: string, country: CountryCode = 'BE', lang: Lang
   // two-word phrases first (e.g. "لم شمل")
   const phrase = (stems: string[]) => stems.some((s) => s.includes(' ') && norm.includes(s))
   for (const [c, stems] of Object.entries(CATEGORY_WORDS)) if (!category && phrase(stems)) category = c
+  for (const [p, stems] of Object.entries(PAGE_WORDS) as [BrunoPage, string[]][]) if (phrase(stems)) pages.push(p)
   for (const w of words) {
     const abroad = belgian ? null : regionAbroad(w, country)
     if (abroad) { province ??= abroad; continue }

@@ -41,7 +41,7 @@ function Shell({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (lastRest.current !== rest) { lastRest.current = rest; setQ('') }
   }, [rest])
-  const placeholder = kind === 'market' ? t('market.search') : kind === 'housing' ? t('housing.search') : kind === 'pros' ? t('pros.search') : t('home.searchPlaceholder')
+  const placeholder = kind === 'market' ? t('market.search') : kind === 'housing' ? t('housing.search') : kind === 'shops' ? t('shopSale.search') : kind === 'pros' ? t('pros.search') : t('home.searchPlaceholder')
   const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
   return (
     <div className="app" dir={dirOf(lang)} lang={lang}>
