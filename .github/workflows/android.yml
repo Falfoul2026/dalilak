@@ -16,6 +16,11 @@ on:
       - 'scripts/android-smoke.sh'
       - '.github/workflows/android.yml'
 
+# bash with pipefail, so a failed build piped to a log still fails
+defaults:
+  run:
+    shell: bash
+
 permissions:
   contents: read
 
@@ -37,6 +42,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle # fewer downloads: Maven Central sometimes refuses GitHub's machines (429)
       - run: npm ci
       - run: npm test
       - name: Build the web code and copy it into the app
@@ -56,7 +62,12 @@ jobs:
           code=$(sed -n 's/.*versionCode \([0-9]*\)/\1/p' android/app/build.gradle)
           echo "VERSION=$version" >> "$GITHUB_ENV"
           echo "VERSION_CODE=$code" >> "$GITHUB_ENV"
-          (cd android && ./gradlew --no-daemon assembleTrial)
+          # What was already downloaded is kept between tries, so a refused download (429) gets through later.
+          for wait in 60 120 180 0; do
+            (cd android && ./gradlew --no-daemon assembleTrial 2>&1) | tee /tmp/gradle.log && break
+            [ "$wait" != 0 ] && grep -qE 'status code (429|5[0-9][0-9])' /tmp/gradle.log || exit 1
+            echo "Download refused, trying again in $wait s"; sleep "$wait"
+          done
           mkdir -p out
           cp android/app/build/outputs/apk/trial/app-trial.apk "out/dalilak-$version-test.apk"
       - uses: actions/upload-artifact@v7
