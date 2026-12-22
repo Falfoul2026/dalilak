@@ -13,6 +13,8 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- Seen behind the status bar on phones with an old WebView (< 140): teal, so the white clock stays readable. -->
+        <item name="android:windowBackground">#0b5d5b</item>
     </style>
 
 
