@@ -7,6 +7,7 @@ import { Loading } from '../../components/ListState'
 import { formatDay, telHref } from '../../lib/format'
 import { HoursEditor } from '../../components/HoursEditor'
 import { todayBrussels } from '../../lib/offers'
+import { countryOfPhone, intlPhone } from '../../lib/country'
 import { euro } from '../../lib/fees'
 import {
   ownerCheckin, ownerError, ownerGet, ownerKey, ownerRedeem, ownerSave, ownerSaveOffer, ownerSetBooking, setOwnerKey, waLink,
@@ -315,7 +316,7 @@ function InfoForm({ k, data, reload }: P) {
   const set = <K extends keyof OwnerInfo>(key: K, v: OwnerInfo[K]) => { setF((x) => ({ ...x, [key]: v })); setMsg('') }
   const save = async (e: React.FormEvent) => {
     e.preventDefault()
-    try { await ownerSave(k, f); setMsg('saved'); await reload() } catch { setMsg('error') }
+    try { await ownerSave(k, { ...f, phone: intlPhone(f.phone, countryOfPhone(data.listing.phone)) }); setMsg('saved'); await reload() } catch { setMsg('error') }
   }
   return (
     <section id="info" className="card">

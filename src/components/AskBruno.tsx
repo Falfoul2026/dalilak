@@ -2,7 +2,9 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { Link, useLocation } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath, splitLocale, type Lang } from '../i18n/langs'
+import { countryOfRegion } from '../data/provinces'
 import { PAGE_PATH, understand, type BrunoQuery } from '../lib/askBruno'
+import { currentCountry } from '../lib/country'
 import { searchListings } from '../lib/listings'
 import { fetchRunningOffers, type Offer } from '../lib/offers'
 import { isSupabaseConfigured } from '../lib/supabase'
@@ -109,7 +111,8 @@ async function findShops(q: BrunoQuery): Promise<Listing[]> {
 }
 
 async function answerFor(text: string): Promise<Answer> {
-  const q = understand(text)
+  const country = currentCountry()
+  const q = understand(text, country)
   if (!isSupabaseConfigured) return { q, listings: [], offers: [] }
   const wantsShops = q.category !== null || (q.rest !== '' && q.pages.length === 0)
   try {
@@ -117,7 +120,7 @@ async function answerFor(text: string): Promise<Answer> {
       wantsShops ? findShops(q) : Promise.resolve([]),
       q.category || q.pages.includes('offers') ? fetchRunningOffers() : Promise.resolve([] as Offer[]),
     ])
-    const shownOffers = offers.filter((o) => !q.category || o.listing?.category === q.category).slice(0, 3)
+    const shownOffers = offers.filter((o) => countryOfRegion(o.listing?.province) === country && (!q.category || o.listing?.category === q.category)).slice(0, 3)
     return { q, listings, offers: shownOffers }
   } catch {
     return { q, listings: [], offers: [], error: true }

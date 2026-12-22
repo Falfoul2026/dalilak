@@ -5,6 +5,7 @@ import { useLang, useT } from '../i18n'
 import { localePath, siteHref } from '../i18n/langs'
 import { CATEGORIES } from '../data/categories'
 import { cityLabel } from '../data/cities'
+import { countryOfRegion } from '../data/provinces'
 import { typeLabel } from '../data/typeLabels'
 import { ArabicBadge, FeaturedBadge, VerifiedBadge } from '../components/Badges'
 import { IconFlag, IconGlobe, IconMap, IconPhone, IconShare, IconWhatsapp } from '../components/Icons'
@@ -90,7 +91,7 @@ export function Component() {
   const website = premium ? safeWebsite(l.website) : null           // website link is premium only
   // Every shop gets a short description: the admin's text (free shops: its first part), or one made from the data.
   const written = pickLang(l.description, lang).trim()
-  const description = !written ? t('listing.autoDesc', { kind, place }) : premium ? written : shorten(written)
+  const description = !written ? t('listing.autoDesc', { kind, place, country: t(`country.names.${countryOfRegion(l.province) ?? 'BE'}`) }) : premium ? written : shorten(written)
   // Arabic only when Yousef checked it himself; the imported data just assumed it.
   const spoken = l.languages.filter((c) => c !== 'ar' || l.arabic_verified_on)
   const offer = premium ? pickLang(l.offer_text, lang) : ''

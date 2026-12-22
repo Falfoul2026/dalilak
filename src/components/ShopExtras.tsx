@@ -7,6 +7,8 @@ import { formatDay } from '../lib/format'
 import { DAY_KEYS, brusselsNow, dayText, hasHours, openNow } from '../lib/hours'
 import { publicUrl } from '../lib/native'
 import { todayBrussels } from '../lib/offers'
+import { countryOfRegion } from '../data/provinces'
+import { intlPhone } from '../lib/country'
 import { bookingQrText, canBook, submitBooking, waLink } from '../lib/owner'
 import { reviewPath } from '../lib/reviews'
 import type { Listing } from '../lib/types'
@@ -68,7 +70,7 @@ export function BookingBox({ l }: { l: Listing }) {
     e.preventDefault()
     setState('sending')
     try {
-      const r = await submitBooking(l.id, { name: form.name, phone: form.phone, day: form.day, time: form.time,
+      const r = await submitBooking(l.id, { name: form.name, phone: intlPhone(form.phone, countryOfRegion(l.province)), day: form.day, time: form.time,
         people: table ? Number(form.people) || null : null, note: form.note })
       setCode(r.code)
       setState('done')

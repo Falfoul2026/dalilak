@@ -52,8 +52,15 @@
   (0017), Ramadan iftars/invitations «عزومات» = events with `posts.is_ramadan` (0018)).
 - Jobs and events (migration 0018, `posts`, `/jobs`, `/events`, `/admin/posts`): admin-only writes; job seekers apply
   through the 'job-apply' contact form to Yousef (never the employer). Loaded in the browser only.
-- Europe-ready (migration 0019): `countries` (BE active; NL/FR/DE/LU inactive = «قريباً»), `provinces.country`.
-  The visitor picks a country (`CountryMenu`, localStorage `dalilak.country`); search/top_rated/featured take `p_country`.
+- Name (decision by Yousef 22 Dec 2026): the app is just «دليلك» / "Dalilak", never with a country in the name, tagline or store
+  title. Dalilak is for everyone, Belgians and other Europeans too: no «عربية»/«الجالية» ("Arab", "community") in general texts, only
+  for facts (languages spoken, Arab embassies). Belgium is only
+  named in content that is really about Belgium (paperwork guide, numbers, newcomer steps, Ramadan timetable, operator).
+- Countries (0019, 0027): BE, FR, DE, NL, ES, IT. Only BE is open; the admin opens a country in /admin/countries
+  (`countries.is_active`, read in the browser by `src/lib/country.ts`, no app update needed). Regions: `REGIONS` in
+  `src/data/provinces.ts` = table `provinces`; slugs abroad start with the country code; cities in `src/data/citiesAbroad.ts`.
+  The visitor's country (`useCountry`, localStorage `dalilak.country`) filters shops, offers, ads, jobs and events (`inCountry`).
+  Pages written for Belgium only are hidden elsewhere (`hasBelgianPages`). Phones of shops abroad are saved as «+33…» (`intlPhone`).
 - Housing (0020): `ad_category` room/flat on the same admin-only market board, `/housing`. Professionals: `/pros`.
 - Owner tools (0021, decision by Yousef 20 Dec 2026): ONLY subscribed shops (premium_active) get a dashboard (`/owner`)
   through a private link Yousef makes in /admin (`admin_owner_link`; key in URL fragment `#k=`, only its sha256 stored in

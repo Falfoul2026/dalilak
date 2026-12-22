@@ -20,9 +20,9 @@ export default defineConfig(({ mode }) => ({
       injectRegister: 'script-defer',
       includeAssets: ['icons/favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'دليلك – دليل العرب في بلجيكا',
+        name: 'دليلك',
         short_name: 'دليلك',
-        description: 'كل شي عربي في بلجيكا: مطاعم، ملاحم حلال، أطباء، محامون، مساجد وأكثر.',
+        description: 'مطاعم ومحلات وخدمات بمكان واحد: ملاحم حلال، أطباء، محامون، مساجد وأكثر.',
         lang: 'ar',
         dir: 'rtl',
         start_url: siteBase,

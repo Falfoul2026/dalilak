@@ -6,6 +6,8 @@ import {
   adminSubscriptionLog, daysBetween, todayBrussels,
   type Billing, type EmailLang, type PlaceStats, type ReminderLogRow, type SubLogRow, type SubscriptionInput,
 } from '../lib/admin'
+import type { CountryCode } from '../data/countries'
+import { intlPhone } from '../lib/country'
 import { formatDate, formatNumber } from '../lib/format'
 import { reminderText, smsLink, waLink } from '../lib/reminderMessage'
 
@@ -17,7 +19,7 @@ const addMonth = (iso: string) => {
 
 /** Admin: paid subscription of one place – owner email and/or phone, language, dates, renew, stats,
  *  test reminder, WhatsApp/SMS reminder for owners without email, logs. */
-export function SubscriptionBox({ listingId, name, slug, onChange }: { listingId: number; name: string; slug: string; onChange: () => void }) {
+export function SubscriptionBox({ listingId, name, slug, country, onChange }: { listingId: number; name: string; slug: string; country: CountryCode | null; onChange: () => void }) {
   const t = useT()
   const lang = useLang()
   const today = todayBrussels()
@@ -59,7 +61,7 @@ export function SubscriptionBox({ listingId, name, slug, onChange }: { listingId
   const save = (e: FormEvent) => {
     e.preventDefault()
     if (!form.owner_email.trim() && !form.owner_phone.trim()) { setMsg(t('admin.contactNeeded')); return }
-    void run(() => adminSaveSubscription(listingId, form))
+    void run(() => adminSaveSubscription(listingId, { ...form, owner_phone: intlPhone(form.owner_phone, country) }))
   }
   const markSent = () => void run(async () => t(await adminMarkWhatsappReminder(listingId) ? 'admin.markedSent' : 'admin.alreadySent'))
   const renew = () => void run(async () => t('admin.renewed', { date: formatDate(await adminRenewMonth(listingId), lang) }))

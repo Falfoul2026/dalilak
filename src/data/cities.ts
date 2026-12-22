@@ -2,8 +2,9 @@
 // («Molenbeek-Saint-Jean», «Sint-Jans-Molenbeek», «بروكسل»); cards and filters go through here.
 import type { Lang } from '../i18n/langs'
 import { normalizeForSearch } from '../lib/format'
+import { CITIES_ABROAD } from './citiesAbroad'
 
-interface City { province: string; ar: string; fr: string; nl?: string; en?: string; also?: string[] }
+export interface City { province: string; ar: string; fr: string; nl?: string; en?: string; also?: string[] }
 
 const CITIES: City[] = [
   // Brussels region
@@ -69,16 +70,23 @@ const CITIES: City[] = [
 
 const key = (s: string) => normalizeForSearch(s).replace(/[\s'’-]+/g, ' ').trim()
 const INDEX = new Map<string, City>()
-for (const c of CITIES) for (const n of [c.ar, c.fr, c.nl, c.en, ...(c.also ?? [])]) if (n) INDEX.set(key(n), c)
+// Belgian cities win when a name exists twice (Halle, Bergen).
+for (const c of [...CITIES, ...CITIES_ABROAD]) for (const n of [c.ar, c.fr, c.nl, c.en, ...(c.also ?? [])]) if (n && !INDEX.has(key(n))) INDEX.set(key(n), c)
 
 /** The city, also from "1080 Bruxelles" or "Saint-Gilles, 1060 Bruxelles" (first known part). */
 export function findCity(raw: string | null | undefined): City | null {
   if (!raw) return null
   for (const part of [raw, ...raw.split(/[,،/()]/)]) {
-    const c = INDEX.get(key(part.replace(/\b\d{4}\b/g, ' ')))
+    const c = INDEX.get(key(part.replace(/\b\d{4}( ?[A-Z]{2}\b|\d?\b)/g, ' ')))
     if (c) return c
   }
   return null
+}
+
+/** The main city of a region (the first in the list), in the visitor's language. */
+export function mainCity(region: string, lang: Lang): string {
+  const c = [...CITIES, ...CITIES_ABROAD].find((x) => x.province === region)
+  return c ? cityLabel(c.fr, lang) : ''
 }
 
 /** The city name to show, in the visitor's language. Unknown places keep the text as written. */

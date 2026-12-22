@@ -22,7 +22,7 @@ const jobs = [
   ['store/play-icon-512.png', 512, 512, `<div style="width:512px;height:512px;background:${TEAL};display:grid;place-items:center">${pin(450)}</div>`, false],
   ['store/feature-graphic-1024x500.png', 1024, 500, `<div dir="rtl" style="width:1024px;height:500px;background:${TEAL};display:flex;align-items:center;justify-content:center;gap:48px;color:#fff">
      ${pin(260)}<div><div style="font-size:120px;font-weight:700;line-height:1.1">دليلك</div>
-     <div style="font-size:40px;font-weight:700;color:#fbedd6">دليل الجالية العربية في بلجيكا</div>
+     <div style="font-size:40px;font-weight:700;color:#fbedd6">كل يلي بتحتاجه بمكان واحد</div>
      <div style="font-size:30px;margin-top:10px;opacity:.9">مطاعم · ملاحم حلال · أطباء · مساجد · بيع وشراء</div></div></div>`, false],
 ]
 ;(async () => {

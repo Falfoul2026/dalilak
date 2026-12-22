@@ -2,6 +2,10 @@
 // matching shops, offers and pages of the app. No AI service (no cost): words are matched against lists of
 // words for each category, page and region. A real AI version is possible later but costs money per question.
 
+import { provinceOfCity } from '../data/cities'
+import type { CountryCode } from '../data/countries'
+import { countryOfRegion } from '../data/provinces'
+
 export type BrunoPage = 'housing' | 'jobs' | 'market' | 'offers' | 'events' | 'guide' | 'numbers' | 'ramadan' | 'pros' | 'newcomer'
 
 export const PAGE_PATH: Record<BrunoPage, string> = {
@@ -92,7 +96,20 @@ function variants(w: string): string[] {
 const hit = (word: string, stems: string[]) =>
   variants(word).some((v) => stems.some((s) => v === s || (s.length >= 4 && v.startsWith(s))))
 
-export function understand(text: string): BrunoQuery {
+/** Written for Belgium only: not offered in another country. */
+const BELGIAN_PAGES: BrunoPage[] = ['guide', 'numbers', 'ramadan', 'newcomer']
+
+/** The region of a city abroad («باريس», "Berlin"), only in the visitor's country, so "nice" is a city in France only. */
+function regionAbroad(word: string, country: CountryCode): string | null {
+  for (const v of variants(word)) {
+    const p = provinceOfCity(v)
+    if (p && countryOfRegion(p) === country) return p
+  }
+  return null
+}
+
+export function understand(text: string, country: CountryCode = 'BE'): BrunoQuery {
+  const belgian = country === 'BE'
   const norm = normalize(text)
   const words = norm.split(' ').filter(Boolean)
   let category: string | null = null
@@ -103,11 +120,13 @@ export function understand(text: string): BrunoQuery {
   const phrase = (stems: string[]) => stems.some((s) => s.includes(' ') && norm.includes(s))
   for (const [c, stems] of Object.entries(CATEGORY_WORDS)) if (!category && phrase(stems)) category = c
   for (const w of words) {
+    const abroad = belgian ? null : regionAbroad(w, country)
+    if (abroad) { province ??= abroad; continue }
     let used = false
     for (const [c, stems] of Object.entries(CATEGORY_WORDS)) if (hit(w, stems)) { category ??= c; used = true; break }
     for (const [p, stems] of Object.entries(PAGE_WORDS) as [BrunoPage, string[]][]) if (hit(w, stems)) { if (!pages.includes(p)) pages.push(p); used = true }
-    for (const [p, stems] of Object.entries(PROVINCE_WORDS)) if (hit(w, stems)) { province ??= p; used = true; break }
+    if (belgian) for (const [p, stems] of Object.entries(PROVINCE_WORDS)) if (hit(w, stems)) { province ??= p; used = true; break }
     if (!used && !variants(w).some((v) => STOP.has(v)) && w.length > 1) rest.push(w)
   }
-  return { category, province, pages, rest: rest.join(' ') }
+  return { category, province, pages: belgian ? pages : pages.filter((p) => !BELGIAN_PAGES.includes(p)), rest: rest.join(' ') }
 }

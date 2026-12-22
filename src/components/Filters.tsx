@@ -1,9 +1,13 @@
+import { useEffect } from 'react'
 import { useLang, useT } from '../i18n'
 import { CATEGORIES } from '../data/categories'
 import { formatNumber } from '../lib/format'
 import { SORTS } from '../lib/useFilters'
 import type { SortKey } from '../lib/types'
-import { LAUNCH_PROVINCE_SLUGS, OTHER_PROVINCE_SLUGS } from '../data/provinces'
+import { mainCity } from '../data/cities'
+import type { CountryCode } from '../data/countries'
+import { LAUNCH_PROVINCE_SLUGS, OTHER_PROVINCE_SLUGS, REGIONS, countryOfRegion } from '../data/provinces'
+import { currentCountry, useCountry } from '../lib/country'
 
 /** Grid of icon tiles; tapping the selected tile again shows everything. */
 export function TileGrid<T extends string>({ items, value, onChange, label }: {
@@ -35,19 +39,43 @@ export function CategoryGrid({ value, onChange, from = 0, to = CATEGORIES.length
   )
 }
 
+/** The regions of a country as options. Abroad with the main city behind the name: «Hessen (Frankfurt)». */
+export function RegionOptions({ country }: { country: CountryCode }) {
+  const t = useT()
+  const lang = useLang()
+  if (country !== 'BE') {
+    return REGIONS[country].map((p) => {
+      const name = t(`provinces.${p}`)
+      const city = mainCity(p, lang)
+      return <option key={p} value={p}>{!city || name.includes(city) ? name : `${name} (${city})`}</option>
+    })
+  }
+  return (
+    <>
+      {LAUNCH_PROVINCE_SLUGS.map((p) => <option key={p} value={p}>{t(`provinces.${p}`)}</option>)}
+      <optgroup label={t('provinces.other')}>
+        {OTHER_PROVINCE_SLUGS.map((p) => <option key={p} value={p}>{t(`provinces.${p}`)}</option>)}
+      </optgroup>
+    </>
+  )
+}
+
 /** The one city filter of the whole app (places, offers, Buy & Sell, housing, jobs, events): Brussels with all its
- *  communes, Antwerp, Liège, then the other regions. `extra`: places we do not know, as they were written. */
+ *  communes, Antwerp, Liège, then the other regions; in another country its own regions. `extra`: places we do not know, as they were written. */
 export function ProvinceSelect({ value, onChange, id = 'province', extra = [] }: { value: string | null; onChange: (v: string | null) => void; id?: string; extra?: string[] }) {
   const t = useT()
+  const country = useCountry()
+  // Another country was chosen: a region of the old one would find nothing.
+  useEffect(() => {
+    const of = countryOfRegion(value)
+    if (of && of !== currentCountry()) onChange(null)
+  }, [value, country]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
       <label className="visually-hidden" htmlFor={id}>{t('home.allProvinces')}</label>
       <select id={id} className="select" value={value ?? ''} onChange={(e) => onChange(e.target.value || null)}>
         <option value="">{t('home.allProvinces')}</option>
-        {LAUNCH_PROVINCE_SLUGS.map((p) => <option key={p} value={p}>{t(`provinces.${p}`)}</option>)}
-        <optgroup label={t('provinces.other')}>
-          {OTHER_PROVINCE_SLUGS.map((p) => <option key={p} value={p}>{t(`provinces.${p}`)}</option>)}
-        </optgroup>
+        <RegionOptions country={country} />
         {extra.map((c) => <option key={c} value={c}>{c}</option>)}
       </select>
     </>
