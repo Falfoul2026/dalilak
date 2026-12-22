@@ -3,12 +3,14 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { useLang, useT } from '../../i18n'
 import { localePath } from '../../i18n/langs'
-import { Empty, ErrorBox, Loading } from '../../components/ListState'
+import { ProvinceSelect } from '../../components/Filters'
+import { ComingSoon, Empty, ErrorBox, Loading } from '../../components/ListState'
+import { inRegion, unknownCities } from '../../data/cities'
 import { PostCard } from '../../components/PostCard'
 import { fetchPosts, type Post, type PostKind } from '../../lib/posts'
 import { isSupabaseConfigured } from '../../lib/supabase'
 
-/** «وظائف» and «فعاليات»: loaded in the browser (never pre-rendered), filter by city text. */
+/** «وظائف» and «فعاليات»: loaded in the browser (never pre-rendered), same city filter as everywhere. An empty section says «قريباً». */
 function PostsPage({ kind }: { kind: PostKind }) {
   const t = useT()
   const lang = useLang()
@@ -17,7 +19,7 @@ function PostsPage({ kind }: { kind: PostKind }) {
   const [rows, setRows] = useState<Post[] | null>(isSupabaseConfigured ? null : [])
   const [error, setError] = useState(false)
   const [tick, setTick] = useState(0)
-  const [city, setCity] = useState('')
+  const [region, setRegion] = useState<string | null>(null)
   useEffect(() => {
     if (!isSupabaseConfigured) return
     setError(false)
@@ -26,8 +28,8 @@ function PostsPage({ kind }: { kind: PostKind }) {
   useEffect(() => {
     if (openId && rows?.length) document.getElementById(`post-${openId}`)?.scrollIntoView({ block: 'start' })
   }, [openId, rows])
-  const cities = useMemo(() => [...new Set((rows ?? []).map((p) => p.city))].sort((a, b) => a.localeCompare(b)), [rows])
-  const shown = (rows ?? []).filter((p) => !city || p.city === city)
+  const extra = useMemo(() => unknownCities((rows ?? []).map((p) => p.city)), [rows])
+  const shown = (rows ?? []).filter((p) => inRegion(p.city, region))
   const k = kind === 'job' ? 'jobs' : 'events'
 
   return (
@@ -38,15 +40,11 @@ function PostsPage({ kind }: { kind: PostKind }) {
       </Head>
       <h1 className="page-title">{kind === 'job' ? '💼' : '📅'} {t(`posts.${k}Title`)}</h1>
       <p className="muted" style={{ marginTop: 0 }}>{t(`posts.${k}Desc`)}</p>
-      {cities.length > 1 && (
-        <select className="select" value={city} onChange={(e) => setCity(e.target.value)} aria-label={t('posts.city')}>
-          <option value="">{t('posts.allCities')}</option>
-          {cities.map((c) => <option key={c} value={c}>{c}</option>)}
-        </select>
-      )}
+      {rows && rows.length > 0 && <ProvinceSelect id="post-region" value={region} onChange={setRegion} extra={extra} />}
       <section className="stack" style={{ marginTop: 12 }}>
         {error ? <ErrorBox onRetry={() => setTick((n) => n + 1)} />
           : rows === null ? <Loading />
+          : rows.length === 0 ? <ComingSoon text={t(`posts.${k}Soon`)} />
           : shown.length === 0 ? <Empty text={t(`posts.${k}Empty`)} />
           : shown.map((p) => <PostCard key={p.id} p={p} open={p.id === openId} />)}
       </section>

@@ -26,3 +26,14 @@ export function ErrorBox({ onRetry, text }: { onRetry: () => void; text?: string
 export const Empty = ({ text }: { text: string }) => (
   <div className="card muted bruno-empty"><BrunoFace size={64} /><span>{text}</span></div>
 )
+
+/** A section without content yet: «قريباً» instead of an empty list. */
+export function ComingSoon({ text }: { text: string }) {
+  const t = useT()
+  return (
+    <div className="card bruno-empty">
+      <BrunoFace size={56} />
+      <span><b>{t('common.soonTitle')}</b><br /><span className="muted">{text}</span></span>
+    </div>
+  )
+}

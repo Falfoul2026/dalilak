@@ -22,8 +22,13 @@ reset role;
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false);
 select admin_save_ad(null, '{"title":"Toyota Corolla 2018","category":"cars","city":"Bruxelles","price_eur":"8500",
-  "description":"نظيفة","commission":"5%","seller_name":"Ali","seller_phone":"0470 11 22 33","notes":"call after 6"}');
-select admin_save_ad(null, '{"title":"محل حلويات للبيع","category":"business","city":"Liège","price_eur":"","status":"active"}');
+  "description":"نظيفة","commission":"5%","seller_name":"Ali","seller_phone":"0470 11 22 33","notes":"call after 6","seller_type":"owner","status":"hidden"}');
+select admin_save_ad(null, '{"title":"محل حلويات للبيع","category":"business","city":"Liège","price_eur":"","seller_type":"broker","seller_name":"Sami","status":"hidden"}');
+-- valuable ads (0026): a photo and a known seller first
+select t_err($$ select admin_set_ad_status(id, 'active') from ads where title = 'محل حلويات للبيع' $$, 'no photo: cannot go live');
+insert into storage.objects (bucket_id, name) select 'ad-photos', id || '/b.webp' from ads where title = 'محل حلويات للبيع';
+select admin_add_ad_photo(id, id || '/b.webp') from ads where title = 'محل حلويات للبيع';
+select admin_set_ad_status(id, 'active') from ads where title = 'محل حلويات للبيع';
 select admin_save_ad(null, '{"title":"Hidden sofa","category":"furniture","city":"Antwerpen","price_eur":"100","status":"hidden"}');
 select t_ok((select slug from ads where title = 'Toyota Corolla 2018') = (select id || '-toyota-corolla-2018' from ads where title = 'Toyota Corolla 2018'), 'latin slug');
 select t_ok((select slug from ads where title = 'محل حلويات للبيع') = (select id::text from ads where title = 'محل حلويات للبيع'), 'arabic title -> id slug');
@@ -35,8 +40,6 @@ select admin_save_ad(id, '{"title":"Toyota Corolla 2018 (prix réduit)","categor
   from ads where title = 'Toyota Corolla 2018';
 select t_ok((select slug like '%-toyota-corolla-2018' and price_eur = 7900 and status = 'sold' and sold_at is not null from ads where title like 'Toyota%'), 'updated, slug kept, sold');
 select t_ok((select commission = '400 EUR' and seller_name is null from ads_private p join ads a on a.id = p.ad_id where a.title like 'Toyota%'), 'private updated');
-select admin_set_ad_status(id, 'active') from ads where title like 'Toyota%';
-select t_ok((select status = 'active' and sold_at is null from ads where title like 'Toyota%'), 'back to active');
 -- photos
 insert into storage.objects (bucket_id, name) select 'ad-photos', id || '/a.webp' from ads where title like 'Toyota%';
 select admin_add_ad_photo(id, id || '/p' || g || '.webp') from ads, generate_series(1, 8) g where title like 'Toyota%';
@@ -47,13 +50,17 @@ select admin_set_ad_cover((select p.id from ad_photos p join ads a on a.id = p.a
 select t_ok((select cover_path like '%/p5.webp' from ads where title like 'Toyota%'), 'cover changed');
 select t_ok(admin_delete_ad_photo((select p.id from ad_photos p join ads a on a.id = p.ad_id where a.title like 'Toyota%' and p.storage_path like '%/p5.webp')) like '%/p5.webp', 'delete returns path');
 select t_ok((select cover_path like '%/p1.webp' from ads where title like 'Toyota%'), 'cover falls back');
+select t_err($$ select admin_set_ad_status(id, 'active') from ads where title like 'Toyota%' $$, 'seller name missing: cannot go live');
+select admin_save_ad(id, '{"title":"Toyota Corolla 2018 (prix réduit)","category":"cars","city":"Bruxelles","price_eur":"7900","status":"active","seller_name":"Ali","details":{"km":"90000"}}')
+  from ads where title like 'Toyota%';
+select t_ok((select status = 'active' and sold_at is null and seller_type = 'owner' and details ->> 'km' = '90000' from ads where title like 'Toyota%'), 'back to active, seller kind kept');
 reset role;
 
 -- public view
 set role anon;
 select set_config('request.jwt.claim.sub', '', false);
 select t_ok((select count(*) from ads) = 2, 'public sees active (and sold), not hidden');
-select t_ok((select count(*) from ad_photos) = 7, 'public sees photos of visible ads');
+select t_ok((select count(*) from ad_photos) = 8, 'public sees photos of visible ads');
 select t_err($$ select * from ads_private $$, 'anon cannot read private');
 select t_err($$ select admin_save_ad(null, '{"title":"Hack","category":"cars","city":"Gent"}') $$, 'anon cannot create');
 reset role;

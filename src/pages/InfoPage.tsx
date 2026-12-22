@@ -2,7 +2,9 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ContactForm } from '../components/ContactForm'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
-import { contact } from '../lib/flags'
+import { AdTerms } from '../components/AdTerms'
+import { OperatorBox } from '../components/OperatorBox'
+import { OPERATOR } from '../data/operator'
 
 /** Pages that arrive in the next steps. */
 function SoonPage({ title }: { title: string }) {
@@ -19,16 +21,19 @@ function LegalPage({ which }: { which: 'privacy' | 'terms' }) {
   const t = useT()
   const lang = useLang()
   return (
-    <section>
-      <h1 className="page-title">{t(`settings.${which}`)}</h1>
+    <section className="stack">
+      <h1 className="page-title" style={{ marginBottom: 0 }}>{t(`settings.${which}`)}</h1>
+      <p className="muted" style={{ margin: 0 }}>{t('legal.updated')}</p>
+      <OperatorBox />
       <div className="card stack">
         <p style={{ margin: 0 }}>{t(`legal.${which}Body`)}</p>
         {which === 'privacy' && <p style={{ margin: 0 }}>{t('legal.appNote')}</p>}
       </div>
-      <p className="muted">
+      {which === 'terms' && <AdTerms />}
+      <p className="muted" style={{ margin: 0 }}>
         {t('legal.contactLine')}{' '}
-        <Link to={localePath(lang, '/add')}>{t('contact.title')}</Link>
-        {contact.email && <> · <a href={`mailto:${contact.email}`} dir="ltr">{contact.email}</a></>}
+        <Link to={localePath(lang, '/contact')}>{t('contactPage.title')}</Link>
+        {' · '}<a href={`mailto:${OPERATOR.email}`} dir="ltr">{OPERATOR.email}</a>
       </p>
     </section>
   )

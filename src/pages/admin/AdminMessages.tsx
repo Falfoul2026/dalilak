@@ -11,7 +11,7 @@ export function Component() {
 }
 
 /** Field order in a message card; anything else follows. */
-const ORDER = ['shopName', 'business', 'whatSell', 'ad', 'city', 'price', 'name', 'email', 'phone', 'featured', 'message', 'shopUrl', 'adUrl']
+const ORDER = ['shopName', 'business', 'sellCategory', 'whatSell', 'sellerType', 'ad', 'city', 'price', 'name', 'email', 'phone', 'featured', 'message', 'shopUrl', 'adUrl']
 const HIDDEN = new Set(['lang', 'page'])
 
 /** Contact form messages (add shop, report, advertise, sell, ad interest), newest first. */
@@ -63,6 +63,8 @@ function AdminMessages() {
                           {k === 'email' ? <a href={`mailto:${m.data[k]}`} dir="ltr">{m.data[k]}</a>
                             : k === 'phone' ? <a href={telHref(m.data[k])} dir="ltr">{m.data[k]}</a>
                             : /^https?:\/\//.test(m.data[k]) ? <a href={m.data[k]} target="_blank" rel="noopener" dir="ltr">{m.data[k]}</a>
+                            : k === 'sellCategory' ? t(`adCategories.${m.data[k]}`, { defaultValue: m.data[k] })
+                            : k === 'sellerType' ? t(`market.seller_${m.data[k]}`, { defaultValue: m.data[k] })
                             : m.data[k]}
                         </dd>
                       </div>

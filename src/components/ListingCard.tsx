@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
+import { cityLabel } from '../data/cities'
 import { typeLabel } from '../data/typeLabels'
 import { photoUrl } from '../lib/listings'
 import type { Listing } from '../lib/types'
-import { FeaturedBadge, VerifyArabicTag } from './Badges'
+import { ArabicBadge, FeaturedBadge } from './Badges'
 import { RatingLine } from './Stars'
 import { hasHours, openNow } from '../lib/hours'
 import { SaveButton } from './SaveButton'
@@ -27,19 +28,17 @@ export function ListingCard({ l, featured, rank }: { l: Listing; featured?: bool
       <span className="listing-card__body">
         <span className="listing-card__name" dir="auto">{l.name}</span>
         <span className="listing-card__meta">
-          {[typeLabel(l.type_label, lang) || t(`categories.${l.category}`), l.city].filter(Boolean).join(' · ')}
+          {[typeLabel(l.type_label, lang) || t(`categories.${l.category}`), cityLabel(l.city, lang)].filter(Boolean).join(' · ')}
         </span>
         <RatingLine rating={l.rating_google} count={l.reviews_google} />
-        {l.premium_active && (l.temp_closed || hasHours(l.hours)) && (() => {
+        {(l.temp_closed || hasHours(l.hours)) && (() => {
           const open = !l.temp_closed && openNow(l.hours)
           return <span className={`open-badge open-badge--${open ? 'open' : 'closed'}`}>{l.temp_closed ? t('hours.tempClosed') : open ? t('hours.openNow') : t('hours.closedNow')}</span>
         })()}
-        {(featured || !l.language_verified) && (
-          <span className="listing-card__badges">
-            {featured && <FeaturedBadge />}
-            {!l.language_verified && <VerifyArabicTag />}
-          </span>
-        )}
+        <span className="listing-card__badges">
+          {featured && <FeaturedBadge />}
+          <ArabicBadge l={l} />
+        </span>
       </span>
     </Link>
     <SaveButton listingId={l.id} compact />

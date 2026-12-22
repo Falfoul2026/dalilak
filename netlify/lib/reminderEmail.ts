@@ -40,7 +40,7 @@ const T = {
     views: 'مشاهدات الصفحة', calls: 'ضغطات على رقم الهاتف', directions: 'ضغطات على العنوان / الاتجاهات',
     ask: (p: string) => `هل تريدون التجديد لشهر إضافي بـ ${p} يورو؟ يكفي أن تردّوا على هذا الإيميل وسنتواصل معكم.`,
     askWa: (p: string) => `هل تريدون التجديد لشهر إضافي بـ ${p} يورو؟ يكفي أن تردّوا على هذه الرسالة.`,
-    after: 'إذا لم يتم التجديد، تبقى صفحتكم ظاهرة بالاسم والعنوان والهاتف فقط، بدون لوغو وصور وبدون الظهور في «خياراتنا المفضلة».',
+    after: 'إذا لم يتم التجديد، تبقى صفحتكم ظاهرة بالاسم والعنوان والهاتف فقط، بدون لوغو وصور وبدون الظهور في «أماكن مميزة».',
     page: 'صفحتكم على دليلك:', bye: 'مع التحية،\nفريق دليلك',
   },
   fr: {
@@ -51,7 +51,7 @@ const T = {
     views: 'Vues de la page', calls: 'Clics sur le numéro de téléphone', directions: 'Clics sur l’adresse / l’itinéraire',
     ask: (p: string) => `Souhaitez-vous renouveler pour un mois de plus à ${p} € ? Il suffit de répondre à cet e-mail et nous vous recontactons.`,
     askWa: (p: string) => `Souhaitez-vous renouveler pour un mois de plus à ${p} € ? Il suffit de répondre à ce message.`,
-    after: 'Sans renouvellement, votre page reste visible avec le nom, l’adresse et le téléphone seulement, sans logo, sans photos et sans place dans « Nos coups de cœur ».',
+    after: 'Sans renouvellement, votre page reste visible avec le nom, l’adresse et le téléphone seulement, sans logo, sans photos et sans place dans « Lieux sponsorisés ».',
     page: 'Votre page sur Dalilak :', bye: 'Bien à vous,\nL’équipe Dalilak',
   },
   nl: {
@@ -62,7 +62,7 @@ const T = {
     views: 'Paginaweergaven', calls: 'Klikken op het telefoonnummer', directions: 'Klikken op het adres / de route',
     ask: (p: string) => `Wil je verlengen voor nog een maand aan ${p} euro? Antwoord gewoon op deze e-mail en we nemen contact op.`,
     askWa: (p: string) => `Wil je verlengen voor nog een maand aan ${p} euro? Antwoord gewoon op dit bericht.`,
-    after: 'Zonder verlenging blijft je pagina zichtbaar met alleen naam, adres en telefoon, zonder logo, foto’s en plaats in ‘Onze favorieten’.',
+    after: 'Zonder verlenging blijft je pagina zichtbaar met alleen naam, adres en telefoon, zonder logo, foto’s en plaats in ‘Gesponsorde zaken’.',
     page: 'Je pagina op Dalilak:', bye: 'Met vriendelijke groeten,\nHet Dalilak-team',
   },
   en: {
@@ -73,7 +73,7 @@ const T = {
     views: 'Page views', calls: 'Taps on the phone number', directions: 'Taps on the address / directions',
     ask: (p: string) => `Would you like to renew for another month at ${p} EUR? Just reply to this email and we will get back to you.`,
     askWa: (p: string) => `Would you like to renew for another month at ${p} EUR? Just reply to this message.`,
-    after: 'If it is not renewed, your page stays visible with name, address and phone only, without logo, photos or a place in “Our favourites”.',
+    after: 'If it is not renewed, your page stays visible with name, address and phone only, without logo, photos or a place in “Sponsored places”.',
     page: 'Your page on Dalilak:', bye: 'Kind regards,\nThe Dalilak team',
   },
 } as const

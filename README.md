@@ -37,7 +37,7 @@ Rules that matter:
 - Owners never update `listings` directly: edits go to `listing_edits`, photos to `listing_photos`, both approved by the admin.
 - Admin actions are `admin_*()` functions that check `is_admin()`.
 - Free listing: name, category, address, phone, Google rating. Premium adds logo, up to 8 photos, description, offer line, website, verified badge, stats. When premium ends the listing stays; only the extras disappear.
-- "الأعلى تقييماً" (`top_rated`) is rating only; "خياراتنا المفضلة" (`featured_listings`) is premium only, shuffled for equal exposure; search boosts premium inside its category/province and the UI always labels it.
+- "الأعلى تقييماً" (`top_rated`) is rating only; "أماكن مميزة" (`featured_listings`) is premium only, shuffled for equal exposure; search boosts premium inside its category/province and the UI always labels it.
 
 ## Deploy (GitHub Pages, free): https://falfoul2026.github.io/dalilak/
 

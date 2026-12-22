@@ -66,25 +66,39 @@ const CHANNELS = [
   { key: 'facebook_url', name: 'Facebook', cls: 'fb' },
 ] as const
 
-/** Home (always first, compact – decision by Yousef 21 Dec 2026): «برونو» – who he is, his latest video, and follow buttons for his channels.
- *  Links come from /admin/bruno; a link that is not set is not shown. */
+/** Home (Bruno first – decision by Yousef 21 Dec 2026): one slim row with his picture and «اسأل برونو».
+ *  His video and channels are at the end of Home (`BrunoFollow`), so the first screen stays calm (22 Dec 2026). */
 export function BrunoSection() {
+  const t = useT()
+  return (
+    <button type="button" className="bruno-card bruno-card--slim card" onClick={openAskBruno}>
+      <BrunoFace size={48} />
+      <span className="bruno-card__intro">
+        <b className="bruno-card__title">{t('bruno.askTitle')}</b>
+        <span className="bruno-card__text">{t('bruno.short')}</span>
+      </span>
+      <span className="bruno-card__go" aria-hidden>💬</span>
+    </button>
+  )
+}
+
+/** End of Home: who Bruno is, his latest video and follow buttons. Links come from /admin/bruno; a link that is
+ *  not set is not shown. */
+export function BrunoFollow() {
   const t = useT()
   const s = useBrunoSettings()
   const vid = youtubeId(s?.video_url ?? null)
   const channels = s ? CHANNELS.filter((c) => s[c.key]) : []
+  if (!s?.video_url && channels.length === 0) return null
   return (
     <section className="bruno-card card" aria-labelledby="bruno-title">
       <div className="bruno-card__head">
-        <button type="button" className="bruno-card__imgbtn" onClick={openAskBruno} aria-label={t('bruno.askTitle')}>
-          <img className="bruno-card__img" src={brunoImg('full')} alt="" width={72} height={91} />
-        </button>
+        <img className="bruno-card__img" src={brunoImg('full')} alt="" width={72} height={91} loading="lazy" />
         <div className="bruno-card__intro">
-          <h2 id="bruno-title" className="bruno-card__title">🐻 {t('bruno.title')}</h2>
+          <h2 id="bruno-title" className="bruno-card__title">{t('bruno.followTitle')}</h2>
           <p className="bruno-card__text">{t('bruno.text')}</p>
         </div>
       </div>
-      <button type="button" className="btn btn--block bruno-ask" onClick={openAskBruno}>💬 {t('bruno.askTitle')}</button>
       {s?.video_url && (
         <a className="bruno-video" href={s.video_url} target="_blank" rel="noopener noreferrer">
           {vid
@@ -95,21 +109,18 @@ export function BrunoSection() {
         </a>
       )}
       {channels.length > 0 && (
-        <>
-          <p className="bruno-card__follow">{t('bruno.follow')}</p>
-          <div className="bruno-follow">
-            {channels.map((c) => (
-              <a key={c.key} className={`bruno-follow__btn bruno-follow__btn--${c.cls}`} href={s![c.key]!} target="_blank" rel="noopener noreferrer">{c.name}</a>
-            ))}
-          </div>
-        </>
+        <div className="bruno-follow">
+          {channels.map((c) => (
+            <a key={c.key} className={`bruno-follow__btn bruno-follow__btn--${c.cls}`} href={s![c.key]!} target="_blank" rel="noopener noreferrer">{c.name}</a>
+          ))}
+        </div>
       )}
     </section>
   )
 }
 
 /** Home: «برونو بيرشّح» – Bruno's pick of the week (a shop or one of its offers). A pick the shop paid for
- *  carries «مميّز» and «إعلان» (EU rules on advertising). Hidden when there is no pick this week. */
+ *  carries «إعلان · مميّز» (EU rules on advertising). Hidden when there is no pick this week. */
 export function BrunoPickBox() {
   const t = useT()
   const lang = useLang()
@@ -125,7 +136,7 @@ export function BrunoPickBox() {
           <span className="bruno-pick__week">{t('bruno.pickWeek')}</span>
         </div>
         {pick.is_paid && (
-          <span className="bruno-pick__labels"><FeaturedBadge /><span className="offer-card__ad">{t('banners.ad')}</span></span>
+          <span className="bruno-pick__labels"><FeaturedBadge /></span>
         )}
       </div>
       {pick.note && <p className="bruno-pick__note" dir="auto">“{pick.note}”</p>}

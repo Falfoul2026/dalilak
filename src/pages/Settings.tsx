@@ -78,6 +78,7 @@ export default function Settings() {
       <div className="card stack">
         <Link to={localePath(lang, '/privacy')}>{t('settings.privacy')}</Link>
         <Link to={localePath(lang, '/terms')}>{t('settings.terms')}</Link>
+        <Link to={localePath(lang, '/contact')}>{t('contactPage.title')}</Link>
         <Link to={localePath(lang, '/add')}>{t('contact.title')}</Link>
         <Link to={localePath(lang, '/advertise')}>{t('banners.pageTitle')}</Link>
       </div>

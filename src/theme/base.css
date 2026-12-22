@@ -20,7 +20,7 @@ button, input, select { font: inherit; color: inherit; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .app {
-  min-height: 100dvh; padding-bottom: calc(var(--nav-h) + var(--safe-bottom));
+  min-height: 100dvh; padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
   /* Like a phone app: on a tablet or computer the app stays a phone-width column in the middle of the screen. */
   max-width: var(--app-w); margin-inline: auto; background: var(--bg); position: relative;
   box-shadow: 0 0 0 1px var(--border), 0 0 48px rgb(0 0 0 / 0.12);
@@ -190,7 +190,7 @@ button, input, select { font: inherit; color: inherit; }
 .action--on { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
 .offer { background: var(--accent-soft); color: var(--accent-text); border-radius: var(--radius-sm); padding: 10px 14px; }
 .details { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; margin: 0; }
-.details dt { color: var(--text-muted); font-size: 14px; }
+.details dt { color: var(--text-muted); font-size: 14px; max-width: 124px; }
 .details dd { margin: 0; overflow-wrap: anywhere; }
 .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: 70%; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; }
 .gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-sm); scroll-snap-align: start; }
@@ -490,10 +490,6 @@ a.chip { text-decoration: none; }
 .cat-tile[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); }
 .cat-grid ~ .select { display: block; width: 100%; margin-top: 10px; }
 .cat-grid + .cat-grid { margin-top: 8px; }
-.banner--free {
-  display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 1; margin-top: 12px; padding-inline: 12px;
-  border: 2px dashed var(--border); background: var(--surface); color: var(--text-muted); font-weight: 700; font-size: 14px; text-align: center;
-}
 .listing-list__ad .banners { margin-top: 0; }
 .header__menus { display: flex; gap: 6px; align-items: center; }
 .country-menu summary { height: 36px; padding-inline: 10px; font-size: 13px; }
@@ -662,15 +658,13 @@ a.chip { text-decoration: none; }
 .bruno-admin__actions { display: flex; gap: 10px; flex: none; }
 
 /* «اسأل برونو» */
-.bruno-fab { position: fixed; z-index: 40; bottom: calc(var(--nav-h) + var(--safe-bottom) + 12px);
-  inset-inline-end: max(12px, calc((100vw - var(--app-w)) / 2 + 12px)); padding: 0; border: 0; background: none; cursor: pointer;
-  display: flex; align-items: center; gap: 6px; flex-direction: row-reverse; }
-.bruno-fab .bruno-face { border: 3px solid #fff; box-shadow: 0 6px 18px rgb(0 0 0 / 0.28); }
-.bruno-fab__bubble { background: #fff; color: #3b2414; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 14px;
-  box-shadow: 0 3px 10px rgb(0 0 0 / 0.18); white-space: nowrap; }
-:root[data-theme='dark'] .bruno-fab__bubble { background: var(--surface); color: var(--text); }
-.bruno-card__imgbtn { padding: 0; border: 0; background: none; cursor: pointer; flex: none; }
-.bruno-ask { background: #6b4a33; padding: 8px 12px; min-height: 0; font-size: 15px; }
+/* At rest only his edge shows, inside the page margin (--gutter), so he never covers text or buttons. */
+.bruno-fab { --fab: 50px; position: fixed; z-index: 9; bottom: calc(var(--nav-h) + var(--safe-bottom) + 14px);
+  inset-inline-end: max(0px, calc((100vw - var(--app-w)) / 2)); width: var(--fab); height: var(--fab); padding: 0; border: 0; background: none; cursor: pointer;
+  transform: translateX(calc(var(--fab) - var(--gutter))) }
+[dir='rtl'] .bruno-fab { transform: translateX(calc(var(--gutter) - var(--fab))); }
+.bruno-fab:focus-visible, [dir='rtl'] .bruno-fab:focus-visible { transform: none; }
+.bruno-fab .bruno-face { display: block; border: 3px solid #fff; box-shadow: 0 3px 10px rgb(0 0 0 / 0.25); }
 
 .ask-bruno { position: fixed; inset: 0; z-index: 90; background: rgb(6 40 38 / 0.55); display: flex; align-items: flex-end; justify-content: center; }
 .ask-bruno__sheet { width: 100%; max-width: var(--app-w); height: min(86dvh, 760px); background: var(--bg); color: var(--text);
@@ -730,3 +724,54 @@ a.chip { text-decoration: none; }
 .newcomer__text { margin: 0; }
 .newcomer__done { font-size: 14px !important; }
 .newcomer__all { text-align: center; font-weight: 700; }
+
+/* First screen of Home: one sentence and the size of the directory (22 Dec 2026) */
+.home-hero { margin-top: 14px; }
+.home-hero__value { margin: 0; font-size: 20px; line-height: 1.45; font-weight: 700; }
+.home-hero__stats { display: flex; gap: 18px; margin: 4px 0 0; color: var(--text-muted); font-size: 14px; }
+.home-hero__stats b { color: var(--primary); font-size: 18px; }
+.bruno-card--slim { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 12px; text-align: start; cursor: pointer; font: inherit; }
+.bruno-card--slim .bruno-card__intro { display: grid; flex: 1; min-width: 0; }
+.bruno-card--slim .bruno-card__title { font-size: 16px; }
+.bruno-card__go { font-size: 20px; }
+
+/* Our own ads in a free place */
+.house-ad { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 14px; border-radius: var(--radius); text-decoration: none;
+  color: var(--text); background: var(--surface); border: 1px dashed var(--primary); }
+.house-ad--ad { border-color: var(--accent); }
+.house-ad__icon { font-size: 26px; }
+.house-ad__body { display: grid; font-size: 13px; }
+.house-ad__body b { font-size: 15px; }
+.house-ad__body span { color: var(--text-muted); }
+.paid-note { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+
+/* Results: count, order, nothing found */
+.results-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.results-bar__count { font-weight: 700; font-size: 14px; }
+.results-bar__sort { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); min-width: 0; }
+.results-bar__sort .select { width: auto; min-width: 0; height: 40px; font-size: 13px; }
+.no-results__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.how-ranked { margin: 8px 0 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 13px; line-height: 1.6; }
+.rating { flex-wrap: wrap; }
+.rating__src { font-size: 13px; }
+.rating .muted { font-size: 13px; }
+
+/* Shop page, ads and legal pages */
+.listing__logo--icon { display: grid; place-items: center; font-size: 34px; background: var(--surface-2); }
+.badge-date { font-size: 12px; align-self: center; }
+.details__row { display: contents; }
+.safety { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.safety ul { margin: 0 0 8px; padding-inline-start: 18px; display: grid; gap: 6px; font-size: 14px; }
+.safety a { color: inherit; font-weight: 700; }
+.admin-row__verify { display: flex; gap: 6px; flex: none; }
+.admin-row__verify .btn { min-height: 40px; padding-inline: 12px; font-size: 14px; }
+
+/* A Latin name on an Arabic page (and the other way round) keeps its own direction but lines up with the rest of the page. */
+.app[dir='rtl'] :is(h1, h2, b, dd, dd a, .listing-card__name, .ad-card__title, .offer-card__title)[dir] { text-align: right; }
+.app[dir='ltr'] :is(h1, h2, b, dd, dd a, .listing-card__name, .ad-card__title, .offer-card__title)[dir] { text-align: left; }
+:is([lang='fr'], [lang='nl'], [lang='en']) :is(.cat-tile__label, .quick-links__item span) { hyphens: auto; max-width: 100%; }
+/* Pages without the search box have all menus in the first row: smaller, so they fit on a 320 px phone. */
+.header__menus .lang-menu summary { height: 36px; padding-inline: 8px; font-size: 13px; gap: 4px; }
+.header__menus .lang-menu:not(.country-menu) summary svg { display: none; }
+.header__menus:has(> .lang-menu:not(.country-menu)) .country-menu summary span:nth-child(2) { display: none; }
+@media (max-width: 340px) { .header__row { gap: 6px; } .header__menus { gap: 4px; } .brand { gap: 6px; } .brand__name { font-size: 20px; } }

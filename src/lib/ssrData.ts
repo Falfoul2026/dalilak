@@ -1,6 +1,6 @@
 // Build-time data for pre-rendering. Each query runs once per build and is
 // shared by all ~1000 pages (4 languages), so Supabase is not hammered.
-import { LISTING_COLUMNS, topRated } from './listings'
+import { COLUMNS_0026, LISTING_COLUMNS, topRated } from './listings'
 import { supabase } from './supabase'
 import type { Listing } from './types'
 
@@ -10,15 +10,29 @@ function once<T>(key: string, fn: () => Promise<T>): Promise<T> {
   return memo.get(key) as Promise<T>
 }
 
-/** All active listings, ordered like the home list (Google rating, then review count). */
+/** Same formula as rating_score() in SQL (rating pulled to the average until there are enough reviews), so the
+ *  pre-rendered list has the same order as the live one. */
+function sortByScore(rows: Listing[]): Listing[] {
+  const votes = rows.reduce((n, l) => n + l.reviews_google, 0)
+  const mean = votes ? rows.reduce((n, l) => n + (l.rating_google ?? 0) * l.reviews_google, 0) / votes : 4
+  const score = (l: Listing) => l.reviews_google > 0
+    ? Math.round((((l.rating_google ?? 0) * l.reviews_google + mean * 20) / (l.reviews_google + 20)) * 1000) / 1000 : -1
+  return [...rows].sort((a, b) => score(b) - score(a) || b.reviews_google - a.reviews_google || a.id - b.id)
+}
+
+/** All active listings, ordered like the home list. */
 export function allActiveListings(): Promise<Listing[]> {
   return once('all', async () => {
     if (!supabase) return []
+    const sb = supabase
     const rows: Listing[] = []
+    // Hours are left out on purpose: «open now» at build time would be wrong when the page is read.
+    let cols = LISTING_COLUMNS + COLUMNS_0026
+    if ((await sb.from('listings').select(cols).limit(1)).error) cols = LISTING_COLUMNS // before migration 0026
     for (let from = 0; ; from += 1000) {
-      const { data, error } = await supabase
+      const { data, error } = await sb
         .from('listings')
-        .select(LISTING_COLUMNS)
+        .select(cols)
         .eq('status', 'active')
         .order('rating_google', { ascending: false, nullsFirst: false })
         .order('reviews_google', { ascending: false })
@@ -28,7 +42,7 @@ export function allActiveListings(): Promise<Listing[]> {
       rows.push(...(data as unknown as Listing[]))
       if (!data || data.length < 1000) break
     }
-    return rows
+    return sortByScore(rows)
   })
 }
 

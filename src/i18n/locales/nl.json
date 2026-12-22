@@ -6,7 +6,7 @@
   "nav": {
     "home": "Home",
     "top": "Best beoordeeld",
-    "picks": "Onze favorieten",
+    "picks": "Gesponsorde zaken",
     "saved": "Bewaard",
     "settings": "Instellingen",
     "add": "Toevoegen",
@@ -15,13 +15,20 @@
   "home": {
     "searchPlaceholder": "Zoek: restaurant, halal slager, dokter…",
     "allCategories": "Alles",
-    "allProvinces": "Alle regio’s",
+    "allProvinces": "Alle steden",
     "choicePlaces": "Adressen zoeken",
     "choicePlacesSub": "Restaurants, slagers, artsen, moskeeën…",
     "choiceMarket": "Kopen & verkopen",
     "choiceMarketSub": "Zaken, vastgoed, auto’s, spullen…",
     "choiceOffers": "Aanbiedingen en kortingen",
-    "choiceOffersSub": "Kortingen van restaurants en winkels"
+    "choiceOffersSub": "Kortingen van restaurants en winkels",
+    "value": "Alle Arabische adressen en diensten in België, op één plek en gratis.",
+    "places": "adressen",
+    "cities": "steden en gemeenten",
+    "houseAddTitle": "Heb je een zaak? Voeg ze gratis toe",
+    "houseAddText": "Zo vindt de gemeenschap je op Dalilak.",
+    "houseAdTitle": "Jouw advertentie hier",
+    "houseAdText": "Bekijk prijzen en looptijd →"
   },
   "categories": {
     "food": "Restaurants",
@@ -50,23 +57,27 @@
     "luxembourg": "Luxemburg"
   },
   "labels": {
-    "featured": "Gesponsord",
+    "featured": "Advertentie · Uitgelicht",
     "verified": "Geverifieerd",
     "verifyArabic": "Bel om Arabisch te bevestigen",
-    "sourceNote": "Info van Google Maps, kan wijzigen"
+    "sourceNote": "Info van Google Maps, kan wijzigen",
+    "paid": "Betaalde advertentie",
+    "arabicVerified": "Spreekt Arabisch – gecontroleerd",
+    "arabicVerifiedOn": "Door ons gecontroleerd op {{date}}"
   },
   "pages": {
     "top": {
       "title": "Best beoordeeld",
-      "desc": "Alleen gerangschikt op echte beoordelingen (Google + Dalilak-reviews). Een betaald abonnement heeft geen invloed op deze rangorde."
+      "desc": "Google-scores, geen scores van Dalilak. Betalen verandert deze volgorde niet.",
+      "how": "Hoe rangschikken we? Score + aantal reviews: 4,7 met 2.000 reviews komt vóór 5,0 met 3 reviews."
     },
     "picks": {
-      "title": "Onze favorieten",
-      "desc": "Zaken met een Dalilak-abonnement (betaalde vermelding), afwisselend getoond."
+      "title": "Gesponsorde zaken",
+      "desc": "Betaalde advertentie: zaken met een Dalilak-abonnement. Hun plaats hangt niet af van hun beoordeling."
     },
     "saved": {
       "title": "Bewaard",
-      "desc": "De zaken die je bewaard hebt, de nieuwste eerst. Tik op 🔖 naast een zaak om ze te bewaren."
+      "desc": "De zaken die je bewaard hebt, de nieuwste eerst. Tik op ❤️ naast een zaak om ze te bewaren."
     }
   },
   "settings": {
@@ -90,14 +101,15 @@
   },
   "common": {
     "soon": "Binnenkort",
-    "back": "Terug naar home"
+    "back": "Terug naar home",
+    "soonTitle": "Binnenkort op Dalilak"
   },
   "notFound": {
     "title": "Pagina niet gevonden"
   },
   "list": {
     "reviews": "{{count}} reviews",
-    "noRating": "Nog geen beoordeling",
+    "noRating": "Geen Google-score",
     "empty": "Geen resultaten. Probeer een ander woord of een andere categorie.",
     "loadMore": "Meer tonen",
     "loading": "Laden…",
@@ -105,7 +117,25 @@
     "retry": "Opnieuw",
     "results": "Resultaten",
     "allListings": "Alle adressen",
-    "seeAll": "Alles bekijken"
+    "seeAll": "Alles bekijken",
+    "googleRating": "Google-score",
+    "reviewsOne": "1 review",
+    "reviewsTwo": "{{count}} reviews",
+    "reviewsFew": "{{count}} reviews",
+    "count": "{{n}} resultaten",
+    "searching": "Zoeken…",
+    "sort": "Sorteren",
+    "sort_best": "Relevantie (advertenties eerst)",
+    "sort_rating": "Hoogste Google-score",
+    "sort_reviews": "Meeste reviews",
+    "sort_name": "Op naam",
+    "noneTitle": "Geen resultaten",
+    "noneHint": "Probeer dit:",
+    "clearCity": "Alle steden",
+    "clearCategory": "Alle categorieën",
+    "clearText": "Wis ‘{{q}}’",
+    "clearAll": "Filters wissen",
+    "maybe": "Andere adressen voor jou"
   },
   "listing": {
     "call": "Bellen",
@@ -134,7 +164,11 @@
     "notFound": "Dit adres bestaat niet of is verborgen.",
     "featuredNote": "Zaak met een Dalilak-abonnement",
     "whatsapp": "WhatsApp",
-    "shareWhatsapp": "Delen via WhatsApp"
+    "shareWhatsapp": "Delen via WhatsApp",
+    "autoDesc": "{{kind}} in {{place}}, België.",
+    "category": "Soort",
+    "updated": "Info bijgewerkt op",
+    "hoursOnGoogle": "Openingsuren en foto’s op Google Maps"
   },
   "langNames": {
     "ar": "Arabisch",
@@ -196,7 +230,7 @@
     "visible": "Zichtbaar op de site",
     "hidden": "Verborgen",
     "verified": "Badge ‘Geverifieerd’",
-    "description": "Beschrijving (alleen gesponsord)",
+    "description": "Beschrijving (gratis: eerste 160 tekens)",
     "offer": "Speciale aanbieding (alleen gesponsord)",
     "save": "Opslaan",
     "saving": "Opslaan…",
@@ -204,8 +238,8 @@
     "create": "Zaak aanmaken",
     "error": "Fout: {{msg}}",
     "featured": "Gesponsord (abonnee)",
-    "featuredOn": "Gesponsord – in ‘Onze favorieten’ met logo en foto’s",
-    "featuredOff": "Niet gesponsord – alleen naam, adres en telefoon",
+    "featuredOn": "Gesponsord – in ‘Gesponsorde zaken’ met logo en foto’s",
+    "featuredOff": "Niet gesponsord – zonder logo, foto’s of website",
     "featuredUntil": "\"Uitgelicht\" tot",
     "turnOn": "‘Gesponsord’ aanzetten",
     "turnOff": "‘Gesponsord’ uitzetten",
@@ -453,7 +487,7 @@
     "adPlace2": "Tussen de twee rijen categorieën",
     "adPlace3": "Onder de snelkoppelingen",
     "adPlace4": "Voor «Bruno raadt aan»",
-    "adPlace5": "Onder «Onze favorieten»",
+    "adPlace5": "Onder «Gesponsorde zaken»",
     "adPlace6": "In de lijst (na zaak 6)",
     "adPlace7": "In de lijst (na zaak 12)",
     "adShared": "Deelt deze plaats met een andere advertentie",
@@ -466,26 +500,42 @@
     "adPlace8": "In de lijst (na zaak 18)",
     "linkShop": "Een zaak in Dalilak",
     "linkShopPick": "Kies de zaak",
-    "linkShopHint": "Wie op de advertentie tikt, opent de pagina van deze zaak."
+    "linkShopHint": "Wie op de advertentie tikt, opent de pagina van deze zaak.",
+    "arabicTitle": "Arabisch gecontroleerd?",
+    "arabicHint": "Enkel na een gesprek met de zaak. De badge verschijnt met de datum van vandaag.",
+    "arabicOn": "Gecontroleerd: spreekt Arabisch ✓",
+    "arabicOff": "Badge verwijderen",
+    "unverifiedOnly": "Arabisch te checken",
+    "saveHours": "Openingsuren opslaan",
+    "photoNeeded": "Waardevolle advertentie: voeg minstens één foto toe. Bewaar ze ‘verborgen’, laad de foto’s op en publiceer dan.",
+    "sellerNeeded": "Kies het type verkoper en vul de naam in (blijft privé) voor je publiceert.",
+    "needsSql": "Voer eerst SQL 0026 uit."
   },
   "contact": {
     "title": "Voeg je zaak toe",
-    "intro": "Heb je een zaak of dienst voor de Arabische gemeenschap in België? Neem contact op om ze gratis toe te voegen, of om ze ‘gesponsord’ te maken met logo, foto’s en een plaats in ‘Onze favorieten’.",
+    "intro": "Heb je een zaak of dienst voor de Arabische gemeenschap in België? Neem contact op om ze gratis toe te voegen, of om ze ‘gesponsord’ te maken met logo, foto’s en een plaats in ‘Gesponsorde zaken’.",
     "email": "E-mail",
     "fix": "Foute info of een gesloten zaak gezien? Laat het ons weten en we passen het aan.",
     "reportLink": "Foute info of gesloten zaak melden"
   },
   "legal": {
     "privacyBody": "Dalilak vraagt geen account en gebruikt geen trackingcookies. We tellen alleen anoniem paginabezoeken, klikken op bellen en route, en zoekopdrachten, zonder gegevens over jou. De gegevens staan bij Supabase (EU) en de site bij GitHub Pages. De info over zaken komt van Google Maps of van de zaken zelf. Om info van een zaak te verbeteren of te verwijderen, neem contact op. Als je een formulier stuurt (zaak toevoegen, melden, adverteren, verkopen), ontvangen we de naam, het e-mailadres of telefoonnummer en het bericht dat je schrijft, alleen om je te antwoorden; we verkopen of delen ze niet. Enige uitzondering: solliciteer je op een vacature, dan sturen we je sollicitatie alleen door naar die werkgever. Als je een tafel of afspraak reserveert, gaan je naam, nummer en de details alleen naar die zaak, om te bevestigen. Om ze te laten verwijderen, mail naar daliladapp@gmail.com: we verwijderen ze binnen 30 dagen.",
-    "termsBody": "Dalilak is een gratis gids. We doen ons best om de info juist te houden, maar ze kan wijzigen: check bij de zaak voor je gaat. Zaken met ‘Gesponsord’ hebben een Dalilak-abonnement (betaalde vermelding). De rangorde ‘Best beoordeeld’ hangt niet af van betaling. Advertenties ‘Kopen & verkopen’: Dalilak brengt alleen partijen in contact en geeft geen garantie op wat te koop staat; controleer zelf voor je koopt.",
+    "termsBody": "Dalilak is een gratis gids. We doen ons best om de info juist te houden, maar ze kan wijzigen: check bij de zaak voor je gaat. Zaken met ‘Advertentie · Uitgelicht’ hebben een Dalilak-abonnement (betaalde vermelding). De rangorde ‘Best beoordeeld’ hangt niet af van betaling. Advertenties ‘Kopen & verkopen’: Dalilak brengt alleen partijen in contact en geeft geen garantie op wat te koop staat; controleer zelf voor je koopt.",
     "contactLine": "Contact over privacy, of om info te verbeteren of te verwijderen:",
-    "appNote": "De Android-app van Dalilak toont dezelfde inhoud als de website, vraagt geen bijzondere toestemmingen (geen locatie, contacten of camera) en verzamelt geen persoonsgegevens, behalve wat je zelf in een formulier schrijft (zie hierboven). De Ramadantijden (imsak, iftar) worden op je toestel berekend."
+    "appNote": "De Android-app van Dalilak toont dezelfde inhoud als de website, vraagt geen bijzondere toestemmingen (geen locatie, contacten of camera) en verzamelt geen persoonsgegevens, behalve wat je zelf in een formulier schrijft (zie hierboven). De Ramadantijden (imsak, iftar) worden op je toestel berekend.",
+    "operatorTitle": "Wie beheert Dalilak?",
+    "operatorIntro": "Dalilak – website en app, beheerd vanuit België.",
+    "opName": "Verantwoordelijke",
+    "opAddress": "Adres",
+    "opCompany": "Ondernemingsnummer (KBO)",
+    "opVat": "Btw-nummer",
+    "opEmail": "E-mail",
+    "updated": "Laatst bijgewerkt: 22 december 2026"
   },
   "market": {
     "title": "Kopen & verkopen",
     "desc": "Verkoopadvertenties van de Arabische gemeenschap in België. Vragen? Open de advertentie en stuur ons een bericht.",
     "search": "Zoek: auto, appartement, zaak…",
-    "allCities": "Alle steden",
     "sell": "Iets te koop?",
     "empty": "Nog geen advertenties voor deze zoekopdracht.",
     "priceOnRequest": "Prijs op aanvraag",
@@ -499,7 +549,19 @@
     "middleman": "Dalilak regelt het contact tussen jou en de verkoper.",
     "sellTitle": "Iets verkopen",
     "sellIntro": "Verkoopt u een zaak, vastgoed, een auto of spullen? Vul het formulier in: wij plaatsen de advertentie en volgen de kopers op.",
-    "sellSteps": "Geef aan wat u verkoopt, de stad en de prijs. Wanneer we per e-mail antwoorden, stuurt u de foto’s (tot 8) als antwoord."
+    "sellSteps": "Vul hieronder de details in. Na ons antwoord stuur je de foto’s (max. 8). Zaken, vastgoed, auto’s, verhuur en alles vanaf € 1.000: geen publicatie zonder foto’s en zonder dat we de verkoper kennen.",
+    "count": "{{n}} advertenties",
+    "seller": "Verkoper",
+    "seller_owner": "Eigenaar",
+    "seller_broker": "Tussenpersoon",
+    "seller_shop": "Zaak of bedrijf",
+    "sellerNote": "De identiteit van de verkoper is bekend bij Dalilak.",
+    "details": "Details",
+    "safeTitle": "Pas op voor oplichting",
+    "safe1": "Betaal geen voorschot voor je het goed of de plaats zelf gezien hebt.",
+    "safe2": "Stuur nooit je identiteitskaart, kaartnummer of bankcode door.",
+    "safe3": "Zaken, vastgoed, auto’s: vraag de documenten en teken een schriftelijk contract voor je betaalt.",
+    "safe4": "Dalilak vraagt je nooit om via ons te betalen. Twijfel je? Meld het ons."
   },
   "adCategories": {
     "business": "Zaken te koop",
@@ -532,9 +594,8 @@
     "label": "Advertenties",
     "ad": "Advertentie",
     "advertise": "Adverteer bij ons",
-    "placeholder": "Advertentieruimte – adverteer hier",
     "pageTitle": "Adverteer bij ons",
-    "pageIntro": "Bereik duizenden leden van de Arabische gemeenschap in België: een banner met afbeelding, titel en link op de homepage van Dalilak.",
+    "pageIntro": "Toon je zaak aan de Arabische gemeenschap in België: een banner met afbeelding, titel en link op de homepage van Dalilak.",
     "point1": "Kleine banners op meerdere plaatsen op de homepage, gemarkeerd als ‘Advertentie’.",
     "point2": "Een afbeelding en titel, met een link naar uw website.",
     "point3": "Jij kiest de periode (van datum tot datum); daarna verdwijnt hij vanzelf.",
@@ -573,7 +634,27 @@
     "pkgApp": "Advertentie in de app",
     "pkgBundle": "Volledig pakket",
     "pkgSub": "\"Uitgelicht\"-abonnement",
-    "pkgPick": "« Bruno raadt aan » voor een week"
+    "pkgPick": "« Bruno raadt aan » voor een week",
+    "d_kind": "Soort zaak of pand",
+    "d_rent": "Maandelijkse huur (€)",
+    "d_area": "Oppervlakte (m²)",
+    "d_lease": "Resterende huurtermijn",
+    "d_equipment": "Inbegrepen (materiaal, vergunning…)",
+    "d_reason": "Reden van verkoop",
+    "d_bedrooms": "Slaapkamers",
+    "d_epc": "EPC-label",
+    "d_year": "Bouwjaar",
+    "d_km": "Kilometerstand",
+    "d_fuel": "Brandstof",
+    "d_gearbox": "Versnellingsbak",
+    "d_inspection": "Keuring geldig tot",
+    "d_deposit": "Huurwaarborg (€)",
+    "d_available": "Beschikbaar vanaf",
+    "sellCategory": "Welk soort advertentie?",
+    "sellerType": "Wie verkoopt?",
+    "choose": "— Kies —",
+    "hasPhotos": "Ik heb echte, duidelijke foto’s en stuur ze wanneer jullie contact opnemen",
+    "adTerms": "Ik heb de advertentie- en abonnementsvoorwaarden gelezen"
   },
   "error": {
     "title": "Er ging iets mis",
@@ -667,20 +748,20 @@
     "eventsEmpty": "Momenteel geen komende evenementen.",
     "eventsAdd": "Organiseer je een evenement?",
     "contactUs": "Neem contact op",
-    "city": "Stad",
-    "allCities": "Alle steden",
     "moreInfo": "Meer info",
     "share": "Delen via WhatsApp",
     "shareJob": "Vacature: {{title}} ({{city}})",
     "shareEvent": "Evenement: {{title}} – {{city}}, {{date}}",
     "apply": "Solliciteren",
-    "applyNote": "Je sollicitatie komt bij ons en we sturen ze door naar de werkgever. Vul je telefoon of e-mail in."
+    "applyNote": "Je sollicitatie komt bij ons en we sturen ze door naar de werkgever. Vul je telefoon of e-mail in.",
+    "jobsSoon": "We verzamelen de eerste vacatures van zaken uit de gemeenschap. Ze komen hier.",
+    "eventsSoon": "De eerste evenementen komen eraan. Ze verschijnen hier zodra ze bevestigd zijn."
   },
   "invite": {
     "title": "Nodig je vrienden uit",
     "desc": "Stuur Dalilak naar familie en vrienden via WhatsApp: hoe meer mensen, hoe beter de gids.",
     "button": "Versturen via WhatsApp",
-    "text": "Ontdek Dalilak: restaurants, halal slagers, dokters, advocaten, aanbiedingen en vacatures voor de Arabische gemeenschap in België, gratis en op één plek 👇"
+    "text": "Ontdek Dalilak: restaurants, halal slagers, dokters, advocaten en aanbiedingen voor de Arabische gemeenschap in België, gratis en op één plek 👇"
   },
   "poster": {
     "title": "QR-affiche van de zaak",
@@ -750,11 +831,12 @@
     "sell": "Een kamer of appartement te huur?",
     "empty": "Nog geen woonadvertenties.",
     "search": "Zoek: kamer, appartement, stad…",
-    "perMonth": "/ maand"
+    "perMonth": "/ maand",
+    "soon": "De eerste woonadvertenties komen eraan; elke advertentie wordt vooraf nagekeken."
   },
   "pros": {
-    "title": "Arabischsprekende professionals",
-    "intro": "Artsen, advocaten en vertalers, geldtransfer en verhuizers die Arabisch spreken.",
+    "title": "Professionals voor de Arabische gemeenschap",
+    "intro": "Artsen, advocaten en vertalers, geldtransfer en verhuizers. Bel om te checken of er Arabisch gesproken wordt. Bij de badge ‘Spreekt Arabisch – gecontroleerd’ hebben we dat zelf gecontroleerd.",
     "search": "Zoek: tandarts, advocaat…"
   },
   "owner": {
@@ -924,20 +1006,17 @@
     "welcomeText": "Ik ben je gids in België: alle Arabische zaken en diensten op één plek.",
     "welcome1": "🔎 Vind een Arabische zaak, restaurant of dienst",
     "welcome2": "🏷️ Elke week nieuwe aanbiedingen en kortingen",
-    "welcome3": "🤝 Koop, verkoop en vind een woning en werk",
+    "welcome3": "🤝 Koop, verkoop en volg de papierwerkgids",
     "welcomeGo": "Aan de slag",
     "loading": "Bruno zoekt…",
-    "title": "Bruno",
     "text": "Bruno is het gezicht van Dalilak. Volg zijn avonturen in Brussel en zijn ware verhalen.",
     "latest": "De nieuwste video van Bruno",
-    "follow": "Volg Bruno op:",
     "pickTitle": "Bruno raadt aan",
     "pickWeek": "Bruno’s keuze van deze week",
     "pickSee": "Bekijk de pagina van de zaak →",
     "askTitle": "Vraag het Bruno",
-    "askShort": "Vraag het mij!",
     "askClose": "Sluiten",
-    "askHello": "Hoi! Ik ben Bruno 🐻 Zeg me wat je zoekt: restaurant, kapper, dokter, advocaat, woning, werk… en ik zoek het voor je in Dalilak.",
+    "askHello": "Hoi! Ik ben Bruno 🐻 Zeg me wat je zoekt: restaurant, kapper, dokter, advocaat, slager… en ik zoek het voor je in Dalilak.",
     "askPlaceholder": "Bv.: een Syrisch restaurant in Brussel",
     "askSend": "Vragen",
     "askFound": "Dit heb ik gevonden 👇",
@@ -948,7 +1027,7 @@
     "askEx1": "Restaurant in Brussel",
     "askEx2": "Kapper in Antwerpen",
     "askEx3": "Ik zoek een advocaat",
-    "askEx4": "Een kamer te huur",
+    "askEx4": "Halal slager in Luik",
     "page_housing": "🏠 Wonen",
     "page_jobs": "💼 Vacatures",
     "page_market": "🛒 Kopen & verkopen",
@@ -957,8 +1036,10 @@
     "page_guide": "📄 Papierwerkgids",
     "page_numbers": "☎️ Belangrijke nummers",
     "page_ramadan": "🌙 Ramadan",
-    "page_pros": "🧰 Arabischsprekende vaklui",
-    "page_newcomer": "🧳 Nieuw in België"
+    "page_pros": "🧰 Professionals",
+    "page_newcomer": "🧳 Nieuw in België",
+    "followTitle": "Volg Bruno",
+    "short": "Zeg me wat je zoekt."
   },
   "review": {
     "title": "Beoordeel je bezoek",
@@ -1002,5 +1083,21 @@
     "disclaimer": "Algemene informatie: regels veranderen, kijk het altijd na bij je gemeente of de officiële dienst.",
     "cardTitle": "Nieuw in België?",
     "cardText": "De eerste stappen: woning, gemeente, bank, ziekenfonds, school en werk."
+  },
+  "adTerms": {
+    "title": "Voorwaarden voor advertenties en abonnementen",
+    "taxIncluded": "Prijs: het vermelde bedrag is het eindbedrag, alle belastingen inbegrepen.",
+    "taxExcluded": "Prijs: bedragen exclusief btw. Eventuele btw komt op de factuur.",
+    "t1": "Factuur en betaling: je krijgt een factuur per e-mail, te betalen via overschrijving of Payconiq vóór de start. Geen betaling in de app.",
+    "t2": "Looptijd: vanaf de afgesproken dag tot het einde van de laatste dag. Een week = 7 volle dagen.",
+    "t3": "Verlenging: nooit automatisch. We verwittigen je voor het einde van het abonnement en jij beslist.",
+    "t4": "Annulering: volledige terugbetaling vóór de start. Daarna geen terugbetaling, behalve bij een fout van ons: dan verlengen we of betalen we de gemiste dagen terug.",
+    "t5": "Video met Bruno: annuleren en terugbetaling kan zolang de productie niet gestart is.",
+    "t6": "Elke betaalde plaats krijgt het label ‘Advertentie’ en verandert niets aan ‘Best beoordeeld’. We garanderen geen aantal klanten.",
+    "t7": "We mogen een onwettige of misleidende advertentie weigeren; je krijgt dan je geld terug."
+  },
+  "contactPage": {
+    "title": "Contact",
+    "intro": "Mail ons, of kies een onderwerp:"
   }
 }

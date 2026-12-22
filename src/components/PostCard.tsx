@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
+import { cityLabel } from '../data/cities'
 import { localePath } from '../i18n/langs'
 import { formatDay } from '../lib/format'
 import { publicUrl } from '../lib/native'
@@ -19,11 +20,12 @@ export function PostCard({ p, open: startOpen = false }: { p: Post; open?: boole
   const when = p.kind === 'event'
     ? (p.starts_on === p.ends_on ? formatDay(p.starts_on, lang) : t('offers.dates', { from: formatDay(p.starts_on, lang), to: formatDay(p.ends_on, lang) }))
     : null
+  const city = cityLabel(p.city, lang)
   const link = safeLink(p.link_url)
   const shop = p.listing?.status === 'active' ? p.listing : null
   const shareText = p.kind === 'job'
-    ? t('posts.shareJob', { title: p.title, city: p.city })
-    : t('posts.shareEvent', { title: p.title, city: p.city, date: when ?? '' })
+    ? t('posts.shareJob', { title: p.title, city })
+    : t('posts.shareEvent', { title: p.title, city, date: when ?? '' })
   return (
     <article className="card post-card" id={`post-${p.id}`}>
       <button type="button" className="post-card__head" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
@@ -31,7 +33,7 @@ export function PostCard({ p, open: startOpen = false }: { p: Post; open?: boole
         <span className="post-card__main">
           <b dir="auto">{p.title}</b>
           <span className="muted">
-            {[p.kind === 'job' ? p.employer : when, p.time_text, p.city].filter(Boolean).join(' · ')}
+            {[p.kind === 'job' ? p.employer : when, p.time_text, city].filter(Boolean).join(' · ')}
           </span>
         </span>
       </button>

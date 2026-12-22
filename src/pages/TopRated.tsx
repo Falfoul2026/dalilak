@@ -46,9 +46,10 @@ export function Component() {
       <div>
         <h1 className="page-title">{t('pages.top.title')}</h1>
         <p className="muted" style={{ margin: 0 }}>{t('pages.top.desc')}</p>
+        <p className="how-ranked">{t('pages.top.how')}</p>
       </div>
-      <CategoryGrid value={category} onChange={setCategory} />
-      <ProvinceSelect id="top-province" value={province} onChange={setProvince} />
+      <CategoryGrid value={category} onChange={(c) => { setItems(null); setCategory(c) }} />
+      <ProvinceSelect id="top-province" value={province} onChange={(p) => { setItems(null); setProvince(p) }} />
       {error ? <ErrorBox onRetry={() => setTick((n) => n + 1)} /> : items === null ? <Loading /> : items.length === 0 ? <Empty text={t('list.empty')} /> : (
         <ol className="listing-list">
           {items.map((l, i) => <li key={l.id}><ListingCard l={l} rank={i + 1} /></li>)}
