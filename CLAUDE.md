@@ -111,3 +111,5 @@
     `src/lib/adDetails.ts` for the fields). The ad page shows a scam warning before the contact form.
   - Operator identity and `PRICES_INCLUDE_TAX`: `src/data/operator.ts` (used in privacy, terms, `/contact`). Terms of ads: `AdTerms`.
   - `docs/privacy.html` is a static copy of the privacy text: update it with the locale files.
+- Logo (decision by Yousef 22 Dec 2026): a signpost with one arrow each way + the name "Dalilak" in Latin letters, the same in every language, no
+  Arabic script in the logo. Drawing: `src/components/Logo.tsx` and `scripts/logo-mark.cjs` (icons: `make-icons.cjs`, `make-app-assets.cjs`).

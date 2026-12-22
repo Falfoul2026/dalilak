@@ -31,7 +31,7 @@ button, input, select { font: inherit; color: inherit; }
 .header { background: var(--teal-700); color: #fff; padding-block: calc(10px + var(--safe-top)) 12px; }
 .header__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
-.brand__logo { width: 34px; height: 34px; border-radius: 10px; }
+.brand__logo { width: 35px; height: 38px; flex: none; }
 .brand__name { font-size: 22px; font-weight: 700; line-height: 1.1; }
 .header__tools { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 
@@ -778,4 +778,4 @@ a.chip { text-decoration: none; }
 .header__menus .lang-menu summary { height: 36px; padding-inline: 8px; font-size: 13px; gap: 4px; }
 .header__menus .lang-menu:not(.country-menu) summary svg { display: none; }
 .header__menus:has(> .lang-menu:not(.country-menu)) .country-menu summary span:nth-child(2) { display: none; }
-@media (max-width: 340px) { .header__row { gap: 6px; } .header__menus { gap: 4px; } .brand { gap: 6px; } .brand__name { font-size: 20px; } }
+@media (max-width: 340px) { .header__row { gap: 6px; } .header__menus { gap: 4px; } .brand { gap: 5px; } .brand__logo { width: 29px; height: 32px; } .brand__name { font-size: 18px; } }
