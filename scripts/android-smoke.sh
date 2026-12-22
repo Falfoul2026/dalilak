@@ -24,7 +24,9 @@ adb shell am start -W -n "$pkg/com.dalilak.app.MainActivity"
 sleep 40
 adb exec-out screencap -p > "$shot"
 adb logcat -d > /tmp/logcat.txt
-grep -E 'Capacitor|chromium' /tmp/logcat.txt | tail -40 || true
+# What happened to the app: its own lines, page errors, and why Android stopped it.
+grep -E "Capacitor|chromium: \[|Fatal signal|has died|lowmemorykiller|am_kill|Force finishing|Killing .*$pkg|ANR in|$pkg" /tmp/logcat.txt \
+  | grep -v AppWidgetServiceImpl | cut -c1-300 | tail -120 || true
 if grep -A15 'FATAL EXCEPTION' /tmp/logcat.txt; then echo '::error::The app crashed.'; exit 1; fi
 adb shell pidof "$pkg" >/dev/null || { echo '::error::The app is not running.'; exit 1; }
 # The page text is visible to the accessibility tree once the web code has started.

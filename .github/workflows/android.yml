@@ -72,6 +72,13 @@ jobs:
           path: out/smoke.png
           archive: false
           if-no-files-found: ignore
+      - name: Small screenshot in the log
+        if: always()
+        run: |
+          [ -f out/smoke.png ] || exit 0
+          python3 -m pip install -q pillow 2>/dev/null
+          python3 -c "from PIL import Image; i=Image.open('out/smoke.png').convert('RGB'); i.thumbnail((540, 1200)); i.save('/tmp/s.jpg', quality=60)"
+          echo "SHOT:$(base64 -w0 /tmp/s.jpg)"
 
       - name: Build the signed .aab for Google Play
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
