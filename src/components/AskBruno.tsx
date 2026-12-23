@@ -124,7 +124,7 @@ async function answerFor(text: string, lang: Lang): Promise<Answer> {
 }
 
 /** «اسأل برونو»: a small chat. The visitor writes what they need; Bruno answers with shops, offers and pages
- *  of the app (keyword matching in four languages, no AI service, no cost). Browser only. */
+ *  of the app (keyword matching in seven languages, no AI service, no cost). Browser only. */
 export function AskBruno() {
   const t = useT()
   const lang = useLang()

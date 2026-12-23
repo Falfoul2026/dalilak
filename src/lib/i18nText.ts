@@ -1,6 +1,6 @@
 // Texts typed by the admin (banners, offers, ads, jobs, events, Bruno's words) in the visitor's language (migration 0029).
 // The row keeps its original text; `i18n` holds the other languages, for example { fr: { title: '…' } }.
-import type { Lang } from '../i18n/langs'
+import { LANGS, type Lang } from '../i18n/langs'
 import { supabase } from './supabase'
 
 export type I18nText = Partial<Record<Lang, Record<string, string>>>
@@ -25,7 +25,7 @@ export function trText(i18n: I18nText | null | undefined, key: string, original:
 /** The languages still missing: every one except the original's, for the fields that have an original text. */
 export function missingLangs(i18n: I18nText | null | undefined, fields: Record<string, string | null | undefined>): Lang[] {
   const filled = Object.entries(fields).filter(([, v]) => v && hasArabic(v))
-  return (['fr', 'nl', 'en'] as const).filter((l) => filled.some(([k]) => !i18n?.[l]?.[k]?.trim()))
+  return LANGS.filter((l) => l !== 'ar' && filled.some(([k]) => !i18n?.[l]?.[k]?.trim()))
 }
 
 /** Google Translate with the text filled in (opened by a tap only; free, no key). */

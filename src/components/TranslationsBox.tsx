@@ -17,8 +17,9 @@ export function TranslationsBox({ fields, value, onChange }: { fields: TrField[]
       <legend>🌐 {t('admin.trTitle')}</legend>
       <p className="muted" style={{ margin: 0, fontSize: 13 }}>{t('admin.trHint')}</p>
       {langs.map((l) => (
-        <div key={l} className="stack tr-box__lang">
-          <b>{LANG_NAMES[l]}</b>
+        <details key={l} className="tr-box__lang">
+          <summary>{filled.every((f) => value[l]?.[f.key]?.trim()) ? '✅' : '○'} {LANG_NAMES[l]}</summary>
+          <div className="stack">
           {filled.map((f) => {
             const props = { lang: l, dir: l === 'ar' ? 'rtl' : 'ltr', maxLength: f.max, value: value[l]?.[f.key] ?? '' } as const
             return (
@@ -32,7 +33,8 @@ export function TranslationsBox({ fields, value, onChange }: { fields: TrField[]
               </div>
             )
           })}
-        </div>
+          </div>
+        </details>
       ))}
     </fieldset>
   )

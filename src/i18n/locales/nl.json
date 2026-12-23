@@ -259,7 +259,8 @@
     "de": "Duits",
     "es": "Spaans",
     "tr": "Turks",
-    "ber": "Amazigh"
+    "ber": "Amazigh",
+    "it": "Italiaans"
   },
   "auth": {
     "loginTitle": "Inloggen",
@@ -1006,7 +1007,10 @@
       "ar": "In het Arabisch",
       "fr": "In het Frans",
       "nl": "In het Nederlands",
-      "en": "In het Engels"
+      "en": "In het Engels",
+      "de": "In het Duits",
+      "es": "In het Spaans",
+      "it": "In het Italiaans"
     },
     "saved": "Opgeslagen",
     "adminTitle": "Zaakpaneel (abonnees)",
@@ -1232,7 +1236,7 @@
     "lease": "Huurtermijn: {{v}}",
     "noBroker": "Dalilak plaatst de advertentie en geeft uw bericht door aan de verkoper. We onderhandelen niet en nemen geen deel van de verkoop: u maakt rechtstreeks afspraken met de verkoper.",
     "sellTitle": "Uw zaak overlaten",
-    "sellIntro": "Vul prijs, huur, oppervlakte en resterende huurtermijn in. We kijken de advertentie na, plaatsen ze in het Arabisch, Frans, Nederlands en Engels, en brengen geïnteresseerden rechtstreeks met u in contact.",
+    "sellIntro": "Vul prijs, huur, oppervlakte en resterende huurtermijn in. We kijken de advertentie na, plaatsen ze in de talen van de app, en brengen geïnteresseerden rechtstreeks met u in contact.",
     "pkgTitle": "Het volledige pakket om uw zaak te verkopen",
     "pkg1": "Advertentie met foto’s en details: {{fee}}",
     "pkg2": "\"Uitgelichte\" advertentie gedurende {{days}} dagen: {{fee}}",

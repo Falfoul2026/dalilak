@@ -15,6 +15,14 @@ describe('askBruno.understand', () => {
     expect(understand('any discounts on shawarma?').category).toBe('food')
     expect(understand('any discounts on shawarma?').pages).toContain('offers')
   })
+  it('German, Spanish and Italian', () => {
+    expect(understand('Ich suche einen Zahnarzt in Brüssel')).toMatchObject({ category: 'doc', province: 'brussels', rest: '' })
+    expect(understand('Carnicería halal en Lieja')).toMatchObject({ category: 'meat', province: 'liege', rest: '' })
+    expect(understand('Mi serve un avvocato')).toMatchObject({ category: 'legal', rest: '' })
+    expect(understand('Busco piso en Amberes')).toMatchObject({ category: null, province: 'antwerp', pages: ['housing'], rest: '' })
+    expect(understand('ristorante in vendita').pages).toContain('shops')
+    expect(understand('Casablanca').pages).toEqual([])
+  })
   it('unknown words stay as a text search (a shop name)', () => {
     expect(understand('Falfoul')).toMatchObject({ category: null, rest: 'falfoul' })
   })

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { useLang, useT } from '../i18n'
-import { localePath } from '../i18n/langs'
+import { guideLang, localePath } from '../i18n/langs'
 import { BrunoFace } from '../components/BrunoFace'
 import { NEWCOMER_STEPS, type NewcomerLink } from '../data/newcomer'
 import { guideBySlug } from '../data/guides'
@@ -29,7 +29,7 @@ export function Component() {
   const n = NEWCOMER_STEPS.filter((s) => done.includes(s.id)).length
   const link = (k: NewcomerLink) => {
     if (k.kind === 'page') return { to: PAGE_PATH[k.page], label: t(`bruno.page_${k.page}`) }
-    if (k.kind === 'guide') { const g = guideBySlug(k.slug); return { to: `/guide/${k.slug}`, label: `${g?.icon ?? '📄'} ${g?.title[lang] ?? k.slug}` } }
+    if (k.kind === 'guide') { const g = guideBySlug(k.slug); return { to: `/guide/${k.slug}`, label: `${g?.icon ?? '📄'} ${g?.title[guideLang(lang)] ?? k.slug}` } }
     const icon = CATEGORIES.find((c) => c.slug === k.cat)?.icon ?? ''
     return { to: `/?c=${k.cat}`, label: `${icon} ${t(`categories.${k.cat}`)}` }
   }
@@ -54,9 +54,9 @@ export function Component() {
             <li key={s.id} className={`card newcomer__step${isDone ? ' is-done' : ''}`}>
               <div className="newcomer__step-head">
                 <span className="newcomer__num" aria-hidden>{isDone ? '✓' : i + 1}</span>
-                <h2 className="newcomer__step-title"><span aria-hidden>{s.icon}</span> {s.title[lang]}</h2>
+                <h2 className="newcomer__step-title"><span aria-hidden>{s.icon}</span> {s.title[guideLang(lang)]}</h2>
               </div>
-              <p className="newcomer__text">{s.text[lang]}</p>
+              <p className="newcomer__text">{s.text[guideLang(lang)]}</p>
               {s.links.length > 0 && (
                 <div className="ask-bruno__chips">
                   {s.links.map((k) => { const x = link(k); return <Link key={x.to} className="chip chip--link" to={localePath(lang, x.to)}>{x.label}</Link> })}

@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { useLang, useT } from '../../i18n'
-import { localePath } from '../../i18n/langs'
+import { guideLang, localePath } from '../../i18n/langs'
 import { GUIDES, guideBySlug } from '../../data/guides'
 import { backArrow } from '../../lib/format'
 
@@ -22,7 +22,7 @@ export function GuideList() {
           <li key={g.slug}>
             <Link to={localePath(lang, `/guide/${g.slug}`)} className="tile">
               <span className="tile__icon" aria-hidden>{g.icon}</span>
-              <span className="tile__title">{g.title[lang]}</span>
+              <span className="tile__title">{g.title[guideLang(lang)]}</span>
             </Link>
           </li>
         ))}
@@ -52,19 +52,19 @@ export function Component() {
   return (
     <article>
       <Head>
-        <title>{`${g.title[lang]} | ${t('guide.title')} | ${t('app.name')}`}</title>
-        <meta name="description" content={g.intro[lang].slice(0, 155)} />
+        <title>{`${g.title[guideLang(lang)]} | ${t('guide.title')} | ${t('app.name')}`}</title>
+        <meta name="description" content={g.intro[guideLang(lang)].slice(0, 155)} />
       </Head>
       <p style={{ margin: 0 }}><Link to={localePath(lang, '/guide')}>{backArrow(lang)} {t('guide.title')}</Link></p>
-      <h1 className="page-title">{g.icon} {g.title[lang]}</h1>
-      <p>{g.intro[lang]}</p>
+      <h1 className="page-title">{g.icon} {g.title[guideLang(lang)]}</h1>
+      <p>{g.intro[guideLang(lang)]}</p>
       <ol className="card guide-steps">
-        {g.steps[lang].map((s, i) => <li key={i}>{s}</li>)}
+        {g.steps[guideLang(lang)].map((s, i) => <li key={i}>{s}</li>)}
       </ol>
       <section className="stack" style={{ marginTop: 12 }}>
         <h2 className="section-title">{t('guide.official')}</h2>
         <ul className="guide-links">
-          {g.links.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noopener">{l.label[lang]} ↗</a></li>)}
+          {g.links.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noopener">{l.label[guideLang(lang)]} ↗</a></li>)}
         </ul>
       </section>
       <p className="muted" style={{ fontSize: 13 }}>{t('guide.disclaimer')}</p>

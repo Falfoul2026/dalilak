@@ -51,7 +51,7 @@ Rules that matter:
   (the workflow reads the address from the Pages settings).
 - `docs/privacy.html` is copied to `/dalilak/privacy.html` (the privacy link of the Google Play listing).
 - The Netlify site (`netlify.toml`, `netlify/functions`) is kept as it was but is no longer needed.
-- The build reads all active listings from Supabase and pre-renders `/l/<slug>` in 4 languages, plus `sitemap.xml`.
+- The build reads all active listings from Supabase and pre-renders `/l/<slug>` in 7 languages, plus `sitemap.xml`.
   New or changed listings appear on the site immediately (loaded in the browser); their static page for Google
   comes with the next build (deploy hook – step 5).
 - `dist/404.html` is an empty app shell: pages without a static file still work in the browser.

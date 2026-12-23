@@ -1,15 +1,15 @@
-// «دليل المعاملات»: short practical guides for newcomers, in the four languages.
+// «دليل المعاملات»: short practical guides for newcomers, in four languages (de/es/it readers get English, `guideLang`).
 // General information only (rules change): every guide ends with the official source and the reminder to check
 // with the commune/organisation. Keep the same steps in every language.
-import type { Lang } from '../i18n/langs'
+import type { GuideLang } from '../i18n/langs'
 
 export interface Guide {
   slug: string
   icon: string
-  title: Record<Lang, string>
-  intro: Record<Lang, string>
-  steps: Record<Lang, string[]>
-  links: { label: Record<Lang, string>; url: string }[]
+  title: Record<GuideLang, string>
+  intro: Record<GuideLang, string>
+  steps: Record<GuideLang, string[]>
+  links: { label: Record<GuideLang, string>; url: string }[]
 }
 
 export const GUIDES: Guide[] = [
