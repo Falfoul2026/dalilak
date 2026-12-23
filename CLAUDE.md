@@ -85,7 +85,7 @@
   Brussels pages 150 €; in-app ad 1/2/4 weeks = 20/35/60 €; full package (video + story + 4 weeks) 190 €; shop subscription
   30 €/month or 75 € for 3 months. All in `market_settings` (/admin/fees). Contact form only; no payment in the app.
 - Bruno (migration 0024, decision by Yousef 20 Dec 2026): Yousef's bear is the face of the app. Pictures in `public/bruno/`
-  (`brunoImg()`), welcome screen on first open (localStorage `dalilak.welcomed`, browser only), Bruno in `Loading`/`Empty`.
+  (`brunoImg()`), opening screen each time the app opens: Bruno waving with «hello» bubbles in 7 languages, no text or button, closes by itself (`BrunoWelcome`, Yousef 23 Dec 2026; on the website once per visit and only on Home), Bruno in `Loading`/`Empty`.
   Home: «برونو بيرشّح» (`bruno_picks`, a shop or one of its offers, public only within its dates; a paid pick shows
   «مميّز» + «إعلان») and the «برونو» card (`bruno_settings`: channel links, latest video; https only, empty = hidden; no live cam in the app, decision by Yousef 21 Dec 2026, `live_url` column unused).
   Both are edited in /admin/bruno and loaded in the browser only. A paid pick costs `market_settings.bruno_pick_fee` (40 €/week).

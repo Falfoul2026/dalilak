@@ -46,13 +46,8 @@ for try in 1 2 3; do
   adb shell pidof "$pkg" >/dev/null || fail "Start $try: the app stopped by itself."
 done
 
-# Close the welcome screen and check the home page behind it.
-bounds=$(grep -o '<node[^>]*يلا نبل[^>]*>' /tmp/ui.xml | grep -o 'bounds="[^"]*"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ' || true)
-if [ -n "$bounds" ]; then
-  read -r x1 y1 x2 y2 <<<"$bounds"
-  adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
-  sleep 6
-fi
+# The welcome screen closes by itself; check the home page behind it.
+sleep 6
 adb shell pidof "$pkg" >/dev/null || fail 'The app stopped after the welcome screen.'
 adb exec-out screencap -p > "$shot"
 report

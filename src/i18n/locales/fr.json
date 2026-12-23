@@ -1097,12 +1097,7 @@
   },
   "bruno": {
     "alt": "Bruno, l’ours de Dalilak",
-    "welcomeHi": "Bienvenue ! Moi, c’est Bruno 🐻",
-    "welcomeText": "Je serai ton guide : restaurants, commerces et services au même endroit.",
-    "welcome1": "🔎 Trouve un commerce, un restaurant ou un service",
-    "welcome2": "🏷️ De nouvelles offres et réductions chaque semaine",
-    "welcome3": "🤝 Achète et vends facilement",
-    "welcomeGo": "C’est parti",
+    "welcomeClose": "Bruno te dit bonjour. Touche l’écran pour entrer",
     "loading": "Bruno cherche…",
     "text": "Bruno est le visage de Dalilak. Suis ses aventures à Bruxelles et ses histoires vraies.",
     "latest": "La dernière vidéo de Bruno",
