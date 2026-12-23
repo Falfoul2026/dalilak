@@ -1097,12 +1097,7 @@
   },
   "bruno": {
     "alt": "Bruno, the Dalilak bear",
-    "welcomeHi": "Welcome! I’m Bruno 🐻",
-    "welcomeText": "I’ll be your guide: restaurants, shops and services in one place.",
-    "welcome1": "🔎 Find a shop, restaurant or service",
-    "welcome2": "🏷️ New offers and discounts every week",
-    "welcome3": "🤝 Buy and sell easily",
-    "welcomeGo": "Let’s go",
+    "welcomeClose": "Bruno says hello. Tap to enter",
     "loading": "Bruno is looking…",
     "text": "Bruno is the face of Dalilak. Follow his adventures in Brussels and his true stories.",
     "latest": "Bruno’s latest video",

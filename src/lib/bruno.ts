@@ -8,7 +8,7 @@ import type { Listing } from './types'
 
 const base = () => import.meta.env.BASE_URL.replace(/\/?$/, '/')
 /** Bruno's pictures in /public/bruno (cut out, transparent background). */
-export const brunoImg = (kind: 'full' | 'face' = 'face') => `${base()}bruno/${kind === 'full' ? 'bruno' : 'bruno-face'}.webp`
+export const brunoImg = (kind: 'full' | 'face' | 'wave' | 'wave-arm' = 'face') => `${base()}bruno/${kind === 'full' ? 'bruno' : `bruno-${kind}`}.webp`
 
 export interface BrunoSettings {
   youtube_url: string | null

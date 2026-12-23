@@ -8,48 +8,62 @@ import { OfferCard } from './OfferCard'
 import { FeaturedBadge } from './Badges'
 import { BrunoFace } from './BrunoFace'
 import { openAskBruno } from './AskBruno'
-
+import { isNativeApp } from '../lib/platform'
 
 const WELCOME_KEY = 'dalilak.welcomed'
+const WELCOME_MS = 3800
 
-/** First open: Bruno says hello and shows what the app does. Browser only (never pre-rendered), once per device,
- *  never on the admin or owner pages. */
+/** Hello in the app's languages and those of the next countries: the same bubbles in every interface language. */
+const HELLOS = [
+  { lang: 'ar', text: 'مرحبا' },
+  { lang: 'fr', text: 'Bonjour' },
+  { lang: 'nl', text: 'Hallo' },
+  { lang: 'en', text: 'Hello' },
+  { lang: 'de', text: 'Guten Tag' },
+  { lang: 'es', text: '¡Hola!' },
+  { lang: 'it', text: 'Ciao' },
+] as const
+
+/** Opening screen (decision by Yousef 23 Dec 2026): Bruno waves with "hello" bubbles around him, nothing to read or
+ *  choose. Shown each time the app is opened (on the website: once per visit, and only when it starts on Home), it
+ *  goes away by itself or with a tap. Browser only (never pre-rendered), never on the admin or owner pages. */
 export function BrunoWelcome() {
   const t = useT()
   const { pathname } = useLocation()
   const rest = splitLocale(pathname).rest
   const [show, setShow] = useState(false)
+  const [ready, setReady] = useState(false) // his picture is loaded: start the animation and the clock
   useEffect(() => {
     if (/^\/(admin|owner)/.test(rest)) return
-    let seen = true
-    try { seen = localStorage.getItem(WELCOME_KEY) === '1' } catch { /* private mode: do not show */ }
-    setShow(!seen)
+    if (!isNativeApp() && rest !== '/') return
+    try {
+      if (sessionStorage.getItem(WELCOME_KEY) === '1') return
+      sessionStorage.setItem(WELCOME_KEY, '1')
+    } catch { return /* storage blocked: it would come back on every page load */ }
+    setShow(true)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!show) return
+    const close = () => setShow(false)
+    const timer = window.setTimeout(close, WELCOME_MS) // also ends it when the picture never loads
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [show]) // eslint-disable-line react-hooks/exhaustive-deps
+    return () => { window.clearTimeout(timer); window.removeEventListener('keydown', onKey) }
+  }, [show, ready])
   if (!show) return null
-  function close() {
-    try { localStorage.setItem(WELCOME_KEY, '1') } catch { /* ignore */ }
-    setShow(false)
-  }
   return (
-    <div className="bruno-welcome" role="dialog" aria-modal="true" aria-labelledby="bruno-welcome-title">
-      <div className="bruno-welcome__card">
-        <img className="bruno-welcome__img" src={brunoImg('full')} alt={t('bruno.alt')} width={280} height={352} />
-        <h2 id="bruno-welcome-title" className="bruno-welcome__title">{t('bruno.welcomeHi')}</h2>
-        <p className="bruno-welcome__text">{t('bruno.welcomeText')}</p>
-        <ul className="bruno-welcome__list">
-          <li>{t('bruno.welcome1')}</li>
-          <li>{t('bruno.welcome2')}</li>
-          <li>{t('bruno.welcome3')}</li>
-        </ul>
-        <button type="button" className="btn btn--block" autoFocus onClick={close}>{t('bruno.welcomeGo')}</button>
-      </div>
-    </div>
+    <button type="button" className={`bruno-hello${ready ? ' bruno-hello--ready' : ''}`} autoFocus aria-label={t('bruno.welcomeClose')} onClick={() => setShow(false)}>
+      <span className="bruno-hello__stage" dir="ltr">
+        {HELLOS.map((h) => (
+          <span key={h.lang} className={`bruno-hello__bubble bruno-hello__bubble--${h.lang}`} lang={h.lang} dir="auto">{h.text}</span>
+        ))}
+        {/* two layers, so that his paw can wave */}
+        <span className="bruno-hello__bear">
+          <img src={brunoImg('wave')} alt="" onLoad={() => setReady(true)} />
+          <img className="bruno-hello__arm" src={brunoImg('wave-arm')} alt="" />
+        </span>
+      </span>
+    </button>
   )
 }
 

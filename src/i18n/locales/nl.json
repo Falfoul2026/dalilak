@@ -1097,12 +1097,7 @@
   },
   "bruno": {
     "alt": "Bruno, de beer van Dalilak",
-    "welcomeHi": "Welkom! Ik ben Bruno 🐻",
-    "welcomeText": "Ik ben je gids: restaurants, winkels en diensten op één plek.",
-    "welcome1": "🔎 Vind een zaak, restaurant of dienst",
-    "welcome2": "🏷️ Elke week nieuwe aanbiedingen en kortingen",
-    "welcome3": "🤝 Koop en verkoop eenvoudig",
-    "welcomeGo": "Aan de slag",
+    "welcomeClose": "Bruno zegt hallo. Tik om verder te gaan",
     "loading": "Bruno zoekt…",
     "text": "Bruno is het gezicht van Dalilak. Volg zijn avonturen in Brussel en zijn ware verhalen.",
     "latest": "De nieuwste video van Bruno",
