@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLang, useT } from '../../i18n'
 import { localePath } from '../../i18n/langs'
+import { TranslationsBox } from '../../components/TranslationsBox'
+import { adminSaveI18n, type I18nText } from '../../lib/i18nText'
 import { AdminGate } from '../../components/AdminGate'
 import { Loading } from '../../components/ListState'
 import { adminAllListings, adminGetBanner, adminSaveBanner, adminUploadBannerImage, bannerState, nextBannerSortOrder, type BannerInput } from '../../lib/admin'
@@ -31,6 +33,7 @@ function AdminBannerEdit() {
   const [shop, setShop] = useState('')
   const [shops, setShops] = useState<Listing[]>([])
   useEffect(() => { adminAllListings().then((l) => setShops(l.filter((x) => x.status === 'active'))).catch(() => setShops([])) }, [])
+  const [i18n, setI18n] = useState<I18nText>({})
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
   const file = useRef<HTMLInputElement>(null)
@@ -39,6 +42,7 @@ function AdminBannerEdit() {
     const r = await adminGetBanner(bid)
     if (!r) { setMsg(t('admin.error', { msg: 'not found' })); return }
     setBanner(r.banner)
+    setI18n(r.banner.i18n ?? {})
     const w = parseWhatsappUrl(r.banner.link_url)
     const slug = shopSlugFromLink(r.banner.link_url)
     setKind(slug ? 'shop' : w ? 'whatsapp' : r.banner.link_url ? 'url' : 'none')
@@ -51,7 +55,7 @@ function AdminBannerEdit() {
     })
   }
   useEffect(() => {
-    if (!id) { setBanner(null); setForm(EMPTY); setKind('none'); return }
+    if (!id) { setBanner(null); setForm(EMPTY); setI18n({}); setKind('none'); return }
     load(id).catch((e) => setMsg(t('admin.error', { msg: (e as Error).message })))
   }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -68,9 +72,11 @@ function AdminBannerEdit() {
       // A new banner goes above all others: place 1 on Home (older ones move down).
       const sort_order = id ? form.sort_order : String(await nextBannerSortOrder())
       const savedId = await adminSaveBanner(id, { ...form, link_url: link, sort_order })
+      // The row itself is saved: a problem with the translations must not lead to saving it twice.
+      const trError = await adminSaveI18n('banner', savedId, i18n, banner?.i18n).then(() => '', (err: Error) => err.message)
       if (!id) navigate(localePath(lang, `/admin/banners/${savedId}`), { replace: true })
-      else await load(savedId)
-      setMsg(t('admin.saved'))
+      else if (!trError) await load(savedId)
+      setMsg(trError ? t('admin.trError', { msg: trError }) : t('admin.saved'))
     } catch (err) {
       setMsg(t('admin.error', { msg: (err as Error).message }))
     } finally {
@@ -160,6 +166,7 @@ function AdminBannerEdit() {
           </div>
           <label>{t('admin.notes')}<textarea rows={3} dir="auto" maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </fieldset>
+        <TranslationsBox value={i18n} onChange={setI18n} fields={[{ key: 'title', label: t('admin.bannerTitle'), text: form.title, max: 120 }]} />
         {msg && <p className="form__msg" role="status">{msg}</p>}
         <button className="btn" disabled={busy}>{busy ? t('admin.saving') : id ? t('admin.save') : t('admin.createBanner')}</button>
       </form>

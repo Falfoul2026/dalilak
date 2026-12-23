@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLang, useT } from '../../i18n'
 import { backArrow } from '../../lib/format'
 import { localePath } from '../../i18n/langs'
+import { TranslationsBox } from '../../components/TranslationsBox'
+import { adminSaveI18n, hasArabic, type I18nText } from '../../lib/i18nText'
 import { AdminGate } from '../../components/AdminGate'
 import { Loading } from '../../components/ListState'
 import {
@@ -36,6 +38,7 @@ function AdminAdEdit() {
   const id = idParam ? Number(idParam) : null
   const [ad, setAd] = useState<Ad | null>(null)
   const [form, setForm] = useState<AdInput | null>(id ? null : EMPTY)
+  const [i18n, setI18n] = useState<I18nText>({})
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
   const fees = useMarketSettings()
@@ -44,6 +47,7 @@ function AdminAdEdit() {
     const r = await adminGetAd(adId)
     if (!r) { setMsg(t('market.notFound')); return }
     setAd(r.ad)
+    setI18n(r.ad.i18n ?? {})
     setForm({
       title: r.ad.title, category: r.ad.category, city: r.ad.city,
       price_eur: r.ad.price_eur === null ? '' : String(Number(r.ad.price_eur)), description: r.ad.description, status: r.ad.status,
@@ -54,7 +58,7 @@ function AdminAdEdit() {
     })
   }
   useEffect(() => {
-    if (!id) { setAd(null); setForm(EMPTY); return }
+    if (!id) { setAd(null); setForm(EMPTY); setI18n({}); return }
     load(id).catch((e) => setMsg(t('admin.error', { msg: (e as Error).message })))
   }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -67,9 +71,11 @@ function AdminAdEdit() {
     setMsg(t('admin.saving'))
     try {
       const savedId = await adminSaveAd(id, form)
+      // The row itself is saved: a problem with the translations must not lead to saving it twice.
+      const trError = await adminSaveI18n('ad', savedId, i18n, ad?.i18n).then(() => '', (err: Error) => err.message)
       if (!id) navigate(localePath(lang, `/admin/ads/${savedId}`), { replace: true })
-      else await load(savedId)
-      setMsg(t('admin.saved'))
+      else if (!trError) await load(savedId)
+      setMsg(trError ? t('admin.trError', { msg: trError }) : t('admin.saved'))
     } catch (err) {
       const m = (err as Error).message
       setMsg(notReady(m) ? t(notReady(m)!) : t('admin.error', { msg: m === 'price' ? t('admin.price') : m }))
@@ -165,6 +171,12 @@ function AdminAdEdit() {
           </div>
           <label>{t('admin.notes')}<textarea rows={3} dir="auto" maxLength={2000} value={form.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </fieldset>
+        <TranslationsBox value={i18n} onChange={setI18n} fields={[
+          { key: 'title', label: t('admin.adTitle'), text: form.title, max: 140 },
+          { key: 'description', label: t('admin.adDescription'), text: form.description, max: 5000, rows: 6 },
+          ...detailFields(form.category).filter((k) => !NUMERIC_DETAILS.has(k) && hasArabic(form.details[k] ?? ''))
+            .map((k) => ({ key: `d_${k}`, label: t(`form.d_${k}`), text: form.details[k] ?? '', max: 200 })),
+        ]} />
         {msg && <p className="form__msg" role="status">{msg}</p>}
         <button className="btn" disabled={busy}>{busy ? t('admin.saving') : id ? t('admin.save') : t('admin.createAd')}</button>
       </form>

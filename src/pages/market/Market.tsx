@@ -11,6 +11,7 @@ import { SectionSwitch } from '../../components/SectionSwitch'
 import { cityLabel, inRegion, unknownCities } from '../../data/cities'
 import { inCountry, useCountry } from '../../lib/country'
 import { formatNumber, normalizeForSearch } from '../../lib/format'
+import { trText } from '../../lib/i18nText'
 import { HOUSING_CATEGORIES, MARKET_CATEGORIES, SHOP_SALE_CATEGORIES, fetchAds, type Ad, type AdCategory } from '../../lib/market'
 import { isSupabaseConfigured } from '../../lib/supabase'
 import { useHeaderSearch } from '../../lib/headerSearch'
@@ -69,7 +70,7 @@ function Board({ section }: { section: keyof typeof SECTIONS }) {
     return inSection.filter((a) =>
       (!category || a.category === category) &&
       inRegion(a.city, city) &&
-      (!nq || normalizeForSearch(`${a.title} ${a.description} ${a.city} ${cityLabel(a.city, lang)}`).includes(nq)))
+      (!nq || normalizeForSearch(`${a.title} ${a.description} ${trText(a.i18n, 'title', '', lang)} ${trText(a.i18n, 'description', '', lang)} ${a.city} ${cityLabel(a.city, lang)}`).includes(nq)))
   }, [inSection, q, category, city, lang])
 
   return (

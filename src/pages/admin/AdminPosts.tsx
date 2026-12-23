@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../../i18n'
 import { localePath } from '../../i18n/langs'
+import { MissingTranslations } from '../../components/TranslationsBox'
 import { AdminGate } from '../../components/AdminGate'
 import { AdminTabs } from '../../components/AdminTabs'
 import { ErrorBox, Loading } from '../../components/ListState'
@@ -41,7 +42,7 @@ function AdminPosts() {
                 <b dir="auto">{p.title}</b>
                 <span dir="auto">{[p.employer, p.city].filter(Boolean).join(' · ')}</span>
                 <span className="muted" dir="ltr">{p.starts_on} → {p.ends_on}</span>
-                <span className="admin-row__tags"><span className={`badge ${visible.has(p.id) ? 'badge--verified' : 'badge--verify'}`}>{t(visible.has(p.id) ? 'admin.postVisible' : 'admin.postHidden')}</span></span>
+                <span className="admin-row__tags"><span className={`badge ${visible.has(p.id) ? 'badge--verified' : 'badge--verify'}`}>{t(visible.has(p.id) ? 'admin.postVisible' : 'admin.postHidden')}</span><MissingTranslations i18n={p.i18n} fields={{ title: p.title, description: p.description }} /></span>
               </Link>
             </li>
           ))}

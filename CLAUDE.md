@@ -122,3 +122,7 @@
   the record of tester feedback for Google.
 - Logo (decision by Yousef 22 Dec 2026): a signpost with one arrow each way + the name "Dalilak" in Latin letters, the same in every language, no
   Arabic script in the logo. Drawing: `src/components/Logo.tsx` and `scripts/logo-mark.cjs` (icons: `make-icons.cjs`, `make-app-assets.cjs`).
+- Translations of admin texts (migration 0029, tester feedback 23 Dec 2026): banners, offers, ads, posts and Bruno's picks keep one original
+  text + `i18n` jsonb with the other languages. Always show them with `trText()` (`src/lib/i18nText.ts`), never the raw field. The admin
+  fills them in `TranslationsBox` (Google Translate link, free; no paid translation service). A trigger drops translations when the original
+  changes. An Arabic text without translation gets a «Translate» link (`TranslateLink`).

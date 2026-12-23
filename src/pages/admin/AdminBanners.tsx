@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../../i18n'
 import { localePath } from '../../i18n/langs'
+import { MissingTranslations } from '../../components/TranslationsBox'
 import { AdminGate } from '../../components/AdminGate'
 import { AdminTabs } from '../../components/AdminTabs'
 import { ErrorBox, Loading } from '../../components/ListState'
@@ -50,7 +51,7 @@ function AdminBanners() {
           <b dir="auto">{b.title}</b>
           {extra}
           <span className="muted" dir="ltr">{[b.starts_on, b.ends_on].map((d) => d ?? '…').join(' → ')}</span>
-          <span className="admin-row__tags"><span className={`badge ${st === 'running' ? 'badge--verified' : 'badge--verify'}`}>{t(STATE_KEY[st])}</span></span>
+          <span className="admin-row__tags"><span className={`badge ${st === 'running' ? 'badge--verified' : 'badge--verify'}`}>{t(STATE_KEY[st])}</span><MissingTranslations i18n={b.i18n} fields={{ title: b.title }} /></span>
         </Link>
       </>
     )

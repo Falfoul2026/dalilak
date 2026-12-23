@@ -3,6 +3,7 @@ import { useLang, useT } from '../i18n'
 import { cityLabel } from '../data/cities'
 import { localePath } from '../i18n/langs'
 import { detailRows } from '../lib/adDetails'
+import { trText } from '../lib/i18nText'
 import { AD_CATEGORIES, adPhotoUrl, formatPrice, isFeaturedAd, isRental, type Ad } from '../lib/market'
 
 export function AdCard({ ad }: { ad: Ad }) {
@@ -20,10 +21,10 @@ export function AdCard({ ad }: { ad: Ad }) {
       </span>
       <span className="ad-card__body">
         {isFeaturedAd(ad) && <span className="badge badge--featured ad-card__badge">{t('labels.featured')}</span>}
-        <span className="ad-card__title" dir="auto">{ad.title}</span>
+        <span className="ad-card__title" dir="auto">{trText(ad.i18n, 'title', ad.title, lang)}</span>
         <span className="ad-card__price">{price ?? t('market.priceOnRequest')}</span>
         <span className="ad-card__meta">{cityLabel(ad.city, lang)} · {t(`adCategories.${ad.category}`)}</span>
-        {facts.length > 0 && <span className="ad-card__meta">{facts.map(([k, v]) => t(`shopSale.${k}`, { v })).join(' · ')}</span>}
+        {facts.length > 0 && <span className="ad-card__meta">{facts.map(([k, v]) => t(`shopSale.${k}`, { v: trText(ad.i18n, `d_${k}`, v, lang) })).join(' · ')}</span>}
       </span>
     </Link>
   )

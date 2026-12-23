@@ -13,6 +13,7 @@ import { Loading } from '../components/ListState'
 import { OfferCard } from '../components/OfferCard'
 import { SaveButton } from '../components/SaveButton'
 import { BookingBox, HoursBox } from '../components/ShopExtras'
+import { TranslateLink } from '../components/TranslateLink'
 import { VerifiedReviews } from '../components/VerifiedReviews'
 import { RatingLine, StarRow } from '../components/Stars'
 import { directionsUrl, formatDate, formatRating, pickLang, safeWebsite, telHref } from '../lib/format'
@@ -149,7 +150,7 @@ export function Component() {
         <SaveButton listingId={l.id} />
       </div>
 
-      <section className="card"><h2 className="section-title">{t('listing.about')}</h2><p dir="auto" style={{ marginBottom: 0, whiteSpace: 'pre-line' }}>{description}</p></section>
+      <section className="card"><h2 className="section-title">{t('listing.about')}</h2><p dir="auto" style={{ marginBottom: 0, whiteSpace: 'pre-line' }}>{description}</p><TranslateLink text={description} /></section>
 
       <HoursBox l={l} />
       <BookingBox l={l} />

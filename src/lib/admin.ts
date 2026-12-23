@@ -11,6 +11,7 @@ import { OFFER_COLUMNS, OFFER_COLUMN_SETS, missingColumn, type Offer } from './o
 import { POST_COLUMNS, type Post, type PostKind } from './posts'
 import type { SellerType } from './adDetails'
 import type { FormKind } from './forms'
+import { withI18n } from './i18nText'
 import { supabase } from './supabase'
 import type { Hours, Listing } from './types'
 
@@ -314,9 +315,9 @@ export interface BannerInput {
 export interface BannerPrivate { advertiser_name: string | null; price_paid: string | null; notes: string | null }
 
 export async function adminAllBanners(): Promise<Banner[]> {
-  const { data, error } = await db().from('banners').select(BANNER_COLUMNS).order('created_at', { ascending: false })
+  const { data, error } = await withI18n(BANNER_COLUMNS, (cols) => db().from('banners').select(cols).order('created_at', { ascending: false }))
   if (error) throw error
-  return sortBanners(data as Banner[])
+  return sortBanners(data as unknown as Banner[])
 }
 
 /** sort_order for a new banner: above every other one, so it takes place 1. */
@@ -343,11 +344,11 @@ export async function adminSetBannerOrder(ids: number[]): Promise<void> {
 
 export async function adminGetBanner(id: number): Promise<{ banner: Banner; priv: BannerPrivate | null } | null> {
   const [{ data: banner, error }, { data: priv }] = await Promise.all([
-    db().from('banners').select(BANNER_COLUMNS).eq('id', id).maybeSingle(),
+    withI18n(BANNER_COLUMNS, (cols) => db().from('banners').select(cols).eq('id', id).maybeSingle()),
     db().from('banners_private').select('advertiser_name,price_paid,notes').eq('banner_id', id).maybeSingle(),
   ])
   if (error) throw error
-  return banner ? { banner: banner as Banner, priv: (priv as BannerPrivate | null) ?? null } : null
+  return banner ? { banner: banner as unknown as Banner, priv: (priv as BannerPrivate | null) ?? null } : null
 }
 
 export async function adminSaveBanner(id: number | null, v: BannerInput): Promise<number> {
@@ -558,13 +559,13 @@ export interface PostInput {
 }
 
 export async function adminAllPosts(): Promise<Post[]> {
-  const { data, error } = await db().from('posts').select(POST_COLUMNS).order('starts_on', { ascending: false }).limit(1000)
+  const { data, error } = await withI18n(POST_COLUMNS, (cols) => db().from('posts').select(cols).order('starts_on', { ascending: false }).limit(1000))
   if (error) throw error
   return data as unknown as Post[]
 }
 
 export async function adminGetPost(id: number): Promise<Post | null> {
-  const { data, error } = await db().from('posts').select(POST_COLUMNS).eq('id', id).maybeSingle()
+  const { data, error } = await withI18n(POST_COLUMNS, (cols) => db().from('posts').select(cols).eq('id', id).maybeSingle())
   if (error) throw error
   return data as unknown as Post | null
 }

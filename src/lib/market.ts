@@ -1,6 +1,7 @@
 // Buy & Sell ("بيع وشراء"): public reads. Ads are written only from the admin panel.
 import type { Lang } from '../i18n/langs'
 import type { SellerType } from './adDetails'
+import type { I18nText } from './i18nText'
 import { supabase } from './supabase'
 
 export type AdCategory = 'business' | 'real_estate' | 'cars' | 'furniture' | 'other' | 'room' | 'flat'
@@ -23,6 +24,8 @@ export interface Ad {
   /** 0026: who sells (only the kind is public, never the name) and the structured details (src/lib/adDetails.ts). */
   seller_type?: SellerType | null
   details?: Record<string, string>
+  /** 0029: the texts in the other languages; details are `d_<key>` */
+  i18n?: I18nText
 }
 
 export interface AdPhoto {
@@ -51,12 +54,14 @@ export const isRental = (c: AdCategory) => c === 'room' || c === 'flat'
 
 export const AD_COLUMNS_0007 = 'id,slug,title,category,city,price_eur,description,status,cover_path,sold_at,created_at'
 export const AD_COLUMNS_0022 = AD_COLUMNS_0007 + ',featured_until'
-export const AD_COLUMNS = AD_COLUMNS_0022 + ',seller_type,details'
+export const AD_COLUMNS_0026 = AD_COLUMNS_0022 + ',seller_type,details'
+export const AD_COLUMNS = AD_COLUMNS_0026 + ',i18n'
 const missingColumn = (e: { code?: string } | null) => Boolean(e && (e.code === '42703' || e.code === 'PGRST204'))
 
-/** Runs a query with the newest columns, and again with fewer if the SQL (0026, 0022) has not been run yet. */
+/** Runs a query with the newest columns, and again with fewer if the SQL (0029, 0026, 0022) has not been run yet. */
 export async function withAdColumns<T>(run: (cols: string) => PromiseLike<{ data: T; error: { code?: string; message?: string } | null }>) {
   let r = await run(AD_COLUMNS)
+  if (missingColumn(r.error)) r = await run(AD_COLUMNS_0026)
   if (missingColumn(r.error)) r = await run(AD_COLUMNS_0022)
   return missingColumn(r.error) ? run(AD_COLUMNS_0007) : r
 }

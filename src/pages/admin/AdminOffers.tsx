@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../../i18n'
 import { localePath } from '../../i18n/langs'
+import { MissingTranslations } from '../../components/TranslationsBox'
 import { AdminGate } from '../../components/AdminGate'
 import { AdminTabs } from '../../components/AdminTabs'
 import { ErrorBox, Loading } from '../../components/ListState'
@@ -43,7 +44,7 @@ function AdminOffers() {
                     <b dir="auto">{o.listing?.name ?? '?'}</b>
                     <span dir="auto">{o.title}</span>
                     <span className="muted" dir="ltr">{o.starts_on} → {o.ends_on}</span>
-                    <span className="admin-row__tags"><span className={`badge ${st === 'running' ? 'badge--verified' : 'badge--verify'}`}>{t(OFFER_STATE_KEY[st])}</span></span>
+                    <span className="admin-row__tags"><span className={`badge ${st === 'running' ? 'badge--verified' : 'badge--verify'}`}>{t(OFFER_STATE_KEY[st])}</span><MissingTranslations i18n={o.i18n} fields={{ title: o.title, description: o.description }} /></span>
                   </Link>
                 </li>
               )

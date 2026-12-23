@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
 import { bannerImageUrl, fetchRunningBanners, shopSlugFromLink, type Banner } from '../lib/banners'
+import { trText } from '../lib/i18nText'
 import { isSupabaseConfigured } from '../lib/supabase'
 
 /** Running banners, loaded once in the browser (dates always current), newest first. */
@@ -69,7 +70,7 @@ export function BannerStrip({ items, cta = false, house = false }: { items: Bann
             <>
               <img src={bannerImageUrl(b.image_path!)} alt="" loading="lazy" />
               <span className="banner__ad">{t('banners.ad')}</span>
-              {b.title.trim() && <span className="banner__title" dir="auto">{b.title}</span>}
+              {b.title.trim() && <span className="banner__title" dir="auto">{trText(b.i18n, 'title', b.title, lang)}</span>}
             </>
           )
           const shop = shopSlugFromLink(b.link_url)

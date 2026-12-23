@@ -4,11 +4,13 @@ import { useLang, useT } from '../i18n'
 import { cityLabel } from '../data/cities'
 import { localePath } from '../i18n/langs'
 import { formatDay } from '../lib/format'
+import { trText } from '../lib/i18nText'
 import { publicUrl } from '../lib/native'
 import { safeLink, type Post } from '../lib/posts'
 import { whatsappShareUrl } from '../lib/share'
 import { ContactForm } from './ContactForm'
 import { IconWhatsapp } from './Icons'
+import { TranslateLink } from './TranslateLink'
 
 /** One job or event. Opens in place (details, apply form for jobs); `open` when it was shared with ?id=. */
 export function PostCard({ p, open: startOpen = false }: { p: Post; open?: boolean }) {
@@ -23,23 +25,26 @@ export function PostCard({ p, open: startOpen = false }: { p: Post; open?: boole
   const city = cityLabel(p.city, lang)
   const link = safeLink(p.link_url)
   const shop = p.listing?.status === 'active' ? p.listing : null
+  const title = trText(p.i18n, 'title', p.title, lang)
+  const description = trText(p.i18n, 'description', p.description, lang)
   const shareText = p.kind === 'job'
-    ? t('posts.shareJob', { title: p.title, city })
-    : t('posts.shareEvent', { title: p.title, city, date: when ?? '' })
+    ? t('posts.shareJob', { title, city })
+    : t('posts.shareEvent', { title, city, date: when ?? '' })
   return (
     <article className="card post-card" id={`post-${p.id}`}>
       <button type="button" className="post-card__head" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <span className="post-card__icon" aria-hidden>{p.kind === 'job' ? '💼' : p.is_ramadan ? '🌙' : '📅'}</span>
         <span className="post-card__main">
-          <b dir="auto">{p.title}</b>
+          <b dir="auto">{title}</b>
           <span className="muted">
-            {[p.kind === 'job' ? p.employer : when, p.time_text, city].filter(Boolean).join(' · ')}
+            {[p.kind === 'job' ? p.employer : when, trText(p.i18n, 'time_text', p.time_text, lang), city].filter(Boolean).join(' · ')}
           </span>
         </span>
       </button>
       {open && (
         <div className="post-card__body stack">
-          {p.description && <p dir="auto" style={{ margin: 0, whiteSpace: 'pre-line' }}>{p.description}</p>}
+          {description && <p dir="auto" style={{ margin: 0, whiteSpace: 'pre-line' }}>{description}</p>}
+          <TranslateLink text={`${title}\n${description}`.trim()} />
           {p.place && <p style={{ margin: 0 }}>📍 <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.place}, ${p.city}`)}`} target="_blank" rel="noopener" dir="auto">{p.place}</a></p>}
           {shop && <p style={{ margin: 0 }}>🏪 <Link to={localePath(lang, `/l/${shop.slug}`)} dir="auto">{shop.name}</Link></p>}
           {link && <p style={{ margin: 0 }}><a href={link} target="_blank" rel="noopener">{t('posts.moreInfo')} ↗</a></p>}

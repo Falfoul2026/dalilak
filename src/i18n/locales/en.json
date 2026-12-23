@@ -182,7 +182,8 @@
   "common": {
     "soon": "Coming soon",
     "back": "Back to home",
-    "soonTitle": "Coming soon to Dalilak"
+    "soonTitle": "Coming soon to Dalilak",
+    "translate": "Translate"
   },
   "notFound": {
     "title": "Page not found"
@@ -600,7 +601,12 @@
     "countryEmpty": "No shops in this country yet. Add some before opening it.",
     "country": "Country",
     "form_feedback": "💬 User feedback",
-    "allMessages": "All messages"
+    "allMessages": "All messages",
+    "trTitle": "In the other languages",
+    "trHint": "Visitors in French, Dutch or English see these texts. \"Google Translate\" opens the translation: copy it, paste it here and save. If you change the original text, check the translations too.",
+    "trGoogle": "Google Translate",
+    "trMissing": "To translate: {{langs}}",
+    "trError": "Saved, but not the translations: {{msg}}"
   },
   "contact": {
     "title": "Add your shop",

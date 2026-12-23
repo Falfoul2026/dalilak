@@ -1,4 +1,5 @@
 // Paid banner ads ("إعلاناتكم"). The database only returns banners that are running today.
+import { withI18n, type I18nText } from './i18nText'
 import { supabase } from './supabase'
 
 export interface Banner {
@@ -10,6 +11,8 @@ export interface Banner {
   ends_on: string | null
   is_visible: boolean
   sort_order: number
+  /** 0029: the texts in the other languages */
+  i18n?: I18nText
 }
 
 export const BANNER_COLUMNS = 'id,title,image_path,link_url,starts_on,ends_on,is_visible,sort_order'
@@ -26,9 +29,10 @@ export function sortBanners<T extends Pick<Banner, 'id' | 'sort_order'>>(items: 
 /** Running banners, newest first (see `sortBanners`). */
 export async function fetchRunningBanners(): Promise<Banner[]> {
   if (!supabase) return []
-  const { data, error } = await supabase.from('banners').select(BANNER_COLUMNS).limit(20)
+  const sb = supabase
+  const { data, error } = await withI18n(BANNER_COLUMNS, (cols) => sb.from('banners').select(cols).limit(20))
   if (missingTable(error) || error) return []
-  return sortBanners((data as Banner[]).filter((b) => b.image_path))
+  return sortBanners((data as unknown as Banner[]).filter((b) => b.image_path))
 }
 
 /** Home ad places: 5 near the top (decision by Yousef 21 Dec 2026), then 3 inside the list of shops (after shops 6, 12 and 18). */

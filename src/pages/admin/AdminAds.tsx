@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../../i18n'
 import { localePath } from '../../i18n/langs'
+import { MissingTranslations } from '../../components/TranslationsBox'
 import { AdminGate } from '../../components/AdminGate'
 import { AdminTabs } from '../../components/AdminTabs'
 import { ErrorBox, Loading } from '../../components/ListState'
@@ -54,7 +55,7 @@ function AdminAds() {
                 <Link to={localePath(lang, `/admin/ads/${a.id}`)} className="admin-row__main">
                   <b dir="auto">{a.title}</b>
                   <span className="muted">{[formatPrice(a.price_eur, lang), a.city].filter(Boolean).join(' · ')}</span>
-                  <span className="admin-row__tags"><span className={`badge ${a.status === 'active' ? 'badge--verified' : 'badge--verify'}`}>{t(STATUS_KEY[a.status])}</span></span>
+                  <span className="admin-row__tags"><span className={`badge ${a.status === 'active' ? 'badge--verified' : 'badge--verify'}`}>{t(STATUS_KEY[a.status])}</span><MissingTranslations i18n={a.i18n} fields={{ title: a.title, description: a.description }} /></span>
                 </Link>
               </li>
             ))}

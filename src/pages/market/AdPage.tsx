@@ -5,9 +5,11 @@ import { useLang, useT } from '../../i18n'
 import { localePath, siteHref } from '../../i18n/langs'
 import { Loading } from '../../components/ListState'
 import { ContactForm } from '../../components/ContactForm'
+import { TranslateLink } from '../../components/TranslateLink'
 import { cityLabel } from '../../data/cities'
 import { detailRows } from '../../lib/adDetails'
 import { backArrow, formatDate } from '../../lib/format'
+import { trText } from '../../lib/i18nText'
 import { AD_CATEGORIES, adPhotoUrl, adPhotos, formatPrice, isRental, getAdBySlug, type Ad, type AdPhoto } from '../../lib/market'
 import { isSupabaseConfigured } from '../../lib/supabase'
 
@@ -50,6 +52,8 @@ export function Component() {
   const price = formatPrice(ad.price_eur, lang)?.concat(isRental(ad.category) ? ` ${t('housing.perMonth')}` : '') ?? null
   const city = cityLabel(ad.city, lang)
   const details = detailRows(ad.category, ad.details)
+  const title = trText(ad.i18n, 'title', ad.title, lang)
+  const description = trText(ad.i18n, 'description', ad.description, lang)
   const sold = ad.status === 'sold'
   const icon = AD_CATEGORIES.find((c) => c.slug === ad.category)?.icon ?? '📦'
   const shownPhotos = photos.length ? photos : ad.cover_path ? [{ id: 0, storage_path: ad.cover_path, sort_order: 0 }] : []
@@ -57,9 +61,9 @@ export function Component() {
   return (
     <article className="listing">
       <Head>
-        <title>{`${ad.title}${price ? ` – ${price}` : ''} | ${t('app.name')}`}</title>
-        <meta name="description" content={`${t(`adCategories.${ad.category}`)} · ${city}${price ? ` · ${price}` : ''}. ${ad.description.slice(0, 140)}`} />
-        <meta property="og:title" content={`${ad.title}${price ? ` – ${price}` : ''}`} />
+        <title>{`${title}${price ? ` – ${price}` : ''} | ${t('app.name')}`}</title>
+        <meta name="description" content={`${t(`adCategories.${ad.category}`)} · ${city}${price ? ` · ${price}` : ''}. ${description.slice(0, 140)}`} />
+        <meta property="og:title" content={`${title}${price ? ` – ${price}` : ''}`} />
         <meta property="og:description" content={`${t(`adCategories.${ad.category}`)} · ${city}`} />
         {ad.cover_path && <meta property="og:image" content={adPhotoUrl(ad.cover_path)} />}
         {pageUrl && <meta property="og:url" content={pageUrl} />}
@@ -69,7 +73,7 @@ export function Component() {
         ? <div className="gallery gallery--ad">{shownPhotos.map((p) => <img key={p.id} src={adPhotoUrl(p.storage_path)} alt="" loading="lazy" />)}</div>
         : <div className="ad-noimg" aria-hidden>{icon}</div>}
       <header>
-        <h1 className="listing__name" dir="auto">{ad.title}</h1>
+        <h1 className="listing__name" dir="auto">{title}</h1>
         <p className="ad-price">{price ?? t('market.priceOnRequest')} {sold && <span className="badge badge--sold">{t('market.sold')}</span>}</p>
         <p className="listing__kind">{city} · {t(`adCategories.${ad.category}`)} · {t('market.adNumber', { id: ad.id })}</p>
       </header>
@@ -78,12 +82,13 @@ export function Component() {
         <section className="card" aria-label={t('market.details')}>
           <h2 className="section-title">{t('market.details')}</h2>
           <dl className="details" style={{ margin: 0 }}>
-            {details.map(([k, v]) => <div key={k} className="details__row"><dt>{t(`form.d_${k}`)}</dt><dd dir="auto">{v}</dd></div>)}
+            {details.map(([k, v]) => <div key={k} className="details__row"><dt>{t(`form.d_${k}`)}</dt><dd dir="auto">{trText(ad.i18n, `d_${k}`, v, lang)}</dd></div>)}
             {ad.seller_type && <div className="details__row"><dt>{t('market.seller')}</dt><dd>{t(`market.seller_${ad.seller_type}`)}<br /><small className="muted">✓ {t('market.sellerNote')}</small></dd></div>}
           </dl>
         </section>
       )}
-      {ad.description && <section className="card"><p dir="auto" style={{ margin: 0, whiteSpace: 'pre-line' }}>{ad.description}</p></section>}
+      {description && <section className="card"><p dir="auto" style={{ margin: 0, whiteSpace: 'pre-line' }}>{description}</p></section>}
+      <TranslateLink text={`${title}\n${description}`.trim()} />
       {!sold && (
         <>
           <aside className="card safety">
