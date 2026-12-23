@@ -1,0 +1,21 @@
+# Trial only, removed before merging: quality of free machine translation. No secrets.
+name: Translation trial
+on:
+  push:
+    branches: [claude/project-thread-cnsn8x]
+    paths: [scripts/mt_trial.py, .github/workflows/mt-trial.yml]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install ctranslate2==4.9.4 sentencepiece==0.2.3 huggingface_hub==0.36.0
+      - run: python scripts/mt_trial.py
