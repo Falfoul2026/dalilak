@@ -11,7 +11,7 @@ import { openAskBruno } from './AskBruno'
 import { isNativeApp } from '../lib/platform'
 
 const WELCOME_KEY = 'dalilak.welcomed'
-const WELCOME_MS = 3600
+const WELCOME_MS = 3800
 
 /** Hello in the app's languages and those of the next countries: the same bubbles in every interface language. */
 const HELLOS = [
@@ -32,6 +32,7 @@ export function BrunoWelcome() {
   const { pathname } = useLocation()
   const rest = splitLocale(pathname).rest
   const [show, setShow] = useState(false)
+  const [ready, setReady] = useState(false) // his picture is loaded: start the animation and the clock
   useEffect(() => {
     if (/^\/(admin|owner)/.test(rest)) return
     if (!isNativeApp() && rest !== '/') return
@@ -44,19 +45,23 @@ export function BrunoWelcome() {
   useEffect(() => {
     if (!show) return
     const close = () => setShow(false)
-    const timer = window.setTimeout(close, WELCOME_MS)
+    const timer = window.setTimeout(close, WELCOME_MS) // also ends it when the picture never loads
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
     window.addEventListener('keydown', onKey)
     return () => { window.clearTimeout(timer); window.removeEventListener('keydown', onKey) }
-  }, [show])
+  }, [show, ready])
   if (!show) return null
   return (
-    <button type="button" className="bruno-hello" autoFocus aria-label={t('bruno.welcomeClose')} onClick={() => setShow(false)}>
+    <button type="button" className={`bruno-hello${ready ? ' bruno-hello--ready' : ''}`} autoFocus aria-label={t('bruno.welcomeClose')} onClick={() => setShow(false)}>
       <span className="bruno-hello__stage" dir="ltr">
         {HELLOS.map((h) => (
           <span key={h.lang} className={`bruno-hello__bubble bruno-hello__bubble--${h.lang}`} lang={h.lang} dir="auto">{h.text}</span>
         ))}
-        <img className="bruno-hello__img" src={brunoImg('wave')} alt="" />
+        {/* two layers, so that his paw can wave */}
+        <span className="bruno-hello__bear">
+          <img src={brunoImg('wave')} alt="" onLoad={() => setReady(true)} />
+          <img className="bruno-hello__arm" src={brunoImg('wave-arm')} alt="" />
+        </span>
       </span>
     </button>
   )
