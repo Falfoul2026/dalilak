@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useLang, useT } from '../../i18n'
 import { localePath } from '../../i18n/langs'
+import { TranslationsBox } from '../../components/TranslationsBox'
+import { adminSaveI18n, hasArabic, type I18nText } from '../../lib/i18nText'
 import { AdminGate } from '../../components/AdminGate'
 import { Loading } from '../../components/ListState'
 import { adminAllListings, adminDeletePost, adminGetPost, adminSavePost, type PostInput } from '../../lib/admin'
@@ -31,6 +33,8 @@ function AdminPostEdit() {
   const [form, setForm] = useState<PostInput | null>(id ? null : empty(newKind))
   const [shops, setShops] = useState<Listing[]>([])
   const [shopQ, setShopQ] = useState('')
+  const [i18n, setI18n] = useState<I18nText>({})
+  const [stored, setStored] = useState<I18nText>({})
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -38,6 +42,8 @@ function AdminPostEdit() {
   const load = async (pid: number) => {
     const p = await adminGetPost(pid)
     if (!p) { setMsg(t('admin.error', { msg: 'not found' })); return }
+    setI18n(p.i18n ?? {})
+    setStored(p.i18n ?? {})
     setForm({
       kind: p.kind, title: p.title, city: p.city, description: p.description, employer: p.employer ?? '', place: p.place ?? '',
       time_text: p.time_text ?? '', link_url: p.link_url ?? '', listing_id: p.listing_id ? String(p.listing_id) : '',
@@ -45,7 +51,7 @@ function AdminPostEdit() {
     })
   }
   useEffect(() => {
-    if (!id) { setForm(empty(newKind)); return }
+    if (!id) { setForm(empty(newKind)); setI18n({}); setStored({}); return }
     load(id).catch((e) => setMsg(t('admin.error', { msg: (e as Error).message })))
   }, [id, newKind]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -66,9 +72,11 @@ function AdminPostEdit() {
     setMsg(t('admin.saving'))
     try {
       const savedId = await adminSavePost(id, form)
+      // The row itself is saved: a problem with the translations must not lead to saving it twice.
+      const trError = await adminSaveI18n('post', savedId, i18n, stored).then(() => '', (err: Error) => err.message)
       if (!id) navigate(localePath(lang, `/admin/posts/${savedId}`), { replace: true })
-      else await load(savedId)
-      setMsg(t('admin.saved'))
+      else if (!trError) await load(savedId)
+      setMsg(trError ? t('admin.trError', { msg: trError }) : t('admin.saved'))
     } catch (err) {
       setMsg(t('admin.error', { msg: (err as Error).message }))
     } finally {
@@ -113,6 +121,11 @@ function AdminPostEdit() {
         </div>
         <label className="check"><input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} />{t('admin.postActive')}</label>
         {!job && <label className="check"><input type="checkbox" checked={form.is_ramadan} onChange={(e) => set('is_ramadan', e.target.checked)} />{t('admin.eventRamadan')}</label>}
+        <TranslationsBox value={i18n} onChange={setI18n} fields={[
+          { key: 'title', label: t(job ? 'admin.jobTitle' : 'admin.eventTitle'), text: form.title, max: 140 },
+          { key: 'description', label: t(job ? 'admin.jobDetails' : 'admin.eventDetails'), text: form.description, max: 3000, rows: 5 },
+          ...(hasArabic(form.time_text) ? [{ key: 'time_text', label: t('admin.timeText'), text: form.time_text, max: 60 }] : []),
+        ]} />
         {msg && <p className="form__msg" role="status">{msg}</p>}
         <button className="btn" disabled={busy}>{busy ? t('admin.saving') : t('admin.save')}</button>
       </form>

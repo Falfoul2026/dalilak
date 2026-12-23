@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLang, useT } from '../../i18n'
 import { localePath } from '../../i18n/langs'
+import { TranslationsBox } from '../../components/TranslationsBox'
+import { adminSaveI18n, type I18nText } from '../../lib/i18nText'
 import { AdminGate } from '../../components/AdminGate'
 import { Loading } from '../../components/ListState'
 import { adminAllListings, adminDeleteOffer, adminGetOffer, adminSaveOffer, type OfferInput } from '../../lib/admin'
@@ -25,6 +27,7 @@ function AdminOfferEdit() {
   const [form, setForm] = useState<OfferInput | null>(id ? null : empty())
   const [shops, setShops] = useState<Listing[]>([])
   const [shopQ, setShopQ] = useState('')
+  const [i18n, setI18n] = useState<I18nText>({})
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -36,13 +39,14 @@ function AdminOfferEdit() {
     const o = await adminGetOffer(oid)
     if (!o) { setMsg(t('admin.error', { msg: 'not found' })); return }
     setOffer(o)
+    setI18n(o.i18n ?? {})
     setForm({
       listing_id: String(o.listing_id), title: o.title, discount_percent: String(o.discount_percent), description: o.description ?? '',
       starts_on: o.starts_on, ends_on: o.ends_on, is_active: o.is_active, is_ramadan: Boolean(o.is_ramadan), has_coupon: Boolean(o.has_coupon),
     })
   }
   useEffect(() => {
-    if (!id) { setOffer(null); setForm(empty()); return }
+    if (!id) { setOffer(null); setForm(empty()); setI18n({}); return }
     load(id).catch((e) => setMsg(t('admin.error', { msg: (e as Error).message })))
   }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -64,9 +68,11 @@ function AdminOfferEdit() {
     setMsg(t('admin.saving'))
     try {
       const savedId = await adminSaveOffer(id, form)
+      // The row itself is saved: a problem with the translations must not lead to saving it twice.
+      const trError = await adminSaveI18n('offer', savedId, i18n, offer?.i18n).then(() => '', (err: Error) => err.message)
       if (!id) navigate(localePath(lang, `/admin/offers/${savedId}`), { replace: true })
-      else await load(savedId)
-      setMsg(t('admin.saved'))
+      else if (!trError) await load(savedId)
+      setMsg(trError ? t('admin.trError', { msg: trError }) : t('admin.saved'))
     } catch (err) {
       setMsg(t('admin.error', { msg: (err as Error).message }))
     } finally {
@@ -120,6 +126,10 @@ function AdminOfferEdit() {
         <label className="check"><input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} />{t('admin.offerActive')}</label>
         <label className="check"><input type="checkbox" checked={form.is_ramadan} onChange={(e) => set('is_ramadan', e.target.checked)} />{t('admin.offerRamadan')}</label>
         <label className="check"><input type="checkbox" checked={form.has_coupon} onChange={(e) => set('has_coupon', e.target.checked)} />{t('admin.offerCoupon')}</label>
+        <TranslationsBox value={i18n} onChange={setI18n} fields={[
+          { key: 'title', label: t('admin.offerTitle'), text: form.title, max: 120 },
+          { key: 'description', label: t('admin.offerConditions'), text: form.description, max: 1000, rows: 3 },
+        ]} />
         {msg && <p className="form__msg" role="status">{msg}</p>}
         <button className="btn" disabled={busy}>{busy ? t('admin.saving') : id ? t('admin.save') : t('admin.createOffer')}</button>
       </form>

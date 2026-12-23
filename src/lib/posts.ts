@@ -1,5 +1,6 @@
 // Jobs («وظائف») and events («فعاليات»), added by the admin (migration 0018). The database returns only
 // running jobs and events that are not over; loaded in the browser only (dates change every day).
+import { withI18n, type I18nText } from './i18nText'
 import { supabase } from './supabase'
 import { todayBrussels } from './offers'
 
@@ -20,6 +21,8 @@ export interface Post {
   ends_on: string
   is_active: boolean
   is_ramadan: boolean
+  /** 0029: the texts in the other languages */
+  i18n?: I18nText
   listing: { slug: string; name: string; status: string } | null
 }
 
@@ -40,7 +43,8 @@ export function visiblePosts(rows: Post[], today = todayBrussels()): Post[] {
 
 export async function fetchPosts(kind: PostKind): Promise<Post[]> {
   if (!supabase) return []
-  const { data, error } = await supabase.from('posts').select(POST_COLUMNS).eq('kind', kind).limit(300)
+  const sb = supabase
+  const { data, error } = await withI18n(POST_COLUMNS, (cols) => sb.from('posts').select(cols).eq('kind', kind).limit(300))
   if (missingTable(error)) return []
   if (error) throw error
   return visiblePosts(data as unknown as Post[])

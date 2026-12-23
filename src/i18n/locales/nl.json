@@ -182,7 +182,8 @@
   "common": {
     "soon": "Binnenkort",
     "back": "Terug naar home",
-    "soonTitle": "Binnenkort op Dalilak"
+    "soonTitle": "Binnenkort op Dalilak",
+    "translate": "Vertalen"
   },
   "notFound": {
     "title": "Pagina niet gevonden"
@@ -600,7 +601,12 @@
     "countryEmpty": "Nog geen zaken in dit land. Voeg er toe voor je het opent.",
     "country": "Land",
     "form_feedback": "💬 Feedback van gebruikers",
-    "allMessages": "Alle berichten"
+    "allMessages": "Alle berichten",
+    "trTitle": "In de andere talen",
+    "trHint": "Bezoekers in het Frans, Nederlands of Engels zien deze teksten. ‘Google Translate’ opent de vertaling: kopieer ze, plak ze hier en sla op. Wijzigt u de oorspronkelijke tekst, kijk dan ook de vertalingen na.",
+    "trGoogle": "Google Translate",
+    "trMissing": "Nog te vertalen: {{langs}}",
+    "trError": "Opgeslagen, maar de vertalingen niet: {{msg}}"
   },
   "contact": {
     "title": "Voeg je zaak toe",

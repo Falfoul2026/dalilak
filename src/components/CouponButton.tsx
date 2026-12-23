@@ -3,6 +3,7 @@ import QRCode from 'qrcode'
 import { Link } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
+import { trText } from '../lib/i18nText'
 import { reviewPath } from '../lib/reviews'
 import { couponCode } from '../lib/owner'
 import type { Offer } from '../lib/offers'
@@ -34,7 +35,7 @@ export function CouponButton({ o }: { o: Offer }) {
         <div className="coupon-overlay" role="dialog" aria-modal="true" aria-label={t('coupon.title')} onClick={() => setOpen(false)}>
           <div className="coupon" onClick={(e) => e.stopPropagation()}>
             <p className="coupon__shop" dir="auto">{o.listing?.name}</p>
-            <p className="coupon__title" dir="auto"><b dir="ltr">-{o.discount_percent}%</b> · {o.title}</p>
+            <p className="coupon__title" dir="auto"><b dir="ltr">-{o.discount_percent}%</b> · {trText(o.i18n, 'title', o.title, lang)}</p>
             {svg && <div className="coupon__qr" dangerouslySetInnerHTML={{ __html: svg }} />}
             <p className="coupon__code" dir="ltr">{code}</p>
             <p className="muted coupon__hint">{t('coupon.hint')}</p>

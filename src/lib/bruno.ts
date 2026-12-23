@@ -1,6 +1,7 @@
 // Bruno, Yousef's bear, is the face of Dalilak (migration 0024): his pictures, his channel links and
 // «برونو بيرشّح», his pick of the week. Everything here is loaded in the browser only, and a missing table
 // (SQL not run yet) simply means "no links / no pick", never a broken page.
+import { withI18n, type I18nText } from './i18nText'
 import { supabase } from './supabase'
 import { getListingsByIds } from './listings'
 import { fetchRunningOffers, todayBrussels, type Offer } from './offers'
@@ -60,6 +61,8 @@ export interface BrunoPickRow {
   starts_on: string
   ends_on: string
   is_paid: boolean
+  /** 0029: the texts in the other languages */
+  i18n?: I18nText
 }
 export interface BrunoPick extends BrunoPickRow { listing: Listing; offer: Offer | null }
 
@@ -69,8 +72,9 @@ export const PICK_COLUMNS = 'id,listing_id,offer_id,note,starts_on,ends_on,is_pa
 export async function fetchBrunoPick(): Promise<BrunoPick | null> {
   if (!supabase) return null
   const today = todayBrussels()
-  const { data, error } = await supabase.from('bruno_picks').select(PICK_COLUMNS)
-    .lte('starts_on', today).gte('ends_on', today).order('starts_on', { ascending: false }).order('id', { ascending: false }).limit(1)
+  const sb = supabase
+  const { data, error } = await withI18n(PICK_COLUMNS, (cols) => sb.from('bruno_picks').select(cols)
+    .lte('starts_on', today).gte('ends_on', today).order('starts_on', { ascending: false }).order('id', { ascending: false }).limit(1))
   if (missingTable(error)) return null
   if (error) throw error
   const row = (data as unknown as BrunoPickRow[])[0]
@@ -90,7 +94,7 @@ export async function adminSaveBrunoSettings(v: Record<string, string>): Promise
 
 /** All picks (the admin reads every row), newest first. */
 export async function adminBrunoPicks(): Promise<BrunoPickRow[]> {
-  const { data, error } = await supabase!.from('bruno_picks').select(PICK_COLUMNS).order('starts_on', { ascending: false }).limit(100)
+  const { data, error } = await withI18n(PICK_COLUMNS, (cols) => supabase!.from('bruno_picks').select(cols).order('starts_on', { ascending: false }).limit(100))
   if (missingTable(error)) return []
   if (error) throw error
   return data as unknown as BrunoPickRow[]

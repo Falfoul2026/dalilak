@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useLang, useT } from '../../i18n'
+import { TranslationsBox } from '../../components/TranslationsBox'
+import { adminSaveI18n, type I18nText } from '../../lib/i18nText'
 import { AdminGate } from '../../components/AdminGate'
 import { AdminTabs } from '../../components/AdminTabs'
 import { ErrorBox, Loading } from '../../components/ListState'
@@ -67,6 +69,7 @@ function Picks() {
   const week = thisWeek()
   const empty: BrunoPickInput = { listing_id: '', offer_id: '', note: '', starts_on: week.from, ends_on: week.to, is_paid: false }
   const [f, setF] = useState<BrunoPickInput>(empty)
+  const [i18n, setI18n] = useState<I18nText>({})
   const [editing, setEditing] = useState<number | null>(null)
   const [msg, setMsg] = useState('')
   useEffect(() => {
@@ -84,8 +87,9 @@ function Picks() {
     e.preventDefault()
     setMsg(t('admin.saving'))
     try {
-      await adminSaveBrunoPick(editing, f)
-      setMsg(t('admin.saved')); setF(empty); setEditing(null); setTick((n) => n + 1)
+      const id = await adminSaveBrunoPick(editing, f)
+      const trError = await adminSaveI18n('pick', id, i18n, picks.find((p) => p.id === id)?.i18n).then(() => '', (err: Error) => err.message)
+      setMsg(trError ? t('admin.trError', { msg: trError }) : t('admin.saved')); setF(empty); setI18n({}); setEditing(null); setTick((n) => n + 1)
     } catch (err) { setMsg(t('admin.error', { msg: (err as Error).message })) }
   }
   const remove = async (id: number) => {
@@ -94,6 +98,7 @@ function Picks() {
   }
   const edit = (p: BrunoPickRow) => {
     setEditing(p.id)
+    setI18n(p.i18n ?? {})
     setF({ listing_id: String(p.listing_id), offer_id: p.offer_id ? String(p.offer_id) : '', note: p.note ?? '', starts_on: p.starts_on, ends_on: p.ends_on, is_paid: p.is_paid })
   }
   return (
@@ -116,6 +121,7 @@ function Picks() {
         <label>{t('admin.brunoNote')}
           <input dir="auto" maxLength={200} value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} placeholder={t('admin.brunoNoteHint')} />
         </label>
+        <TranslationsBox value={i18n} onChange={setI18n} fields={[{ key: 'note', label: t('admin.brunoNote'), text: f.note, max: 200 }]} />
         <div className="form__row">
           <label>{t('admin.brunoFrom')}<input type="date" required value={f.starts_on} onChange={(e) => setF({ ...f, starts_on: e.target.value })} /></label>
           <label>{t('admin.brunoTo')}<input type="date" required min={f.starts_on} value={f.ends_on} onChange={(e) => setF({ ...f, ends_on: e.target.value })} /></label>
@@ -124,7 +130,7 @@ function Picks() {
         {msg && <p className="form__msg" role="status">{msg}</p>}
         <div className="section-head">
           <button className="btn">{editing ? t('admin.save') : t('admin.brunoAdd')}</button>
-          {editing && <button type="button" className="btn-link" onClick={() => { setEditing(null); setF(empty) }}>{t('admin.brunoCancel')}</button>}
+          {editing && <button type="button" className="btn-link" onClick={() => { setEditing(null); setF(empty); setI18n({}) }}>{t('admin.brunoCancel')}</button>}
         </div>
       </form>
       {picks.length > 0 && (

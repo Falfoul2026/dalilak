@@ -182,7 +182,8 @@
   "common": {
     "soon": "Bientôt",
     "back": "Retour à l’accueil",
-    "soonTitle": "Bientôt sur Dalilak"
+    "soonTitle": "Bientôt sur Dalilak",
+    "translate": "Traduire"
   },
   "notFound": {
     "title": "Page introuvable"
@@ -600,7 +601,12 @@
     "countryEmpty": "Pas encore de commerces dans ce pays. Ajoutez-en avant de l’ouvrir.",
     "country": "Pays",
     "form_feedback": "💬 Avis des utilisateurs",
-    "allMessages": "Tous les messages"
+    "allMessages": "Tous les messages",
+    "trTitle": "Dans les autres langues",
+    "trHint": "Les visiteurs en français, néerlandais ou anglais voient ces textes. « Google Traduction » ouvre la traduction : copiez-la, collez-la ici et enregistrez. Si vous changez le texte d’origine, vérifiez aussi les traductions.",
+    "trGoogle": "Google Traduction",
+    "trMissing": "À traduire : {{langs}}",
+    "trError": "Enregistré, mais pas les traductions : {{msg}}"
   },
   "contact": {
     "title": "Ajoutez votre commerce",

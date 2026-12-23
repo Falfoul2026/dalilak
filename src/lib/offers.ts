@@ -1,5 +1,6 @@
 // Offers & discounts («عروض وخصومات»). The database only returns offers that are running today
 // (active, shop active, today in Brussels between the start and end dates).
+import type { I18nText } from './i18nText'
 import { supabase } from './supabase'
 
 export interface OfferShop {
@@ -28,18 +29,21 @@ export interface Offer {
   is_ramadan?: boolean
   /** migration 0021: the customer shows a coupon code / QR in the shop */
   has_coupon?: boolean
+  /** 0029: the texts in the other languages */
+  i18n?: I18nText
   listing: OfferShop | null
 }
 
 const OFFER_BASE = 'id,listing_id,title,discount_percent,description,starts_on,ends_on,is_active,'
 export const OFFER_COLUMNS =
-  OFFER_BASE + 'is_ramadan,has_coupon,' +
+  OFFER_BASE + 'is_ramadan,has_coupon,i18n,' +
   'listing:listings(id,slug,name,category,province,city,logo_path,status,premium_active)'
 
-/** Older databases: without has_coupon (migration 0021 not run), without is_ramadan (0017 not run). */
-export const OFFER_COLUMNS_0017 = OFFER_COLUMNS.replace('has_coupon,', '')
+/** Older databases: without translations (migration 0029 not run), without has_coupon (migration 0021 not run), without is_ramadan (0017 not run). */
+export const OFFER_COLUMNS_0021 = OFFER_COLUMNS.replace('i18n,', '')
+export const OFFER_COLUMNS_0017 = OFFER_COLUMNS_0021.replace('has_coupon,', '')
 export const OFFER_COLUMNS_0013 = OFFER_COLUMNS_0017.replace('is_ramadan,', '')
-export const OFFER_COLUMN_SETS = [OFFER_COLUMNS, OFFER_COLUMNS_0017, OFFER_COLUMNS_0013]
+export const OFFER_COLUMN_SETS = [OFFER_COLUMNS, OFFER_COLUMNS_0021, OFFER_COLUMNS_0017, OFFER_COLUMNS_0013]
 export const missingColumn = (e: { code?: string } | null) => Boolean(e && (e.code === '42703' || e.code === 'PGRST204'))
 
 const missingTable = (e: { code?: string; message?: string } | null) =>

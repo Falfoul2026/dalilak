@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath, splitLocale } from '../i18n/langs'
 import { brunoImg, fetchBrunoPick, fetchBrunoSettings, youtubeId, type BrunoPick, type BrunoSettings } from '../lib/bruno'
+import { trText } from '../lib/i18nText'
 import { ListingCard } from './ListingCard'
 import { OfferCard } from './OfferCard'
 import { FeaturedBadge } from './Badges'
@@ -155,7 +156,7 @@ export function BrunoPickBox() {
           <span className="bruno-pick__labels"><FeaturedBadge /></span>
         )}
       </div>
-      {pick.note && <p className="bruno-pick__note" dir="auto">“{pick.note}”</p>}
+      {pick.note && <p className="bruno-pick__note" dir="auto">“{trText(pick.i18n, 'note', pick.note, lang)}”</p>}
       {pick.offer ? <OfferCard o={pick.offer} /> : <ListingCard l={pick.listing} />}
       {pick.offer && (
         <Link className="btn-link" to={localePath(lang, `/l/${pick.listing.slug}`)}>{t('bruno.pickSee')}</Link>

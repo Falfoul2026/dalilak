@@ -111,6 +111,10 @@ button, input, select { font: inherit; color: inherit; }
   display: flex; gap: 12px; align-items: flex-start;
 }
 .install-hint p { margin: 0; flex: 1; font-size: 14px; }
+.translate-link { display: inline-block; padding: 6px 0; font-size: 13px; font-weight: 700; }
+.offer-card-wrap .translate-link { padding: 6px 12px; }
+.offer-card-wrap:has(> .translate-link:last-child) .offer-card__wa { bottom: 0; }
+.tr-box__lang { padding-top: 10px; border-top: 1px solid var(--border); }
 .btn-link { background: none; border: 0; color: var(--primary); cursor: pointer; padding: 4px; font-weight: 700; }
 
 /* Buttons */
