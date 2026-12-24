@@ -17,6 +17,8 @@ import { ListingCard } from '../components/ListingCard'
 import { NoResults } from '../components/NoResults'
 import { ErrorBox, Loading } from '../components/ListState'
 import { PAGE_SIZE, countListings, logSearch, searchListings } from '../lib/listings'
+import { searchByKind, type KindSearch } from '../lib/placeSearch'
+import { useFoundText } from '../lib/foundText'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { useDebounced, useFilters } from '../lib/useFilters'
 import type { Filters, Listing } from '../lib/types'
@@ -56,6 +58,10 @@ export function Component() {
   /** rows received from the server so far (the next page starts here, even if some were hidden) */
   const fetched = useRef(0)
   const country = useCountry()
+  const foundText = useFoundText()
+  /** the search named a kind of place («محاسب»): the whole result, shown page by page */
+  const byKind = useRef<KindSearch | null>(null)
+  const [notice, setNotice] = useState('')
 
   useEffect(() => { if (ready) setQInput(filters.q) }, [ready]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (ready && q !== filters.q) update({ q }) }, [q]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -66,14 +72,23 @@ export function Component() {
     setStatus('loading')
     const key = JSON.stringify([filters, country])
     // Another search: clear the old list at once and say that we are searching, so a filter never looks broken.
-    if (offset === 0 && !(shownFor.current === null && isDefaultFilters(filters)) && shownFor.current !== key) { setItems([]); setCount(null) }
+    if (offset === 0 && !(shownFor.current === null && isDefaultFilters(filters)) && shownFor.current !== key) { setItems([]); setCount(null); setNotice('') }
     if (offset === 0) shownFor.current = key
     try {
-      const [rows, total] = await Promise.all([
-        searchListings(filters, offset, PAGE_SIZE, country),
-        offset === 0 ? countListings(filters, country).catch(() => null) : Promise.resolve(undefined),
-      ])
+      const kind = offset === 0 ? await searchByKind(filters, country, lang) : byKind.current
       if (id !== req.current) return
+      const [rows, total] = kind
+        ? [kind.found.places.slice(offset, offset + PAGE_SIZE), offset === 0 ? kind.found.places.length : undefined]
+        : await Promise.all([
+          searchListings(filters, offset, PAGE_SIZE, country),
+          offset === 0 ? countListings(filters, country).catch(() => null) : Promise.resolve(undefined),
+        ])
+      if (id !== req.current) return
+      if (offset === 0) {
+        byKind.current = kind
+        const { places, missing, where } = kind?.found ?? { places: [], missing: [], where: 'asked' }
+        setNotice(kind && places.length > 0 && (missing.length > 0 || where === 'wider') ? foundText(kind.q, kind.found) : '')
+      }
       if (total !== undefined) setCount(total ?? (rows.length < PAGE_SIZE ? rows.length : null))
       fetched.current = offset + rows.length
       // Without search/filters the premium listings are shown in the strip above, so they are
@@ -87,7 +102,7 @@ export function Component() {
     } catch {
       if (id === req.current) setStatus('error')
     }
-  }, [filters, country])
+  }, [filters, country, lang]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Fresh data from the database once the page is in the browser (and on every filter change).
   useEffect(() => { if (ready) void load(0) }, [ready, load])
@@ -131,6 +146,7 @@ export function Component() {
       <section aria-labelledby="list-title" className="stack" style={{ marginTop: 16 }}>
         <h2 id="list-title" className="section-title">{filtered ? t('list.results') : t('list.allListings')}</h2>
         <ResultsBar count={count} busy={status === 'loading' && items.length === 0} sort={filters.sort ?? 'best'} onSort={(sort) => update({ sort })} />
+        {notice && <p className="muted" role="status">{notice}</p>}
         {status === 'error' && items.length === 0 && <ErrorBox onRetry={() => void load(0)} />}
         {status === 'loading' && items.length === 0 && <Loading />}
         {status === 'idle' && items.length === 0 && <NoResults filters={filters} onChange={(p) => { if (p.q !== undefined) setQInput(p.q); update(p) }} />}

@@ -95,6 +95,7 @@
   the exact kind only and says so when he has to widen the place or cannot find a word (Yousef, 24 Dec 2026). Never answer him with the
   fuzzy text search of the database («محاسب» looks like «محامي» to it). New words go in the lists, with a question in
   `tests/askBruno.test.ts` (it runs on the real imported places). A real AI version would cost money.
+  The search box on Home uses the same words (`src/lib/placeSearch.ts`) and falls back to the database text search for names. No SQL needed.
 - Verified reviews (0025, decision by Yousef 20 Dec 2026): `verified_reviews`, no accounts. A customer reviews at `/review`
   with the code of a real visit (checked-in/done booking `DALILAK-B-…`, or redeemed coupon `DALILAK-<offer>-<code>`), once per
   visit, within 60 days (`submit_verified_review`). Every review waits for Yousef's approval in /admin/reviews; only
