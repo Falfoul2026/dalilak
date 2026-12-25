@@ -10,6 +10,10 @@ const appBuild = Boolean(process.env.CAP_BUILD)
 // folder/index.html, which every static host serves for "/folder" (it redirects to "/folder/").
 const siteBase = !appBuild && process.env.SITE_BASE ? `/${process.env.SITE_BASE.replace(/^\/+|\/+$/g, '')}/`.replace('//', '/') : '/'
 
+// VITE_NESTED=1 (set by the GitHub Pages workflow): folder/index.html also when the site has its own domain, because the
+// addresses shared until now end with "/", and GitHub Pages answers those with 404 for flat "page.html" files.
+const nested = siteBase !== '/' || (!appBuild && process.env.VITE_NESTED === '1')
+
 export default defineConfig(({ mode }) => ({
   base: siteBase,
   build: { outDir: appBuild ? 'dist-app' : 'dist' },
@@ -61,11 +65,11 @@ export default defineConfig(({ mode }) => ({
   ssgOptions: {
     script: 'async',
     formatting: 'none',
-    dirStyle: siteBase === '/' ? 'flat' : 'nested',
+    dirStyle: nested ? 'nested' : 'flat',
     concurrency: 8,
     onFinished: async (dir: string) => {
       await writeSpaShell(dir)
-      if (!appBuild) await writeSitemap(dir, loadEnv(mode, process.cwd(), 'VITE_'), siteBase !== '/')
+      if (!appBuild) await writeSitemap(dir, loadEnv(mode, process.cwd(), 'VITE_'), nested)
     },
   },
   test: {
