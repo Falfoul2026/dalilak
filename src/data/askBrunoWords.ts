@@ -157,4 +157,4 @@ i need want looking look for an the where is are there good best near nearest ne
 ich suche brauche mochte einen eine ein der die das den dem im fur und mit wo ist gut gute guten bitte arabischen nach zu in der nahe belgien danke
 busco necesito quiero el los las del para con donde esta hay bueno buena mejor cerca por favor hola mi un una belgica gracias
 cerco voglio vorrei ho bisogno il lo gli di da per e ad dove buono migliore vicino arabo ciao serve mi uno belgio grazie
-bruno dalilak دليلك`.split(/\s+/).filter(Boolean)
+bruno dalilak دليلك shuhon shouhon شوهون`.split(/\s+/).filter(Boolean)

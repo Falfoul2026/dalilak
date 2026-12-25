@@ -1,4 +1,4 @@
-/** Dalilak mark: a signpost with one arrow each way, for the teal header. Same drawing as scripts/logo-mark.cjs. */
+/** Shuhon mark: a signpost with one arrow each way, for the teal header. Same drawing as scripts/logo-mark.cjs. */
 export function Logo({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="10 6 80 88" aria-hidden="true">

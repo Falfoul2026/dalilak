@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Dalilak",
+    "name": "Shuhon",
     "tagline": "Restaurants, commerces et services, au même endroit"
   },
   "nav": {
@@ -26,7 +26,7 @@
     "places": "adresses",
     "cities": "villes et communes",
     "houseAddTitle": "Vous avez un commerce ? Ajoutez-le gratuitement",
-    "houseAddText": "Les clients vous trouveront sur Dalilak.",
+    "houseAddText": "Les clients vous trouveront sur Shuhon.",
     "houseAdTitle": "Votre publicité ici",
     "houseAdText": "Voir les prix et durées →"
   },
@@ -148,12 +148,12 @@
   "pages": {
     "top": {
       "title": "Les mieux notés",
-      "desc": "Notes Google, pas des notes de Dalilak. Payer ne change rien à ce classement.",
+      "desc": "Notes Google, pas des notes de Shuhon. Payer ne change rien à ce classement.",
       "how": "Comment classons-nous ? Note + nombre d’avis : 4,7 avec 2 000 avis passe avant 5,0 avec 3 avis."
     },
     "picks": {
       "title": "Lieux sponsorisés",
-      "desc": "Publicité payante : commerces abonnés à Dalilak. Leur place ne dépend pas de leur note."
+      "desc": "Publicité payante : commerces abonnés à Shuhon. Leur place ne dépend pas de leur note."
     },
     "saved": {
       "title": "Enregistrés",
@@ -172,17 +172,17 @@
     "deleteAccount": "Supprimer mon compte"
   },
   "install": {
-    "ios": "Pour installer Dalilak sur iPhone : touchez Partager puis « Sur l’écran d’accueil ».",
+    "ios": "Pour installer Shuhon sur iPhone : touchez Partager puis « Sur l’écran d’accueil ».",
     "dismiss": "Fermer",
     "title": "Installer l’application",
-    "button": "Installer Dalilak sur votre appareil",
+    "button": "Installer Shuhon sur votre appareil",
     "manual": "Ouvrez le menu du navigateur (⋮) et choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».",
     "installed": "L’application est installée sur votre appareil ✓"
   },
   "common": {
     "soon": "Bientôt",
     "back": "Retour à l’accueil",
-    "soonTitle": "Bientôt sur Dalilak",
+    "soonTitle": "Bientôt sur Shuhon",
     "translate": "Traduire"
   },
   "notFound": {
@@ -231,7 +231,7 @@
     "languages": "Langues",
     "rating": "Note",
     "googleRating": "Note Google",
-    "appRating": "Note Dalilak",
+    "appRating": "Note Shuhon",
     "offer": "Offre spéciale",
     "about": "À propos",
     "photos": "Photos",
@@ -243,7 +243,7 @@
     "claim": "C’est votre commerce ? Revendiquez-le",
     "linkCopied": "Lien copié",
     "notFound": "Cette adresse n’existe pas ou a été masquée.",
-    "featuredNote": "Commerce abonné à Dalilak",
+    "featuredNote": "Commerce abonné à Shuhon",
     "whatsapp": "WhatsApp",
     "shareWhatsapp": "Partager sur WhatsApp",
     "autoDesc": "{{kind}} à {{place}}, {{country}}.",
@@ -446,7 +446,7 @@
     "chooseShop": "— Choisir le commerce —",
     "filterShops": "Chercher le commerce par nom",
     "offerTitle": "Titre de l’offre",
-    "offerTitleHint": "ex. Réduction pour les clients de Dalilak",
+    "offerTitleHint": "ex. Réduction pour les clients de Shuhon",
     "discountPercent": "Réduction (%)",
     "offerConditions": "Description ou conditions (facultatif)",
     "offerActive": "Offre active (visible)",
@@ -521,7 +521,7 @@
     "invAmount": "Montant",
     "invTotal": "Total",
     "invUnchecked": "{{n}} réservation(s) confirmée(s) non scannée(s)",
-    "invText": "Bonjour {{name}}, votre facture de réservations Dalilak pour {{month}} : {{people}} personnes × {{fee}} = {{total}}. Payable sous 14 jours. Merci !",
+    "invText": "Bonjour {{name}}, votre facture de réservations Shuhon pour {{month}} : {{people}} personnes × {{fee}} = {{total}}. Payable sous 14 jours. Merci !",
     "invHint": "Chaque réservation scannée ou marquée « terminée » est comptée. Les réservations confirmées jamais scannées apparaissent avec ⚠️ pour un suivi avec l'établissement.",
     "fee_low_fee": "Frais 1re tranche (€)",
     "fee_mid_from": "2e tranche à partir de (€)",
@@ -579,7 +579,7 @@
     "bannerPreview": "Voici à quoi ressemblera la publicité",
     "bannerImageHint": "La publicité est large (4 sur 1) : le haut et le bas de l'image sont coupés. Idéal : une image large de 1200×300.",
     "adPlace8": "Dans la liste (après le commerce 18)",
-    "linkShop": "Un commerce de Dalilak",
+    "linkShop": "Un commerce de Shuhon",
     "linkShopPick": "Choisir le commerce",
     "linkShopHint": "Un clic sur la publicité ouvre la page de ce commerce.",
     "arabicTitle": "Arabe vérifié ?",
@@ -616,12 +616,12 @@
     "reportLink": "Signaler une info erronée ou un commerce fermé"
   },
   "legal": {
-    "privacyBody": "Dalilak ne demande pas de compte et n’utilise pas de cookies de suivi. Nous comptons seulement de façon anonyme les visites des pages, les clics sur appeler et itinéraire, et les recherches, sans aucune donnée sur vous. Les données sont hébergées chez Supabase (UE) et le site chez GitHub Pages. Les infos des commerces viennent de Google Maps ou des commerçants. Pour corriger ou supprimer les infos d’un commerce, contactez-nous. Quand vous envoyez un formulaire (ajouter un commerce, signaler, publicité, vendre, avis), nous recevons le nom, l’e-mail ou le téléphone et le message que vous écrivez, uniquement pour vous répondre ; nous ne les vendons ni ne les partageons. Un avis peut être envoyé sans nom, e-mail ni téléphone ; nous recevons seulement avec lui la page et la langue d’où il est envoyé, et s’il vient de l’application ou du site. Seule exception : si vous postulez à une offre d’emploi, nous transmettons votre candidature à cet employeur uniquement. Si vous réservez une table ou un rendez-vous, votre nom, votre numéro et les détails vont uniquement à ce commerce, pour confirmer. Pour les faire supprimer, écrivez à daliladapp@gmail.com : nous les supprimons sous 30 jours.",
-    "termsBody": "Dalilak est un guide gratuit. Nous faisons de notre mieux pour que les infos soient exactes, mais elles peuvent changer : vérifiez auprès du commerce avant de vous déplacer. Les commerces marqués « Publicité · En vedette » ont un abonnement Dalilak (publicité payante). Le classement « Les mieux notés » ne dépend pas du paiement. Annonces « Acheter & vendre » : Dalilak ne fait que mettre en contact et ne garantit pas les biens proposés ; vérifiez vous-même avant d’acheter.",
+    "privacyBody": "Shuhon ne demande pas de compte et n’utilise pas de cookies de suivi. Nous comptons seulement de façon anonyme les visites des pages, les clics sur appeler et itinéraire, et les recherches, sans aucune donnée sur vous. Les données sont hébergées chez Supabase (UE) et le site chez GitHub Pages. Les infos des commerces viennent de Google Maps ou des commerçants. Pour corriger ou supprimer les infos d’un commerce, contactez-nous. Quand vous envoyez un formulaire (ajouter un commerce, signaler, publicité, vendre, avis), nous recevons le nom, l’e-mail ou le téléphone et le message que vous écrivez, uniquement pour vous répondre ; nous ne les vendons ni ne les partageons. Un avis peut être envoyé sans nom, e-mail ni téléphone ; nous recevons seulement avec lui la page et la langue d’où il est envoyé, et s’il vient de l’application ou du site. Seule exception : si vous postulez à une offre d’emploi, nous transmettons votre candidature à cet employeur uniquement. Si vous réservez une table ou un rendez-vous, votre nom, votre numéro et les détails vont uniquement à ce commerce, pour confirmer. Pour les faire supprimer, écrivez à daliladapp@gmail.com : nous les supprimons sous 30 jours.",
+    "termsBody": "Shuhon est un guide gratuit. Nous faisons de notre mieux pour que les infos soient exactes, mais elles peuvent changer : vérifiez auprès du commerce avant de vous déplacer. Les commerces marqués « Publicité · En vedette » ont un abonnement Shuhon (publicité payante). Le classement « Les mieux notés » ne dépend pas du paiement. Annonces « Acheter & vendre » : Shuhon ne fait que mettre en contact et ne garantit pas les biens proposés ; vérifiez vous-même avant d’acheter.",
     "contactLine": "Contact pour la vie privée, ou pour corriger ou supprimer des infos :",
-    "appNote": "L’application Android Dalilak affiche le même contenu que le site, ne demande aucune autorisation particulière (ni position, ni contacts, ni caméra) et ne collecte aucune donnée personnelle, sauf ce que vous écrivez vous-même dans un formulaire (voir ci-dessus). Les horaires du Ramadan (imsak, iftar) sont calculés sur votre appareil.",
-    "operatorTitle": "Qui gère Dalilak ?",
-    "operatorIntro": "Dalilak – site et application gérés depuis la Belgique.",
+    "appNote": "L’application Android Shuhon affiche le même contenu que le site, ne demande aucune autorisation particulière (ni position, ni contacts, ni caméra) et ne collecte aucune donnée personnelle, sauf ce que vous écrivez vous-même dans un formulaire (voir ci-dessus). Les horaires du Ramadan (imsak, iftar) sont calculés sur votre appareil.",
+    "operatorTitle": "Qui gère Shuhon ?",
+    "operatorIntro": "Shuhon – site et application gérés depuis la Belgique.",
     "opName": "Responsable",
     "opAddress": "Adresse",
     "opCompany": "Numéro d’entreprise (BCE)",
@@ -643,7 +643,7 @@
     "back": "Toutes les annonces",
     "adNumber": "Annonce n° {{id}}",
     "notFound": "Cette annonce n’existe pas ou a été masquée.",
-    "middleman": "Dalilak assure le contact entre vous et le vendeur.",
+    "middleman": "Shuhon assure le contact entre vous et le vendeur.",
     "sellTitle": "Vendre quelque chose",
     "sellIntro": "Vous vendez un commerce, un bien immobilier, une voiture ou des objets ? Remplissez le formulaire : nous publions l’annonce et suivons les acheteurs.",
     "sellSteps": "Remplissez les détails ci-dessous. Après notre réponse, envoyez les photos (8 maximum). Commerces, immobilier, voitures, locations et tout article à partir de 1 000 € : pas de publication sans photos ni sans connaître le vendeur.",
@@ -652,13 +652,13 @@
     "seller_owner": "Propriétaire",
     "seller_broker": "Intermédiaire",
     "seller_shop": "Commerce ou société",
-    "sellerNote": "L’identité du vendeur est connue de Dalilak.",
+    "sellerNote": "L’identité du vendeur est connue de Shuhon.",
     "details": "Détails",
     "safeTitle": "Attention aux arnaques",
     "safe1": "Ne payez aucun acompte avant d’avoir vu le bien ou les lieux vous-même.",
     "safe2": "N’envoyez jamais votre carte d’identité, votre numéro de carte ou un code bancaire.",
     "safe3": "Commerces, immobilier, voitures : demandez les documents et signez un contrat écrit avant de payer.",
-    "safe4": "Dalilak ne vous demandera jamais de payer un article par son intermédiaire. Un doute ? Signalez-le."
+    "safe4": "Shuhon ne vous demandera jamais de payer un article par son intermédiaire. Un doute ? Signalez-le."
   },
   "adCategories": {
     "business": "Commerces à vendre",
@@ -692,7 +692,7 @@
     "ad": "Publicité",
     "advertise": "Annoncez chez nous",
     "pageTitle": "Annoncez chez nous",
-    "pageIntro": "Présentez votre commerce aux visiteurs de Dalilak : une bannière avec image, titre et lien sur la page d’accueil.",
+    "pageIntro": "Présentez votre commerce aux visiteurs de Shuhon : une bannière avec image, titre et lien sur la page d’accueil.",
     "point1": "De petites bannières à plusieurs endroits de la page d’accueil, marquées « Publicité ».",
     "point2": "Une image et un titre, avec un lien vers votre site.",
     "point3": "Vous choisissez la période (d’une date à une autre) ; elle disparaît seule après le dernier jour.",
@@ -859,9 +859,9 @@
   },
   "invite": {
     "title": "Invitez vos amis",
-    "desc": "Envoyez Dalilak à vos proches sur WhatsApp : plus on est nombreux, meilleur est le guide.",
+    "desc": "Envoyez Shuhon à vos proches sur WhatsApp : plus on est nombreux, meilleur est le guide.",
     "button": "Envoyer sur WhatsApp",
-    "text": "Découvrez Dalilak : restaurants, boucheries halal, médecins, avocats et offres, gratuit et au même endroit 👇"
+    "text": "Découvrez Shuhon : restaurants, boucheries halal, médecins, avocats et offres, gratuit et au même endroit 👇"
   },
   "poster": {
     "title": "Affiche QR du commerce",
@@ -914,8 +914,8 @@
     "sendWaHint": "Pour aller plus vite, envoyez-la aussi au commerce sur WhatsApp. Le commerce vous confirmera.",
     "sendWa": "Envoyer sur WhatsApp",
     "privacy": "Votre nom et votre numéro vont uniquement à ce commerce, pour confirmer.",
-    "waTable": "Bonjour {{shop}}, je voudrais réserver une table pour {{people}} personnes le {{day}} à {{time}}. Nom : {{name}} (via Dalilak)",
-    "waAppointment": "Bonjour {{shop}}, je voudrais un rendez-vous le {{day}} à {{time}}. Nom : {{name}} (via Dalilak)",
+    "waTable": "Bonjour {{shop}}, je voudrais réserver une table pour {{people}} personnes le {{day}} à {{time}}. Nom : {{name}} (via Shuhon)",
+    "waAppointment": "Bonjour {{shop}}, je voudrais un rendez-vous le {{day}} à {{time}}. Nom : {{name}} (via Shuhon)",
     "codeTitle": "Code de réservation",
     "codeHint": "Montrez ce QR code ou le code à l'établissement à votre arrivée. Faites une capture d'écran pour le garder.",
     "waCode": "Code de réservation : {{code}}"
@@ -942,9 +942,9 @@
   },
   "owner": {
     "title": "Espace commerce",
-    "noKey": "Ouvrez le lien privé que Dalilak vous a envoyé.",
-    "noAccess": "Ce lien ne fonctionne plus. Demandez un nouveau lien à Dalilak.",
-    "notSubscribed": "L’espace commerce est réservé aux abonnés. Votre abonnement a pris fin : contactez Dalilak.",
+    "noKey": "Ouvrez le lien privé que Shuhon vous a envoyé.",
+    "noAccess": "Ce lien ne fonctionne plus. Demandez un nouveau lien à Shuhon.",
+    "notSubscribed": "L’espace commerce est réservé aux abonnés. Votre abonnement a pris fin : contactez Shuhon.",
     "error": "Une erreur est survenue. Réessayez.",
     "logout": "Se déconnecter sur cet appareil",
     "viewPage": "Voir la page",
@@ -1018,7 +1018,7 @@
     "adminOnce": "Copiez le lien maintenant : il ne sera plus affiché (vous pouvez en créer un nouveau).",
     "adminCopy": "Copier",
     "adminSendWa": "Envoyer au commerçant sur WhatsApp",
-    "adminWaText": "Bonjour, voici l’espace commerce de {{shop}} sur Dalilak (infos, horaires, réservations, offres). Ne partagez pas ce lien :\n{{url}}",
+    "adminWaText": "Bonjour, voici l’espace commerce de {{shop}} sur Shuhon (infos, horaires, réservations, offres). Ne partagez pas ce lien :\n{{url}}",
     "adminNewLink": "Nouveau lien (l’ancien s’arrête)",
     "adminMakeLink": "Créer le lien",
     "adminRevoke": "Désactiver le lien",
@@ -1045,7 +1045,7 @@
     "arrived": "Arrivé ✓ ({{n}})",
     "monthFee": "Réservations ce mois : {{people}} personnes × {{fee}} = {{total}}",
     "bookingTermsTitle": "Conditions des réservations via l'app",
-    "bookingTerms": "Dalilak facture {{fee}} par personne venue grâce à une réservation faite dans l'app (quand vous scannez le code ou marquez la réservation « terminée »). Les annulations et absences ne comptent pas. Facture mensuelle, payable sous 14 jours.",
+    "bookingTerms": "Shuhon facture {{fee}} par personne venue grâce à une réservation faite dans l'app (quand vous scannez le code ou marquez la réservation « terminée »). Les annulations et absences ne comptent pas. Facture mensuelle, payable sous 14 jours.",
     "bookingTermsAccepted": "Conditions de réservation acceptées le {{date}}",
     "acceptBookingTerms": "J'ai lu et j'accepte les conditions de réservation"
   },
@@ -1066,13 +1066,13 @@
   },
   "sellTerms": {
     "title": "Conditions de publication",
-    "t1": "Dalilak publie l'annonce après vérification. Nous pouvons refuser ou retirer toute annonce non conforme ou inexacte.",
+    "t1": "Shuhon publie l'annonce après vérification. Nous pouvons refuser ou retirer toute annonce non conforme ou inexacte.",
     "t2": "Des frais de publication uniques selon le prix demandé, comme indiqué dans le tableau « Prix et frais » ci-dessus (ex. moins de {{free}} : gratuit). Aucune commission sur la vente.",
     "t3": "Les frais sont payés avant la mise en ligne (virement ou Payconiq). Après publication, ils ne sont pas remboursés, même si l'article n'est pas vendu.",
     "t4": "Si vous augmentez le prix vers une tranche supérieure, vous payez la différence avant la mise à jour de l'annonce.",
     "t5": "« En vedette » est optionnel : {{feat}} pour {{days}} jours ; votre annonce apparaît en premier avec le label « En vedette ».",
-    "t6": "Vous êtes responsable de l'article, des informations et des photos ; l'article doit vous appartenir et sa vente être légale. Dalilak n'est pas partie à la vente et ne garantit pas l'article.",
-    "t7": "Les acheteurs contactent d'abord Dalilak, qui les met en relation avec vous. Les annonces en double ou fictives sont interdites.",
+    "t6": "Vous êtes responsable de l'article, des informations et des photos ; l'article doit vous appartenir et sa vente être légale. Shuhon n'est pas partie à la vente et ne garantit pas l'article.",
+    "t7": "Les acheteurs contactent d'abord Shuhon, qui les met en relation avec vous. Les annonces en double ou fictives sont interdites.",
     "t8": "En acceptant, nous enregistrons l'heure de votre accord et la version des conditions avec votre demande, et vous demandez que le service commence immédiatement.",
     "version": "Version des conditions : {{v}}"
   },
@@ -1102,17 +1102,17 @@
     "pick2": "Avec un mot de Bruno, marqué « Sponsorisé » et « Publicité »."
   },
   "bruno": {
-    "alt": "Bruno, l’ours de Dalilak",
+    "alt": "Bruno, l’ours de Shuhon",
     "welcomeClose": "Bruno te dit bonjour. Touche l’écran pour entrer",
     "loading": "Bruno cherche…",
-    "text": "Bruno est le visage de Dalilak. Suis ses aventures à Bruxelles et ses histoires vraies.",
+    "text": "Bruno est le visage de Shuhon. Suis ses aventures à Bruxelles et ses histoires vraies.",
     "latest": "La dernière vidéo de Bruno",
     "pickTitle": "Bruno recommande",
     "pickWeek": "Le choix de Bruno cette semaine",
     "pickSee": "Voir la page du commerce →",
     "askTitle": "Demande à Bruno",
     "askClose": "Fermer",
-    "askHello": "Salut ! Moi, c’est Bruno 🐻 Dis-moi ce que tu cherches : restaurant, coiffeur, médecin, avocat, boucherie… et je cherche pour toi dans Dalilak.",
+    "askHello": "Salut ! Moi, c’est Bruno 🐻 Dis-moi ce que tu cherches : restaurant, coiffeur, médecin, avocat, boucherie… et je cherche pour toi dans Shuhon.",
     "askPlaceholder": "Ex. : un restaurant syrien à Bruxelles",
     "askSend": "Demander",
     "askFoundOffers": "Et il y a aussi des offres 🏷️",
@@ -1140,7 +1140,7 @@
     "askWider": "Rien pour « {{what}} » à cet endroit ({{where}}). En voici ailleurs ({{n}}) 👇",
     "askMissing": "Je n’ai pas trouvé « {{word}} » exactement. Voici ce que j’ai : {{what}} ({{n}}) 👇",
     "askMissingWider": "Je n’ai pas trouvé « {{word}} » exactement, ni « {{what}} » à cet endroit ({{where}}). En voici ailleurs ({{n}}) 👇",
-    "askEmpty": "Pas encore dans Dalilak : {{what}} 😕 Ceci peut peut-être t’aider :",
+    "askEmpty": "Pas encore dans Shuhon : {{what}} 😕 Ceci peut peut-être t’aider :",
     "askShowAll": "Tout voir ({{n}})",
     "askWhat": "Je suis prêt 🐻 Que cherches-tu ? Écris-moi ou choisis ici :",
     "kind_mosque": "Mosquées",
@@ -1160,9 +1160,9 @@
   },
   "review": {
     "title": "Évalue ta visite",
-    "intro": "Sur Dalilak, les avis sont uniquement réels : tu ne peux évaluer un commerce que si tu y es vraiment allé.",
+    "intro": "Sur Shuhon, les avis sont uniquement réels : tu ne peux évaluer un commerce que si tu y es vraiment allé.",
     "code": "Code de la visite",
-    "codeHint": "C’est le code de réservation (DALILAK-B-…) ou le code du coupon scanné par le commerce. Tu le trouves sous ta réservation ou sur le coupon.",
+    "codeHint": "C’est le code de réservation (SHUHON-B-…) ou le code du coupon scanné par le commerce. Tu le trouves sous ta réservation ou sur le coupon.",
     "stars": "Combien d’étoiles ?",
     "starN": "{{n}} étoiles",
     "body": "Qu’as-tu aimé ou pas ?",
@@ -1174,7 +1174,7 @@
     "moderation": "Chaque avis est relu avant d’être publié.",
     "thanks": "Merci ! Ton avis sur « {{shop}} » est bien reçu et sera publié après relecture.",
     "backToShop": "Retour à la page du commerce",
-    "err_bad_code": "Code incorrect. Copie-le tel quel, ex. DALILAK-B-K7MQ2P.",
+    "err_bad_code": "Code incorrect. Copie-le tel quel, ex. SHUHON-B-K7MQ2P.",
     "err_bad_stars": "Choisis le nombre d’étoiles.",
     "err_not_found": "Aucune visite trouvée avec ce code.",
     "err_not_visited": "Le commerce n’a pas encore enregistré ta venue. Tu pourras évaluer après le scan du code.",
@@ -1219,8 +1219,8 @@
   },
   "feedback": {
     "title": "Donner mon avis",
-    "intro": "Dites-nous ce qu’il faut corriger ou changer dans Dalilak. Sans compte, sans nom.",
-    "barTitle": "Une remarque sur Dalilak ?",
+    "intro": "Dites-nous ce qu’il faut corriger ou changer dans Shuhon. Sans compte, sans nom.",
+    "barTitle": "Une remarque sur Shuhon ?",
     "barSub": "Un problème, un manque ou une idée : dites-le-nous.",
     "topic": "Sujet",
     "topic_problem": "🛠️ Un problème",
@@ -1231,7 +1231,7 @@
     "messageHint": "Ex. : je n’ai pas trouvé de dentiste dans ma ville, ou un bouton ne s’ouvre pas…",
     "contact": "E-mail ou téléphone si vous voulez une réponse (facultatif)",
     "sent": "Votre remarque est bien arrivée, merci ✓",
-    "sentSub": "Nous lisons chaque remarque et nous améliorons Dalilak grâce à elles.",
+    "sentSub": "Nous lisons chaque remarque et nous améliorons Shuhon grâce à elles.",
     "another": "Envoyer une autre remarque",
     "from": "Depuis la page",
     "via": "Envoyé depuis",
@@ -1249,7 +1249,7 @@
     "rent": "Loyer {{v}} €",
     "area": "{{v}} m²",
     "lease": "Bail : {{v}}",
-    "noBroker": "Dalilak publie l’annonce et transmet votre message au vendeur. Nous ne négocions pas et ne prenons aucune part sur la vente : l’accord se fait directement entre vous et le vendeur.",
+    "noBroker": "Shuhon publie l’annonce et transmet votre message au vendeur. Nous ne négocions pas et ne prenons aucune part sur la vente : l’accord se fait directement entre vous et le vendeur.",
     "sellTitle": "Remettre votre commerce",
     "sellIntro": "Indiquez le prix, le loyer, la surface et la durée du bail. Nous contrôlons l’annonce, la publions en arabe, français, néerlandais et anglais, et vous mettons directement en contact avec les intéressés.",
     "pkgTitle": "La formule complète pour vendre votre commerce",

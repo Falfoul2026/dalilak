@@ -31,7 +31,7 @@ const isEmail = (s: string | undefined) => Boolean(s && /^[^\s@<>]+@[^\s@<>]+\.[
 export function renderContactMail(m: ContactRow, to: string, adminUrl: string): Mail {
   const keys = Object.keys(m.data).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99))
   const who = m.data.shopName || m.data.business || m.data.whatSell || m.data.ad || m.data.name || (m.kind === 'feedback' ? m.data.message : '') || ''
-  const subject = `[دليلك] ${KIND[m.kind] ?? m.kind}${who ? ` – ${who}` : ''}`.slice(0, 180)
+  const subject = `[شو هون] ${KIND[m.kind] ?? m.kind}${who ? ` – ${who}` : ''}`.slice(0, 180)
   const rows = keys.map((k) => [LABEL[k] ?? k, k === 'topic' ? TOPIC[m.data[k]] ?? m.data[k] : m.data[k]] as const)
   const text = [
     `${KIND[m.kind] ?? m.kind} (#${m.id}, ${m.created_at})`,

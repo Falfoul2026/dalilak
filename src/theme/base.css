@@ -601,7 +601,7 @@ a.chip { text-decoration: none; }
 .ad-package__price small { font-size: 14px; font-weight: 600; color: var(--text-muted); }
 .ad-package__list { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; font-size: 14px; }
 
-/* Bruno, the face of Dalilak (0024) */
+/* Bruno, the face of Shuhon (0024) */
 .bruno-face { border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff4e4, #f3dcc0); object-fit: cover; flex: none; }
 .bruno-face--bob { animation: bruno-bob 1.4s ease-in-out infinite; }
 @keyframes bruno-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px) rotate(-3deg); } }

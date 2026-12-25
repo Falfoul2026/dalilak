@@ -1,4 +1,4 @@
-# Dalilak – notes for Claude
+# «شو هون» / Shuhon (until 26 Dec 2026: «دليلك» / Dalilak) – notes for Claude
 
 - Owner: Yousef. Reply to him in short Arabic; code, comments and commits in English.
 - Spec: `docs/PLAN.md` (+ the original CLAUDE_CODE_SPEC). Follow the order of work there.
@@ -52,8 +52,13 @@
   (0017), Ramadan iftars/invitations «عزومات» = events with `posts.is_ramadan` (0018)).
 - Jobs and events (migration 0018, `posts`, `/jobs`, `/events`, `/admin/posts`): admin-only writes; job seekers apply
   through the 'job-apply' contact form to Yousef (never the employer). Loaded in the browser only.
-- Name (decision by Yousef 22 Dec 2026): the app is just «دليلك» / "Dalilak", never with a country in the name, tagline or store
-  title. Dalilak is for everyone, Belgians and other Europeans too: no «عربية»/«الجالية» ("Arab", "community") in general texts, only
+- Name (decision by Yousef 26 Dec 2026): «شو هون» in Arabic, "Shuhon" in Latin letters; it replaces «دليلك» / Dalilak. In Arabic sentences write it
+  between «». `tests/name.test.ts` fails if a locale file still has the old name. The old name stays only in technical names: Play package id
+  `be.dalilak.app` (a new id = a new app and a new closed test), web folder `/dalilak/`, `localStorage` keys `dalilak.*` (renaming them loses people's
+  saved places), repository, secrets, data file. Visit codes are shown as `SHUHON-…`; `serverVisitCode()` turns them into the `DALILAK-…` the SQL reads
+  (0023, 0025) and old codes keep working. Notes below that say Dalilak mean this app.
+  Never a country in the name, tagline or store
+  title. The app is for everyone, Belgians and other Europeans too: no «عربية»/«الجالية» ("Arab", "community") in general texts, only
   for facts (languages spoken, Arab embassies). The Arab character stays: «وصلت جديد؟» and the paperwork guide are offered in the
   Arabic interface only (`hasSettlingPages`). Belgium is only
   named in content that is really about Belgium (paperwork guide, numbers, newcomer steps, Ramadan timetable, operator).
@@ -124,7 +129,7 @@
   required (no name, email or phone). Linked at the end of every page (`FeedbackBar`), on Home (`QuickLinks`), in Settings, `/contact` and
   «اسأل برونو». Stored as contact kind `feedback`; read in /admin/messages (own filter) and emailed by the job. Keep handled ones: they are
   the record of tester feedback for Google.
-- Logo (decision by Yousef 22 Dec 2026): a signpost with one arrow each way + the name "Dalilak" in Latin letters, the same in every language, no
+- Logo (decision by Yousef 22 Dec 2026): a signpost with one arrow each way + the name "Shuhon" in Latin letters, the same in every language, no
   Arabic script in the logo. Drawing: `src/components/Logo.tsx` and `scripts/logo-mark.cjs` (icons: `make-icons.cjs`, `make-app-assets.cjs`).
 - Translations of admin texts (migration 0029, tester feedback 23 Dec 2026): banners, offers, ads, posts and Bruno's picks keep one original
   text + `i18n` jsonb with the other languages. Always show them with `trText()` (`src/lib/i18nText.ts`), never the raw field. The admin

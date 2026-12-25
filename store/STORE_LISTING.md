@@ -9,17 +9,17 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 ## العربية (ar)
 
 **App name**
-دليلك
+شو هون
 
 **Short description**
 مطاعم وملاحم حلال وأطباء ومحامون وخدمات، في مكان واحد
 
 **Full description**
-دليلك هو دليل مجاني للمطاعم والمحلات والخدمات، مفتوح للجميع. اعثر بسهولة على المطاعم والملاحم الحلال والأطباء والمحامين والمساجد وغيرها.
+«شو هون» (سابقاً دليلك) هو دليل مجاني للمطاعم والمحلات والخدمات، مفتوح للجميع. اعثر بسهولة على المطاعم والملاحم الحلال والأطباء والمحامين والمساجد وغيرها.
 
 المحلات المتوفرة الآن في بلجيكا (بروكسل وأنتويرب ولييج وكل المناطق)، وبلدان أوروبية أخرى قريباً.
 
-ما الذي يقدمه دليلك؟
+ما الذي يقدمه «شو هون»؟
 • بحث سريع بالاسم أو الفئة أو المنطقة
 • اتصال مباشر بالمحل بضغطة واحدة
 • الاتجاهات إلى المحل عبر الخرائط
@@ -45,17 +45,17 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 ## Français (fr-FR)
 
 **App name**
-Dalilak
+Shuhon
 
 **Short description**
 Restaurants, boucheries halal, médecins, avocats : tout au même endroit
 
 **Full description**
-Dalilak est le guide gratuit des restaurants, commerces et services, ouvert à tous. Trouvez facilement restaurants, boucheries halal, médecins, avocats, mosquées et bien plus.
+Shuhon est le guide gratuit des restaurants, commerces et services, ouvert à tous. Trouvez facilement restaurants, boucheries halal, médecins, avocats, mosquées et bien plus.
 
 Les adresses sont aujourd’hui en Belgique (Bruxelles, Anvers, Liège et toutes les régions). D’autres pays d’Europe arrivent bientôt.
 
-Ce que vous offre Dalilak :
+Ce que vous offre Shuhon :
 • Recherche rapide par nom, catégorie ou région
 • Appel direct en un geste
 • Itinéraire vers le commerce dans votre application de cartes
@@ -81,17 +81,17 @@ Une information est erronée ? Signalez-la depuis la page du commerce et nous la
 ## Nederlands (nl-NL)
 
 **App name**
-Dalilak
+Shuhon
 
 **Short description**
 Restaurants, halal slagers, artsen en advocaten op één plek
 
 **Full description**
-Dalilak is de gratis gids voor restaurants, winkels en diensten, voor iedereen. Vind eenvoudig restaurants, halal slagers, artsen, advocaten, moskeeën en meer.
+Shuhon is de gratis gids voor restaurants, winkels en diensten, voor iedereen. Vind eenvoudig restaurants, halal slagers, artsen, advocaten, moskeeën en meer.
 
 De adressen liggen nu in België (Brussel, Antwerpen, Luik en alle regio’s). Andere Europese landen volgen binnenkort.
 
-Wat Dalilak biedt:
+Wat Shuhon biedt:
 • Snel zoeken op naam, categorie of regio
 • Rechtstreeks bellen met één tik
 • Routebeschrijving naar de zaak via je kaartenapp
@@ -114,17 +114,17 @@ Klopt er iets niet? Meld het via de pagina van de zaak en we passen het aan.
 ## English (en-GB)
 
 **App name**
-Dalilak
+Shuhon
 
 **Short description**
 Restaurants, halal butchers, doctors and lawyers, all in one place
 
 **Full description**
-Dalilak is the free guide to restaurants, shops and services, open to everyone. Easily find restaurants, halal butchers, doctors, lawyers, mosques and more.
+Shuhon is the free guide to restaurants, shops and services, open to everyone. Easily find restaurants, halal butchers, doctors, lawyers, mosques and more.
 
 The places are in Belgium today (Brussels, Antwerp, Liège and every region). More European countries are coming soon.
 
-What Dalilak offers:
+What Shuhon offers:
 • Quick search by name, category or region
 • Call a business with one tap
 • Directions to the business in your maps app

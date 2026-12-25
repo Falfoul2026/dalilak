@@ -16,11 +16,11 @@ const jobs = [
   ['assets/icon-foreground.png', 1024, 1024, `<div style="width:1024px;height:1024px;display:grid;place-items:center">${sign(680)}</div>`, true],
   ['assets/icon-background.png', 1024, 1024, `<div style="width:1024px;height:1024px;background:${TEAL}"></div>`, false],
   // splash: teal, signpost and name
-  ...['assets/splash.png', 'assets/splash-dark.png'].map((f) => [f, 2732, 2732, `<div style="width:2732px;height:2732px;background:${TEAL};display:grid;place-items:center"><div style="display:grid;justify-items:center;gap:20px">${sign(440)}<div style="color:#fff;font-size:190px;font-weight:700;line-height:1.2">Dalilak</div></div></div>`, false]),
+  ...['assets/splash.png', 'assets/splash-dark.png'].map((f) => [f, 2732, 2732, `<div style="width:2732px;height:2732px;background:${TEAL};display:grid;place-items:center"><div style="display:grid;justify-items:center;gap:20px">${sign(440)}<div style="color:#fff;font-size:190px;font-weight:700;line-height:1.2">Shuhon</div></div></div>`, false]),
   // Play Store
   ['store/play-icon-512.png', 512, 512, `<div style="width:512px;height:512px;background:${TEAL};display:grid;place-items:center">${sign(400)}</div>`, false],
   ['store/feature-graphic-1024x500.png', 1024, 500, `<div dir="rtl" style="width:1024px;height:500px;background:${TEAL};display:flex;align-items:center;justify-content:center;gap:48px;color:#fff">
-     ${sign(260)}<div><div style="font-size:120px;font-weight:700;line-height:1.1">Dalilak</div>
+     ${sign(260)}<div><div style="font-size:120px;font-weight:700;line-height:1.1">Shuhon</div>
      <div style="font-size:40px;font-weight:700;color:#fbedd6">كل يلي بتحتاجه بمكان واحد</div>
      <div style="font-size:30px;margin-top:10px;opacity:.9">مطاعم · ملاحم حلال · أطباء · مساجد · بيع وشراء</div></div></div>`, false],
 ]
@@ -30,7 +30,7 @@ const jobs = [
   for (const [file, w, h, body, transparent] of jobs) {
     await p.setViewportSize({ width: w, height: h })
     await p.setContent(`<html><head><style>${css}html,body{background:${transparent ? 'transparent' : TEAL}}</style></head><body>${body}</body></html>`)
-    await p.evaluate(async () => { await document.fonts.load('700 40px Cairo', 'دليلك'); await document.fonts.ready })
+    await p.evaluate(async () => { await document.fonts.load('700 40px Cairo', 'شو هون'); await document.fonts.ready })
     await p.screenshot({ path: file, omitBackground: transparent })
     console.log(file)
   }

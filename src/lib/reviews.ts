@@ -1,6 +1,7 @@
 // Verified reviews (migration 0025): only after a real visit proven by a booking check-in or a redeemed coupon.
 // Public reviews are only those Yousef approved. Loaded in the browser only.
 import { supabase } from './supabase'
+import { serverVisitCode } from './owner'
 
 export interface VerifiedReview {
   id: number
@@ -39,7 +40,7 @@ export const REVIEW_ERRORS: ReviewError[] = ['bad_code', 'bad_stars', 'not_found
 
 export async function submitVerifiedReview(code: string, stars: number, body: string, name: string): Promise<{ listing: string; slug: string }> {
   if (!supabase) throw new Error('unknown')
-  const { data, error } = await supabase.rpc('submit_verified_review', { p_code: code, p_stars: stars, p_body: body, p_name: name })
+  const { data, error } = await supabase.rpc('submit_verified_review', { p_code: serverVisitCode(code), p_stars: stars, p_body: body, p_name: name })
   if (error) {
     const known = REVIEW_ERRORS.find((k) => error.message.includes(k))
     throw new Error(known ?? 'unknown')

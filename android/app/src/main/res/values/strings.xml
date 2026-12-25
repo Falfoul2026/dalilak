@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">دليلك</string>
-    <string name="title_activity_main">دليلك</string>
+    <string name="app_name">شو هون</string>
+    <string name="title_activity_main">شو هون</string>
     <string name="package_name">be.dalilak.app</string>
     <string name="custom_url_scheme">be.dalilak.app</string>
 </resources>

@@ -69,14 +69,14 @@ jobs:
             echo "Download refused, trying again in $wait s"; sleep "$wait"
           done
           mkdir -p out
-          cp android/app/build/outputs/apk/trial/app-trial.apk "out/dalilak-$version-test.apk"
+          cp android/app/build/outputs/apk/trial/app-trial.apk "out/shuhon-$version-test.apk"
       - uses: actions/upload-artifact@v7
         with:
-          path: out/dalilak-${{ env.VERSION }}-test.apk
+          path: out/shuhon-${{ env.VERSION }}-test.apk
           archive: false
           if-no-files-found: error
       - name: Start the test APK on an emulator
-        run: bash scripts/android-smoke.sh "out/dalilak-$VERSION-test.apk" out/smoke.png
+        run: bash scripts/android-smoke.sh "out/shuhon-$VERSION-test.apk" out/smoke.png
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -112,20 +112,20 @@ jobs:
           export DALILAK_KEY_PASSWORD="$(jq -r .keyPassword <<<"$json")"
           unset json ANDROID_SIGNING
           (cd android && ./gradlew --no-daemon bundleRelease)
-          cp android/app/build/outputs/bundle/release/app-release.aab "out/dalilak-$VERSION.aab"
+          cp android/app/build/outputs/bundle/release/app-release.aab "out/shuhon-$VERSION.aab"
           # An unsigned bundle would only be refused later, by Google Play.
-          sha1=$(keytool -printcert -jarfile "out/dalilak-$VERSION.aab" | sed -n 's/^[[:space:]]*SHA1: //p' | head -1)
+          sha1=$(keytool -printcert -jarfile "out/shuhon-$VERSION.aab" | sed -n 's/^[[:space:]]*SHA1: //p' | head -1)
           [ -n "$sha1" ] || { echo "::error::The .aab is not signed."; exit 1; }
           {
-            echo "### دليلك $VERSION ($VERSION_CODE) جاهز ✅"
-            echo "- \`dalilak-$VERSION.aab\`: ارفعه على Google Play"
-            echo "- \`dalilak-$VERSION-test.apk\`: للتجربة على الموبايل"
+            echo "### شو هون $VERSION ($VERSION_CODE) جاهز ✅"
+            echo "- \`shuhon-$VERSION.aab\`: ارفعه على Google Play"
+            echo "- \`shuhon-$VERSION-test.apk\`: للتجربة على الموبايل"
             echo
             echo "SHA-1 (Play Console → App integrity → Upload key certificate): \`$sha1\`"
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         with:
-          path: out/dalilak-${{ env.VERSION }}.aab
+          path: out/shuhon-${{ env.VERSION }}.aab
           archive: false
           if-no-files-found: error

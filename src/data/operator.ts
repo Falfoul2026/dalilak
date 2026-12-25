@@ -1,4 +1,4 @@
-// Who runs Dalilak, shown in the privacy policy, the terms and the contact page (Belgian law: name, address,
+// Who runs Shuhon, shown in the privacy policy, the terms and the contact page (Belgian law: name, address,
 // company number, email). Empty lines are not shown: fill them in as soon as Yousef gives the official details.
 export const OPERATOR = {
   /** Full legal name of the person or company. */
