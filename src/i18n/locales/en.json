@@ -16,6 +16,7 @@
     "searchPlaceholder": "Search: restaurant, halal butcher, doctor…",
     "allCategories": "All",
     "allProvinces": "All cities",
+    "chooseCity": "Choose your city",
     "choicePlaces": "Find places",
     "choicePlacesSub": "Restaurants, butchers, doctors, mosques…",
     "choiceMarket": "Buy & sell",
@@ -36,11 +37,11 @@
     "sweets": "Sweets & pastries",
     "cloth": "Clothing",
     "beauty": "Barbers & beauty",
-    "doc": "Doctors",
+    "doc": "Doctors & health",
     "legal": "Lawyers & translators",
     "travel": "Travel & money transfer",
     "shipping": "Shipping & Furniture Moving",
-    "edu": "Mosques & associations"
+    "edu": "Mosques, schools, groups"
   },
   "provinces": {
     "brussels": "Brussels",
@@ -1146,6 +1147,7 @@
     "kind_mosque": "Mosques",
     "kind_association": "Associations",
     "kind_school": "Schools and institutes",
+    "kind_arabicSchool": "Arabic lessons",
     "kind_lawyer": "Lawyers",
     "kind_translator": "Translators",
     "kind_accountant": "Accountants",
@@ -1155,6 +1157,7 @@
     "kind_womenChildren": "Doctors for women and children",
     "kind_pharmacy": "Pharmacies",
     "kind_hospital": "Hospitals",
+    "kind_hijama": "Hijama (cupping)",
     "kind_butcher": "Butchers",
     "kind_supermarket": "Supermarkets and groceries"
   },

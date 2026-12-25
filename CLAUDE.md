@@ -115,7 +115,7 @@
   - `BrunoFab` is 64 px and fully visible at rest (Yousef, 22 Dec 2026: the docked one was not noticed); he slips aside while scrolling
     and settles where he covers the fewest buttons; hidden on forms and while typing.
   - Home keeps small buttons to Bruno's channels in his card at the top (`BrunoSection`).
-  - One city filter everywhere (`ProvinceSelect`), one spelling per city (`src/data/cities.ts`: show cities with `cityLabel`).
+  - One city filter everywhere (`ProvinceSelect`, a big button with a pin; on Home above the categories: tester feedback 25 Dec 2026), one spelling per city (`src/data/cities.ts`: show cities with `cityLabel`).
   - Valuable ads (business, property, car, rental, or 1,000 €+) need a photo and a known seller to go live (`assert_ad_ready` in SQL,
     `src/lib/adDetails.ts` for the fields). The ad page shows a scam warning before the contact form.
   - Operator identity and `PRICES_INCLUDE_TAX`: `src/data/operator.ts` (used in privacy, terms, `/contact`). Terms of ads: `AdTerms`.
@@ -130,3 +130,6 @@
   text + `i18n` jsonb with the other languages. Always show them with `trText()` (`src/lib/i18nText.ts`), never the raw field. The admin
   fills them in `TranslationsBox` (Google Translate link, free; no paid translation service). A trigger drops translations when the original
   changes. An Arabic text without translation gets a «Translate» link (`TranslateLink`).
+- Hijama and Arabic lessons (tester feedback 24 Dec 2026): places with `type_label` «حجامة» (category doc) and «تعليم العربي» (edu), added by
+  `supabase/snippets/add-hijama-arabic-schools.sql`; use exactly these labels in /admin, search and «اسأل برونو» go by them. Hijama: only places
+  whose own page names a nurse, doctor or physiotherapist.

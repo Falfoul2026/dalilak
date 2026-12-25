@@ -8,6 +8,7 @@ import { mainCity } from '../data/cities'
 import type { CountryCode } from '../data/countries'
 import { LAUNCH_PROVINCE_SLUGS, OTHER_PROVINCE_SLUGS, REGIONS, countryOfRegion } from '../data/provinces'
 import { currentCountry, useCountry } from '../lib/country'
+import { IconChevronDown, IconMap } from './Icons'
 
 /** Grid of icon tiles; tapping the selected tile again shows everything. */
 export function TileGrid<T extends string>({ items, value, onChange, label }: {
@@ -70,15 +71,18 @@ export function ProvinceSelect({ value, onChange, id = 'province', extra = [] }:
     const of = countryOfRegion(value)
     if (of && of !== currentCountry()) onChange(null)
   }, [value, country]) // eslint-disable-line react-hooks/exhaustive-deps
+  // Looks like a button with a pin (tester feedback, 25 Dec 2026: the plain list was not noticed). The select fills the whole box.
   return (
-    <>
-      <label className="visually-hidden" htmlFor={id}>{t('home.allProvinces')}</label>
-      <select id={id} className="select" value={value ?? ''} onChange={(e) => onChange(e.target.value || null)}>
+    <div className={value ? 'city-pick city-pick--on' : 'city-pick'}>
+      <span className="city-pick__pin"><IconMap size={24} /></span>
+      <label className="city-pick__label" htmlFor={id}>{t('home.chooseCity')}</label>
+      <select id={id} className="city-pick__select" value={value ?? ''} onChange={(e) => onChange(e.target.value || null)}>
         <option value="">{t('home.allProvinces')}</option>
         <RegionOptions country={country} />
         {extra.map((c) => <option key={c} value={c}>{c}</option>)}
       </select>
-    </>
+      <span className="city-pick__arrow"><IconChevronDown size={20} /></span>
+    </div>
   )
 }
 

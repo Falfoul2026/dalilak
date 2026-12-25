@@ -16,6 +16,7 @@
     "searchPlaceholder": "Zoek: restaurant, halal slager, dokter…",
     "allCategories": "Alles",
     "allProvinces": "Alle steden",
+    "chooseCity": "Kies je stad",
     "choicePlaces": "Adressen zoeken",
     "choicePlacesSub": "Restaurants, slagers, artsen, moskeeën…",
     "choiceMarket": "Kopen & verkopen",
@@ -36,11 +37,11 @@
     "sweets": "Oosterse zoetigheden",
     "cloth": "Kleding",
     "beauty": "Kapper en schoonheid",
-    "doc": "Artsen",
+    "doc": "Artsen en gezondheid",
     "legal": "Advocaten en vertalers",
     "travel": "Reizen en geldtransfers",
     "shipping": "Verzending en verhuizing",
-    "edu": "Moskeeën en verenigingen"
+    "edu": "Moskeeën, scholen, vzw’s"
   },
   "provinces": {
     "brussels": "Brussel",
@@ -1146,6 +1147,7 @@
     "kind_mosque": "Moskeeën",
     "kind_association": "Verenigingen",
     "kind_school": "Scholen en instituten",
+    "kind_arabicSchool": "Arabische lessen",
     "kind_lawyer": "Advocaten",
     "kind_translator": "Vertalers",
     "kind_accountant": "Boekhouders",
@@ -1155,6 +1157,7 @@
     "kind_womenChildren": "Artsen voor vrouwen en kinderen",
     "kind_pharmacy": "Apotheken",
     "kind_hospital": "Ziekenhuizen",
+    "kind_hijama": "Hijama",
     "kind_butcher": "Slagers",
     "kind_supermarket": "Supermarkten en kruideniers"
   },
