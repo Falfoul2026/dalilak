@@ -33,6 +33,9 @@
 - Hosting (decision by Yousef, Dec 2026, Netlify out of credits): GitHub Pages at https://falfoul2026.github.io/dalilak/
   (`.github/workflows/pages.yml`, folder `/dalilak/` via `SITE_BASE`, nested `page/index.html`). Never hard-code "/" paths:
   use router links, `import.meta.env.BASE_URL`, `stripBase`/`siteHref` (src/i18n/langs.ts). Netlify files are kept untouched.
+  Own domain (Yousef bought shuhon.com, .be, .eu at Combell, 26 Dec 2026): shuhon.com is the main address, the others forward. The Pages
+  workflow follows Settings → Pages by itself (base path empty on an own domain, `VITE_NESTED=1` keeps folder pages, so old addresses that
+  end with "/" still work). GitHub redirects the old github.io address. Shop links in banners are recognised on both addresses (`OWN_SITES`).
 - Scheduled jobs run on GitHub Actions (`.github/workflows/jobs.yml` → `scripts/jobs.ts`): reminders, form emails, test
   reminders. Secrets (`SUPABASE_SERVICE_ROLE_KEY`, `GMAIL_APP_PASSWORD`, `REMINDER_REPLY_TO`) only as repository secrets.
 - Contact forms (migration 0014) are stored in Supabase (`submit_contact`, admin reads `/admin/messages`), no Netlify Forms.

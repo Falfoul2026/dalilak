@@ -61,10 +61,10 @@ export function bannerImageUrl(path: string): string {
 
 /** A banner can open a shop page of Shuhon (chosen in the admin): stored as the shop's public https address,
  *  opened inside the app/site by the router. */
-const DEFAULT_SITE = 'https://falfoul2026.github.io/dalilak'
+const OWN_SITES = ['https://falfoul2026.github.io/dalilak', 'https://shuhon.com']
 const siteUrls = (): string[] => {
   const env = ((import.meta.env.VITE_SITE_URL as string | undefined) ?? '').replace(/\/$/, '')
-  return [...new Set([env, DEFAULT_SITE].filter((u) => /^https:\/\//i.test(u)))]
+  return [...new Set([env, ...OWN_SITES].filter((u) => /^https:\/\//i.test(u)))]
 }
 
 export function shopLink(slug: string): string {

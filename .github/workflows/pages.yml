@@ -44,6 +44,8 @@ jobs:
       - run: npm test
       - name: Build
         env:
+          # Follows Settings → Pages: "/dalilak" on github.io, empty on an own domain.
+          VITE_NESTED: '1'
           SITE_BASE: ${{ steps.pages.outputs.base_path }}/
           VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
