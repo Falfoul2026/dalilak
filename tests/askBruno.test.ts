@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { normalize, understand } from '../src/lib/askBruno'
+import data from '../data/dalilak-data.json'
+import { provinceOfCity } from '../src/data/cities'
+import { fixTypos, normalize, pickPlaces, sound, understand, type PlaceText } from '../src/lib/askBruno'
 
 describe('askBruno.understand', () => {
   it('Arabic: category + city, prefixes and spelling variants', () => {
@@ -20,5 +22,93 @@ describe('askBruno.understand', () => {
   })
   it('normalize', () => {
     expect(normalize('  Liège, أهلاً!  ')).toBe('liege اهلا')
+  })
+})
+
+interface Raw { id: number; n: string; c: string; p: string; city: string | null; t: string; a: string | null; d?: string }
+const PLACES: PlaceText[] = (data as Raw[]).map((x) => ({
+  id: x.id, name: x.n, category: x.c, type_label: x.t, province: provinceOfCity(x.p) ?? provinceOfCity(x.city) ?? x.p, city: x.city, address: x.a,
+  description: x.d ? { ar: x.d } : null,
+}))
+const ask = (text: string) => { const q = understand(text); return { q, ...pickPlaces(q, PLACES) } }
+const types = (text: string) => [...new Set(ask(text).places.map((p) => p.type_label))]
+
+describe('askBruno.pickPlaces, on the imported places', () => {
+  it('a mosque is a mosque, not an association (Yousef, 24 Dec 2026)', () => {
+    for (const q of ['مسجد', 'مساجد', 'وين أقرب جامع', 'المساجد', 'mosquée', 'moskee', 'mosque', 'where can I pray']) {
+      const { places } = ask(q)
+      expect(places.length, q).toBeGreaterThanOrEqual(40)
+      for (const p of places) expect(`${p.type_label} ${p.name}`, q).toMatch(/مسجد|moskee/i)
+    }
+    expect(types('جمعيات خيرية')).not.toContain('مسجد')
+  })
+  it('an accountant is not a lawyer', () => {
+    for (const q of ['محاسب', 'محاسب عربي', 'بدي محاسبين', 'مكتب محاسبة ببروكسل', 'comptable', 'fiduciaire', 'boekhouder', 'accountant']) expect(types(q), q).toEqual(['محاسب'])
+    for (const q of ['محامي', 'محامين', 'محامي طلاق', 'avocat', 'advocaat', 'lawyer']) expect(types(q), q).toEqual(['محامي'])
+    expect(types('مترجم محلف')).toEqual(['مترجم'])
+  })
+  it('two kinds in one question: the first answers show both', () => {
+    expect(ask('محاسب أو محامي').places.slice(0, 2).map((p) => p.type_label)).toEqual(['محاسب', 'محامي'])
+  })
+  it('doctors by speciality', () => {
+    expect(types('دكتور أسنان')).toEqual(['طبيب أسنان'])
+    expect(types('أخصائي نفسي')).toEqual(['أخصائي نفسي'])
+    expect(types('طبيب أطفال')).toEqual(['نساء وأطفال'])
+    expect(types('دكتور')).not.toContain('طبيب أسنان')
+    expect(types('دكتور')).not.toContain('أخصائي نفسي')
+    expect(ask('دكتور عيون').missing.map((w) => w.raw)).toEqual(['عيون'])
+  })
+  it('a kind that is not in the directory gives nothing, never something else', () => {
+    for (const q of ['صيدلية', 'مستشفى', 'جامعة', 'بنك', 'taxi']) expect(ask(q).places, q).toEqual([])
+  })
+  it('food: descriptions, dishes and names written in Arabic', () => {
+    expect(ask('منسف').places.map((p) => p.id)).toEqual([1])
+    expect(ask('مطعم فلفول').places.map((p) => p.id)).toContain(1)
+    expect(ask('مطعم بلدي').places.map((p) => p.name)).toEqual(['Baladi'])
+    expect(types('مطعم لبناني')).toContain('مطعم لبناني')
+    expect(types('مطعم لبناني')).not.toContain('مطعم سوري')
+    expect(ask('شاورما')).toMatchObject({ q: { category: 'food' }, missing: [{ raw: 'شاورما' }] })
+    expect(ask('halal restaurant').q.category).toBe('food')
+    for (const p of ask('ملحمة حلال').places) expect(normalize(`${p.type_label} ${p.name}`)).toMatch(/ملحمه|boucherie/)
+  })
+  it('communes, postcodes, and a wider place only when there is nothing there', () => {
+    for (const q of ['مسجد بمولنبيك', 'mosquée à Molenbeek', 'مسجد 1080']) expect(ask(q), q).toMatchObject({ where: 'asked', q: { city: 'Molenbeek-Saint-Jean', province: 'brussels' } })
+    expect(ask('مسجد سان جيل').q.city).toBe('Saint-Gilles')
+    const far = ask('محاسب بأنتويرب')
+    expect(far.where).toBe('wider')
+    expect(far.places).toHaveLength(1)
+    expect(understand('جيت جديد على بلجيكا')).toMatchObject({ province: null, pages: ['newcomer'] })
+  })
+})
+
+describe('askBruno: pages and mistakes', () => {
+  it('a job or a business for sale is not a restaurant', () => {
+    for (const q of ['شغل بمطعم', 'مطعم بدو موظفين']) expect(understand(q), q).toMatchObject({ kinds: [], pages: ['jobs'] })
+    expect(understand('مطعم للبيع').kinds).toEqual([])
+    expect(understand('avocat droit du travail').kinds).toEqual(['lawyer'])
+    expect(understand('محامي عمل')).toMatchObject({ kinds: ['lawyer'], pages: [] })
+  })
+  it('hello and thanks are not searched', () => {
+    for (const q of ['مرحبا', 'شكراً برونو', 'السلام عليكم', 'bonjour']) expect(understand(q), q).toMatchObject({ kinds: [], pages: [], words: [] })
+  })
+  it('typing mistakes', () => {
+    const fix = (s: string) => fixTypos(s, understand(s))
+    expect(fix('مسجذ ببروكسل')).toBe('مسجد ببروكسل')
+    expect(understand('restorant').kinds).toEqual(['food'])
+    expect(understand(fix('advokaat') ?? '').kinds).toEqual(['lawyer'])
+    expect(fix('جامعة')).toBeNull()
+    expect(fix('Carrefour')).toBeNull()
+  })
+  it('sound', () => {
+    expect(sound('بلدي')).toBe(sound('baladi'))
+    expect(sound('فلفول')).toBe(sound('falfoul'))
+  })
+  it('German, Spanish and Italian', () => {
+    expect(understand('Ich suche einen Zahnarzt in Brüssel')).toMatchObject({ category: 'doc', province: 'brussels', rest: '' })
+    expect(understand('Carnicería halal en Lieja')).toMatchObject({ category: 'meat', province: 'liege', rest: '' })
+    expect(understand('Mi serve un avvocato')).toMatchObject({ category: 'legal', rest: '' })
+    expect(understand('Busco piso en Amberes')).toMatchObject({ category: null, province: 'antwerp', pages: ['housing'], rest: '' })
+    expect(understand('ristorante in vendita').pages).toContain('shops')
+    expect(understand('Casablanca').pages).toEqual([])
   })
 })
