@@ -112,3 +112,21 @@ describe('askBruno: pages and mistakes', () => {
     expect(understand('Casablanca').pages).toEqual([])
   })
 })
+
+describe('hijama and Arabic lessons (tester feedback, 24 Dec 2026)', () => {
+  const place = (id: number, name: string, category: string, type_label: string): PlaceText => ({ id, name, category, type_label, province: 'brussels', city: 'Bruxelles', address: null })
+  const all = [...PLACES, place(9001, 'Hijama Bruxelles', 'doc', 'حجامة'), place(9002, 'Centre Médical Les Jasmins', 'doc', 'حجامة'), place(9003, 'École arabe ACBB', 'edu', 'تعليم العربي')]
+  const ids = (text: string) => { const q = understand(text); return pickPlaces(q, all).places.map((p) => p.id) }
+  it('hijama gives only hijama, and a doctor is not hijama', () => {
+    for (const q of ['حجامة', 'بدي أعمل حجامة ببروكسل', 'وين في حجامه', 'hijama', 'où faire la hijama', 'cupping']) expect(ids(q), q).toEqual([9001, 9002])
+    for (const q of ['دكتور', 'médecin']) expect(ids(q), q).not.toContain(9002)
+  })
+  it('Arabic lessons are found in every language', () => {
+    for (const q of ['تعليم عربي', 'بدي مدرسة عربي للأولاد', 'دروس عربي', "cours d'arabe", "école pour apprendre l'arabe", 'école arabe', 'Arabische les', 'learn Arabic', 'Arabic lessons']) expect(ids(q), q).toContain(9003)
+    expect(ids("cours d'arabe à Bruxelles")).toEqual([9003])
+  })
+  it('«عربي» with another kind is still only the language spoken', () => {
+    expect(ids('دكتور عربي')).not.toContain(9003)
+    expect(ids('مسجد')).not.toContain(9003)
+  })
+})
