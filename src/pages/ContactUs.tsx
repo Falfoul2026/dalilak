@@ -4,7 +4,7 @@ import { OperatorBox } from '../components/OperatorBox'
 import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
 
-/** «تواصل معنا»: the email address, who runs Dalilak, and the right form for each subject. */
+/** «تواصل معنا»: the email address, who runs Shuhon, and the right form for each subject. */
 export function Component() {
   const t = useT()
   const lang = useLang()

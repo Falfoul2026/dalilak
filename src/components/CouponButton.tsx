@@ -5,7 +5,7 @@ import { useLang, useT } from '../i18n'
 import { localePath } from '../i18n/langs'
 import { trText } from '../lib/i18nText'
 import { reviewPath } from '../lib/reviews'
-import { couponCode } from '../lib/owner'
+import { couponCode, couponQrText } from '../lib/owner'
 import type { Offer } from '../lib/offers'
 
 /** «اعرض الكوبون»: a code (and its QR) for this offer, made once on this phone. The shop checks it once in its dashboard. */
@@ -19,7 +19,7 @@ export function CouponButton({ o }: { o: Offer }) {
     if (!open) return
     const c = couponCode(o.id)
     setCode(c)
-    QRCode.toString(`DALILAK-${o.id}-${c}`, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0b5d5b', light: '#ffffff' } })
+    QRCode.toString(couponQrText(o.id, c), { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0b5d5b', light: '#ffffff' } })
       .then(setSvg).catch(() => setSvg(''))
   }, [open, o.id])
   useEffect(() => {
@@ -39,7 +39,7 @@ export function CouponButton({ o }: { o: Offer }) {
             {svg && <div className="coupon__qr" dangerouslySetInnerHTML={{ __html: svg }} />}
             <p className="coupon__code" dir="ltr">{code}</p>
             <p className="muted coupon__hint">{t('coupon.hint')}</p>
-            {code && <Link className="btn-link" to={localePath(lang, reviewPath(`DALILAK-${o.id}-${code}`))}>⭐ {t('review.afterVisit')}</Link>}
+            {code && <Link className="btn-link" to={localePath(lang, reviewPath(couponQrText(o.id, code)))}>⭐ {t('review.afterVisit')}</Link>}
             <button type="button" className="btn btn--block" onClick={() => setOpen(false)}>{t('coupon.close')}</button>
           </div>
         </div>

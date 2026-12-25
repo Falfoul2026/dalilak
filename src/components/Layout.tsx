@@ -60,7 +60,7 @@ function Shell({ lang }: { lang: Lang }) {
           <Link to={localePath(lang, '/')} className="brand">
             <Logo className="brand__logo" />
             {/* The logo is the same in every language (Yousef, 22 Dec 2026). */}
-            <span className="brand__name" lang="en" dir="ltr">Dalilak</span>
+            <span className="brand__name" lang="en" dir="ltr">Shuhon</span>
           </Link>
           <div className="header__menus">
             <SavedLink />

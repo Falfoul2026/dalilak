@@ -20,8 +20,8 @@ export default defineConfig(({ mode }) => ({
       injectRegister: 'script-defer',
       includeAssets: ['icons/favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'دليلك',
-        short_name: 'دليلك',
+        name: 'شو هون',
+        short_name: 'شو هون',
         description: 'مطاعم ومحلات وخدمات بمكان واحد: ملاحم حلال، أطباء، محامون، مساجد وأكثر.',
         lang: 'ar',
         dir: 'rtl',

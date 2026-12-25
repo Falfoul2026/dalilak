@@ -1,4 +1,4 @@
-// Bruno, Yousef's bear, is the face of Dalilak (migration 0024): his pictures, his channel links and
+// Bruno, Yousef's bear, is the face of Shuhon (migration 0024): his pictures, his channel links and
 // «برونو بيرشّح», his pick of the week. Everything here is loaded in the browser only, and a missing table
 // (SQL not run yet) simply means "no links / no pick", never a broken page.
 import { withI18n, type I18nText } from './i18nText'

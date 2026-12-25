@@ -11,13 +11,13 @@ import en from '../src/i18n/locales/en.json'
 import { understand } from '../src/lib/askBruno'
 import { countryOfPhone, hasSettlingPages, inCountry, intlPhone } from '../src/lib/country'
 
-describe('Dalilak is for everyone', () => {
+describe('Shuhon is for everyone', () => {
   it.each([['ar', ar], ['fr', fr], ['nl', nl], ['en', en]])('%s', (_l, d) => {
     for (const s of [d.app.name, d.app.tagline, d.home.value, d.invite.text]) expect(s).not.toMatch(/بلجيك|belgi|عربي|جالية|arab/i)
   })
   it('app and web manifest', () => {
     expect(readFileSync('vite.config.ts', 'utf8')).not.toMatch(/بلجيك/)
-    expect(readFileSync('android/app/src/main/res/values/strings.xml', 'utf8')).toContain('<string name="app_name">دليلك</string>')
+    expect(readFileSync('android/app/src/main/res/values/strings.xml', 'utf8')).toContain('<string name="app_name">شو هون</string>')
   })
 })
 

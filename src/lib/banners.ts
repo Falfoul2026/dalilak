@@ -59,7 +59,7 @@ export function bannerImageUrl(path: string): string {
   return `${base}/storage/v1/object/public/banners/${path.split('/').map(encodeURIComponent).join('/')}`
 }
 
-/** A banner can open a shop page of Dalilak (chosen in the admin): stored as the shop's public https address,
+/** A banner can open a shop page of Shuhon (chosen in the admin): stored as the shop's public https address,
  *  opened inside the app/site by the router. */
 const DEFAULT_SITE = 'https://falfoul2026.github.io/dalilak'
 const siteUrls = (): string[] => {

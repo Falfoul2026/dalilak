@@ -10,7 +10,7 @@ import { todayBrussels } from '../../lib/offers'
 import { countryOfPhone, intlPhone } from '../../lib/country'
 import { euro } from '../../lib/fees'
 import {
-  ownerCheckin, ownerError, ownerGet, ownerKey, ownerRedeem, ownerSave, ownerSaveOffer, ownerSetBooking, setOwnerKey, waLink,
+  ownerCheckin, ownerError, ownerGet, ownerKey, ownerRedeem, ownerSave, ownerSaveOffer, ownerSetBooking, serverVisitCode, setOwnerKey, waLink,
   type BookingStatus, type CheckinResult, type OwnerData, type OwnerInfo, type OwnerOfferInput, type RedeemResult,
 } from '../../lib/owner'
 import { isSupabaseConfigured } from '../../lib/supabase'
@@ -177,7 +177,7 @@ function ScanBox({ k, data, reload }: P) {
   const canScan = typeof window !== 'undefined' && 'BarcodeDetector' in window && !!navigator.mediaDevices?.getUserMedia
 
   const handle = async (raw: string, how: 'booking' | 'coupon' = mode, offerId = offer) => {
-    const text = raw.trim().toUpperCase()
+    const text = serverVisitCode(raw)
     const coupon = /^DALILAK-(\d+)-([A-Z0-9]{6})$/.exec(text)
     try {
       if (coupon) {

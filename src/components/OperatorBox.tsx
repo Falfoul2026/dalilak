@@ -1,7 +1,7 @@
 import { OPERATOR } from '../data/operator'
 import { useT } from '../i18n'
 
-/** Who runs Dalilak and how to reach them (privacy, terms, contact page). Empty details are not shown. */
+/** Who runs Shuhon and how to reach them (privacy, terms, contact page). Empty details are not shown. */
 export function OperatorBox() {
   const t = useT()
   const rows = [

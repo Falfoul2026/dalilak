@@ -14,7 +14,7 @@ export function Component() {
   return <AdminGate><AdminPoster /></AdminGate>
 }
 
-/** Printable A5/A4 poster for a shop's window or counter: «لاقونا على دليلك» with a QR code to its page. */
+/** Printable A5/A4 poster for a shop's window or counter: «لاقونا على «شو هون» with a QR code to its page. */
 function AdminPoster() {
   const t = useT()
   const lang = useLang()
@@ -35,11 +35,11 @@ function AdminPoster() {
         <button type="button" className="btn" onClick={() => window.print()}>🖨️ {t('poster.print')}</button>
       </div>
       <div className="poster" dir="rtl">
-        <div className="poster__brand">📍 دليلك · Dalilak</div>
+        <div className="poster__brand">📍 شو هون · Shuhon</div>
         <div className="poster__name" dir="auto">{l.name}</div>
         <div className="poster__qr" dangerouslySetInnerHTML={{ __html: svg }} />
-        <div className="poster__cta">لاقونا على دليلك</div>
-        <div className="poster__langs">Retrouvez-nous sur Dalilak · Vind ons op Dalilak · Find us on Dalilak</div>
+        <div className="poster__cta">لاقونا على «شو هون»</div>
+        <div className="poster__langs">Retrouvez-nous sur Shuhon · Vind ons op Shuhon · Find us on Shuhon</div>
         <div className="poster__hint">امسح الكود بكاميرا التلفون · Scannez · Scan</div>
         <div className="poster__url" dir="ltr">{url.replace(/^https:\/\//, '')}</div>
       </div>

@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Dalilak",
+    "name": "Shuhon",
     "tagline": "Restaurants, winkels en diensten op één plek"
   },
   "nav": {
@@ -26,7 +26,7 @@
     "places": "adressen",
     "cities": "steden en gemeenten",
     "houseAddTitle": "Heb je een zaak? Voeg ze gratis toe",
-    "houseAddText": "Zo vinden klanten je op Dalilak.",
+    "houseAddText": "Zo vinden klanten je op Shuhon.",
     "houseAdTitle": "Jouw advertentie hier",
     "houseAdText": "Bekijk prijzen en looptijd →"
   },
@@ -148,12 +148,12 @@
   "pages": {
     "top": {
       "title": "Best beoordeeld",
-      "desc": "Google-scores, geen scores van Dalilak. Betalen verandert deze volgorde niet.",
+      "desc": "Google-scores, geen scores van Shuhon. Betalen verandert deze volgorde niet.",
       "how": "Hoe rangschikken we? Score + aantal reviews: 4,7 met 2.000 reviews komt vóór 5,0 met 3 reviews."
     },
     "picks": {
       "title": "Gesponsorde zaken",
-      "desc": "Betaalde advertentie: zaken met een Dalilak-abonnement. Hun plaats hangt niet af van hun beoordeling."
+      "desc": "Betaalde advertentie: zaken met een Shuhon-abonnement. Hun plaats hangt niet af van hun beoordeling."
     },
     "saved": {
       "title": "Bewaard",
@@ -172,17 +172,17 @@
     "deleteAccount": "Mijn account verwijderen"
   },
   "install": {
-    "ios": "Dalilak installeren op iPhone: tik op Delen en dan op ‘Zet op beginscherm’.",
+    "ios": "Shuhon installeren op iPhone: tik op Delen en dan op ‘Zet op beginscherm’.",
     "dismiss": "Sluiten",
     "title": "App installeren",
-    "button": "Installeer Dalilak op uw apparaat",
+    "button": "Installeer Shuhon op uw apparaat",
     "manual": "Open het browsermenu (⋮) en kies “App installeren” of “Toevoegen aan startscherm”.",
     "installed": "De app is op uw apparaat geïnstalleerd ✓"
   },
   "common": {
     "soon": "Binnenkort",
     "back": "Terug naar home",
-    "soonTitle": "Binnenkort op Dalilak",
+    "soonTitle": "Binnenkort op Shuhon",
     "translate": "Vertalen"
   },
   "notFound": {
@@ -231,7 +231,7 @@
     "languages": "Talen",
     "rating": "Beoordeling",
     "googleRating": "Google-score",
-    "appRating": "Dalilak-score",
+    "appRating": "Shuhon-score",
     "offer": "Speciale aanbieding",
     "about": "Over",
     "photos": "Foto’s",
@@ -243,7 +243,7 @@
     "claim": "Is dit jouw zaak? Claim ze",
     "linkCopied": "Link gekopieerd",
     "notFound": "Dit adres bestaat niet of is verborgen.",
-    "featuredNote": "Zaak met een Dalilak-abonnement",
+    "featuredNote": "Zaak met een Shuhon-abonnement",
     "whatsapp": "WhatsApp",
     "shareWhatsapp": "Delen via WhatsApp",
     "autoDesc": "{{kind}} in {{place}}, {{country}}.",
@@ -446,7 +446,7 @@
     "chooseShop": "— Kies de zaak —",
     "filterShops": "Zoek de zaak op naam",
     "offerTitle": "Titel van de aanbieding",
-    "offerTitleHint": "bv. Korting voor klanten van Dalilak",
+    "offerTitleHint": "bv. Korting voor klanten van Shuhon",
     "discountPercent": "Korting (%)",
     "offerConditions": "Beschrijving of voorwaarden (optioneel)",
     "offerActive": "Aanbieding actief (zichtbaar)",
@@ -521,7 +521,7 @@
     "invAmount": "Bedrag",
     "invTotal": "Totaal",
     "invUnchecked": "{{n}} bevestigde reservatie(s) niet gescand",
-    "invText": "Hallo {{name}}, je Dalilak-factuur voor reservaties van {{month}}: {{people}} personen × {{fee}} = {{total}}. Te betalen binnen 14 dagen. Bedankt!",
+    "invText": "Hallo {{name}}, je Shuhon-factuur voor reservaties van {{month}}: {{people}} personen × {{fee}} = {{total}}. Te betalen binnen 14 dagen. Bedankt!",
     "invHint": "Elke reservatie waarvan de code gescand is of die op \"klaar\" staat, telt. Bevestigde reservaties die nooit gescand zijn, krijgen ⚠️ zodat je kunt opvolgen met de zaak.",
     "fee_low_fee": "Kosten 1e schijf (€)",
     "fee_mid_from": "2e schijf vanaf prijs (€)",
@@ -579,7 +579,7 @@
     "bannerPreview": "Zo ziet de advertentie eruit",
     "bannerImageHint": "De advertentie is breed (4 op 1), dus boven en onder wordt de foto bijgesneden. Best: een brede foto van 1200×300.",
     "adPlace8": "In de lijst (na zaak 18)",
-    "linkShop": "Een zaak in Dalilak",
+    "linkShop": "Een zaak in Shuhon",
     "linkShopPick": "Kies de zaak",
     "linkShopHint": "Wie op de advertentie tikt, opent de pagina van deze zaak.",
     "arabicTitle": "Arabisch gecontroleerd?",
@@ -616,12 +616,12 @@
     "reportLink": "Foute info of gesloten zaak melden"
   },
   "legal": {
-    "privacyBody": "Dalilak vraagt geen account en gebruikt geen trackingcookies. We tellen alleen anoniem paginabezoeken, klikken op bellen en route, en zoekopdrachten, zonder gegevens over jou. De gegevens staan bij Supabase (EU) en de site bij GitHub Pages. De info over zaken komt van Google Maps of van de zaken zelf. Om info van een zaak te verbeteren of te verwijderen, neem contact op. Als je een formulier stuurt (zaak toevoegen, melden, adverteren, verkopen, feedback), ontvangen we de naam, het e-mailadres of telefoonnummer en het bericht dat je schrijft, alleen om je te antwoorden; we verkopen of delen ze niet. Feedback kan zonder naam, e-mail of telefoon; we ontvangen dan alleen ook de pagina en de taal waaruit je ze stuurt, en of het via de app of de website was. Enige uitzondering: solliciteer je op een vacature, dan sturen we je sollicitatie alleen door naar die werkgever. Als je een tafel of afspraak reserveert, gaan je naam, nummer en de details alleen naar die zaak, om te bevestigen. Om ze te laten verwijderen, mail naar daliladapp@gmail.com: we verwijderen ze binnen 30 dagen.",
-    "termsBody": "Dalilak is een gratis gids. We doen ons best om de info juist te houden, maar ze kan wijzigen: check bij de zaak voor je gaat. Zaken met ‘Advertentie · Uitgelicht’ hebben een Dalilak-abonnement (betaalde vermelding). De rangorde ‘Best beoordeeld’ hangt niet af van betaling. Advertenties ‘Kopen & verkopen’: Dalilak brengt alleen partijen in contact en geeft geen garantie op wat te koop staat; controleer zelf voor je koopt.",
+    "privacyBody": "Shuhon vraagt geen account en gebruikt geen trackingcookies. We tellen alleen anoniem paginabezoeken, klikken op bellen en route, en zoekopdrachten, zonder gegevens over jou. De gegevens staan bij Supabase (EU) en de site bij GitHub Pages. De info over zaken komt van Google Maps of van de zaken zelf. Om info van een zaak te verbeteren of te verwijderen, neem contact op. Als je een formulier stuurt (zaak toevoegen, melden, adverteren, verkopen, feedback), ontvangen we de naam, het e-mailadres of telefoonnummer en het bericht dat je schrijft, alleen om je te antwoorden; we verkopen of delen ze niet. Feedback kan zonder naam, e-mail of telefoon; we ontvangen dan alleen ook de pagina en de taal waaruit je ze stuurt, en of het via de app of de website was. Enige uitzondering: solliciteer je op een vacature, dan sturen we je sollicitatie alleen door naar die werkgever. Als je een tafel of afspraak reserveert, gaan je naam, nummer en de details alleen naar die zaak, om te bevestigen. Om ze te laten verwijderen, mail naar daliladapp@gmail.com: we verwijderen ze binnen 30 dagen.",
+    "termsBody": "Shuhon is een gratis gids. We doen ons best om de info juist te houden, maar ze kan wijzigen: check bij de zaak voor je gaat. Zaken met ‘Advertentie · Uitgelicht’ hebben een Shuhon-abonnement (betaalde vermelding). De rangorde ‘Best beoordeeld’ hangt niet af van betaling. Advertenties ‘Kopen & verkopen’: Shuhon brengt alleen partijen in contact en geeft geen garantie op wat te koop staat; controleer zelf voor je koopt.",
     "contactLine": "Contact over privacy, of om info te verbeteren of te verwijderen:",
-    "appNote": "De Android-app van Dalilak toont dezelfde inhoud als de website, vraagt geen bijzondere toestemmingen (geen locatie, contacten of camera) en verzamelt geen persoonsgegevens, behalve wat je zelf in een formulier schrijft (zie hierboven). De Ramadantijden (imsak, iftar) worden op je toestel berekend.",
-    "operatorTitle": "Wie beheert Dalilak?",
-    "operatorIntro": "Dalilak – website en app, beheerd vanuit België.",
+    "appNote": "De Android-app van Shuhon toont dezelfde inhoud als de website, vraagt geen bijzondere toestemmingen (geen locatie, contacten of camera) en verzamelt geen persoonsgegevens, behalve wat je zelf in een formulier schrijft (zie hierboven). De Ramadantijden (imsak, iftar) worden op je toestel berekend.",
+    "operatorTitle": "Wie beheert Shuhon?",
+    "operatorIntro": "Shuhon – website en app, beheerd vanuit België.",
     "opName": "Verantwoordelijke",
     "opAddress": "Adres",
     "opCompany": "Ondernemingsnummer (KBO)",
@@ -643,7 +643,7 @@
     "back": "Alle advertenties",
     "adNumber": "Advertentie nr. {{id}}",
     "notFound": "Deze advertentie bestaat niet of is verborgen.",
-    "middleman": "Dalilak regelt het contact tussen jou en de verkoper.",
+    "middleman": "Shuhon regelt het contact tussen jou en de verkoper.",
     "sellTitle": "Iets verkopen",
     "sellIntro": "Verkoopt u een zaak, vastgoed, een auto of spullen? Vul het formulier in: wij plaatsen de advertentie en volgen de kopers op.",
     "sellSteps": "Vul hieronder de details in. Na ons antwoord stuur je de foto’s (max. 8). Zaken, vastgoed, auto’s, verhuur en alles vanaf € 1.000: geen publicatie zonder foto’s en zonder dat we de verkoper kennen.",
@@ -652,13 +652,13 @@
     "seller_owner": "Eigenaar",
     "seller_broker": "Tussenpersoon",
     "seller_shop": "Zaak of bedrijf",
-    "sellerNote": "De identiteit van de verkoper is bekend bij Dalilak.",
+    "sellerNote": "De identiteit van de verkoper is bekend bij Shuhon.",
     "details": "Details",
     "safeTitle": "Pas op voor oplichting",
     "safe1": "Betaal geen voorschot voor je het goed of de plaats zelf gezien hebt.",
     "safe2": "Stuur nooit je identiteitskaart, kaartnummer of bankcode door.",
     "safe3": "Zaken, vastgoed, auto’s: vraag de documenten en teken een schriftelijk contract voor je betaalt.",
-    "safe4": "Dalilak vraagt je nooit om via ons te betalen. Twijfel je? Meld het ons."
+    "safe4": "Shuhon vraagt je nooit om via ons te betalen. Twijfel je? Meld het ons."
   },
   "adCategories": {
     "business": "Zaken te koop",
@@ -692,7 +692,7 @@
     "ad": "Advertentie",
     "advertise": "Adverteer bij ons",
     "pageTitle": "Adverteer bij ons",
-    "pageIntro": "Toon je zaak aan de bezoekers van Dalilak: een banner met afbeelding, titel en link op de homepage.",
+    "pageIntro": "Toon je zaak aan de bezoekers van Shuhon: een banner met afbeelding, titel en link op de homepage.",
     "point1": "Kleine banners op meerdere plaatsen op de homepage, gemarkeerd als ‘Advertentie’.",
     "point2": "Een afbeelding en titel, met een link naar uw website.",
     "point3": "Jij kiest de periode (van datum tot datum); daarna verdwijnt hij vanzelf.",
@@ -859,9 +859,9 @@
   },
   "invite": {
     "title": "Nodig je vrienden uit",
-    "desc": "Stuur Dalilak naar familie en vrienden via WhatsApp: hoe meer mensen, hoe beter de gids.",
+    "desc": "Stuur Shuhon naar familie en vrienden via WhatsApp: hoe meer mensen, hoe beter de gids.",
     "button": "Versturen via WhatsApp",
-    "text": "Ontdek Dalilak: restaurants, halal slagers, dokters, advocaten en aanbiedingen, gratis en op één plek 👇"
+    "text": "Ontdek Shuhon: restaurants, halal slagers, dokters, advocaten en aanbiedingen, gratis en op één plek 👇"
   },
   "poster": {
     "title": "QR-affiche van de zaak",
@@ -914,8 +914,8 @@
     "sendWaHint": "Stuur ze voor de snelheid ook via WhatsApp naar de zaak. De zaak bevestigt je reservering.",
     "sendWa": "Versturen via WhatsApp",
     "privacy": "Je naam en nummer gaan alleen naar deze zaak, om te bevestigen.",
-    "waTable": "Hallo {{shop}}, ik wil graag een tafel reserveren voor {{people}} personen op {{day}} om {{time}}. Naam: {{name}} (via Dalilak)",
-    "waAppointment": "Hallo {{shop}}, ik wil graag een afspraak op {{day}} om {{time}}. Naam: {{name}} (via Dalilak)",
+    "waTable": "Hallo {{shop}}, ik wil graag een tafel reserveren voor {{people}} personen op {{day}} om {{time}}. Naam: {{name}} (via Shuhon)",
+    "waAppointment": "Hallo {{shop}}, ik wil graag een afspraak op {{day}} om {{time}}. Naam: {{name}} (via Shuhon)",
     "codeTitle": "Reservatiecode",
     "codeHint": "Toon deze QR-code of de code aan de zaak bij aankomst. Maak een screenshot om hem te bewaren.",
     "waCode": "Reservatiecode: {{code}}"
@@ -942,9 +942,9 @@
   },
   "owner": {
     "title": "Zaakpaneel",
-    "noKey": "Open de privélink die Dalilak je stuurde.",
-    "noAccess": "Deze link werkt niet meer. Vraag een nieuwe link aan Dalilak.",
-    "notSubscribed": "Het zaakpaneel is voor abonnees. Je abonnement is afgelopen: neem contact op met Dalilak.",
+    "noKey": "Open de privélink die Shuhon je stuurde.",
+    "noAccess": "Deze link werkt niet meer. Vraag een nieuwe link aan Shuhon.",
+    "notSubscribed": "Het zaakpaneel is voor abonnees. Je abonnement is afgelopen: neem contact op met Shuhon.",
     "error": "Er ging iets mis. Probeer opnieuw.",
     "logout": "Afmelden op dit toestel",
     "viewPage": "Pagina bekijken",
@@ -1018,7 +1018,7 @@
     "adminOnce": "Kopieer de link nu: hij wordt niet meer getoond (je kunt een nieuwe maken).",
     "adminCopy": "Kopiëren",
     "adminSendWa": "Naar de zaak sturen via WhatsApp",
-    "adminWaText": "Hallo, hier is het zaakpaneel van {{shop}} op Dalilak (gegevens, uren, reservaties, aanbiedingen). Deel deze link niet:\n{{url}}",
+    "adminWaText": "Hallo, hier is het zaakpaneel van {{shop}} op Shuhon (gegevens, uren, reservaties, aanbiedingen). Deel deze link niet:\n{{url}}",
     "adminNewLink": "Nieuwe link (de oude stopt)",
     "adminMakeLink": "Link maken",
     "adminRevoke": "Link uitschakelen",
@@ -1045,7 +1045,7 @@
     "arrived": "Aangekomen ✓ ({{n}})",
     "monthFee": "Reservaties deze maand: {{people}} personen × {{fee}} = {{total}}",
     "bookingTermsTitle": "Voorwaarden voor reservaties via de app",
-    "bookingTerms": "Dalilak rekent {{fee}} per persoon die komt via een reservatie in de app (wanneer je de code scant of de reservatie \"klaar\" zet). Annulaties en no-shows tellen niet. Maandelijkse factuur, te betalen binnen 14 dagen.",
+    "bookingTerms": "Shuhon rekent {{fee}} per persoon die komt via een reservatie in de app (wanneer je de code scant of de reservatie \"klaar\" zet). Annulaties en no-shows tellen niet. Maandelijkse factuur, te betalen binnen 14 dagen.",
     "bookingTermsAccepted": "Reservatievoorwaarden aanvaard op {{date}}",
     "acceptBookingTerms": "Ik heb de reservatievoorwaarden gelezen en ga akkoord"
   },
@@ -1066,13 +1066,13 @@
   },
   "sellTerms": {
     "title": "Publicatievoorwaarden",
-    "t1": "Dalilak publiceert de advertentie na controle. We mogen elke advertentie die niet klopt of de regels breekt weigeren of verwijderen.",
+    "t1": "Shuhon publiceert de advertentie na controle. We mogen elke advertentie die niet klopt of de regels breekt weigeren of verwijderen.",
     "t2": "Eenmalige publicatiekosten volgens vraagprijs, zoals in de tabel \"Prijzen en kosten\" hierboven (bv. minder dan {{free}} is gratis). Geen commissie op de verkoop.",
     "t3": "De kosten worden betaald vóór de advertentie online komt (overschrijving of Payconiq). Na publicatie worden ze niet terugbetaald, ook niet als het artikel niet verkocht wordt.",
     "t4": "Verhoog je de prijs naar een hogere schijf, dan betaal je het verschil vóór we de advertentie aanpassen.",
     "t5": "\"Uitgelicht\" is optioneel: {{feat}} voor {{days}} dagen; je advertentie staat bovenaan met het label \"Uitgelicht\".",
-    "t6": "Je bent verantwoordelijk voor het artikel, de informatie en de foto's; het artikel moet van jou zijn en wettelijk verkocht mogen worden. Dalilak is geen partij bij de verkoop en geeft geen garantie.",
-    "t7": "Kopers nemen eerst contact op met Dalilak, dat hen met jou in contact brengt. Dubbele of nep-advertenties zijn verboden.",
+    "t6": "Je bent verantwoordelijk voor het artikel, de informatie en de foto's; het artikel moet van jou zijn en wettelijk verkocht mogen worden. Shuhon is geen partij bij de verkoop en geeft geen garantie.",
+    "t7": "Kopers nemen eerst contact op met Shuhon, dat hen met jou in contact brengt. Dubbele of nep-advertenties zijn verboden.",
     "t8": "Als je akkoord gaat, bewaren we het tijdstip van je akkoord en de versie van de voorwaarden bij je aanvraag, en vraag je ons de dienst meteen te starten.",
     "version": "Versie voorwaarden: {{v}}"
   },
@@ -1102,17 +1102,17 @@
     "pick2": "Met een woordje van Bruno, gemarkeerd als « Gesponsord » en « Advertentie »."
   },
   "bruno": {
-    "alt": "Bruno, de beer van Dalilak",
+    "alt": "Bruno, de beer van Shuhon",
     "welcomeClose": "Bruno zegt hallo. Tik om verder te gaan",
     "loading": "Bruno zoekt…",
-    "text": "Bruno is het gezicht van Dalilak. Volg zijn avonturen in Brussel en zijn ware verhalen.",
+    "text": "Bruno is het gezicht van Shuhon. Volg zijn avonturen in Brussel en zijn ware verhalen.",
     "latest": "De nieuwste video van Bruno",
     "pickTitle": "Bruno raadt aan",
     "pickWeek": "Bruno’s keuze van deze week",
     "pickSee": "Bekijk de pagina van de zaak →",
     "askTitle": "Vraag het Bruno",
     "askClose": "Sluiten",
-    "askHello": "Hoi! Ik ben Bruno 🐻 Zeg me wat je zoekt: restaurant, kapper, dokter, advocaat, slager… en ik zoek het voor je in Dalilak.",
+    "askHello": "Hoi! Ik ben Bruno 🐻 Zeg me wat je zoekt: restaurant, kapper, dokter, advocaat, slager… en ik zoek het voor je in Shuhon.",
     "askPlaceholder": "Bv.: een Syrisch restaurant in Brussel",
     "askSend": "Vragen",
     "askFoundOffers": "En er zijn ook aanbiedingen 🏷️",
@@ -1140,7 +1140,7 @@
     "askWider": "Niets gevonden voor « {{what}} » op deze plek ({{where}}). Deze zijn elders ({{n}}) 👇",
     "askMissing": "Ik vond « {{word}} » niet precies. Dit heb ik wel: {{what}} ({{n}}) 👇",
     "askMissingWider": "Ik vond « {{word}} » niet precies, en ook geen « {{what}} » op deze plek ({{where}}). Deze zijn elders ({{n}}) 👇",
-    "askEmpty": "Nog niet in Dalilak: {{what}} 😕 Misschien helpt dit:",
+    "askEmpty": "Nog niet in Shuhon: {{what}} 😕 Misschien helpt dit:",
     "askShowAll": "Alles bekijken ({{n}})",
     "askWhat": "Ik ben klaar 🐻 Wat zoek je? Schrijf het me of kies hier:",
     "kind_mosque": "Moskeeën",
@@ -1160,9 +1160,9 @@
   },
   "review": {
     "title": "Beoordeel je bezoek",
-    "intro": "Op Dalilak zijn reviews alleen echt: je kunt een zaak alleen beoordelen als je er echt geweest bent.",
+    "intro": "Op Shuhon zijn reviews alleen echt: je kunt een zaak alleen beoordelen als je er echt geweest bent.",
     "code": "Code van het bezoek",
-    "codeHint": "Het is de reservatiecode (DALILAK-B-…) of de couponcode die de zaak scande. Je vindt hem onder je reservatie of op de coupon.",
+    "codeHint": "Het is de reservatiecode (SHUHON-B-…) of de couponcode die de zaak scande. Je vindt hem onder je reservatie of op de coupon.",
     "stars": "Hoeveel sterren?",
     "starN": "{{n}} sterren",
     "body": "Wat vond je goed of minder goed?",
@@ -1174,7 +1174,7 @@
     "moderation": "Elke review wordt nagekeken voor hij online komt.",
     "thanks": "Bedankt! Je review over « {{shop}} » is ontvangen en komt online na controle.",
     "backToShop": "Terug naar de zaak",
-    "err_bad_code": "Verkeerde code. Kopieer hem zoals hij is, bv. DALILAK-B-K7MQ2P.",
+    "err_bad_code": "Verkeerde code. Kopieer hem zoals hij is, bv. SHUHON-B-K7MQ2P.",
     "err_bad_stars": "Kies het aantal sterren.",
     "err_not_found": "Geen bezoek gevonden met deze code.",
     "err_not_visited": "De zaak heeft je bezoek nog niet geregistreerd. Je kunt beoordelen nadat de code gescand is.",
@@ -1219,8 +1219,8 @@
   },
   "feedback": {
     "title": "Feedback geven",
-    "intro": "Vertel ons wat we moeten verbeteren of veranderen aan Dalilak. Zonder account, zonder naam.",
-    "barTitle": "Een opmerking over Dalilak?",
+    "intro": "Vertel ons wat we moeten verbeteren of veranderen aan Shuhon. Zonder account, zonder naam.",
+    "barTitle": "Een opmerking over Shuhon?",
     "barSub": "Iets werkt niet, ontbreekt, of je hebt een idee: laat het ons weten.",
     "topic": "Onderwerp",
     "topic_problem": "🛠️ Een probleem",
@@ -1231,7 +1231,7 @@
     "messageHint": "Bv.: ik vond geen tandarts in mijn stad, of een knop gaat niet open…",
     "contact": "E-mail of telefoon als je een antwoord wilt (optioneel)",
     "sent": "We hebben je opmerking ontvangen, bedankt ✓",
-    "sentSub": "We lezen elke opmerking en verbeteren Dalilak ermee.",
+    "sentSub": "We lezen elke opmerking en verbeteren Shuhon ermee.",
     "another": "Nog een opmerking sturen",
     "from": "Vanaf pagina",
     "via": "Verstuurd via",
@@ -1249,7 +1249,7 @@
     "rent": "Huur {{v}} €",
     "area": "{{v}} m²",
     "lease": "Huurtermijn: {{v}}",
-    "noBroker": "Dalilak plaatst de advertentie en geeft uw bericht door aan de verkoper. We onderhandelen niet en nemen geen deel van de verkoop: u maakt rechtstreeks afspraken met de verkoper.",
+    "noBroker": "Shuhon plaatst de advertentie en geeft uw bericht door aan de verkoper. We onderhandelen niet en nemen geen deel van de verkoop: u maakt rechtstreeks afspraken met de verkoper.",
     "sellTitle": "Uw zaak overlaten",
     "sellIntro": "Vul prijs, huur, oppervlakte en resterende huurtermijn in. We kijken de advertentie na, plaatsen ze in het Arabisch, Frans, Nederlands en Engels, en brengen geïnteresseerden rechtstreeks met u in contact.",
     "pkgTitle": "Het volledige pakket om uw zaak te verkopen",

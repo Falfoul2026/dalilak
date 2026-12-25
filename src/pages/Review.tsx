@@ -50,7 +50,7 @@ export function Component() {
       ) : (
         <form className="card form" onSubmit={(e) => void send(e)}>
           <label>{t('review.code')}
-            <input dir="ltr" required value={code} onChange={(e) => setCode(e.target.value)} placeholder="DALILAK-B-K7MQ2P" autoComplete="off" />
+            <input dir="ltr" required value={code} onChange={(e) => setCode(e.target.value)} placeholder="SHUHON-B-K7MQ2P" autoComplete="off" />
           </label>
           <p className="muted" style={{ margin: 0, fontSize: 13 }}>{t('review.codeHint')}</p>
           <fieldset className="star-pick">

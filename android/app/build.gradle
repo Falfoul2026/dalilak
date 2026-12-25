@@ -22,8 +22,8 @@ android {
         applicationId "be.dalilak.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 5
-        versionName "1.1.0"
+        versionCode 6
+        versionName "1.2.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -49,7 +49,7 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
-        // Test app for phones: same code and R8 as release, but its own id and name («دليلك تجربة»), so it installs
+        // Test app for phones: same code and R8 as release, but its own id and name («شو هون تجربة»), so it installs
         // beside the Google Play app. Signed with a throwaway debug key, never with the upload key.
         trial {
             initWith release
