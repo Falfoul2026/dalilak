@@ -3,7 +3,7 @@
 Play Console → Grow users → Store presence → Main store listing.
 Default language: Arabic (ar). Add French, Dutch and English under "Manage translations".
 Limits: app name 30, short description 80, full description 4000 characters.
-Screenshots: `store/screenshots/dalilak-ar-*.png` (Arabic + default) and `dalilak-fr-*.png` (French), 1080×1920.
+Screenshots: `store/screenshots/shuhon-ar-*.png` (Arabic + default) and `shuhon-fr-*.png` (French), 1080×1920.
 Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x500.png`.
 
 ## العربية (ar)
