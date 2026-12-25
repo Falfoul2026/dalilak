@@ -77,6 +77,31 @@ export async function searchListings(f: Filters, offset = 0, limit = PAGE_SIZE, 
   return rpcList('search_listings', args, country)
 }
 
+const PLACES_BATCH = 100 // the most one call returns
+const PLACES_MAX = 1000
+const PLACES_TTL = 5 * 60_000
+const placesCache = new Map<string, { at: number; list: Promise<Listing[]> }>()
+
+/** Every place of a category (or of the whole directory) in the visitor's country, best first. Kept for 5 minutes:
+ *  «اسأل برونو» chooses from it by what each place really is, which the text search cannot tell. */
+export function allPlaces(category: string | null, country: string | null = currentCountry()): Promise<Listing[]> {
+  const key = `${country}/${category}`
+  const hit = placesCache.get(key)
+  if (hit && Date.now() - hit.at < PLACES_TTL) return hit.list
+  const list = (async () => {
+    const out = new Map<number, Listing>()
+    for (let offset = 0; offset < PLACES_MAX; offset += PLACES_BATCH) {
+      const page = await searchListings({ q: '', category, province: null }, offset, PLACES_BATCH, country)
+      for (const l of page) out.set(l.id, l)
+      if (page.length < PLACES_BATCH) break
+    }
+    return [...out.values()]
+  })()
+  placesCache.set(key, { at: Date.now(), list })
+  list.catch(() => placesCache.delete(key)) // try again next time
+  return list
+}
+
 /** How many places match (migration 0026); null when the database cannot tell yet. */
 export async function countListings(f: Filters, country: string | null = currentCountry()): Promise<number | null> {
   const { data, error } = await db().rpc('count_listings', { q: f.q.trim() || null, p_category: f.category, p_province: f.province, p_country: country })

@@ -2,11 +2,13 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { Link, useLocation } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath, splitLocale, type Lang } from '../i18n/langs'
+import { CATEGORIES } from '../data/categories'
+import { cityLabel } from '../data/cities'
 import { countryOfRegion } from '../data/provinces'
-import { PAGE_PATH, understand, type BrunoQuery } from '../lib/askBruno'
+import { fixTypos, kindCategories, PAGE_PATH, pickPlaces, understand, type BrunoQuery, type Picked } from '../lib/askBruno'
 import { currentCountry } from '../lib/country'
 import { isFormPath, isHiddenPath } from '../lib/pagePaths'
-import { searchListings } from '../lib/listings'
+import { allPlaces } from '../lib/listings'
 import { fetchRunningOffers, type Offer } from '../lib/offers'
 import { isSupabaseConfigured } from '../lib/supabase'
 import type { Listing } from '../lib/types'
@@ -19,7 +21,7 @@ export const ASK_BRUNO_EVENT = 'dalilak:ask-bruno'
 export const openAskBruno = () => window.dispatchEvent(new Event(ASK_BRUNO_EVENT))
 
 
-interface Answer { q: BrunoQuery; listings: Listing[]; offers: Offer[]; error?: boolean }
+interface Answer { q: BrunoQuery; found: Picked<Listing>; offers: Offer[]; error?: boolean }
 type Msg = { from: 'me'; text: string } | { from: 'bruno'; answer: Answer | null }
 
 const FAB_SIZE = 64
@@ -96,35 +98,43 @@ export function BrunoFab() {
   )
 }
 
-/** With a category and extra words («مطعم سوري»): first the words within the category, else the whole category. */
-async function findShops(q: BrunoQuery): Promise<Listing[]> {
-  const base = { category: q.category, province: q.province }
-  if (q.category && q.rest) {
-    const exact = await searchListings({ ...base, q: q.rest }, 0, 5)
-    if (exact.length > 0) return exact
-  }
-  return searchListings({ ...base, q: q.category ? '' : q.rest }, 0, 5)
+/** Looks in the whole category of each kind; a name without a kind is looked up in the whole directory. */
+async function findPlaces(q: BrunoQuery): Promise<Picked<Listing>> {
+  const categories = kindCategories(q)
+  const lists = await Promise.all(categories.length ? categories.map((c) => allPlaces(c)) : [allPlaces(null)])
+  return pickPlaces(q, lists.flat())
 }
+
+const NOTHING: Picked<Listing> = { places: [], where: 'asked', missing: [] }
 
 async function answerFor(text: string, lang: Lang): Promise<Answer> {
   const country = currentCountry()
-  const q = understand(text, country, lang)
-  if (!isSupabaseConfigured) return { q, listings: [], offers: [] }
-  const wantsShops = q.category !== null || (q.rest !== '' && q.pages.length === 0)
+  let q = understand(text, country, lang)
+  if (!isSupabaseConfigured) return { q, found: NOTHING, offers: [] }
+  const wantsPlaces = (x: BrunoQuery) => x.kinds.length > 0 || (x.words.length > 0 && (x.pages.length === 0 || x.weakPages))
   try {
-    const [listings, offers] = await Promise.all([
-      wantsShops ? findShops(q) : Promise.resolve([]),
-      q.category || q.pages.includes('offers') ? fetchRunningOffers() : Promise.resolve([] as Offer[]),
-    ])
-    const shownOffers = offers.filter((o) => countryOfRegion(o.listing?.province) === country && (!q.category || o.listing?.category === q.category)).slice(0, 3)
-    return { q, listings, offers: shownOffers }
+    let found = wantsPlaces(q) ? await findPlaces(q) : NOTHING
+    if (!found.places.length && !q.kinds.length && !q.pages.length && q.words.length) {
+      const fixed = fixTypos(text, q)
+      if (fixed) {
+        q = understand(fixed, country, lang)
+        if (wantsPlaces(q)) found = await findPlaces(q)
+      }
+    }
+    const wantsOffers = q.pages.includes('offers')
+    const offers = q.kinds.length || wantsOffers ? await fetchRunningOffers() : []
+    // only offers of places in the answer; all of them for «شو في عروض؟»
+    const ids = new Set(found.places.map((p) => p.id))
+    const shown = offers.filter((o) => countryOfRegion(o.listing?.province) === country
+      && (q.kinds.length ? ids.has(o.listing_id) : !q.province || o.listing?.province === q.province)).slice(0, 3)
+    return { q, found, offers: shown }
   } catch {
-    return { q, listings: [], offers: [], error: true }
+    return { q, found: NOTHING, offers: [], error: true }
   }
 }
 
 /** «اسأل برونو»: a small chat. The visitor writes what they need; Bruno answers with shops, offers and pages
- *  of the app (keyword matching in seven languages, no AI service, no cost). Browser only. */
+ *  of the app (keyword matching, no AI service, no cost). Browser only. */
 export function AskBruno() {
   const t = useT()
   const lang = useLang()
@@ -205,33 +215,54 @@ function BrunoSays({ children }: { children: ReactNode }) {
   )
 }
 
+const FIRST = 5
+
+/** The words of the answer: what was found, and honestly when it is not exactly what was asked. */
+function useAnswerText() {
+  const t = useT()
+  const lang = useLang()
+  return ({ q, found, offers, error }: Answer): string => {
+    if (error) return t('list.error')
+    const n = found.places.length
+    const kinds = q.kinds.map((k) => t(CATEGORIES.some((c) => c.slug === k) ? `categories.${k}` : `bruno.kind_${k}`)).join(' + ')
+    const said = q.words.filter((w) => !found.missing.includes(w)).map((w) => w.raw).join(' ')
+    const what = [kinds, said && `«${said}»`].filter(Boolean).join(' ')
+    const where = q.city ? cityLabel(q.city, lang) : q.province ? t(`provinces.${q.province}`) : ''
+    if (n > 0) {
+      const word = found.missing.length <= 2 ? found.missing.map((w) => w.raw).join(' ') : '' // a long sentence: no use repeating it
+      if (word) return t(found.where === 'wider' ? 'bruno.askMissingWider' : 'bruno.askMissing', { word, what: found.where === 'asked' && where ? `${kinds} · ${where}` : kinds, where, n })
+      if (found.where === 'wider') return t('bruno.askWider', { what, where, n })
+      return t('bruno.askCount', { what: where ? `${what} · ${where}` : what, n })
+    }
+    if (offers.length > 0) return t('bruno.askFoundOffers')
+    if (q.pages.length > 0) return t('bruno.askPagesOnly')
+    if (q.kinds.length > 0) return t('bruno.askEmpty', { what })
+    return t(q.words.length > 0 ? 'bruno.askNone' : 'bruno.askWhat')
+  }
+}
+
 function BrunoAnswer({ a, lang }: { a: Answer | null; lang: Lang }) {
   const t = useT()
+  const text = useAnswerText()
+  const [all, setAll] = useState(false)
   if (!a) return <BrunoSays><span className="muted">{t('bruno.loading')}</span></BrunoSays>
-  const { q, listings, offers } = a
-  const nothing = listings.length === 0 && offers.length === 0 && q.pages.length === 0
-  const params = new URLSearchParams()
-  if (q.category) params.set('c', q.category)
-  if (q.province) params.set('p', q.province)
-  if (!q.category && q.rest) params.set('q', q.rest)
-  const l = lang
+  const { q, found, offers } = a
+  const listings = all ? found.places : found.places.slice(0, FIRST)
+  const nothing = !a.error && found.places.length === 0 && offers.length === 0 && q.pages.length === 0
+  // nothing to show: the category it belongs to, or all categories to choose from
+  const own = kindCategories(q)
+  const categories = !nothing ? [] : CATEGORIES.filter((c) => own.length === 0 || own.includes(c.slug))
   return (
     <>
-      <BrunoSays>
-        {a.error ? t('list.error')
-          : nothing ? t('bruno.askNone')
-          : listings.length > 0 ? t('bruno.askFound')
-          : offers.length > 0 ? t('bruno.askFoundOffers')
-          : t('bruno.askPagesOnly')}
-      </BrunoSays>
+      <BrunoSays>{text(a)}</BrunoSays>
       {listings.length > 0 && (
         <ul className="listing-list ask-bruno__list">
           {/* search puts subscribed shops first because they pay, so they carry the paid label (as on Home) */}
           {listings.map((x) => <li key={x.id}><ListingCard l={x} featured={x.premium_active} /></li>)}
         </ul>
       )}
-      {listings.length > 0 && params.toString() && (
-        <Link className="btn-link ask-bruno__all" to={`${localePath(l, '/')}?${params}`}>{t('bruno.askSeeAll')}</Link>
+      {listings.length < found.places.length && (
+        <button type="button" className="btn-link ask-bruno__all" onClick={() => setAll(true)}>{t('bruno.askShowAll', { n: found.places.length })}</button>
       )}
       {offers.length > 0 && (
         <>
@@ -239,9 +270,14 @@ function BrunoAnswer({ a, lang }: { a: Answer | null; lang: Lang }) {
           <div className="stack ask-bruno__list">{offers.map((o) => <OfferCard key={o.id} o={o} />)}</div>
         </>
       )}
-      {q.pages.length > 0 && (
+      {(q.pages.length > 0 || categories.length > 0) && (
         <div className="ask-bruno__chips">
-          {q.pages.map((p) => <Link key={p} className="chip chip--link" to={localePath(l, PAGE_PATH[p])}>{t(`bruno.page_${p}`)}</Link>)}
+          {q.pages.map((p) => <Link key={p} className="chip chip--link" to={localePath(lang, PAGE_PATH[p])}>{t(`bruno.page_${p}`)}</Link>)}
+          {categories.map((c) => (
+            <Link key={c.slug} className="chip chip--link" to={`${localePath(lang, '/')}?${new URLSearchParams({ c: c.slug, ...(q.province ? { p: q.province } : {}) })}`}>
+              {c.icon} {t(`categories.${c.slug}`)}
+            </Link>
+          ))}
         </div>
       )}
     </>
