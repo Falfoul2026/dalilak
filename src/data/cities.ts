@@ -3,6 +3,7 @@
 import type { Lang } from '../i18n/langs'
 import { normalizeForSearch } from '../lib/format'
 import { CITIES_ABROAD } from './citiesAbroad'
+import { CITY_NAMES } from './cityNames'
 
 export interface City { province: string; ar: string; fr: string; nl?: string; en?: string; also?: string[] }
 
@@ -71,7 +72,7 @@ const CITIES: City[] = [
 const key = (s: string) => normalizeForSearch(s).replace(/[\s'’-]+/g, ' ').trim()
 const INDEX = new Map<string, City>()
 // Belgian cities win when a name exists twice (Halle, Bergen).
-for (const c of [...CITIES, ...CITIES_ABROAD]) for (const n of [c.ar, c.fr, c.nl, c.en, ...(c.also ?? [])]) if (n && !INDEX.has(key(n))) INDEX.set(key(n), c)
+for (const c of [...CITIES, ...CITIES_ABROAD]) for (const n of [c.ar, c.fr, c.nl, c.en, ...(c.also ?? []), ...Object.values(CITY_NAMES[c.fr] ?? {})]) if (n && !INDEX.has(key(n))) INDEX.set(key(n), c)
 
 /** The city, also from "1080 Bruxelles" or "Saint-Gilles, 1060 Bruxelles" (first known part). */
 export function findCity(raw: string | null | undefined): City | null {
@@ -93,6 +94,7 @@ export function mainCity(region: string, lang: Lang): string {
 export function cityLabel(raw: string | null | undefined, lang: Lang): string {
   const c = findCity(raw)
   if (!c) return raw?.trim() ?? ''
+  if (lang === 'de' || lang === 'es' || lang === 'it') return CITY_NAMES[c.fr]?.[lang] ?? c.en ?? c.fr
   return (lang === 'ar' ? c.ar : lang === 'nl' ? c.nl : lang === 'en' ? c.en : c.fr) ?? c.fr
 }
 

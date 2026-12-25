@@ -27,6 +27,9 @@ select t_err($$ select admin_save_i18n('banner', 1, '{}') $$, 'admin', 'a normal
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false);
 select admin_save_i18n('banner', (select max(id) from banners), '{"fr":{"title":" Grande remise ","x":"no","description":""},"xx":{"title":"no"},"nl":{"title":" "},"en":"no"}');
 select t_ok((select i18n = '{"fr":{"title":"Grande remise"}}' from banners order by id desc limit 1), 'only known, filled texts are kept');
+-- German, Spanish and Italian (0030)
+select admin_save_i18n('banner', (select max(id) from banners), '{"fr":{"title":"Grande remise"},"de":{"title":"Großer Rabatt"},"es":{"title":"Gran descuento"},"it":{"title":"Grande sconto"}}');
+select t_ok((select i18n ?& array['fr', 'de', 'es', 'it'] from banners order by id desc limit 1), 'the three new languages are kept');
 select admin_save_i18n('offer', (select max(id) from offers), '{"fr":{"title":"Déjeuner","description":"Tous les jours"}}');
 select t_err($$ select admin_save_i18n('listing', 1, '{}') $$, 'bad_kind', 'unknown kind');
 select t_err($$ select admin_save_i18n('ad', 999999, '{}') $$, 'not_found', 'unknown row');

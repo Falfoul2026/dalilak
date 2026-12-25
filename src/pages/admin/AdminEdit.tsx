@@ -19,7 +19,7 @@ import {
 import { photoUrl } from '../../lib/listings'
 import type { Hours, Listing } from '../../lib/types'
 
-const SPOKEN = ['ar', 'fr', 'nl', 'en', 'de', 'es', 'tr', 'ber'] as const
+const SPOKEN = ['ar', 'fr', 'nl', 'en', 'de', 'es', 'it', 'tr', 'ber'] as const
 
 const EMPTY: ListingInput = {
   name: '', category: 'food', type_label: '', province: 'brussels', city: '', address: '', phone: '', website: '',

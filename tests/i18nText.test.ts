@@ -10,6 +10,7 @@ describe('texts of ads and offers in the visitor’s language (0029)', () => {
   })
   it('gives another translated language before Arabic, and the original when there is nothing else', () => {
     expect(trText(i18n, 'title', 'مطعم للبيع', 'nl')).toBe('Restaurant for sale')
+    expect(trText(i18n, 'title', 'مطعم للبيع', 'es')).toBe('Restaurant for sale')
     expect(trText(i18n, 'description', 'وصف', 'nl')).toBe('وصف')
     expect(trText(undefined, 'title', 'مطعم للبيع', 'fr')).toBe('مطعم للبيع')
     expect(trText({}, 'description', null, 'fr')).toBe('')
@@ -18,8 +19,8 @@ describe('texts of ads and offers in the visitor’s language (0029)', () => {
     expect(trText({ en: { title: 'Sale' } }, 'title', 'Soldes', 'nl')).toBe('Soldes')
   })
   it('tells the admin what is missing', () => {
-    expect(missingLangs(i18n, { title: 'مطعم للبيع' })).toEqual(['nl'])
-    expect(missingLangs(i18n, { title: 'مطعم للبيع', description: 'وصف' })).toEqual(['fr', 'nl', 'en'])
+    expect(missingLangs(i18n, { title: 'مطعم للبيع' })).toEqual(['nl', 'de', 'es', 'it'])
+    expect(missingLangs(i18n, { title: 'مطعم للبيع', description: 'وصف' })).toEqual(['fr', 'nl', 'en', 'de', 'es', 'it'])
     expect(missingLangs({}, { title: 'Falafel -20%', description: null })).toEqual([])
     expect(hasArabic('20% ، ٢٠')).toBe(false)
   })

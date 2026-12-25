@@ -1,7 +1,8 @@
 import type { Lang } from '../i18n/langs'
 
 // Western digits in Arabic too (common in Belgium) and identical on server and browser.
-const locale = (lang: Lang) => (lang === 'ar' ? 'ar-u-nu-latn' : `${lang}-BE`)
+export const locale = (lang: Lang) =>
+  lang === 'ar' ? 'ar-u-nu-latn' : lang === 'es' ? 'es-ES' : lang === 'it' ? 'it-IT' : `${lang}-BE`
 
 export const formatNumber = (n: number, lang: Lang) => new Intl.NumberFormat(locale(lang)).format(n)
 export const formatRating = (n: number, lang: Lang) =>
@@ -29,10 +30,12 @@ export function safeWebsite(url: string | null): string | null {
   }
 }
 
-/** Text in the visitor's language, falling back to Arabic, then any. */
+/** Text in the visitor's language. Without it: Arabic readers get any text, others a European language before Arabic. */
 export function pickLang(map: Record<string, string> | null | undefined, lang: Lang): string {
   if (!map) return ''
-  return map[lang] || map.ar || Object.values(map)[0] || ''
+  if (map[lang]) return map[lang]
+  if (lang !== 'ar') for (const l of ['en', 'fr', 'nl']) if (map[l]) return map[l]
+  return map.ar || Object.values(map)[0] || ''
 }
 
 /** Same idea as normalize_text() in SQL: lowercase, no accents, Arabic letter variants unified. */

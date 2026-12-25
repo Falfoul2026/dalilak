@@ -1,7 +1,7 @@
-// «وصلت جديد؟»: the first steps for a newcomer in Belgium, in order, in the four languages. Each step links to the
+// «وصلت جديد؟»: the first steps for a newcomer in Belgium, in order, in four languages (de/es/it readers get English, `guideLang`). Each step links to the
 // app's own pages (paperwork guides, categories, housing, jobs…). General information only: rules change, so the
 // page reminds people to check with their commune. Keep the same steps in every language.
-import type { Lang } from '../i18n/langs'
+import type { GuideLang } from '../i18n/langs'
 import type { BrunoPage } from '../lib/askBruno'
 
 export type NewcomerLink =
@@ -12,8 +12,8 @@ export type NewcomerLink =
 export interface NewcomerStep {
   id: string
   icon: string
-  title: Record<Lang, string>
-  text: Record<Lang, string>
+  title: Record<GuideLang, string>
+  text: Record<GuideLang, string>
   links: NewcomerLink[]
 }
 

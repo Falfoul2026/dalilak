@@ -1,5 +1,6 @@
 // Buy & Sell ("بيع وشراء"): public reads. Ads are written only from the admin panel.
 import type { Lang } from '../i18n/langs'
+import { locale } from './format'
 import type { SellerType } from './adDetails'
 import type { I18nText } from './i18nText'
 import { supabase } from './supabase'
@@ -111,7 +112,7 @@ export function adPhotoUrl(path: string): string {
 export function formatPrice(price: number | null, lang: Lang): string | null {
   if (price === null || price === undefined) return null
   const n = Number(price)
-  return new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-latn' : `${lang}-BE`, {
+  return new Intl.NumberFormat(locale(lang), {
     style: 'currency', currency: 'EUR', maximumFractionDigits: Number.isInteger(n) ? 0 : 2,
   }).format(n)
 }

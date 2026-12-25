@@ -35,7 +35,7 @@ button, input, select { font: inherit; color: inherit; }
 .brand__name { font-size: 22px; font-weight: 700; line-height: 1.1; }
 .header__tools { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 
-/* Language: one small button that opens the four languages */
+/* Language: one small button that opens the languages */
 .lang-menu { position: relative; flex: none; }
 .lang-menu summary {
   display: flex; align-items: center; gap: 6px; height: 44px; padding-inline: 12px; border-radius: 999px; cursor: pointer;
@@ -115,6 +115,7 @@ button, input, select { font: inherit; color: inherit; }
 .offer-card-wrap .translate-link { padding: 6px 12px; }
 .offer-card-wrap:has(> .translate-link:last-child) .offer-card__wa { bottom: 0; }
 .tr-box__lang { padding-top: 10px; border-top: 1px solid var(--border); }
+.tr-box__lang > summary { cursor: pointer; font-weight: 700; min-height: 32px; }
 .btn-link { background: none; border: 0; color: var(--primary); cursor: pointer; padding: 4px; font-weight: 700; }
 
 /* Buttons */
@@ -793,7 +794,7 @@ a.chip { text-decoration: none; }
 /* A Latin name on an Arabic page (and the other way round) keeps its own direction but lines up with the rest of the page. */
 .app[dir='rtl'] :is(h1, h2, b, dd, dd a, .listing-card__name, .ad-card__title, .offer-card__title)[dir] { text-align: right; }
 .app[dir='ltr'] :is(h1, h2, b, dd, dd a, .listing-card__name, .ad-card__title, .offer-card__title)[dir] { text-align: left; }
-:is([lang='fr'], [lang='nl'], [lang='en']) :is(.cat-tile__label, .quick-links__item span) { hyphens: auto; max-width: 100%; }
+:is([lang='fr'], [lang='nl'], [lang='en'], [lang='de'], [lang='es'], [lang='it']) :is(.cat-tile__label, .quick-links__item span) { hyphens: auto; max-width: 100%; }
 /* Pages without the search box have all menus in the first row: smaller, so they fit on a 320 px phone. */
 .header__menus .lang-menu summary { height: 36px; padding-inline: 8px; font-size: 13px; gap: 4px; }
 .header__menus .lang-menu:not(.country-menu) summary svg { display: none; }

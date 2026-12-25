@@ -259,7 +259,8 @@
     "de": "German",
     "es": "Spanish",
     "tr": "Turkish",
-    "ber": "Amazigh"
+    "ber": "Amazigh",
+    "it": "Italian"
   },
   "auth": {
     "loginTitle": "Log in",
@@ -1006,7 +1007,10 @@
       "ar": "In Arabic",
       "fr": "In French",
       "nl": "In Dutch",
-      "en": "In English"
+      "en": "In English",
+      "de": "In German",
+      "es": "In Spanish",
+      "it": "In Italian"
     },
     "saved": "Saved",
     "adminTitle": "Shop dashboard (subscribers)",
@@ -1251,7 +1255,7 @@
     "lease": "Lease: {{v}}",
     "noBroker": "Dalilak publishes the ad and passes your message to the seller. We do not negotiate or take a share of the sale: you agree directly with the seller.",
     "sellTitle": "Sell your business",
-    "sellIntro": "Fill in the price, rent, size and time left on the lease. We review the ad, publish it in Arabic, French, Dutch and English, and put interested buyers in direct contact with you.",
+    "sellIntro": "Fill in the price, rent, size and time left on the lease. We review the ad, publish it in the app's languages, and put interested buyers in direct contact with you.",
     "pkgTitle": "The complete package to sell your business",
     "pkg1": "Ad with photos and details: {{fee}}",
     "pkg2": "\"Featured\" ad for {{days}} days: {{fee}}",

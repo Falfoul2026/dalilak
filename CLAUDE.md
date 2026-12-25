@@ -7,8 +7,9 @@
   enable RLS, revoke, and grant only what is needed (see `20261126000002_rls.sql`), and add tests to
   `supabase/tests/`. Run `npm run db:bundle && npm run db:test` after changing SQL.
 - New functions in `public` are executable by PUBLIC by default: revoke and grant explicitly.
-- Language comes from the URL (`/`, `/fr`, `/nl`, `/en`) via `LangContext`; use `useT()`, not global i18n state,
-  so pre-rendering never mixes languages. Every new string goes in all four locale files (a test checks).
+- Language comes from the URL (`/`, `/fr`, `/nl`, `/en`, `/de`, `/es`, `/it`) via `LangContext`; use `useT()`, not global i18n state,
+  so pre-rendering never mixes languages. Every new string goes in all seven locale files (a test checks).
+  Only the `admin` section is left out of de/es/it: they reuse the English one (`src/i18n/index.ts`).
 - The Android app must never show a purchase button or payment link (`isNativeApp()`).
 - Paid placement always says «إعلان» (`labels.featured` = «إعلان · مميّز», EU law; decision by Yousef 22 Dec 2026).
 - Free listing shows: name, category, address, phone, Google rating, directions, short description (auto or first 160 characters),
@@ -130,3 +131,7 @@
   text + `i18n` jsonb with the other languages. Always show them with `trText()` (`src/lib/i18nText.ts`), never the raw field. The admin
   fills them in `TranslationsBox` (Google Translate link, free; no paid translation service). A trigger drops translations when the original
   changes. An Arabic text without translation gets a «Translate» link (`TranslateLink`).
+- German, Spanish, Italian (migration 0030, Yousef 23 Dec 2026: everything must switch with the language): new data labels need all seven
+  (`typeLabels`, `numbers`; city names in `cityNames.ts`, others show the English/local name). `guides.ts` and `newcomer.ts` stay in four
+  languages (`guideLang`). Reminder emails stay in four. Free on-runner machine translation (MADLAD-400 3B) was tried and rejected: it
+  invents prices and conditions («بس» became "más IVA"); do not publish unchecked output of a small model.

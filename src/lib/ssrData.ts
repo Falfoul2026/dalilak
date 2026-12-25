@@ -1,5 +1,5 @@
 // Build-time data for pre-rendering. Each query runs once per build and is
-// shared by all ~1000 pages (4 languages), so Supabase is not hammered.
+// shared by all ~1800 pages (7 languages), so Supabase is not hammered.
 import { COLUMNS_0026, LISTING_COLUMNS, topRated } from './listings'
 import { supabase } from './supabase'
 import type { Listing } from './types'

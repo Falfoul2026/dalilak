@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { LANGS, LANG_NAMES, localePath, type Lang } from '../i18n/langs'
 import { IconGlobe } from './Icons'
 
-/** One small button in the header that opens the list of the four languages (plain links, crawlable). */
+/** One small button in the header that opens the list of languages (plain links, crawlable). */
 export function LangMenu({ lang, rest }: { lang: Lang; rest: string }) {
   const ref = useRef<HTMLDetailsElement>(null)
   useEffect(() => {

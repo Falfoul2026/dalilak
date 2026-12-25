@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { buildSitemap } from '../scripts/sitemap'
+import { LANGS } from '../src/i18n/langs'
 import { directionsUrl, pickLang, safeWebsite, telHref } from '../src/lib/format'
 
 describe('sitemap', () => {
   const xml = buildSitemap('https://dalilak.be', ['baladi-bruxelles'], '2026-11-26')
   it('has every page in every language with alternates', () => {
-    expect(xml.match(/<url>/g)).toHaveLength((25 + 1) * 4)
+    expect(xml.match(/<url>/g)).toHaveLength((25 + 1) * LANGS.length)
     expect(xml).toContain('<loc>https://dalilak.be/l/baladi-bruxelles</loc>')
     expect(xml).toContain('<loc>https://dalilak.be/fr/l/baladi-bruxelles</loc>')
     expect(xml).toContain('<loc>https://dalilak.be/nl</loc>')
