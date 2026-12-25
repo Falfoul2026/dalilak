@@ -1,6 +1,6 @@
 // All reads of listing data go through here.
 import { supabase } from './supabase'
-import type { Filters, Listing, Photo, Review } from './types'
+import type { Filters, Listing, Photo, Review, SortKey } from './types'
 import { currentCountry } from './country'
 
 /** Columns sent to the browser (no search_doc, no timestamps). Safe on every database version. */
@@ -82,16 +82,16 @@ const PLACES_MAX = 1000
 const PLACES_TTL = 5 * 60_000
 const placesCache = new Map<string, { at: number; list: Promise<Listing[]> }>()
 
-/** Every place of a category (or of the whole directory) in the visitor's country, best first. Kept for 5 minutes:
+/** Every place of a category (or of the whole directory) in the visitor's country, best first (or as sorted). Kept for 5 minutes:
  *  «اسأل برونو» chooses from it by what each place really is, which the text search cannot tell. */
-export function allPlaces(category: string | null, country: string | null = currentCountry()): Promise<Listing[]> {
-  const key = `${country}/${category}`
+export function allPlaces(category: string | null, country: string | null = currentCountry(), sort: SortKey = 'best'): Promise<Listing[]> {
+  const key = `${country}/${category}/${sort}`
   const hit = placesCache.get(key)
   if (hit && Date.now() - hit.at < PLACES_TTL) return hit.list
   const list = (async () => {
     const out = new Map<number, Listing>()
     for (let offset = 0; offset < PLACES_MAX; offset += PLACES_BATCH) {
-      const page = await searchListings({ q: '', category, province: null }, offset, PLACES_BATCH, country)
+      const page = await searchListings({ q: '', category, province: null, sort }, offset, PLACES_BATCH, country)
       for (const l of page) out.set(l.id, l)
       if (page.length < PLACES_BATCH) break
     }
