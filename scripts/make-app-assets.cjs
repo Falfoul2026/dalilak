@@ -1,37 +1,25 @@
 // Renders the Android icon/splash sources (assets/) and Play Store graphics (store/)
 // with the pre-installed Chromium. Then: npx @capacitor/assets generate --android
 const { chromium } = require('playwright')
-const path = require('path')
-const fs = require('fs')
-const { TEAL, sign } = require('./logo-mark.cjs')
-// embedded as data URLs: a page set with setContent() may not load file:// fonts
-const font = (f) => 'data:font/woff2;base64,' + fs.readFileSync(path.resolve('node_modules/@fontsource/cairo/files', f)).toString('base64')
-const css = `@font-face{font-family:Cairo;font-weight:700;src:url(${font('cairo-arabic-700-normal.woff2')}) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Cairo;font-weight:700;src:url(${font('cairo-latin-700-normal.woff2')}) format('woff2')}
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:Cairo,sans-serif}`
+const { TEAL, svg, logo, iconSquare, banner, draw } = require('./logo-art.cjs')
+// The native splash is cropped to the screen: the logo stays in the middle third.
+const splash = svg('0 0 2732 2732', 2732, 2732, `<rect width="2732" height="2732" fill="${TEAL}"/><g transform="translate(${1366 - 589 * 0.86} ${1366 - 820 * 0.86}) scale(.86)">${logo()}</g>`)
 const jobs = [
-  // full icon (legacy launchers): teal square, signpost
-  ['assets/icon-only.png', 1024, 1024, `<div style="width:1024px;height:1024px;background:${TEAL};display:grid;place-items:center">${sign(800)}</div>`, false],
-  // adaptive icon: signpost inside the 66% safe zone on transparent
-  ['assets/icon-foreground.png', 1024, 1024, `<div style="width:1024px;height:1024px;display:grid;place-items:center">${sign(680)}</div>`, true],
-  ['assets/icon-background.png', 1024, 1024, `<div style="width:1024px;height:1024px;background:${TEAL}"></div>`, false],
-  // splash: teal, signpost and name
-  ...['assets/splash.png', 'assets/splash-dark.png'].map((f) => [f, 2732, 2732, `<div style="width:2732px;height:2732px;background:${TEAL};display:grid;place-items:center"><div style="display:grid;justify-items:center;gap:20px">${sign(440)}<div style="color:#fff;font-size:190px;font-weight:700;line-height:1.2">Shuhon</div></div></div>`, false]),
+  ['assets/icon-only.png', 1024, 1024, iconSquare(1024)], // full icon (legacy launchers)
+  ['assets/icon-foreground.png', 1024, 1024, iconSquare(1024, { safe: true, bg: false }), true], // adaptive icon: nothing cut by a round mask
+  ['assets/icon-background.png', 1024, 1024, iconSquare(1024, { art: false })],
+  ['assets/splash.png', 2732, 2732, splash],
+  ['assets/splash-dark.png', 2732, 2732, splash],
   // Play Store
-  ['store/play-icon-512.png', 512, 512, `<div style="width:512px;height:512px;background:${TEAL};display:grid;place-items:center">${sign(400)}</div>`, false],
-  ['store/feature-graphic-1024x500.png', 1024, 500, `<div dir="rtl" style="width:1024px;height:500px;background:${TEAL};display:flex;align-items:center;justify-content:center;gap:48px;color:#fff">
-     ${sign(260)}<div><div style="font-size:120px;font-weight:700;line-height:1.1">Shuhon</div>
-     <div style="font-size:40px;font-weight:700;color:#fbedd6">كل يلي بتحتاجه بمكان واحد</div>
-     <div style="font-size:30px;margin-top:10px;opacity:.9">مطاعم · ملاحم حلال · أطباء · مساجد · بيع وشراء</div></div></div>`, false],
+  ['store/play-icon-512.png', 512, 512, iconSquare(512)],
+  ['store/feature-graphic-1024x500.png', 1024, 500, banner()],
 ]
 ;(async () => {
   const b = await chromium.launch()
   const p = await b.newPage({ deviceScaleFactor: 1 })
   for (const [file, w, h, body, transparent] of jobs) {
-    await p.setViewportSize({ width: w, height: h })
-    await p.setContent(`<html><head><style>${css}html,body{background:${transparent ? 'transparent' : TEAL}}</style></head><body>${body}</body></html>`)
-    await p.evaluate(async () => { await document.fonts.load('700 40px Cairo', 'شو هون'); await document.fonts.ready })
-    await p.screenshot({ path: file, omitBackground: transparent })
+    await draw(p, body, w, h)
+    await p.screenshot({ path: file, omitBackground: !!transparent })
     console.log(file)
   }
   await b.close()
