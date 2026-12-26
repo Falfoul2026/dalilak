@@ -93,7 +93,7 @@
   Brussels pages 150 €; in-app ad 1/2/4 weeks = 20/35/60 €; full package (video + story + 4 weeks) 190 €; shop subscription
   30 €/month or 75 € for 3 months. All in `market_settings` (/admin/fees). Contact form only; no payment in the app.
 - Bruno (migration 0024, decision by Yousef 20 Dec 2026): Yousef's bear is the face of the app. Pictures in `public/bruno/`
-  (`brunoImg()`), opening screen each time the app opens: Bruno waving with «hello» bubbles in 7 languages, no text or button, closes by itself (`BrunoWelcome`, Yousef 23 Dec 2026; on the website once per visit and only on Home), Bruno in `Loading`/`Empty`.
+  (`brunoImg()`), opening screen each time the app opens: Bruno holding the sign above the city at night, with «hello» bubbles in 7 languages, no button, closes by itself (`BrunoWelcome`, Yousef 23 Dec 2026; on the website once per visit and only on Home), Bruno in `Loading`/`Empty`.
   Home: «برونو بيرشّح» (`bruno_picks`, a shop or one of its offers, public only within its dates; a paid pick shows
   «مميّز» + «إعلان») and the «برونو» card (`bruno_settings`: channel links, latest video; https only, empty = hidden; no live cam in the app, decision by Yousef 21 Dec 2026, `live_url` column unused).
   Both are edited in /admin/bruno and loaded in the browser only. A paid pick costs `market_settings.bruno_pick_fee` (40 €/week).
@@ -132,8 +132,9 @@
   required (no name, email or phone). Linked at the end of every page (`FeedbackBar`), on Home (`QuickLinks`), in Settings, `/contact` and
   «اسأل برونو». Stored as contact kind `feedback`; read in /admin/messages (own filter) and emailed by the job. Keep handled ones: they are
   the record of tester feedback for Google.
-- Logo (decision by Yousef 22 Dec 2026): a signpost with one arrow each way + the name "Shuhon" in Latin letters, the same in every language, no
-  Arabic script in the logo. Drawing: `src/components/Logo.tsx` and `scripts/logo-mark.cjs` (icons: `make-icons.cjs`, `make-app-assets.cjs`).
+- Logo (decision by Yousef 26 Dec 2026, replaces the bare signpost): Bruno holds a signpost with one arrow each way, «شو» on the upper board and
+  «هون» on the lower one; beside it in the header "Shuhon" in Latin letters, in every language. Drawing: `scripts/logo-art.cjs` (sources in
+  `assets/logo/`), rendered by `make-icons.cjs` (website) and `make-app-assets.cjs` (Android, Play). Never let an image model write the Arabic words.
 - Translations of admin texts (migration 0029, tester feedback 23 Dec 2026): banners, offers, ads, posts and Bruno's picks keep one original
   text + `i18n` jsonb with the other languages. Always show them with `trText()` (`src/lib/i18nText.ts`), never the raw field. The admin
   fills them in `TranslationsBox` (Google Translate link, free; no paid translation service). A trigger drops translations when the original

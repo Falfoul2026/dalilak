@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => ({
     !appBuild && VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'script-defer',
-      includeAssets: ['icons/favicon.svg', 'icons/apple-touch-icon.png'],
+      includeAssets: ['icons/favicon.png', 'icons/apple-touch-icon.png'],
       manifest: {
         name: 'شو هون',
         short_name: 'شو هون',

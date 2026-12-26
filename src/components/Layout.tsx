@@ -8,7 +8,7 @@ import { FeedbackBar } from './FeedbackBar'
 import { InstallHint } from './InstallHint'
 import { BrunoWelcome } from './Bruno'
 import { AskBruno, BrunoFab } from './AskBruno'
-import { Logo } from './Logo'
+import { brunoImg } from '../lib/bruno'
 import { LangMenu } from './LangMenu'
 import { CountryMenu } from './CountryMenu'
 import { IconHeart, IconSearch } from './Icons'
@@ -58,7 +58,7 @@ function Shell({ lang }: { lang: Lang }) {
       <header className="header">
         <div className="container header__row">
           <Link to={localePath(lang, '/')} className="brand">
-            <Logo className="brand__logo" />
+            <img className="brand__logo" src={brunoImg('logo')} alt="" width={46} height={44} />
             {/* The logo is the same in every language (Yousef, 22 Dec 2026). */}
             <span className="brand__name" lang="en" dir="ltr">Shuhon</span>
           </Link>

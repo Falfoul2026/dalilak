@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
 import { localePath, splitLocale } from '../i18n/langs'
-import { brunoImg, fetchBrunoPick, fetchBrunoSettings, youtubeId, type BrunoPick, type BrunoSettings } from '../lib/bruno'
+import { brunoImg, cityImg, fetchBrunoPick, fetchBrunoSettings, youtubeId, type BrunoPick, type BrunoSettings } from '../lib/bruno'
 import { trText } from '../lib/i18nText'
 import { ListingCard } from './ListingCard'
 import { OfferCard } from './OfferCard'
@@ -25,8 +25,8 @@ const HELLOS = [
   { lang: 'it', text: 'Ciao' },
 ] as const
 
-/** Opening screen (decision by Yousef 23 Dec 2026): Bruno waves with "hello" bubbles around him, nothing to read or
- *  choose. Shown each time the app is opened (on the website: once per visit, and only when it starts on Home), it
+/** Opening screen (decisions by Yousef 23 and 26 Dec 2026): Bruno holds the sign «شو / هون» above the city at night, "hello"
+ *  bubbles around him, nothing to choose. Shown each time the app is opened (on the website: once per visit, and only when it starts on Home), it
  *  goes away by itself or with a tap. Browser only (never pre-rendered), never on the admin or owner pages. */
 export function BrunoWelcome() {
   const t = useT()
@@ -54,15 +54,12 @@ export function BrunoWelcome() {
   if (!show) return null
   return (
     <button type="button" className={`bruno-hello${ready ? ' bruno-hello--ready' : ''}`} autoFocus aria-label={t('bruno.welcomeClose')} onClick={() => setShow(false)}>
+      <span className="bruno-hello__city" style={{ backgroundImage: `url(${cityImg()})` }} />
       <span className="bruno-hello__stage" dir="ltr">
         {HELLOS.map((h) => (
           <span key={h.lang} className={`bruno-hello__bubble bruno-hello__bubble--${h.lang}`} lang={h.lang} dir="auto">{h.text}</span>
         ))}
-        {/* two layers, so that his paw can wave */}
-        <span className="bruno-hello__bear">
-          <img src={brunoImg('wave')} alt="" onLoad={() => setReady(true)} />
-          <img className="bruno-hello__arm" src={brunoImg('wave-arm')} alt="" />
-        </span>
+        <img className="bruno-hello__bear" src={brunoImg('sign')} alt="" onLoad={() => setReady(true)} />
       </span>
     </button>
   )
