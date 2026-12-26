@@ -33,15 +33,15 @@ function daysAr(n: number): string {
 
 const T = {
   ar: {
-    subject: (d: ReminderData) => `«دليلك شو هون»: اشتراك «${d.name}» ينتهي ${daysAr(d.daysLeft)}`,
+    subject: (d: ReminderData) => `«شو هون»: اشتراك «${d.name}» ينتهي ${daysAr(d.daysLeft)}`,
     hello: 'مرحباً،',
-    intro: (d: ReminderData, end: string) => `اشتراك «${d.name}» في «دليلك شو هون» (الظهور المميّز) ينتهي بتاريخ ${end}، يعني ${daysAr(d.daysLeft)}.`,
+    intro: (d: ReminderData, end: string) => `اشتراك «${d.name}» في «شو هون» (الظهور المميّز) ينتهي بتاريخ ${end}، يعني ${daysAr(d.daysLeft)}.`,
     statsTitle: (from: string, to: string) => `إحصائيات صفحتكم من ${from} إلى ${to}:`,
     views: 'مشاهدات الصفحة', calls: 'ضغطات على رقم الهاتف', directions: 'ضغطات على العنوان / الاتجاهات',
     ask: (p: string) => `هل تريدون التجديد لشهر إضافي بـ ${p} يورو؟ يكفي أن تردّوا على هذا الإيميل وسنتواصل معكم.`,
     askWa: (p: string) => `هل تريدون التجديد لشهر إضافي بـ ${p} يورو؟ يكفي أن تردّوا على هذه الرسالة.`,
     after: 'إذا لم يتم التجديد، تبقى صفحتكم ظاهرة بالاسم والعنوان والهاتف فقط، بدون لوغو وصور وبدون الظهور في «أماكن مميزة».',
-    page: 'صفحتكم على «دليلك شو هون»:', bye: 'مع التحية،\nفريق «دليلك شو هون»',
+    page: 'صفحتكم على «شو هون»:', bye: 'مع التحية،\nفريق «شو هون»',
   },
   fr: {
     subject: (d: ReminderData) => `Shuhon : l’abonnement de « ${d.name} » se termine dans ${d.daysLeft} jour${d.daysLeft > 1 ? 's' : ''}`,
@@ -103,7 +103,7 @@ export function renderReminder(d: ReminderData): { subject: string; text: string
   const dir = lang === 'ar' ? 'rtl' : 'ltr'
   const html = `<!doctype html><html lang="${lang}" dir="${dir}"><body style="margin:0;background:#f6f8f7;font-family:Arial,Tahoma,sans-serif;color:#13201f">
 <div style="max-width:560px;margin:0 auto;padding:20px">
-<div style="background:#0b5d5b;color:#fff;padding:14px 18px;border-radius:12px 12px 0 0;font-size:20px;font-weight:bold">${lang === 'ar' ? 'دليلك شو هون' : 'Shuhon'}</div>
+<div style="background:#0b5d5b;color:#fff;padding:14px 18px;border-radius:12px 12px 0 0;font-size:20px;font-weight:bold">${lang === 'ar' ? 'شو هون' : 'Shuhon'}</div>
 <div dir="${dir}" style="background:#fff;padding:18px;border-radius:0 0 12px 12px;line-height:1.6;text-align:${lang === 'ar' ? 'right' : 'left'}">
 <p>${esc(t.hello)}</p>
 <p>${esc(t.intro(d, end))}</p>

@@ -117,7 +117,7 @@ jobs:
           sha1=$(keytool -printcert -jarfile "out/shuhon-$VERSION.aab" | sed -n 's/^[[:space:]]*SHA1: //p' | head -1)
           [ -n "$sha1" ] || { echo "::error::The .aab is not signed."; exit 1; }
           {
-            echo "### دليلك شو هون $VERSION ($VERSION_CODE) جاهز ✅"
+            echo "### شو هون $VERSION ($VERSION_CODE) جاهز ✅"
             echo "- \`shuhon-$VERSION.aab\`: ارفعه على Google Play"
             echo "- \`shuhon-$VERSION-test.apk\`: للتجربة على الموبايل"
             echo
