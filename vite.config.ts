@@ -24,8 +24,8 @@ export default defineConfig(({ mode }) => ({
       injectRegister: 'script-defer',
       includeAssets: ['icons/favicon.png', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'شو هون',
-        short_name: 'شو هون',
+        name: 'دليلك شو هون',
+        short_name: 'دليلك شو هون',
         description: 'مطاعم ومحلات وخدمات بمكان واحد: ملاحم حلال، أطباء، محامون، مساجد وأكثر.',
         lang: 'ar',
         dir: 'rtl',

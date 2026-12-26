@@ -99,7 +99,7 @@ function banner() {
     <rect width="1024" height="500" fill="url(#sk)"/><circle cx="300" cy="190" r="380" fill="url(#gl)"/>${stars}
     ${houses(1024, 500, 120, 200, '#14807a', null, 50, 90, 0.55)}${houses(1024, 500, 42, 75, '#074341', '#ffcf70', 60, 100)}
     <g transform="${at}">${logo(900)}</g>
-    ${word('شو هون', 765, 165, 330, 130, CREAM)}<text x="765" y="320" font-family="ShuhonLat" font-size="86" text-anchor="middle" fill="${SAFFRON}">Shuhon</text>
+    ${word('دليلك شو هون', 765, 170, 440, 130, CREAM)}<text x="765" y="320" font-family="ShuhonLat" font-size="86" text-anchor="middle" fill="${SAFFRON}">Shuhon</text>
     ${pin(945, 110, 0.55, SAFFRON)}${pin(560, 95, 0.42, CREAM)}`)
 }
 
@@ -108,7 +108,7 @@ async function draw(page, body, w, h) {
   await page.setViewportSize({ width: w, height: h })
   await page.setContent(`<style>${css()}</style>${body}`)
   await page.evaluate(async () => {
-    await document.fonts.load('200px ShuhonAr', 'شو هون')
+    await document.fonts.load('200px ShuhonAr', 'دليلك شو هون')
     await document.fonts.load('200px ShuhonLat', 'Shuhon')
     await Promise.all([...document.querySelectorAll('image, img')].map((i) => { const im = new Image(); im.src = i.getAttribute('href') || i.src; return im.decode() }))
     const c = document.createElement('canvas').getContext('2d')

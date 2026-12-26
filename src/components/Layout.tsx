@@ -59,8 +59,8 @@ function Shell({ lang }: { lang: Lang }) {
         <div className="container header__row">
           <Link to={localePath(lang, '/')} className="brand">
             <img className="brand__logo" src={brunoImg('logo')} alt="" width={46} height={44} />
-            {/* The logo is the same in every language (Yousef, 22 Dec 2026). */}
-            <span className="brand__name" lang="en" dir="ltr">Shuhon</span>
+            {/* On narrow phones the Arabic name breaks after its first word, never between the last two. */}
+            <span className="brand__name">{t('app.name').replace(/ (?=\S+$)/, '\u00a0')}</span>
           </Link>
           <div className="header__menus">
             <SavedLink />

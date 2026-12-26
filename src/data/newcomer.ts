@@ -88,7 +88,7 @@ export const NEWCOMER_STEPS: NewcomerStep[] = [
     id: 'work', icon: '💼',
     title: { ar: 'دوّر شغل', fr: 'Chercher du travail', nl: 'Werk zoeken', en: 'Look for work' },
     text: {
-      ar: 'سجّل بمكتب الشغل: Actiris ببروكسل، VDAB بفلاندرز، Forem بوالونيا. وشوف الوظايف الجديدة بـ«شو هون».',
+      ar: 'سجّل بمكتب الشغل: Actiris ببروكسل، VDAB بفلاندرز، Forem بوالونيا. وشوف الوظايف الجديدة بـ«دليلك شو هون».',
       fr: 'Inscris-toi au service de l’emploi : Actiris à Bruxelles, VDAB en Flandre, Forem en Wallonie. Et regarde les offres d’emploi dans Shuhon.',
       nl: 'Schrijf je in bij de dienst voor arbeidsbemiddeling: Actiris in Brussel, VDAB in Vlaanderen, Forem in Wallonië. En bekijk de vacatures in Shuhon.',
       en: 'Register with the employment office: Actiris in Brussels, VDAB in Flanders, Forem in Wallonia. And check the jobs in Shuhon.',
@@ -110,7 +110,7 @@ export const NEWCOMER_STEPS: NewcomerStep[] = [
     id: 'food', icon: '🛒',
     title: { ar: 'لاقي أكلك وأغراضك', fr: 'Trouver tes produits', nl: 'Je eten en spullen vinden', en: 'Find your food and shops' },
     text: {
-      ar: 'ملاحم حلال، سوبرماركت عربي، مطاعم وحلويات من بلدك، كلها بـ«شو هون».',
+      ar: 'ملاحم حلال، سوبرماركت عربي، مطاعم وحلويات من بلدك، كلها بـ«دليلك شو هون».',
       fr: 'Boucheries halal, épiceries orientales, restaurants et pâtisseries de chez toi : tout est dans Shuhon.',
       nl: 'Halal slagers, oosterse winkels, restaurants en gebak van thuis: alles staat in Shuhon.',
       en: 'Halal butchers, Arabic groceries, restaurants and sweets from home: all in Shuhon.',

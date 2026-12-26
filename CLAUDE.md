@@ -1,4 +1,4 @@
-# «شو هون» / Shuhon (until 26 Dec 2026: «دليلك» / Dalilak) – notes for Claude
+# «دليلك شو هون» / Shuhon (until 26 Dec 2026: «دليلك» / Dalilak) – notes for Claude
 
 - Owner: Yousef. Reply to him in short Arabic; code, comments and commits in English.
 - Spec: `docs/PLAN.md` (+ the original CLAUDE_CODE_SPEC). Follow the order of work there.
@@ -55,7 +55,8 @@
   (0017), Ramadan iftars/invitations «عزومات» = events with `posts.is_ramadan` (0018)).
 - Jobs and events (migration 0018, `posts`, `/jobs`, `/events`, `/admin/posts`): admin-only writes; job seekers apply
   through the 'job-apply' contact form to Yousef (never the employer). Loaded in the browser only.
-- Name (decision by Yousef 26 Dec 2026): «شو هون» in Arabic, "Shuhon" in Latin letters; it replaces «دليلك» / Dalilak. In Arabic sentences write it
+- Name (Yousef 26 Dec 2026): the full name «دليلك شو هون» in Arabic (people may search either part), "Shuhon" in Latin letters; it replaces
+  «دليلك» / Dalilak and, after a day, «شو هون» alone. In Arabic sentences write it
   between «». `tests/name.test.ts` fails if a locale file still has the old name. The old name stays only in technical names: Play package id
   `be.dalilak.app` (a new id = a new app and a new closed test), web folder `/dalilak/`, `localStorage` keys `dalilak.*` (renaming them loses people's
   saved places), repository, secrets, data file. Visit codes are shown as `SHUHON-…`; `serverVisitCode()` turns them into the `DALILAK-…` the SQL reads
@@ -133,7 +134,7 @@
   «اسأل برونو». Stored as contact kind `feedback`; read in /admin/messages (own filter) and emailed by the job. Keep handled ones: they are
   the record of tester feedback for Google.
 - Logo (decision by Yousef 26 Dec 2026, replaces the bare signpost): Bruno holds a signpost with one arrow each way, «شو» on the upper board and
-  «هون» on the lower one; beside it in the header "Shuhon" in Latin letters, in every language. Drawing: `scripts/logo-art.cjs` (sources in
+  «هون» on the lower one; beside it in the header the name: «دليلك شو هون» in Arabic, "Shuhon" in the other languages. Drawing: `scripts/logo-art.cjs` (sources in
   `assets/logo/`), rendered by `make-icons.cjs` (website) and `make-app-assets.cjs` (Android, Play). Never let an image model write the Arabic words.
 - Translations of admin texts (migration 0029, tester feedback 23 Dec 2026): banners, offers, ads, posts and Bruno's picks keep one original
   text + `i18n` jsonb with the other languages. Always show them with `trText()` (`src/lib/i18nText.ts`), never the raw field. The admin

@@ -17,7 +17,7 @@ describe('Shuhon is for everyone', () => {
   })
   it('app and web manifest', () => {
     expect(readFileSync('vite.config.ts', 'utf8')).not.toMatch(/بلجيك/)
-    expect(readFileSync('android/app/src/main/res/values/strings.xml', 'utf8')).toContain('<string name="app_name">شو هون</string>')
+    expect(readFileSync('android/app/src/main/res/values/strings.xml', 'utf8')).toContain('<string name="app_name">دليلك شو هون</string>')
   })
 })
 
