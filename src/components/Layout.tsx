@@ -48,7 +48,7 @@ function Shell({ lang }: { lang: Lang }) {
       <Head>
         <html lang={lang} dir={dirOf(lang)} />
         <title>{`${t('app.name')} – ${t('app.tagline')}`}</title>
-        <meta name="description" content={t('app.tagline')} />
+        <meta name="description" content={`${t('app.tagline')}. ${t('home.value')}`} />
         {siteUrl && LANGS.map((l) => (
           <link key={l} rel="alternate" hrefLang={l} href={siteHref(siteUrl, localePath(l, rest))} />
         ))}
@@ -59,8 +59,7 @@ function Shell({ lang }: { lang: Lang }) {
         <div className="container header__row">
           <Link to={localePath(lang, '/')} className="brand">
             <img className="brand__logo" src={brunoImg('logo')} alt="" width={46} height={44} />
-            {/* The logo is the same in every language (Yousef, 22 Dec 2026). */}
-            <span className="brand__name" lang="en" dir="ltr">Shuhon</span>
+            <span className="brand__name">{t('app.name')}</span>
           </Link>
           <div className="header__menus">
             <SavedLink />
@@ -68,6 +67,8 @@ function Shell({ lang }: { lang: Lang }) {
             {!kind && <LangMenu lang={lang} rest={rest} />}
           </div>
         </div>
+        {/* The tagline always stands under the name (Yousef, 26 Dec 2026). */}
+        <p className="container header__tagline">{t('app.tagline')}</p>
         {kind && (
           <div className="container header__tools">
             <form className="search search--header" role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur() }}>

@@ -60,10 +60,10 @@
   `be.dalilak.app` (a new id = a new app and a new closed test), web folder `/dalilak/`, `localStorage` keys `dalilak.*` (renaming them loses people's
   saved places), repository, secrets, data file. Visit codes are shown as `SHUHON-…`; `serverVisitCode()` turns them into the `DALILAK-…` the SQL reads
   (0023, 0025) and old codes keep working. Notes below that say Dalilak mean this app.
-  Never a country in the name, tagline or store
-  title. The app is for everyone, Belgians and other Europeans too: no «عربية»/«الجالية» ("Arab", "community") in general texts, only
+  Tagline, always under the name (Yousef 26 Dec 2026, replaces his «no country, no عربي» of 22 Dec for the tagline only): «دليلك العربي في بلجيكا وأوروبا»,
+  `app.tagline` in 4 languages; it is how people searching «دليلك» find the app. Never a country in the name or store title. The app is for everyone, Belgians and other Europeans too: no «عربية»/«الجالية» ("Arab", "community") in other general texts, only
   for facts (languages spoken, Arab embassies). The Arab character stays: «وصلت جديد؟» and the paperwork guide are offered in the
-  Arabic interface only (`hasSettlingPages`). Belgium is only
+  Arabic interface only (`hasSettlingPages`). Apart from the tagline, Belgium is only
   named in content that is really about Belgium (paperwork guide, numbers, newcomer steps, Ramadan timetable, operator).
 - Countries (0019, 0027): BE, FR, DE, NL, ES, IT. Only BE is open; the admin opens a country in /admin/countries
   (`countries.is_active`, read in the browser by `src/lib/country.ts`, no app update needed). Regions: `REGIONS` in
@@ -133,7 +133,7 @@
   «اسأل برونو». Stored as contact kind `feedback`; read in /admin/messages (own filter) and emailed by the job. Keep handled ones: they are
   the record of tester feedback for Google.
 - Logo (decision by Yousef 26 Dec 2026, replaces the bare signpost): Bruno holds a signpost with one arrow each way, «شو» on the upper board and
-  «هون» on the lower one; beside it in the header "Shuhon" in Latin letters, in every language. Drawing: `scripts/logo-art.cjs` (sources in
+  «هون» on the lower one; beside it in the header the name («شو هون» in Arabic, "Shuhon" in the other languages) with the tagline under it. Drawing: `scripts/logo-art.cjs` (sources in
   `assets/logo/`), rendered by `make-icons.cjs` (website) and `make-app-assets.cjs` (Android, Play). Never let an image model write the Arabic words.
 - Translations of admin texts (migration 0029, tester feedback 23 Dec 2026): banners, offers, ads, posts and Bruno's picks keep one original
   text + `i18n` jsonb with the other languages. Always show them with `trText()` (`src/lib/i18nText.ts`), never the raw field. The admin

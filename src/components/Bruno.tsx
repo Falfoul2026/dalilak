@@ -61,6 +61,7 @@ export function BrunoWelcome() {
         ))}
         <img className="bruno-hello__bear" src={brunoImg('sign')} alt="" onLoad={() => setReady(true)} />
       </span>
+      <span className="bruno-hello__tagline">{t('app.tagline')}</span>
     </button>
   )
 }

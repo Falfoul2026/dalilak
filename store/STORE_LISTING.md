@@ -9,10 +9,10 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 ## العربية (ar)
 
 **App name**
-شو هون
+شو هون – دليلك العربي
 
 **Short description**
-مطاعم وملاحم حلال وأطباء ومحامون وخدمات، في مكان واحد
+دليلك العربي في بلجيكا وأوروبا: مطاعم وملاحم حلال وأطباء ومحامون وخدمات
 
 **Full description**
 «شو هون» (سابقاً دليلك) هو دليل مجاني للمطاعم والمحلات والخدمات، مفتوح للجميع. اعثر بسهولة على المطاعم والملاحم الحلال والأطباء والمحامين والمساجد وغيرها.
@@ -45,10 +45,10 @@ Icon: `store/play-icon-512.png`. Feature graphic: `store/feature-graphic-1024x50
 ## Français (fr-FR)
 
 **App name**
-Shuhon
+Shuhon – votre guide arabe
 
 **Short description**
-Restaurants, boucheries halal, médecins, avocats : tout au même endroit
+Votre guide arabe en Belgique et en Europe : restaurants, halal, médecins
 
 **Full description**
 Shuhon est le guide gratuit des restaurants, commerces et services, ouvert à tous. Trouvez facilement restaurants, boucheries halal, médecins, avocats, mosquées et bien plus.
@@ -81,10 +81,10 @@ Une information est erronée ? Signalez-la depuis la page du commerce et nous la
 ## Nederlands (nl-NL)
 
 **App name**
-Shuhon
+Shuhon – je Arabische gids
 
 **Short description**
-Restaurants, halal slagers, artsen en advocaten op één plek
+Je Arabische gids in België en Europa: restaurants, halal, artsen, winkels
 
 **Full description**
 Shuhon is de gratis gids voor restaurants, winkels en diensten, voor iedereen. Vind eenvoudig restaurants, halal slagers, artsen, advocaten, moskeeën en meer.
@@ -114,10 +114,10 @@ Klopt er iets niet? Meld het via de pagina van de zaak en we passen het aan.
 ## English (en-GB)
 
 **App name**
-Shuhon
+Shuhon – your Arabic guide
 
 **Short description**
-Restaurants, halal butchers, doctors and lawyers, all in one place
+Your Arabic guide in Belgium and Europe: restaurants, halal shops, doctors
 
 **Full description**
 Shuhon is the free guide to restaurants, shops and services, open to everyone. Easily find restaurants, halal butchers, doctors, lawyers, mosques and more.

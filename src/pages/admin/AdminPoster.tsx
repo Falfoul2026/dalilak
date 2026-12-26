@@ -36,6 +36,7 @@ function AdminPoster() {
       </div>
       <div className="poster" dir="rtl">
         <div className="poster__brand">📍 شو هون · Shuhon</div>
+        <div className="poster__langs">دليلك العربي في بلجيكا وأوروبا</div>
         <div className="poster__name" dir="auto">{l.name}</div>
         <div className="poster__qr" dangerouslySetInnerHTML={{ __html: svg }} />
         <div className="poster__cta">لاقونا على «شو هون»</div>

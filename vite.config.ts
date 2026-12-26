@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => ({
       manifest: {
         name: 'شو هون',
         short_name: 'شو هون',
-        description: 'مطاعم ومحلات وخدمات بمكان واحد: ملاحم حلال، أطباء، محامون، مساجد وأكثر.',
+        description: 'دليلك العربي في بلجيكا وأوروبا: ملاحم حلال، أطباء، محامون، مساجد وأكثر.',
         lang: 'ar',
         dir: 'rtl',
         start_url: siteBase,
