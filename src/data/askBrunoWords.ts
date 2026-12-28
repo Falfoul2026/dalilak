@@ -7,8 +7,8 @@ import type { BrunoPage } from '../lib/askBruno'
 
 export type KindId =
   | 'food' | 'meat' | 'butcher' | 'supermarket' | 'sweets' | 'cloth' | 'beauty'
-  | 'doctor' | 'dentist' | 'psychologist' | 'womenChildren' | 'pharmacy' | 'hospital'
-  | 'lawyer' | 'translator' | 'accountant' | 'travel' | 'shipping' | 'mosque' | 'association' | 'school'
+  | 'doctor' | 'dentist' | 'psychologist' | 'womenChildren' | 'pharmacy' | 'hospital' | 'hijama'
+  | 'lawyer' | 'translator' | 'accountant' | 'travel' | 'shipping' | 'mosque' | 'association' | 'school' | 'arabicSchool'
 
 /** What somebody can look for. A category of the directory often holds several kinds (mosques AND associations), so the
  *  answer is checked against the type and the name of each place: `type` (type only), `is` (type or name), `not`. */
@@ -26,6 +26,7 @@ export interface Kind {
 const DENTIST = /اسنان|dent|tand|zahn/
 const PSY = /نفسي|psych|psyco|psico/
 const PHARMACY = /صيدلي|pharm|apothe|farmac/
+const HIJAMA = /حجامه|hijama|cupping|ventouse/
 const HOSPITAL = /مستشفي|hopital|hospital|ziekenhuis/
 
 export const KINDS: Record<KindId, Kind> = {
@@ -45,13 +46,14 @@ export const KINDS: Record<KindId, Kind> = {
     '=kleid', 'kleider', 'kleidung', '=ropa', 'vestido', 'abbigliamento', 'vestiti', 'vestito'] },
   beauty: { category: 'beauty', broad: true, words: ['حلاق', '=حلق', 'احلق', 'صالون', 'صالونات', 'تجميل', 'كوافير', 'كوافيره', '~=شعر', '~شعري', 'مكياج', 'ميكاب', '=ذقن', '=دقن', '7alla2', '7ala2', 'barber', 'barbier', 'coiffeur', 'coiffeuse', 'coiffure', 'kapper', '~salon', 'beaute', 'beauty', '=hair', 'haircut', 'hairdresser', 'kapsalon', 'makeup',
     'friseur', 'frisor', 'haare', 'schonheit', 'peluquer', 'barberia', 'belleza', 'parrucchier', 'barbiere', 'bellezza', 'estetista'] },
-  doctor: { category: 'doc', broad: true, not: new RegExp([DENTIST, PSY, PHARMACY, HOSPITAL].map((r) => r.source).join('|')),
+  doctor: { category: 'doc', broad: true, not: new RegExp([DENTIST, PSY, PHARMACY, HOSPITAL, HIJAMA].map((r) => r.source).join('|')),
     words: ['دكتور', 'دكاتره', 'طبيب', 'اطبا', '=طب', 'حكيم', 'عياده', 'عيادات', 'مريض', 'medecin', 'docteur', '=arts', '=artsen', 'huisarts', 'doctor', 'dokter', 'clinic', 'cliniq', '=arzt', '=arzte', 'arztin', 'hausarzt', 'klinik', 'medico', 'clinica', 'dottor'] },
   dentist: { category: 'doc', is: DENTIST, words: ['اسنان', 'سنان', 'اسناني', '=سن', 'سنون', 'ضرس', 'ضراس', 'اضراس', 'تقويم اسنان', 'dentist', 'dentaire', '=dent', '=dents', 'tandarts', '=tand', 'tanden', 'teeth', 'tooth', 'orthodont', 'zahn', 'zahnarzt', 'diente', 'dente', 'denti'] },
   psychologist: { category: 'doc', is: PSY, words: ['نفسي', 'نفسيه', 'نفساني', 'اخصايي نفسي', 'psycholog', 'psychiatr', '=psy', 'psicolog'] },
   womenChildren: { category: 'doc', type: /نسا|اطفال/, words: ['~=نسا', '~نسايي', '~نسايه', 'توليد', 'حامل', '~=حمل', '~اطفال', 'gynecolog', 'gynaecolog', 'gyneco', 'pediatr', 'paediatr', 'kinderarts', 'frauenarzt', 'kinderarzt', 'ginecolog'] },
   pharmacy: { category: 'doc', is: PHARMACY, words: ['صيدلي', '=دوا', 'ادويه', 'pharmac', 'apothe', 'farmacia', 'medicament', 'medicijn'] },
   hospital: { category: 'doc', is: HOSPITAL, words: ['مستشفى', 'مشفى', 'مستشفيات', 'hopital', 'hopitaux', 'ziekenhuis', 'hospital', 'krankenhaus', 'ospedale'] },
+  hijama: { category: 'doc', is: HIJAMA, words: ['حجامه', 'حجامات', '=حجام', 'كاسات هوا', 'كاسات الهوا', 'hijama', 'hidjama', 'hejama', '7ijama', 'cupping', 'ventouse', 'ventouses', 'schropfen', 'ventosas', 'coppettazione'] },
   lawyer: { category: 'legal', is: /محام|avocat|advoca|lawyer|anwalt|abogad|avvocat/, words: ['محام', 'محكمه', 'قانون', 'قضيه', '~طلاق', '~هجره', '~immigration', '~لجو', '~لم شمل', 'mohami', 'mouhami', 'avocat', 'advocaat', 'advocaten', 'lawyer', 'attorney', '~divorce', '~scheiding', '~asile', '~asiel', '~asylum',
     'anwalt', 'rechtsanwalt', 'abogad', 'avvocat', '~=asyl', '~asilo'] },
   translator: { category: 'legal', is: /مترجم|ترجم|traduc|tradut|vertal|vertaa|translat|ubersetz|lingua|arabika/, words: ['مترجم', 'مترجم قانوني', 'ترجمه قانونيه', 'ترجم', 'اترجم', 'محلف', 'traduc', 'vertaler', 'vertaling', 'vertalen', 'vertaal', 'tolk', 'interprete', 'interpreter', 'translat', 'ubersetz', 'dolmetscher', 'traduttore', 'traduzione'] },
@@ -64,6 +66,12 @@ export const KINDS: Record<KindId, Kind> = {
   mosque: { category: 'edu', is: /مسجد|mosq|moske|masjid|mezquita|mosche/, words: ['مسجد', 'مساجد', '=جامع', 'جوامع', '=صلي', '=اصلي', '=نصلي', 'صلاه', 'مصلى', 'مصليات', '=جمعه', 'masjid', 'mosque', 'moskee', '=mesjid', 'jame3', 'priere', '=pray', 'prayer', 'gebed', 'bidden', 'moschee', 'mezquita', 'moschea'] },
   association: { category: 'edu', type: /جمعي|معهد|مركز/, words: ['جمعي', 'خيريه', 'تبرع', 'مركز اسلامي', 'مركز ثقافي', 'association', '=asbl', '=vzw', 'vereniging', 'charity', 'verein', 'asociacion', 'associazione'] },
   school: { category: 'edu', is: /مدرس|معهد|تعليم|school|ecole|instit|iqra|schule|escuela|scuola/, words: ['مدرسه', 'مدارس', '=معهد', 'قران', 'تحفيظ', '~تعليم', '~اتعلم', '~تعلم', '~دروس', '~=درس', 'ecole', 'school', '~=cours', 'lessen', 'lesson', 'coran', 'quran', 'koran', 'schule', '~unterricht', 'escuela', 'scuola'] },
+  // Arabic lessons only; phrases, because «عربي» alone says nothing about what is looked for
+  arabicSchool: { category: 'edu', type: /تعليم العربي/, words: ['تعليم عربي', 'تعليم العربي', 'تعليم العربيه', 'تعليم اللغه العربيه', 'تعلم عربي', 'تعلم العربي', 'تعلم العربيه', 'تعلم اللغه العربيه', 'اتعلم عربي', 'اتعلم العربي', 'يتعلم عربي', 'يتعلمو عربي',
+    'دروس عربي', 'دروس العربي', 'دروس لغه عربيه', 'درس عربي', 'دوره عربي', 'مدرسه عربي', 'مدرسه عربيه', 'مدارس عربي', 'مدارس عربيه', 'مدرسه لتعليم العربي', 'مدارس لتعليم العربي',
+    'cours arabe', 'cours d arabe', 'cours de langue arabe', 'ecole arabe', 'ecole d arabe', 'ecoles arabes', 'ecole de langue arabe', 'apprendre arabe', 'apprendre l arabe', 'apprendre la langue arabe', 'langue arabe',
+    'arabische les', 'arabische lessen', 'arabische school', 'arabisch leren', 'les arabisch', 'lessen arabisch', 'arabic lesson', 'arabic lessons', 'arabic class', 'arabic classes', 'arabic course', 'arabic courses', 'arabic school', 'arabic schools', 'learn arabic', 'learning arabic',
+    'arabisch lernen', 'arabischkurs', 'arabischunterricht', 'arabische schule', 'aprender arabe', 'clases de arabe', 'curso de arabe', 'imparare arabo', 'imparare l arabo', 'corso di arabo', 'corsi di arabo'] },
 }
 
 /** Words that describe a place («سوري», «شاورما»), with the spellings found in the data. With `category`, the word alone is

@@ -25,6 +25,8 @@ export const TYPE_LABELS: Record<string, Tr> = {
   'نساء وأطفال': { fr: 'Femmes et enfants', nl: 'Vrouwen en kinderen', en: 'Women & children' },
   'بقالة': { fr: 'Épicerie', nl: 'Kruidenier', en: 'Grocery' },
   'مطعم أردني': { fr: 'Restaurant jordanien', nl: 'Jordaans restaurant', en: 'Jordanian restaurant' },
+  'حجامة': { fr: 'Hijama (ventouses)', nl: 'Hijama (cupping)', en: 'Hijama (cupping)' },
+  'تعليم العربي': { fr: 'Cours d’arabe', nl: 'Arabische lessen', en: 'Arabic lessons' },
   'محل': { fr: 'Commerce', nl: 'Winkel', en: 'Shop' },
   'مشاوي': { fr: 'Grillades', nl: 'Grill', en: 'Grill' },
   'محاسب': { fr: 'Comptable', nl: 'Boekhouder', en: 'Accountant' },

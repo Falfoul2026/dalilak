@@ -16,6 +16,7 @@
     "searchPlaceholder": "Rechercher : restaurant, boucherie halal, médecin…",
     "allCategories": "Tout",
     "allProvinces": "Toutes les villes",
+    "chooseCity": "Choisissez votre ville",
     "choicePlaces": "Trouver des adresses",
     "choicePlacesSub": "Restaurants, boucheries, médecins, mosquées…",
     "choiceMarket": "Acheter & vendre",
@@ -36,11 +37,11 @@
     "sweets": "Pâtisseries orientales",
     "cloth": "Vêtements",
     "beauty": "Coiffure et beauté",
-    "doc": "Médecins",
+    "doc": "Médecins et santé",
     "legal": "Avocats et traducteurs",
     "travel": "Voyages et transferts",
     "shipping": "Expédition et déménagement",
-    "edu": "Mosquées et associations"
+    "edu": "Mosquées, écoles, asbl"
   },
   "provinces": {
     "brussels": "Bruxelles",
@@ -1146,6 +1147,7 @@
     "kind_mosque": "Mosquées",
     "kind_association": "Associations",
     "kind_school": "Écoles et instituts",
+    "kind_arabicSchool": "Cours d’arabe",
     "kind_lawyer": "Avocats",
     "kind_translator": "Traducteurs",
     "kind_accountant": "Comptables",
@@ -1155,6 +1157,7 @@
     "kind_womenChildren": "Médecins femmes et enfants",
     "kind_pharmacy": "Pharmacies",
     "kind_hospital": "Hôpitaux",
+    "kind_hijama": "Hijama",
     "kind_butcher": "Boucheries",
     "kind_supermarket": "Supermarchés et épiceries"
   },

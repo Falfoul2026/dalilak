@@ -60,6 +60,8 @@ const CITIES: City[] = [
   { province: 'west-flanders', ar: 'روسلاره', fr: 'Roulers', nl: 'Roeselare', en: 'Roeselare' },
   { province: 'limburg', ar: 'هاسلت', fr: 'Hasselt' },
   { province: 'limburg', ar: 'خنك', fr: 'Genk' },
+  { province: 'liege', ar: 'ديزون', fr: 'Dison' },
+  { province: 'flemish-brabant', ar: 'ماخلن', fr: 'Machelen', also: ['Diegem'] },
   { province: 'hainaut', ar: 'شارلروا', fr: 'Charleroi' },
   { province: 'hainaut', ar: 'مونس', fr: 'Mons', nl: 'Bergen' },
   { province: 'hainaut', ar: 'تورنيه', fr: 'Tournai', nl: 'Doornik' },

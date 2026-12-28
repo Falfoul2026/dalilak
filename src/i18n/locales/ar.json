@@ -16,6 +16,7 @@
     "searchPlaceholder": "ابحث: مطعم، ملحمة حلال، طبيب، محامي…",
     "allCategories": "الكل",
     "allProvinces": "كل المدن",
+    "chooseCity": "اختر مدينتك",
     "choicePlaces": "ابحث عن أماكن",
     "choicePlacesSub": "مطاعم، ملاحم، أطباء، مساجد…",
     "choiceMarket": "بيع وشراء",
@@ -36,11 +37,11 @@
     "sweets": "حلويات",
     "cloth": "ملابس وقفاطين",
     "beauty": "حلاقة وتجميل",
-    "doc": "أطباء",
+    "doc": "أطباء وصحة",
     "legal": "محامون ومترجمون",
     "travel": "سفر وتحويل أموال",
     "shipping": "شحن ونقل أثاث",
-    "edu": "مساجد وجمعيات"
+    "edu": "مساجد وجمعيات ومدارس"
   },
   "provinces": {
     "brussels": "بروكسل",
@@ -1146,6 +1147,7 @@
     "kind_mosque": "مساجد",
     "kind_association": "جمعيات",
     "kind_school": "مدارس ومعاهد",
+    "kind_arabicSchool": "تعليم العربي",
     "kind_lawyer": "محامين",
     "kind_translator": "مترجمين",
     "kind_accountant": "محاسبين",
@@ -1155,6 +1157,7 @@
     "kind_womenChildren": "أطباء نساء وأطفال",
     "kind_pharmacy": "صيدليات",
     "kind_hospital": "مستشفيات",
+    "kind_hijama": "حجامة",
     "kind_butcher": "ملاحم",
     "kind_supermarket": "سوبرماركت وبقالة"
   },

@@ -129,10 +129,10 @@ export function Component() {
       <SectionSwitch active="places" />
       {!filters.q.trim() && <BrunoSection />}
       <BannerStrip items={slots[0]} cta={ctaSlot === 0} house={!filtered} />
+      <ProvinceSelect value={filters.province} onChange={(province) => update({ province })} />
       <CategoryGrid value={filters.category} onChange={(category) => update({ category })} to={5} />
       <BannerStrip items={slots[1]} cta={ctaSlot === 1} house={!filtered} />
       <CategoryGrid value={filters.category} onChange={(category) => update({ category })} from={5} />
-      <ProvinceSelect value={filters.province} onChange={(province) => update({ province })} />
 
       {!filtered && <QuickLinks />}
       {!filtered && <BannerStrip items={slots[2]} cta={ctaSlot === 2} house />}
