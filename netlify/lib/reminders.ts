@@ -123,7 +123,7 @@ const escHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 
 /** Daily email to Yousef (Arabic): owners without email, each with a one-tap WhatsApp and SMS link. */
 export function renderPhoneDigest(items: PhoneReminder[], siteUrl: string): { subject: string; text: string; html: string } {
-  const subject = `دليلك: ${items.length} تذكير بانتظار إرسالك على واتساب`
+  const subject = `«شو هون»: ${items.length} تذكير بانتظار إرسالك على واتساب`
   const admin = siteUrl ? `${siteUrl}/admin/subs` : '/admin/subs'
   const text = [
     'مرحباً،', '',

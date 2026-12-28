@@ -29,9 +29,12 @@ export function stripBase(pathname: string, base = BASE): string {
   return pathname.startsWith(`${base}/`) ? pathname.slice(base.length) || '/' : pathname
 }
 
-/** Public address of a page: VITE_SITE_URL (with the folder) + path. In a folder every page is "page/index.html",
+/** Every page is written as "page/index.html" (GitHub Pages, in the /dalilak/ folder or on its own domain). */
+const NESTED = BASE !== '' || import.meta.env?.VITE_NESTED === '1'
+
+/** Public address of a page: VITE_SITE_URL (with the folder) + path. On GitHub Pages every page is "page/index.html",
  *  so the real address ends with "/" (canonical links and the sitemap must not point to a redirect). */
-export function siteHref(site: string, path: string, folder = BASE !== ''): string {
+export function siteHref(site: string, path: string, folder = NESTED): string {
   return `${site}${path}${folder && path !== '/' && !path.endsWith('/') ? '/' : ''}`
 }
 

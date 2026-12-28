@@ -3,7 +3,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 // Android app (Google Play). Same code as the website, built with `npm run build:app` into dist-app/.
 const config: CapacitorConfig = {
   appId: 'be.dalilak.app',
-  appName: 'دليلك',
+  appName: 'شو هون',
   webDir: 'dist-app',
   android: {
     // keep the WebView from showing the website's address bar colours etc.

@@ -1,4 +1,4 @@
-# Dalilak – notes for Claude
+# «شو هون» / Shuhon (until 26 Dec 2026: «دليلك» / Dalilak) – notes for Claude
 
 - Owner: Yousef. Reply to him in short Arabic; code, comments and commits in English.
 - Spec: `docs/PLAN.md` (+ the original CLAUDE_CODE_SPEC). Follow the order of work there.
@@ -33,6 +33,9 @@
 - Hosting (decision by Yousef, Dec 2026, Netlify out of credits): GitHub Pages at https://falfoul2026.github.io/dalilak/
   (`.github/workflows/pages.yml`, folder `/dalilak/` via `SITE_BASE`, nested `page/index.html`). Never hard-code "/" paths:
   use router links, `import.meta.env.BASE_URL`, `stripBase`/`siteHref` (src/i18n/langs.ts). Netlify files are kept untouched.
+  Own domain (Yousef bought shuhon.com, .be, .eu at Combell, 26 Dec 2026): shuhon.com is the main address, the others forward. The Pages
+  workflow follows Settings → Pages by itself (base path empty on an own domain, `VITE_NESTED=1` keeps folder pages, so old addresses that
+  end with "/" still work). GitHub redirects the old github.io address. Shop links in banners are recognised on both addresses (`OWN_SITES`).
 - Scheduled jobs run on GitHub Actions (`.github/workflows/jobs.yml` → `scripts/jobs.ts`): reminders, form emails, test
   reminders. Secrets (`SUPABASE_SERVICE_ROLE_KEY`, `GMAIL_APP_PASSWORD`, `REMINDER_REPLY_TO`) only as repository secrets.
 - Contact forms (migration 0014) are stored in Supabase (`submit_contact`, admin reads `/admin/messages`), no Netlify Forms.
@@ -52,10 +55,15 @@
   (0017), Ramadan iftars/invitations «عزومات» = events with `posts.is_ramadan` (0018)).
 - Jobs and events (migration 0018, `posts`, `/jobs`, `/events`, `/admin/posts`): admin-only writes; job seekers apply
   through the 'job-apply' contact form to Yousef (never the employer). Loaded in the browser only.
-- Name (decision by Yousef 22 Dec 2026): the app is just «دليلك» / "Dalilak", never with a country in the name, tagline or store
-  title. Dalilak is for everyone, Belgians and other Europeans too: no «عربية»/«الجالية» ("Arab", "community") in general texts, only
+- Name (decision by Yousef 26 Dec 2026): «شو هون» in Arabic, "Shuhon" in Latin letters; it replaces «دليلك» / Dalilak. In Arabic sentences write it
+  between «». `tests/name.test.ts` fails if a locale file still has the old name. The old name stays only in technical names: Play package id
+  `be.dalilak.app` (a new id = a new app and a new closed test), web folder `/dalilak/`, `localStorage` keys `dalilak.*` (renaming them loses people's
+  saved places), repository, secrets, data file. Visit codes are shown as `SHUHON-…`; `serverVisitCode()` turns them into the `DALILAK-…` the SQL reads
+  (0023, 0025) and old codes keep working. Notes below that say Dalilak mean this app.
+  Tagline, always under the name (Yousef 26 Dec 2026, replaces his «no country, no عربي» of 22 Dec for the tagline only): «دليلك العربي في بلجيكا وأوروبا»,
+  `app.tagline` in 4 languages; it is how people searching «دليلك» find the app. Never a country in the name or store title. The app is for everyone, Belgians and other Europeans too: no «عربية»/«الجالية» ("Arab", "community") in other general texts, only
   for facts (languages spoken, Arab embassies). The Arab character stays: «وصلت جديد؟» and the paperwork guide are offered in the
-  Arabic interface only (`hasSettlingPages`). Belgium is only
+  Arabic interface only (`hasSettlingPages`). Apart from the tagline, Belgium is only
   named in content that is really about Belgium (paperwork guide, numbers, newcomer steps, Ramadan timetable, operator).
 - Countries (0019, 0027): BE, FR, DE, NL, ES, IT. Only BE is open; the admin opens a country in /admin/countries
   (`countries.is_active`, read in the browser by `src/lib/country.ts`, no app update needed). Regions: `REGIONS` in
@@ -85,7 +93,7 @@
   Brussels pages 150 €; in-app ad 1/2/4 weeks = 20/35/60 €; full package (video + story + 4 weeks) 190 €; shop subscription
   30 €/month or 75 € for 3 months. All in `market_settings` (/admin/fees). Contact form only; no payment in the app.
 - Bruno (migration 0024, decision by Yousef 20 Dec 2026): Yousef's bear is the face of the app. Pictures in `public/bruno/`
-  (`brunoImg()`), opening screen each time the app opens: Bruno waving with «hello» bubbles in 7 languages, no text or button, closes by itself (`BrunoWelcome`, Yousef 23 Dec 2026; on the website once per visit and only on Home), Bruno in `Loading`/`Empty`.
+  (`brunoImg()`), opening screen each time the app opens: Bruno holding the sign above the city at night, with «hello» bubbles in 7 languages, no button, closes by itself (`BrunoWelcome`, Yousef 23 Dec 2026; on the website once per visit and only on Home), Bruno in `Loading`/`Empty`.
   Home: «برونو بيرشّح» (`bruno_picks`, a shop or one of its offers, public only within its dates; a paid pick shows
   «مميّز» + «إعلان») and the «برونو» card (`bruno_settings`: channel links, latest video; https only, empty = hidden; no live cam in the app, decision by Yousef 21 Dec 2026, `live_url` column unused).
   Both are edited in /admin/bruno and loaded in the browser only. A paid pick costs `market_settings.bruno_pick_fee` (40 €/week).
@@ -124,8 +132,9 @@
   required (no name, email or phone). Linked at the end of every page (`FeedbackBar`), on Home (`QuickLinks`), in Settings, `/contact` and
   «اسأل برونو». Stored as contact kind `feedback`; read in /admin/messages (own filter) and emailed by the job. Keep handled ones: they are
   the record of tester feedback for Google.
-- Logo (decision by Yousef 22 Dec 2026): a signpost with one arrow each way + the name "Dalilak" in Latin letters, the same in every language, no
-  Arabic script in the logo. Drawing: `src/components/Logo.tsx` and `scripts/logo-mark.cjs` (icons: `make-icons.cjs`, `make-app-assets.cjs`).
+- Logo (decision by Yousef 26 Dec 2026, replaces the bare signpost): Bruno holds a signpost with one arrow each way, «شو» on the upper board and
+  «هون» on the lower one; beside it in the header the name («شو هون» in Arabic, "Shuhon" in the other languages) with the tagline under it. Drawing: `scripts/logo-art.cjs` (sources in
+  `assets/logo/`), rendered by `make-icons.cjs` (website) and `make-app-assets.cjs` (Android, Play). Never let an image model write the Arabic words.
 - Translations of admin texts (migration 0029, tester feedback 23 Dec 2026): banners, offers, ads, posts and Bruno's picks keep one original
   text + `i18n` jsonb with the other languages. Always show them with `trText()` (`src/lib/i18nText.ts`), never the raw field. The admin
   fills them in `TranslationsBox` (Google Translate link, free; no paid translation service). A trigger drops translations when the original

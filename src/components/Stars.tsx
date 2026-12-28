@@ -11,7 +11,7 @@ export function reviewsText(t: ReturnType<typeof useT>, n: number, lang: Lang): 
   return t(r >= 3 && r <= 10 ? 'list.reviewsFew' : 'list.reviews', { count })
 }
 
-/** "★ 4.7 تقييم Google (2,701 مراجعة)": always says it is Google's rating, never Dalilak's
+/** "★ 4.7 تقييم Google (2,701 مراجعة)": always says it is Google's rating, never Shuhon's
  *  (`labelled={false}` only where «تقييم Google» is already written beside it). */
 export function RatingLine({ rating, count, labelled = true }: { rating: number | null; count: number; labelled?: boolean }) {
   const t = useT()

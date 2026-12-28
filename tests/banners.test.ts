@@ -44,6 +44,7 @@ describe('banner shop link', () => {
   it('round-trips a Dalilak shop page and ignores other sites', () => {
     expect(shopSlugFromLink(shopLink('m-et-mme-falfoul'))).toBe('m-et-mme-falfoul')
     expect(shopSlugFromLink('https://falfoul2026.github.io/dalilak/l/baladi')).toBe('baladi')
+    expect(shopSlugFromLink('https://shuhon.com/l/baladi/')).toBe('baladi')
     expect(shopSlugFromLink('https://example.com/l/baladi')).toBeNull()
     expect(shopSlugFromLink('https://wa.me/32470000000')).toBeNull()
     expect(shopSlugFromLink(null)).toBeNull()

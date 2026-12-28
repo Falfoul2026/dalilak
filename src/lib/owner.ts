@@ -20,7 +20,12 @@ export async function submitBooking(listingId: number, v: BookingInput): Promise
 }
 
 /** Text inside the booking QR code. The shop's dashboard accepts it or just the 6 characters. */
-export const bookingQrText = (code: string) => `DALILAK-B-${code}`
+export const bookingQrText = (code: string) => `SHUHON-B-${code}`
+export const couponQrText = (offerId: number, code: string) => `SHUHON-${offerId}-${code}`
+
+/** Codes start with the app's name. The database (0023, 0025) knows only the first name, DALILAK, and codes made
+ *  before the rename (Dec 2026) carry it, so both spellings become the one the database reads. */
+export const serverVisitCode = (raw: string) => raw.trim().toUpperCase().replace(/^SHUHON-/, 'DALILAK-')
 
 /** Belgian or international number -> digits for wa.me (0470… -> 32470…). */
 export function waNumber(phone: string | null | undefined): string | null {

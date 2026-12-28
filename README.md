@@ -1,4 +1,4 @@
-# دليلك · Dalilak
+# شو هون · Shuhon (formerly دليلك / Dalilak)
 
 The directory of restaurants, shops and services (Belgium first, more European countries next) – website, installable PWA and Android app from one codebase.
 
@@ -89,7 +89,7 @@ Sample offer for M et Mme Falfoul: `supabase/snippets/offer-falfoul-sample.sql`.
 
 ## Android app (Capacitor, `android/`)
 
-- App id `be.dalilak.app` (Play package name; `com.dalilak.app` was taken; the Java namespace stays `com.dalilak.app`), name «دليلك». The web code is built with `CAP_BUILD=1` into `dist-app/` (no service worker,
+- App id `be.dalilak.app` (Play package name; `com.dalilak.app` was taken; the Java namespace stays `com.dalilak.app`), name «شو هون». The web code is built with `CAP_BUILD=1` into `dist-app/` (no service worker,
   no sitemap) and copied into the app by `npx cap sync android`.
 - Needs JDK 21 and the Android SDK (platform 36, build-tools). Set `ANDROID_HOME`.
 - Release signing uses the **upload key**, kept outside the repo. Point `DALILAK_SIGNING` to its `keystore.properties`
@@ -97,7 +97,7 @@ Sample offer for M et Mme Falfoul: `supabase/snippets/offer-falfoul-sample.sql`.
   - `npm run android:aab` → `android/app/build/outputs/bundle/release/app-release.aab` (Google Play)
   - `npm run android:apk` → `android/app/build/outputs/apk/release/app-release.apk` (install directly for testing)
 - **Without a computer:** Actions → "Android app" → Run workflow on `main` (`.github/workflows/android.yml`) builds the test
-  APK («دليلك تجربة», `be.dalilak.app.test`, installs beside the Play app) and the signed `.aab`. The upload key is one
+  APK («شو هون تجربة», `be.dalilak.app.test`, installs beside the Play app) and the signed `.aab`. The upload key is one
   repository secret, `ANDROID_SIGNING`, made once with `tools/signing-secret.html` (offline page). PRs build only the test APK.
 - Before every new Play upload raise `versionCode` (and `versionName`) in `android/app/build.gradle`.
 - Icons/splash: `node scripts/make-app-assets.cjs && npx capacitor-assets generate --android ...` (sources in `assets/`);

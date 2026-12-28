@@ -108,7 +108,7 @@ export function Component() {
   useEffect(() => { if (ready) void load(0) }, [ready, load])
 
   const filtered = !isDefault
-  // One sentence on what Dalilak is, Bruno (slim), then small ad places: at the top, between the two category rows,
+  // One sentence on what Shuhon is, Bruno (slim), then small ad places: at the top, between the two category rows,
   // under the shortcuts, before «برونو بيرشّح», under «أماكن مميزة», then after every LIST_AD_EVERY shops in the list.
   // All five top places show «إعلانك هون» while free (decision by Yousef 22 Dec 2026); those after the categories,
   // and the free ones, hide while searching.
