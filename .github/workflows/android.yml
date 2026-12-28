@@ -47,7 +47,7 @@ jobs:
       - run: npm test
       - name: Build the web code and copy it into the app
         env:
-          VITE_SITE_URL: https://falfoul2026.github.io/dalilak
+          VITE_SITE_URL: https://shuhon.com
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
         run: |

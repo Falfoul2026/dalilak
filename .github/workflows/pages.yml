@@ -1,4 +1,4 @@
-# Website + admin panel on GitHub Pages: https://falfoul2026.github.io/dalilak/
+# Website + admin panel on GitHub Pages: https://shuhon.com/ (https://falfoul2026.github.io/dalilak/ redirects there)
 # Builds on every push to main, every night (fresh pre-rendered pages for new shops) and on demand.
 # Needs: Settings → Pages → Source: GitHub Actions, and the repository variables
 # VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (public values; RLS protects the data).
@@ -47,10 +47,11 @@ jobs:
           # Follows Settings → Pages: "/dalilak" on github.io, empty on an own domain.
           VITE_NESTED: '1'
           SITE_BASE: ${{ steps.pages.outputs.base_path }}/
-          VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
-        run: npm run build
+        # GitHub answers http:// while HTTPS is not enforced yet; page links and the sitemap always say https.
+        run: VITE_SITE_URL="${PAGES_URL/http:/https:}" npm run build
       - name: Static privacy page (Google Play listing link)
         run: cp docs/privacy.html dist/privacy.html && touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v4
