@@ -39,7 +39,7 @@ jobs:
         env:
           TASK: ${{ github.event.schedule == '5 7 * * *' && 'reminders' || inputs.task || 'messages' }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SITE_URL: https://falfoul2026.github.io/dalilak
+          VITE_SITE_URL: https://shuhon.com
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REMINDER_REPLY_TO: ${{ secrets.REMINDER_REPLY_TO }}

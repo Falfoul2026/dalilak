@@ -39,7 +39,7 @@ Rules that matter:
 - Free listing: name, category, address, phone, Google rating. Premium adds logo, up to 8 photos, description, offer line, website, verified badge, stats. When premium ends the listing stays; only the extras disappear.
 - "الأعلى تقييماً" (`top_rated`) is rating only; "أماكن مميزة" (`featured_listings`) is premium only, shuffled for equal exposure; search boosts premium inside its category/province and the UI always labels it.
 
-## Deploy (GitHub Pages, free): https://falfoul2026.github.io/dalilak/
+## Deploy (GitHub Pages, free): https://shuhon.com/
 
 - `.github/workflows/pages.yml` builds and deploys on every push to `main`, every night (fresh pre-rendered pages for
   new shops) and on demand (Actions → *Deploy website* → Run workflow).
@@ -102,8 +102,8 @@ Sample offer for M et Mme Falfoul: `supabase/snippets/offer-falfoul-sample.sql`.
 - Before every new Play upload raise `versionCode` (and `versionName`) in `android/app/build.gradle`.
 - Icons/splash: `node scripts/make-app-assets.cjs && npx capacitor-assets generate --android ...` (sources in `assets/`);
   Play Store graphics in `store/`.
-- Privacy policy URL for Play: https://falfoul2026.github.io/dalilak/privacy.html
-- Put `VITE_SITE_URL=https://falfoul2026.github.io/dalilak` in `.env` before `npm run android:aab` (share links).
+- Privacy policy URL for Play: https://shuhon.com/privacy.html
+- Put `VITE_SITE_URL=https://shuhon.com` in `.env` before `npm run android:aab` (share links).
 
 ## Subscriptions, stats and renewal reminders
 

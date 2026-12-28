@@ -30,7 +30,7 @@
   `versionCode` for every Play upload. The app build (`CAP_BUILD=1`) must not register a service worker.
   Yousef builds from his tablet with `.github/workflows/android.yml` (run by hand on `main`): test APK + signed `.aab`. The key is
   only in the secret `ANDROID_SIGNING`; the repo and its build artifacts are public, so never print or upload it.
-- Hosting (decision by Yousef, Dec 2026, Netlify out of credits): GitHub Pages at https://falfoul2026.github.io/dalilak/
+- Hosting (decision by Yousef, Dec 2026, Netlify out of credits): GitHub Pages at https://shuhon.com (since 28 Dec 2026; before: https://falfoul2026.github.io/dalilak/)
   (`.github/workflows/pages.yml`, folder `/dalilak/` via `SITE_BASE`, nested `page/index.html`). Never hard-code "/" paths:
   use router links, `import.meta.env.BASE_URL`, `stripBase`/`siteHref` (src/i18n/langs.ts). Netlify files are kept untouched.
   Own domain (Yousef bought shuhon.com, .be, .eu at Combell, 26 Dec 2026): shuhon.com is the main address, the others forward. The Pages
