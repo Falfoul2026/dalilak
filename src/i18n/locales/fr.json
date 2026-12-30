@@ -220,6 +220,11 @@
     "maybe": "Autres adresses à découvrir"
   },
   "listing": {
+    "ask": "Sans appeler",
+    "askWhatsapp": "Poser une question sur WhatsApp",
+    "askHint": "Si ce numéro utilise WhatsApp.",
+    "askText": "Bonjour {{shop}}, je vous ai trouvés sur Shuhon et j’ai une question : ",
+    "similar": "Lieux similaires à proximité",
     "call": "Appeler",
     "directions": "Itinéraire",
     "website": "Site web",

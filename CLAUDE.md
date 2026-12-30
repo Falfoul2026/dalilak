@@ -93,7 +93,7 @@
   Brussels pages 150 €; in-app ad 1/2/4 weeks = 20/35/60 €; full package (video + story + 4 weeks) 190 €; shop subscription
   30 €/month or 75 € for 3 months. All in `market_settings` (/admin/fees). Contact form only; no payment in the app.
 - Bruno (migration 0024, decision by Yousef 20 Dec 2026): Yousef's bear is the face of the app. Pictures in `public/bruno/`
-  (`brunoImg()`), opening screen each time the app opens: Bruno holding the sign above the city at night, with «hello» bubbles in 7 languages, no button, closes by itself (`BrunoWelcome`, Yousef 23 Dec 2026; on the website once per visit and only on Home), Bruno in `Loading`/`Empty`.
+  (`brunoImg()`), opening screen each time the app opens: Bruno holding the sign above the city at night, with «hello» bubbles in 7 languages (a tap on one opens the app in that language and `saveLang` remembers it for the next opening; de/es/it open English until the app has them), closes by itself (`BrunoWelcome`, Yousef 23 Dec 2026; on the website once per visit and only on Home), Bruno in `Loading`/`Empty`.
   Home: «برونو بيرشّح» (`bruno_picks`, a shop or one of its offers, public only within its dates; a paid pick shows
   «مميّز» + «إعلان») and the «برونو» card (`bruno_settings`: channel links, latest video; https only, empty = hidden; no live cam in the app, decision by Yousef 21 Dec 2026, `live_url` column unused).
   Both are edited in /admin/bruno and loaded in the browser only. A paid pick costs `market_settings.bruno_pick_fee` (40 €/week).
@@ -142,3 +142,6 @@
 - Hijama and Arabic lessons (tester feedback 24 Dec 2026): places with `type_label` «حجامة» (category doc) and «تعليم العربي» (edu), added by
   `supabase/snippets/add-hijama-arabic-schools.sql`; use exactly these labels in /admin, search and «اسأل برونو» go by them. Hijama: only places
   whose own page names a nurse, doctor or physiotherapist.
+- More details without calling (tester feedback 28 Dec 2026): `supabase/snippets/shop-details-from-websites.sql` fills EMPTY hours, descriptions (max 160
+  characters) and phones from the shops' own websites, only when the address matches. Never copy hours from Google Maps. Shop pages without a subscription end with
+  «أماكن مشابهة قريبة» (`similarPlaces`, by rating only, never payment; not on subscribers' pages) and Belgian mobiles get «اسأل على واتساب».
