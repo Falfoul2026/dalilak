@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useLang, useT } from '../i18n'
-import { localePath, splitLocale } from '../i18n/langs'
+import { isLang, localePath, splitLocale, type Lang } from '../i18n/langs'
+import { getSavedLang, saveLang } from '../lib/prefs'
 import { brunoImg, cityImg, fetchBrunoPick, fetchBrunoSettings, youtubeId, type BrunoPick, type BrunoSettings } from '../lib/bruno'
 import { trText } from '../lib/i18nText'
 import { ListingCard } from './ListingCard'
@@ -14,22 +15,26 @@ import { isNativeApp } from '../lib/platform'
 const WELCOME_KEY = 'dalilak.welcomed'
 const WELCOME_MS = 3800
 
-/** Hello in the app's languages and those of the next countries: the same bubbles in every interface language. */
-const HELLOS = [
-  { lang: 'ar', text: 'مرحبا' },
-  { lang: 'fr', text: 'Bonjour' },
-  { lang: 'nl', text: 'Hallo' },
-  { lang: 'en', text: 'Hello' },
-  { lang: 'de', text: 'Guten Tag' },
-  { lang: 'es', text: '¡Hola!' },
-  { lang: 'it', text: 'Ciao' },
-] as const
+/** Hello in the app's languages and those of the next countries: the same bubbles in every interface language. A tap opens the
+ *  app in that language (`open`; tester feedback 28 Dec 2026). German, Spanish and Italian open English until the app has them. */
+const HELLOS: { lang: string; text: string; open: Lang }[] = [
+  { lang: 'ar', text: 'مرحبا', open: 'ar' },
+  { lang: 'fr', text: 'Bonjour', open: 'fr' },
+  { lang: 'nl', text: 'Hallo', open: 'nl' },
+  { lang: 'en', text: 'Hello', open: 'en' },
+  { lang: 'de', text: 'Guten Tag', open: 'en' },
+  { lang: 'es', text: '¡Hola!', open: 'en' },
+  { lang: 'it', text: 'Ciao', open: 'en' },
+]
 
 /** Opening screen (decisions by Yousef 23 and 26 Dec 2026): Bruno holds the sign «شو / هون» above the city at night, "hello"
- *  bubbles around him, nothing to choose. Shown each time the app is opened (on the website: once per visit, and only when it starts on Home), it
- *  goes away by itself or with a tap. Browser only (never pre-rendered), never on the admin or owner pages. */
+ *  bubbles around him; a bubble opens the app in its language. Shown each time the app is opened (on the website: once per visit, and only when it starts on Home), it
+ *  goes away by itself or with a tap. Browser only (never pre-rendered), never on the admin or owner pages.
+ *  An app opened on the Arabic Home goes to the language chosen last time first. */
 export function BrunoWelcome() {
   const t = useT()
+  const lang = useLang()
+  const navigate = useNavigate()
   const { pathname } = useLocation()
   const rest = splitLocale(pathname).rest
   const [show, setShow] = useState(false)
@@ -39,10 +44,12 @@ export function BrunoWelcome() {
     if (!isNativeApp() && rest !== '/') return
     try {
       if (sessionStorage.getItem(WELCOME_KEY) === '1') return
+      const saved = getSavedLang()
+      if (rest === '/' && isLang(saved) && saved !== lang) { navigate(localePath(saved, '/'), { replace: true }); return } // shown there
       sessionStorage.setItem(WELCOME_KEY, '1')
     } catch { return /* storage blocked: it would come back on every page load */ }
     setShow(true)
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [lang]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!show) return
     const close = () => setShow(false)
@@ -52,17 +59,23 @@ export function BrunoWelcome() {
     return () => { window.clearTimeout(timer); window.removeEventListener('keydown', onKey) }
   }, [show, ready])
   if (!show) return null
+  const choose = (to: Lang) => {
+    saveLang(to)
+    setShow(false)
+    if (to !== lang) navigate(localePath(to, rest), { replace: true })
+  }
   return (
-    <button type="button" className={`bruno-hello${ready ? ' bruno-hello--ready' : ''}`} autoFocus aria-label={t('bruno.welcomeClose')} onClick={() => setShow(false)}>
+    <div className={`bruno-hello${ready ? ' bruno-hello--ready' : ''}`}>
+      <button type="button" className="bruno-hello__close" autoFocus aria-label={t('bruno.welcomeClose')} onClick={() => setShow(false)} />
       <span className="bruno-hello__city" style={{ backgroundImage: `url(${cityImg()})` }} />
       <span className="bruno-hello__stage" dir="ltr">
         {HELLOS.map((h) => (
-          <span key={h.lang} className={`bruno-hello__bubble bruno-hello__bubble--${h.lang}`} lang={h.lang} dir="auto">{h.text}</span>
+          <button type="button" key={h.lang} className={`bruno-hello__bubble bruno-hello__bubble--${h.lang}`} lang={h.lang} dir="auto" onClick={() => choose(h.open)}>{h.text}</button>
         ))}
         <img className="bruno-hello__bear" src={brunoImg('sign')} alt="" onLoad={() => setReady(true)} />
       </span>
       <span className="bruno-hello__tagline">{t('app.tagline')}</span>
-    </button>
+    </div>
   )
 }
 

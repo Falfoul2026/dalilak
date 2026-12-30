@@ -42,6 +42,9 @@ export const waLink = (phone: string | null | undefined, text: string) => {
   return n ? `https://wa.me/${n}?text=${encodeURIComponent(text)}` : null
 }
 
+/** A Belgian mobile number (04xx xx xx xx): WhatsApp is possible there. Fixed lines (Liège is 04 xxx xx xx) are shorter. */
+export const isBelgianMobile = (phone: string | null | undefined) => /^324\d{8}$/.test(waNumber(phone) ?? '')
+
 export const canBook = (l: Pick<Listing, 'premium_active' | 'booking_mode' | 'temp_closed' | 'status'>) =>
   l.status === 'active' && l.premium_active && Boolean(l.booking_mode && l.booking_mode !== 'off') && !l.temp_closed
 

@@ -9,6 +9,7 @@ import { countryOfRegion } from '../data/provinces'
 import { typeLabel } from '../data/typeLabels'
 import { ArabicBadge, FeaturedBadge, VerifiedBadge } from '../components/Badges'
 import { IconFlag, IconGlobe, IconMap, IconPhone, IconShare, IconWhatsapp } from '../components/Icons'
+import { ListingCard } from '../components/ListingCard'
 import { Loading } from '../components/ListState'
 import { OfferCard } from '../components/OfferCard'
 import { SaveButton } from '../components/SaveButton'
@@ -17,12 +18,14 @@ import { TranslateLink } from '../components/TranslateLink'
 import { VerifiedReviews } from '../components/VerifiedReviews'
 import { RatingLine, StarRow } from '../components/Stars'
 import { directionsUrl, formatDate, formatRating, pickLang, safeWebsite, telHref } from '../lib/format'
-import { getListingBySlug, listingPhotos, listingReviews, photoUrl, track } from '../lib/listings'
+import { allPlaces, getListingBySlug, listingPhotos, listingReviews, photoUrl, track } from '../lib/listings'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { flags } from '../lib/flags'
 import { publicUrl, shareLink } from '../lib/native'
 import { whatsappShareUrl } from '../lib/share'
 import { hasHours } from '../lib/hours'
+import { isBelgianMobile, waLink } from '../lib/owner'
+import { similarPlaces } from '../lib/similar'
 import { fetchRunningOffers, type Offer } from '../lib/offers'
 import type { Listing, Photo, Review } from '../lib/types'
 
@@ -49,6 +52,7 @@ export function Component() {
   const [photos, setPhotos] = useState<Photo[]>([])
   const [reviews, setReviews] = useState<Review[] | null>(null)
   const [offers, setOffers] = useState<Offer[]>([])
+  const [similar, setSimilar] = useState<Listing[]>([])
   const [toast, setToast] = useState('')
 
   // Always refresh in the browser: premium status, phone etc. may have changed since the build.
@@ -56,6 +60,7 @@ export function Component() {
     if (!isSupabaseConfigured) return
     let alive = true
     setMissing(false)
+    setL((old) => (old && old.slug !== slug ? null : old)) // from one shop to a similar one
     getListingBySlug(slug)
       .then((fresh) => {
         if (!alive) return
@@ -80,6 +85,17 @@ export function Component() {
     listingPhotos(id).then(setPhotos).catch(() => setPhotos([]))
   }, [id, premium])
 
+  // Other choices nearby, by rating. Not on the page of a subscribed shop: it pays for its page.
+  useEffect(() => {
+    setSimilar([])
+    if (!l || premium || !isSupabaseConfigured) return
+    let alive = true
+    allPlaces(l.category, countryOfRegion(l.province), 'rating')
+      .then((all) => { if (alive) setSimilar(similarPlaces(l, all)) })
+      .catch(() => undefined)
+    return () => { alive = false }
+  }, [id, premium]) // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!l) {
     return missing
       ? <section><h1 className="page-title">{t('notFound.title')}</h1><p className="muted">{t('listing.notFound')}</p><Link to={localePath(lang, '/')}>{t('common.back')}</Link></section>
@@ -99,6 +115,8 @@ export function Component() {
   const gallery = photos.filter((p) => p.kind === 'gallery')
   const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
   const pageUrl = siteUrl ? siteHref(siteUrl, localePath(lang, `/l/${l.slug}`)) : undefined
+
+  const ask = isBelgianMobile(l.phone) ? waLink(l.phone, t('listing.askText', { shop: l.name })) : null
 
   const share = async () => {
     track(l.id, 'share')
@@ -170,6 +188,7 @@ export function Component() {
       <dl className="card details">
         {l.address && <><dt>{t('listing.address')}</dt><dd dir="auto"><a href={directionsUrl(l.name, l.address, l.city)} target="_blank" rel="noopener" onClick={() => track(l.id, 'directions')}>{l.address}</a></dd></>}
         {l.phone && <><dt>{t('listing.phone')}</dt><dd><a href={telHref(l.phone)} dir="ltr" onClick={() => track(l.id, 'call')}>{l.phone}</a></dd></>}
+        {ask && <><dt>{t('listing.ask')}</dt><dd><a href={ask} target="_blank" rel="noopener">{t('listing.askWhatsapp')} ↗</a><br /><small className="muted">{t('listing.askHint')}</small></dd></>}
         {!(premium && l.rating_google == null) && <><dt>{t('listing.googleRating')}</dt>
         <dd><RatingLine rating={l.rating_google} count={l.reviews_google} labelled={false} /></dd></>}
         {l.app_reviews_count > 0 && l.app_rating_avg !== null && (
@@ -206,6 +225,13 @@ export function Component() {
         )}
         {flags.userAccounts && <Link className="btn btn--ghost" to={`${localePath(lang, '/login')}?next=${encodeURIComponent(localePath(lang, `/l/${l.slug}`))}`}>{t('listing.writeReview')}</Link>}
       </section>}
+
+      {similar.length > 0 && (
+        <section className="stack" aria-labelledby="similar-title">
+          <h2 id="similar-title" className="section-title">{t('listing.similar')}</h2>
+          {similar.map((p) => <ListingCard key={p.id} l={p} />)}
+        </section>
+      )}
 
       <div className="listing__footer">
         {/* Until visitor accounts exist, reports go to the email form (shop name and page are pre-filled). */}

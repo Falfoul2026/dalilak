@@ -220,6 +220,11 @@
     "maybe": "Andere adressen voor jou"
   },
   "listing": {
+    "ask": "Zonder te bellen",
+    "askWhatsapp": "Stel je vraag via WhatsApp",
+    "askHint": "Als dit nummer WhatsApp gebruikt.",
+    "askText": "Hallo {{shop}}, ik vond jullie op Shuhon en heb een vraag: ",
+    "similar": "Gelijkaardige zaken in de buurt",
     "call": "Bellen",
     "directions": "Route",
     "website": "Website",

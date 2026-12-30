@@ -220,6 +220,11 @@
     "maybe": "Places you might like"
   },
   "listing": {
+    "ask": "Without calling",
+    "askWhatsapp": "Ask on WhatsApp",
+    "askHint": "If this number uses WhatsApp.",
+    "askText": "Hello {{shop}}, I found you on Shuhon and I have a question: ",
+    "similar": "Similar places nearby",
     "call": "Call",
     "directions": "Directions",
     "website": "Website",
